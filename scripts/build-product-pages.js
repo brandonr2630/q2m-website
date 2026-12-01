@@ -465,12 +465,12 @@ const PRODUCTS_CSS = `
 .products-page .size-list li{margin-bottom:4px;}
 .products-page .gbx{margin:28px 0 36px;padding:12px;background:var(--ink-3);border:1px solid var(--border);border-radius:2px;max-width:860px;}
 .products-page .gbx[hidden]{display:none;}
-.products-page .gbx-stage{position:relative;height:440px;overflow:hidden;border:1px solid var(--border);background:radial-gradient(ellipse at 50% 35%,#2a3036,#0d0f11);touch-action:pan-y;}
+.products-page .gbx-stage{position:relative;height:440px;overflow:hidden;border:1px solid var(--border);background:radial-gradient(ellipse at 50% 35%,#1c4286,#0f2650);touch-action:pan-y;}
 .products-page .gbx-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;}
 .products-page .gbx-nogl{display:none;position:absolute;inset:0;align-items:center;justify-content:center;text-align:center;padding:24px;color:var(--text-2);font-size:15px;}
 .products-page .gbx-stage.nogl .gbx-nogl{display:flex;}
 .products-page .gbx-stage.nogl canvas{display:none;}
-.products-page .gbx-lbl{position:absolute;left:0;top:0;pointer-events:none;white-space:nowrap;will-change:transform;opacity:0;background:rgba(13,15,17,.82);color:var(--text);border:1px solid var(--border);padding:2px 8px;font:600 13px/1.3 'Barlow Condensed',sans-serif;letter-spacing:.5px;}
+.products-page .gbx-lbl{position:absolute;left:0;top:0;pointer-events:none;white-space:nowrap;will-change:transform;opacity:0;background:rgba(15,38,80,.85);color:var(--text);border:1px solid var(--border);padding:2px 8px;font:600 13px/1.3 'Barlow Condensed',sans-serif;letter-spacing:.5px;}
 .products-page .gbx-lbl.on{opacity:1;}
 .products-page .gbx-lbl.gbx-stage-lbl{border-color:var(--gold);color:var(--gold);}
 .products-page .gbx figcaption{font-size:14px;color:var(--text-2);line-height:1.5;margin-top:10px;}

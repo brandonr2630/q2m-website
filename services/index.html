@@ -141,11 +141,12 @@
   --gold-dark: #C49B00;
   --gold-dim: rgba(245,197,0,0.12);
   --gold-line: rgba(245,197,0,0.3);
-  --ink: #0A0A0A;
-  --ink-2: #111111;
-  --ink-3: #1A1A1A;
+  --ink: #1C4286;
+  --ink-2: #1F488F;
+  --ink-3: #234E99;
   --text: #F0F0F0;
-  --text-2: #A0A0A0;
+  --ivory-buff: #EBD3A2;
+  --text-2: var(--ivory-buff);
   --text-3: #505050;
   --border: rgba(245,197,0,0.15);
 }
@@ -178,11 +179,11 @@ nav.scrolled .nav-logo-mark,nav.scrolled .nav-logo-name{transition:all .3s;}
 .nav-logo-mark img{width:100%;height:100%;object-fit:contain;}
 .nav-logo-img{width:100%;height:100%;mix-blend-mode:multiply;}
 .nav-logo-text-wrap{display:flex;flex-direction:column;gap:10px;justify-content:space-between;align-self:flex-end;height:150px;}
-.nav-logo-name{font-family:'Oswald','Barlow Condensed',sans-serif;font-size:64px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);-webkit-text-stroke:1.5px #000;paint-order:stroke fill;line-height:1;display:block;position:relative;}
-.nav-logo-name sup{font-size:0.65em;vertical-align:top;line-height:1;-webkit-text-stroke:1px #000;position:relative;top:0;}
-.nav-logo-slogan{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#333333;opacity:.85;line-height:1;display:block;align-self:flex-end;margin-top:auto;}
+.nav-logo-name{font-family:'Oswald','Barlow Condensed',sans-serif;font-size:64px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);-webkit-text-stroke:1.5px var(--ink);paint-order:stroke fill;line-height:1;display:block;position:relative;}
+.nav-logo-name sup{font-size:0.65em;vertical-align:top;line-height:1;-webkit-text-stroke:1px var(--ink);position:relative;top:0;}
+.nav-logo-slogan{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--ink);opacity:.85;line-height:1;display:block;align-self:flex-end;margin-top:auto;}
 .nav-links{display:flex;align-items:center;gap:20px;list-style:none;flex-shrink:0;}
-.nav-links a{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#333333;text-decoration:none;transition:color .2s;position:relative;}
+.nav-links a{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--ink);text-decoration:none;transition:color .2s;position:relative;}
 .nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--gold);transition:width .2s;}
 .nav-links a:hover{color:var(--gold-dark);}
 .nav-links a:hover::after{width:100%;}
@@ -198,17 +199,17 @@ nav.scrolled .nav-logo-mark,nav.scrolled .nav-logo-name{transition:all .3s;}
 .lang-flag .fi{width:24px;height:18px;border-radius:2px;display:block;}
 .lang-flag:hover{transform:scale(1.2);opacity:1;}
 .lang-flag.active{opacity:1;outline:2px solid var(--gold-dark);border-radius:3px;}
-.lang-flag[data-abbr]::after{content:attr(data-abbr);position:absolute;top:-20px;left:50%;transform:translateX(-50%);font-family:'Share Tech Mono',monospace;font-size:9px;font-weight:700;color:#333;letter-spacing:1px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .15s;}
+.lang-flag[data-abbr]::after{content:attr(data-abbr);position:absolute;top:-20px;left:50%;transform:translateX(-50%);font-family:'Share Tech Mono',monospace;font-size:9px;font-weight:700;color:var(--ink);letter-spacing:1px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .15s;}
 .lang-flag:hover[data-abbr]::after{opacity:1;}
 .mobile-lang-flags{display:flex;gap:16px;margin-top:8px;}
 .mobile-lang-flags .lang-flag{opacity:0.7;}
 .mobile-lang-flags .lang-flag .fi{width:36px;height:27px;}
 .mobile-lang-flags .lang-flag.active{opacity:1;}
 .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px;align-self:center;}
-.hamburger span{width:24px;height:2px;background:#333;display:block;transition:all .3s;}
+.hamburger span{width:24px;height:2px;background:var(--ink);display:block;transition:all .3s;}
 
 /* ── MOBILE MENU ── */
-.mobile-menu{display:none;position:fixed;inset:0;background:rgba(10,10,10,0.98);z-index:1001;flex-direction:column;align-items:center;justify-content:center;justify-content:safe center;gap:32px;overflow-y:auto;padding:64px 0 32px;}
+.mobile-menu{display:none;position:fixed;inset:0;background:rgba(28,66,134,0.98);z-index:1001;flex-direction:column;align-items:center;justify-content:center;justify-content:safe center;gap:32px;overflow-y:auto;padding:64px 0 32px;}
 .mobile-menu.open{display:flex;}
 .mobile-menu a{font-family:'Barlow Condensed',sans-serif;font-size:36px;font-weight:800;letter-spacing:4px;text-transform:uppercase;color:var(--text-2);text-decoration:none;transition:color .2s;}
 .mobile-menu a:hover{color:var(--gold);}
@@ -255,10 +256,10 @@ footer{background:#F4F3EF;border-top:2px solid var(--gold);padding:16px 60px;pos
 .footer-logo-mark img{width:100%;height:100%;object-fit:contain;}
 .footer-logo-mark svg{width:100%;height:100%;mix-blend-mode:multiply;}
 .footer-name{font-family:'Oswald','Barlow Condensed',sans-serif;font-size:16px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gold-dark);line-height:1;}
-.footer-slogan{font-family:'Barlow Condensed',sans-serif;font-size:9px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#333333;opacity:.8;margin-top:3px;}
+.footer-slogan{font-family:'Barlow Condensed',sans-serif;font-size:9px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--ink);opacity:.8;margin-top:3px;}
 .footer-copy{font-size:12px;color:#555555;font-family:'Share Tech Mono',monospace;}
 .footer-links{display:flex;gap:24px;list-style:none;flex-wrap:wrap;justify-content:center;}
-.footer-links a{font-size:12px;color:#333333;text-decoration:none;font-family:'Barlow Condensed',sans-serif;letter-spacing:1.5px;text-transform:uppercase;transition:color .2s;}
+.footer-links a{font-size:12px;color:var(--ink);text-decoration:none;font-family:'Barlow Condensed',sans-serif;letter-spacing:1.5px;text-transform:uppercase;transition:color .2s;}
 .footer-langs { display:flex; gap:10px; flex-wrap:wrap; justify-content:center; align-items:center; font-size:12px; color:#999; }
 .footer-langs a { color:#555555; text-decoration:none; font-family:'Barlow Condensed',sans-serif; letter-spacing:1px; }
 .footer-langs a:hover { color:var(--gold-dark); }
@@ -286,7 +287,7 @@ footer{background:#F4F3EF;border-top:2px solid var(--gold);padding:16px 60px;pos
 .facts-list-wide{grid-template-columns:1fr;gap:14px;}
 .facts-list li strong{color:var(--gold);font-weight:600;}
 .facts-list li::before{content:'';position:absolute;left:0;top:.65em;width:8px;height:2px;background:var(--gold);}
-.page-hero p.page-updated{font-family:'Share Tech Mono',monospace;font-size:12px;color:var(--text-3);margin-top:16px;letter-spacing:1px;}
+.page-hero p.page-updated{font-family:'Share Tech Mono',monospace;font-size:12px;color:var(--ivory-buff);margin-top:16px;letter-spacing:1px;}
 .page-hero h1{overflow-wrap:break-word;}
 .section-label a{color:inherit;text-decoration:none;}
 .section-label a:hover{text-decoration:underline;text-underline-offset:3px;}
@@ -336,7 +337,7 @@ footer{background:#F4F3EF;border-top:2px solid var(--gold);padding:16px 60px;pos
 <nav id="navbar">
   <a href="/" class="nav-logo">
     <div class="nav-logo-mark">
-      <img src="/assets/branding/Q2M_Logo.svg" alt="Q2 Machines Logo" class="nav-logo-img">
+      <img src="/assets/branding/Q2M_Logo_blue.svg" alt="Q2 Machines Logo" class="nav-logo-img">
     </div>
   </a>
   <div class="nav-right">
@@ -448,7 +449,7 @@ footer{background:#F4F3EF;border-top:2px solid var(--gold);padding:16px 60px;pos
 <footer>
   <div class="footer-inner">
     <div class="footer-logo-mark">
-      <img src="/assets/branding/Q2M_Logo.svg" alt="Q2 Machines" class="footer-logo-img">
+      <img src="/assets/branding/Q2M_Logo_blue.svg" alt="Q2 Machines" class="footer-logo-img">
     </div>
     <div class="footer-name">Q<sup>2</sup> Machines</div>
     <div class="footer-slogan">Safety, Service &amp; Sustainability</div>
