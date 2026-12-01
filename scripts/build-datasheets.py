@@ -6,7 +6,7 @@ Needs: reportlab, pillow.
 Data:  scripts/products-data/ocr-rp-rating.csv         (ratings, weights; OCR RP 2C catalogue, 2014)
        scripts/products-data/ocr-rp-options.json        (options / hardware / lubrication tables)
        scripts/products-data/catalogue-crops/           (diagrams, see extract-catalogue-diagrams.py)
-       assets/products/ocr-rp/dim-<size>.webp           (dimension drawings)
+       scripts/products-data/dimension-drawings/          (dim-<size>.webp)
        scripts/datasheet_strings.py                     (all text in en/es/pt/nl/fr)
 Output: assets/products/ocr-rp/datasheets/Q2M-OCR-RP-<size>-data-sheet[-<lang>].pdf (committed)
 Italian labels on the catalogue diagrams are whited out and replaced with text in the sheet language.
@@ -36,13 +36,15 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 CSV = os.path.join(ROOT, 'scripts', 'products-data', 'ocr-rp-rating.csv')
 OPT = json.load(open(os.path.join(ROOT, 'scripts', 'products-data', 'ocr-rp-options.json'), encoding='utf8'))
 CROPS = os.path.join(ROOT, 'scripts', 'products-data', 'catalogue-crops')
+DIMS = os.path.join(ROOT, 'scripts', 'products-data', 'dimension-drawings')
 OUT = os.path.join(ROOT, 'assets', 'products', 'ocr-rp', 'datasheets')
-LOGO = os.path.join(ROOT, 'assets', 'branding', 'Q2M_Logo.png')
+LOGO = os.path.join(ROOT, 'assets', 'branding', 'Q2M_Logo_blue.png')
 
 GOLD = HexColor('#F5C500')
 GOLD_DARK = HexColor('#C49B00')
-INK = HexColor('#0A0A0A')
-INK2 = HexColor('#1A1A1A')
+INK = HexColor('#1C4286')   # Deep Lyons Blue: bands, headings, table text
+INK2 = INK                  # body text
+DRAWING_INK = HexColor('#0A0A0A')  # replacement labels on the black catalogue drawings
 GREY = HexColor('#555555')
 LINE = HexColor('#D9D9D9')
 BAND = HexColor('#F4F3EF')
@@ -163,7 +165,7 @@ def apply_overlay(c, name, x, ytop, k):
     c.setFillColor(white)
     for (x0, y0, x1, y1) in ov['white']:
         c.rect(x + x0 * k, ytop - y1 * k, (x1 - x0) * k, (y1 - y0) * k, stroke=0, fill=1)
-    c.setFillColor(INK)
+    c.setFillColor(DRAWING_INK)
     for key, tx, ty, style, px, anchor, maxpx in ov['text']:
         font = {'B': FB, 'I': FI, 'R': F}[style]
         s = T(key)
@@ -318,7 +320,7 @@ def bullets(c, x, y, items, width, size=9.5, lead=4.6 * mm):
 
 
 def dtable(c, x, y, w, heads, vals, hl=None, size=8.5, rh=5.4 * mm, colw=None):
-    """One header row (black/gold) plus one value row. Returns bottom y."""
+    """One header row (blue/gold) plus one value row. Returns bottom y."""
     n = len(heads)
     colw = colw or [w / n] * n
     c.setFillColor(INK)
@@ -376,7 +378,7 @@ def page1(c, size, pts, weight):
     c.setFillColor(GOLD)
     c.rect(M, y - 2 * mm, 18 * mm, 0.9 * mm, stroke=0, fill=1)
     dw = CW
-    img = png_from(os.path.join(ROOT, 'assets', 'products', 'ocr-rp', 'dim-%s.webp' % size))
+    img = png_from(os.path.join(DIMS, 'dim-%s.webp' % size))
     iw, ih = img.getSize()
     dh = dw * ih / iw
     y -= 5 * mm + dh
@@ -385,7 +387,7 @@ def page1(c, size, pts, weight):
     k = dw / iw
     c.setFillColor(white)
     c.rect(M + 1150 * k, y + (ih - 820) * k, 238 * k, 42 * k, stroke=0, fill=1)
-    c.setFillColor(INK)
+    c.setFillColor(DRAWING_INK)
     c.setFont(F, 28 * k)
     c.drawRightString(M + 1380 * k, y + (ih - 808) * k, T('weight_label', kg=weight))
     y -= 8 * mm
