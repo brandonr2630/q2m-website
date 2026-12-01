@@ -126,6 +126,9 @@ for (const fam of PN.filter((n) => n.specs && n.specs.rows && n.specs.rows.lengt
       const css = $('style').map((_, el) => $(el).html()).get().join('\n');
       check(/\.spec-table thead th\{[^}]*text-transform:uppercase/.test(css), `${file}: spec-table headers are no longer uppercase`);
       check(/\.spec-table \.sym\{[^}]*text-transform:none/.test(css), `${file}: no ".spec-table .sym{text-transform:none}" rule (n2/n1 would render as N2/N1)`);
+      // The table's visually hidden (position:absolute) link text escapes an unpositioned scroller
+      // and stretches the whole page past the screen width on phones
+      check(/\.products-page \.spec-scroll\{[^}]*position:relative/.test(css), `${file}: ".spec-scroll" needs position:relative to contain the table's hidden text`);
     }
     const trs = table.find('tbody tr');
     check(trs.length === rows.length, `${file}: ${trs.length} table rows, data has ${rows.length}`);

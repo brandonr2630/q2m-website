@@ -529,7 +529,7 @@ const PRODUCTS_CSS = `
 .products-page .filters-clear:hover:not(:disabled){background:var(--gold-dim);}
 .products-page .filters-clear:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
 .products-page .filters-clear:disabled{border-color:var(--border);color:var(--text-2);cursor:default;}
-.products-page .spec-scroll{overflow:auto;max-height:75vh;border:1px solid var(--border);background:var(--ink);}
+.products-page .spec-scroll{position:relative;overflow:auto;max-height:75vh;border:1px solid var(--border);background:var(--ink);}
 .products-page .spec-scroll:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
 .products-page .spec-table{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;font-variant-numeric:tabular-nums;}
 .products-page .spec-table caption{caption-side:top;text-align:left;padding:12px;background:var(--ink);}
