@@ -184,9 +184,11 @@ for (const fam of PN.filter((n) => n.specs && n.specs.rows && n.specs.rows.lengt
       for (const [k, ui] of [['models', 'filter_models'], ['all', 'filter_all'], ['clear', 'filter_clear'], ['count', 'filter_count'], ['none', 'filter_none'], ['min', 'filter_min'], ['max', 'filter_max'], ['active', 'filter_active']]) {
         check(defs.strings && defs.strings[k] === UI[ui][lang], `${file}: filter-defs string "${k}" is "${defs.strings && defs.strings[k]}", expected UI.${ui}.${lang}`);
       }
-      const sizes = [...new Set(rows.map((r) => String(r.size)))];
-      const enumDef = defs.columns.find((c) => c.key === 'size');
-      check(!!enumDef && JSON.stringify(enumDef.options) === JSON.stringify(sizes), `${file}: size options ${enumDef && enumDef.options} != ${sizes}`);
+      for (const c of fcols.filter((x) => x.filter === 'select')) {
+        const want = [...new Set(rows.map((r) => String(r[c.key])))].sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
+        const def = defs.columns.find((d) => d.key === c.key);
+        check(!!def && JSON.stringify(def.options) === JSON.stringify(want), `${file}: ${c.key} options ${def && def.options} != ${want}`);
+      }
     }
     check($('.filters').length === 0, `${file}: .filters markup in the static HTML (must be built by JS)`);
     const inl = $('script:not([type])').filter((_, el) => ($(el).html() || '').replace(/\r\n/g, '\n').trim() === FILTER_SRC);

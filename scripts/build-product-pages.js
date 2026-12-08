@@ -326,7 +326,7 @@ function filterDefs(lang, n) {
   const rows = n.specs.rows;
   const columns = n.specs.columns.filter((c) => c.filter).map((c) => {
     const d = { key: c.key, type: c.filter === 'select' ? 'enum' : 'range', label: colLabel(c, code), unit: c.unit || null };
-    if (d.type === 'enum') d.options = [...new Set(rows.map((r) => String(r[c.key])))];
+    if (d.type === 'enum') d.options = [...new Set(rows.map((r) => String(r[c.key])))].sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
     else {
       const v = rows.map((r) => Number(r[c.key]));
       if (v.some((x) => !Number.isFinite(x))) throw new Error(`${n.id}: column ${c.key} has a non-numeric value`);
@@ -362,7 +362,7 @@ function elevationsSvg(sizes, aria) {
     const G = s.geo;
     const y = (mm) => px(base - mm * S);
     const leg = G.r_leg * S;
-    return `            <a href="#SILO-${s.code}" aria-label="Q²M ${s.code}, ${s.cap} t">
+    return `            <a href="#SILO-${s.code}" data-row="SILO-${s.code}" aria-label="Q²M ${s.code}, ${s.cap} t">
               <rect class="hit" x="${cx - step / 2 + 4}" y="0" width="${step - 8}" height="346"/>
               <path class="sil" d="M${px(cx - r)} ${y(G.barrel_top)}h${px(2 * r)}V${y(G.barrel_bot)}L${cx + 4} ${y(G.outlet)}h-8L${px(cx - r)} ${y(G.barrel_bot)}Z"/>
               <rect class="sil" x="${px(cx - r * 0.35)}" y="${y(G.top)}" width="${px(r * 0.7)}" height="${px((G.top - G.barrel_top) * S)}"/>
@@ -378,6 +378,21 @@ ${items}
           </svg>
         </div>`;
 }
+
+// Fades the drawings whose table row the filters have hidden.
+const DRAWINGS_JS = `(function () {
+  var links = document.querySelectorAll('a[data-row]'), table = document.querySelector('.spec-table');
+  if (!links.length || !table || !window.MutationObserver) return;
+  function sync() {
+    [].forEach.call(links, function (a) {
+      var row = document.getElementById(a.getAttribute('data-row')), off = !!row && row.hidden;
+      a.classList.toggle('off', off);
+      a.setAttribute('tabindex', off ? '-1' : '0');
+    });
+  }
+  new MutationObserver(sync).observe(table, { subtree: true, attributes: true, attributeFilter: ['hidden'] });
+  sync();
+})();`;
 
 function siloHtml(lang, page) {
   const code = lang.code;
@@ -592,6 +607,7 @@ const PRODUCTS_CSS = `
 .products-page .silo-range .c{fill:var(--text-2);font-size:14px;}
 .products-page .silo-range a:hover .sil,.products-page .silo-range a:focus-visible .sil{fill:var(--gold);opacity:1;}
 .products-page .silo-range a:hover .m,.products-page .silo-range a:focus-visible .m{fill:var(--gold);}
+.products-page .silo-range a.off{opacity:.18;pointer-events:none;}
 .products-page .silo-equip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;}
 .products-page .spec-table tbody tr:target>*{background:linear-gradient(var(--gold-dim),var(--gold-dim)),var(--ink);}
 .products-page .spec-table tbody tr{scroll-margin-top:220px;}
@@ -837,6 +853,11 @@ ${FILTERS_JS}
 </script>
 `);
   }
+
+  if (page.node && page.node.layout === 'silo') $('body').append(`<script>
+${DRAWINGS_JS}
+</script>
+`);
 
   // Gearbox figure: strings as inline JSON, then the client script (three.js loads from /assets/vendor on demand)
   if (page.node && page.node.narrative) {

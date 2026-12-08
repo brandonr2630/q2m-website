@@ -9,7 +9,8 @@ link per row, included equipment, construction, delivery and installation, appli
 
 ## Decisions
 - **No data sheet PDFs yet** (owner). The table's last column is "Request a quote".
-- **No filters**: 7 rows.
+- **Filters in the left panel** (owner, after launch): capacity, diameter, total height min/max. Same
+  behaviour as the reducer table; size drawings that do not match are faded.
 - **No "40 ft flat rack" claim and no shipping dimensions**: shipping widths (2.76 to 3.88 m) exceed a
   flat rack deck, and the 10012 figures are marked approximate.
 - Quote links use `?service=concrete` (the existing "Concrete Plants" form option).
