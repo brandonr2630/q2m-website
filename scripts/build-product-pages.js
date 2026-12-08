@@ -304,8 +304,6 @@ function specsHtml(lang, page, opts = {}) {
   return `
       <section id="specs" class="content-block">
         <h2>${esc(opts.heading || UI.specs_heading[code])}</h2>${opts.before || ''}${hasFilters(n) ? `
-        <div class="spec-cats">${treeHtml(lang, page)}
-        </div>
         <div class="spec-filter-slot"></div>` : ''}
         <div class="spec-scroll" tabindex="0" role="region" aria-labelledby="${capId}">
           <table class="spec-table">
@@ -627,11 +625,6 @@ const PRODUCTS_CSS = `
 .products-page .spec-table tbody tr:target>*{background:linear-gradient(var(--gold-dim),var(--gold-dim)),var(--ink);}
 .products-page .spec-table tbody tr{scroll-margin-top:220px;}
 .products-page .fam-cta .cta-btn{display:inline-block;}
-.products-page .spec-cats{margin:0 0 12px;}
-.products-page .spec-cats .cat-tree-box{border:1px solid var(--border);background:var(--ink-3);padding:4px 20px;}
-.products-page .spec-cats .cat-tree-head{border-bottom:none;margin:0;padding:12px 0;min-height:44px;}
-.products-page .spec-cats .cat-tree-box[open] .cat-tree-head{border-bottom:1px solid var(--border);margin-bottom:8px;}
-.products-page .spec-cats .cat-tree-root{padding-bottom:10px;}
 .products-page .filters{border:1px solid var(--border);background:var(--ink-3);padding:4px 20px;}
 .products-page .filters>summary{font-family:'Oswald',sans-serif;font-size:15px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--text);cursor:pointer;padding:12px 0;min-height:44px;}
 .products-page .filters[open]>summary{border-bottom:1px solid var(--border);margin-bottom:12px;}
@@ -798,7 +791,7 @@ function build(page, lang) {
   hero.remove();
   const main = page.kind !== 'family' ? listingHtml(lang, page)
     : page.node.layout === 'silo' ? siloHtml(lang, page) : familyHtml(lang, page);
-  // Family with filters: the rail is left empty for them (the tree sits in #specs); otherwise the tree.
+  // Family with filters: the rail is left empty for them (breadcrumbs carry the navigation); otherwise the tree.
   const withTable = page.kind === 'family' && hasFilters(page.node);
   const rail = withTable ? '<div class="prod-rail"></div>' : `<div class="prod-rail">${treeHtml(lang, page)}
     </div>`;
