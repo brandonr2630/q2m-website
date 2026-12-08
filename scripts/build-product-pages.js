@@ -346,6 +346,8 @@ function filterDefs(lang, n) {
 const { GEARBOX } = require('./products-gear-intro');
 const GEARBOX_JS = fs.readFileSync(path.join(__dirname, 'products-gearbox.js'), 'utf-8').replace(/\r\n/g, '\n').trim();
 if (/<\/script/i.test(GEARBOX_JS)) throw new Error('products-gearbox.js must not contain "</script"');
+const CUTAWAY_JS = fs.readFileSync(path.join(__dirname, 'products-silo-cutaway.js'), 'utf-8').replace(/\r\n/g, '\n').trim();
+if (/<\/script/i.test(CUTAWAY_JS)) throw new Error('products-silo-cutaway.js must not contain "</script"');
 const FILTERS_JS = fs.readFileSync(path.join(__dirname, 'products-filters.js'), 'utf-8').replace(/\r\n/g, '\n').trim();
 if (/<\/script/i.test(FILTERS_JS)) throw new Error('products-filters.js must not contain "</script"');
 
@@ -468,29 +470,28 @@ ${c.facts.map(([v, l]) => `        <div class="fact"><strong>${esc(v)}</strong><
   return parts.join('');
 }
 
-// Category narrative (Gear Reducers intro): further paragraphs, the interactive gearbox figure, the
-// reduction-ratio worked example and the sizing checklist. The figure stays hidden until its script runs.
-function narrativeHtml(code, nar) {
-  const G = GEARBOX[code];
-  return `${nar.paras.map((t) => `
-      <p class="cat-intro cat-narr">${esc(t)}</p>`).join('')}
-      <figure class="gbx" id="gbx" hidden>
+// Category narrative (Gear Reducers, Silos): further paragraphs, an interactive 3D figure, headed
+// blocks and the sizing checklist. The figure stays hidden until its script runs.
+// node.figure (silos) selects the silo cutaway; without it the figure is the gearbox.
+function narrativeHtml(code, nar, node) {
+  const silo = node.figure;
+  const G = silo ? silo.strings[code] : GEARBOX[code];
+  const paras = (list) => list.map((t) => `
+        <p class="cat-intro cat-narr">${esc(t)}</p>`).join('');
+  const block = (cls, h, list) => `
+      <section class="content-block ${cls}">
+        <h2>${esc(h)}</h2>${paras(list)}
+      </section>`;
+  const blocks = nar.blocks
+    ? nar.blocks.map(([h, list]) => block('cat-topic', h, list)).join('')
+    : block('cat-ratio', nar.ratioH, [...nar.ratioParas, nar.closing]) + block('cat-svc', nar.svcH, nar.svcParas);
+  return `${paras(nar.paras)}
+      <figure class="gbx${silo ? ' silo3d' : ''}" id="${silo ? 'silo3d' : 'gbx'}" hidden>
         <div class="gbx-stage" role="img" aria-label="${attr(G.aria)}">
           <canvas></canvas><div class="gbx-nogl">${esc(G.nogl)}</div>
         </div>
         <figcaption>${esc(G.caption)}</figcaption>
-      </figure>
-      <section class="content-block cat-ratio">
-        <h2>${esc(nar.ratioH)}</h2>
-        ${nar.ratioParas.map((t) => `
-        <p class="cat-intro cat-narr">${esc(t)}</p>`).join('')}
-        <p class="cat-intro cat-narr">${esc(nar.closing)}</p>
-      </section>
-      <section class="content-block cat-svc">
-        <h2>${esc(nar.svcH)}</h2>
-        ${nar.svcParas.map((t) => `
-        <p class="cat-intro cat-narr">${esc(t)}</p>`).join('')}
-      </section>
+      </figure>${blocks}
       <section class="content-block cat-sizing">
         <h2>${esc(nar.sizeH)}</h2>
         <ul class="size-list">${nar.sizeItems.map((t) => `
@@ -504,14 +505,14 @@ function listingHtml(lang, page) {
   const p = pageText(page, code);
   const parts = [crumbsHtml(lang, page)];
   const nar = page.node && page.node.narrative && page.node.narrative[code];
-  // Gear Reducers: the product tiles come first, above the heading and narrative
+  // With a narrative the product tiles come first, above the heading
   if (nar) parts.push(`
       <div class="tiles-first">${tilesHtml(lang, nodeId(page))}
       </div>`);
   parts.push(`
       <h1>${p.h1Html}</h1>
       <p class="cat-intro${nar ? ' cat-wide' : ''}">${esc(p.lead)}</p>`);
-  if (nar) parts.push(narrativeHtml(code, nar));
+  if (nar) parts.push(narrativeHtml(code, nar, page.node));
   if (page.kind === 'hub') parts.push(`
       <h2 class="tiles-head">${esc(UI.all_categories[code])}</h2>`);
   if (!nar) parts.push(tilesHtml(lang, nodeId(page)));
@@ -552,8 +553,8 @@ const PRODUCTS_CSS = `
 .products-page .tile-text{justify-content:center;min-height:120px;}
 .products-page .cat-narr{margin:0 0 18px;}
 .products-page .tiles-first{margin:0 0 36px;}
-.products-page .cat-wide,.products-page .cat-narr,.products-page .cat-ratio,.products-page .cat-svc,.products-page .cat-sizing{max-width:860px;}
-.products-page .cat-ratio h2,.products-page .cat-svc h2,.products-page .cat-sizing h2{margin-top:36px;}
+.products-page .cat-wide,.products-page .cat-narr,.products-page .cat-ratio,.products-page .cat-svc,.products-page .cat-topic,.products-page .cat-sizing{max-width:860px;}
+.products-page .cat-ratio h2,.products-page .cat-svc h2,.products-page .cat-topic h2,.products-page .cat-sizing h2{margin-top:36px;}
 .products-page .size-list{margin:0 0 32px;padding-left:20px;color:var(--text-2);font-size:15px;line-height:1.7;}
 .products-page .size-list li{margin-bottom:4px;}
 .products-page .gbx{margin:28px 0 36px;padding:12px;background:var(--ink-3);border:1px solid var(--border);border-radius:2px;max-width:860px;}
@@ -566,6 +567,9 @@ const PRODUCTS_CSS = `
 .products-page .gbx-lbl{position:absolute;left:0;top:0;pointer-events:none;white-space:nowrap;will-change:transform;opacity:0;background:rgba(15,38,80,.85);color:var(--text);border:1px solid var(--border);padding:2px 8px;font:600 13px/1.3 'Barlow Condensed',sans-serif;letter-spacing:.5px;}
 .products-page .gbx-lbl.on{opacity:1;}
 .products-page .gbx-lbl.gbx-stage-lbl{border-color:var(--gold);color:var(--gold);}
+.products-page .silo3d .gbx-stage{height:600px;}
+.products-page .silo3d-status{position:absolute;left:12px;top:12px;font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--gold);}
+@media (max-width:600px){.products-page .silo3d .gbx-stage{height:480px;}.products-page .silo3d-extra{display:none;}}
 .products-page .gbx figcaption{font-size:14px;color:var(--text-2);line-height:1.5;margin-top:10px;}
 @media (max-width:600px){.products-page .gbx-stage{height:340px;}.products-page .gbx-lbl{font-size:12px;padding:1px 6px;}.products-page .gbx-lbl.gbx-stage-lbl{display:none;}}
 .products-page .cat-note p{font-size:15px;color:var(--text-2);line-height:1.7;margin:0 0 8px;}
@@ -876,8 +880,18 @@ ${DRAWINGS_JS}
 </script>
 `);
 
+  // Silo cutaway: strings and geometry as inline JSON, then the client script
+  if (page.node && page.node.figure) {
+    const { ID, geo } = page.node.figure.size;
+    $('body').append(`<script type="application/json" id="silo3d-data">${JSON.stringify({ s: page.node.figure.strings[code], g: { ID, geo }, mesh: asset(page.node.figure.mesh) }).replace(/</g, '\\u003c')}</script>
+<script>
+${CUTAWAY_JS}
+</script>
+`);
+  }
+
   // Gearbox figure: strings as inline JSON, then the client script (three.js loads from /assets/vendor on demand)
-  if (page.node && page.node.narrative) {
+  if (page.node && page.node.narrative && !page.node.figure) {
     $('body').append(`<script type="application/json" id="gbx-data">${JSON.stringify({ s: GEARBOX[code] }).replace(/</g, '\\u003c')}</script>
 <script>
 ${GEARBOX_JS}

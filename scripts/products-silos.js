@@ -5,6 +5,7 @@
  * Deliberately absent: flat-rack and shipping-size claims (see docs/superpowers/specs/2026-12-07-silo-page-design.md).
  * nl and fr need native review.
  */
+const INTRO = require('./products-silo-intro');
 const SIZES = Object.values(require('./products-data/silos.json')).sort((a, b) => a.cap - b.cap || a.ID - b.ID);
 
 // UI strings for the silo table columns.
@@ -234,7 +235,9 @@ const SILO_NODES = [
     copy,
   },
 ];
-// The category page lead is the same sentence as its description.
-SILO_NODES[0].intro = SILO_NODES[0].description;
+// Category page: technical overview with the 3D cutaway; its first paragraph is the page lead.
+SILO_NODES[0].narrative = INTRO.NARRATIVE;
+SILO_NODES[0].intro = Object.fromEntries(Object.entries(INTRO.NARRATIVE).map(([lang, t]) => [lang, t.p1]));
+SILO_NODES[0].figure = { strings: INTRO.FIGURE, size: SIZES.find((s) => s.code === '6010'), mesh: 'assets/products/silos/silo-6010.js' };
 
 module.exports = { SILO_NODES, SILO_UI };

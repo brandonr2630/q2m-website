@@ -29,3 +29,17 @@ link per row, included equipment, construction, delivery and installation, appli
 - The line "compliant with US & European design and safety standards" comes from the data sheet strings.
 - nl and fr wording needs native review.
 - The hub text says Q² Machines supplies equipment "from manufacturers it represents"; silos are Q²M's own.
+
+## Technical overview on the Silos category page (owner, after launch)
+Same pattern as the Gear Reducers category page: product tiles first, then heading and narrative.
+
+- Copy (`scripts/products-silo-intro.js`, English drafted here, es/pt/nl/fr translated): what a cement
+  silo does, filling and discharge, 3D cutaway, capacity (tonnes, volume, barrels), choosing a size with a
+  worked example (15 t/day x 3 days + 25 t delivery = 70 t, so 80 t), safe operation and upkeep, sizing list.
+- Figure (`scripts/products-silo-cutaway.js`): three.js cutaway of the 6010, filling cycle only, no screw
+  conveyor (owner). Geometry is the real CAD model (owner): `scripts/export-silo-mesh.py` turns the FreeCAD
+  part files in `Z:\03-Q2-Machines\ENGINEERING DESIGN\PRODUCTS\SILOS\6010` (Rev B) into
+  `assets/products/silos/silo-6010.js`, coarse and without bolts, anchors or raft. The file is public once
+  deployed. Level sensors and aeration pads are not in the CAD model and are drawn by the viewer.
+  Lazy-loads the self-hosted three.js and the mesh; reduced motion shows a still frame.
+- Chosen over a flat labelled diagram to match the reducer page.
