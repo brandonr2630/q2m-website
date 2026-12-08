@@ -54,11 +54,13 @@ for (const lang of LANGS) {
     const raw = fs.readFileSync(abs, 'utf-8');
     const $ = cheerio.load(raw);
     const tree = $('.cat-tree');
-    check(tree.length === 1, `${file}: expected one .cat-tree, found ${tree.length}`);
+    // Pages with spec filters have no Categories tree; every other page has one
+    const trees = $('script#filter-defs').length ? 0 : 1;
+    check(tree.length === trees, `${file}: expected ${trees} .cat-tree, found ${tree.length}`);
     check(tree.find('nav').length === 0 && !/<nav[\s>]/i.test($.html(tree)), `${file}: <nav> inside .cat-tree`);
     check(tree.is('nav') === false, `${file}: .cat-tree is a <nav> element`);
     const cur = tree.find('[aria-current="page"]').length;
-    check(cur === 1, `${file}: expected exactly one aria-current="page" in the tree, found ${cur}`);
+    check(cur === trees, `${file}: expected ${trees} aria-current="page" in the tree, found ${cur}`);
     const linkInSummary = $('summary a').length;
     check(linkInSummary === 0, `${file}: ${linkInSummary} link(s) inside <summary> (nested-interactive)`);
     $('a.tile').each((_, el) => {
@@ -205,7 +207,7 @@ for (const fam of PN.filter((n) => n.specs && n.specs.rows && n.specs.rows.lengt
     check(inl.length === 1, `${file}: products-filters.js inlined ${inl.length} times (expected 1)`);
     check(!/localStorage|document\.cookie|fetch\(|XMLHttpRequest/.test(FILTER_SRC), `${file}: filter script uses storage or network`);
     check($('.prod-rail').children().length === 0, `${file}: rail must be empty in static HTML on a family with rows (JS puts the filters there)`);
-    check($('#specs .cat-tree').length === 1, `${file}: the Categories tree must sit in #specs above the table on a family with rows`);
+    check($('.cat-tree').length === 0, `${file}: no Categories tree on a family with spec filters`);
     check($('#specs .spec-filter-slot').length === 1, `${file}: #specs needs one .spec-filter-slot for the phone filters`);
   }
 }
@@ -353,6 +355,7 @@ for (const e of EXPECTED) {
   if (!pg) { check(false, `${e.file}: missing`); continue; }
   const { $ } = pg;
   const tree = $('.cat-tree');
+  if ($('script#filter-defs').length) continue;
   if (tree.length !== 1) { check(false, `${e.file}: expected one .cat-tree, found ${tree.length}`); continue; }
   check(tree.is('div') && tree.attr('role') === 'navigation' && tree.attr('aria-label') === UI.categories[e.lang],
     `${e.file}: .cat-tree must be <div role="navigation" aria-label="${UI.categories[e.lang]}"> (got <${tree.prop('tagName')} role="${tree.attr('role')}" aria-label="${tree.attr('aria-label')}">)`);
