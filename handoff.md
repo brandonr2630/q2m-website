@@ -1,6 +1,6 @@
 # Q2M Website — Handoff
 
-*Last updated: 2026-11-07 · Session 25*
+*Last updated: 2026-12-07 · Session 26*
 
 Sessions 1–19 are condensed into the history table and the lessons below. Per-session detail lives in git history (`git log -- handoff.md`).
 
@@ -34,9 +34,9 @@ npm run build-all    # build-lang-pages + build-depot-langs + build-projects-lan
 
 ---
 
-## Where Things Stand (2026-11-07)
+## Where Things Stand (2026-12-07)
 
-**Live and healthy:** multilingual site (en/es/pt/nl/fr) with pre-rendered language pages for home, depot and projects; hreflang, canonicals, schema, sitemap (75 URLs); every page passes mobile LCP (home 1.1 s, depot 2.3 s, projects 2.0 s, CLS 0 — lab, Fast 3G, 4× CPU). Lighthouse on home: SEO 100, Best Practices 100, Accessibility 96.
+**Live and healthy:** multilingual site (en/es/pt/nl/fr) with pre-rendered language pages for home, depot and projects; hreflang, canonicals, schema, sitemap (85 URLs); every page passes mobile LCP (home 1.1 s, depot 2.3 s, projects 2.0 s, CLS 0 — lab, Fast 3G, 4× CPU). Lighthouse on home: SEO 100, Best Practices 100, Accessibility 96.
 
 **The real problem is visibility, not speed** (Search Console, 3 months to 2026-10-10):
 
@@ -60,22 +60,22 @@ npm run build-all    # build-lang-pages + build-depot-langs + build-projects-lan
 - [ ] **Google Business Profile** — the Maps place ("Q2 Machines", linked in the schema `sameAs`) is **already claimed by the business**. Public view on 2026-10-12: category "Machine shop" only, 71 Warren Road, Bejucal, Cunupia, hours close 5 pm, phone (868) 230-9702 (all match the site), 19 photos, **no reviews/rating**, last owner post 2026-04-29, website link is bare `q2m.io`. Owner-only tasks (needs the Google login; cannot be done from the repo): add secondary categories (e.g. conveyor system supplier, industrial equipment supplier, steel fabricator, concrete plant), fill the services list and description, set the website to `https://www.q2m.io`, ask customers for reviews, post updates every few weeks. Site-side address match is done (PR #58).
 - [ ] **Backlinks / directories** — regional trade directories and association listings (e.g. Caribbean Manufacturers Association). Low-authority domain; this is the biggest lever and no code change replaces it.
 - [x] **Service pages (2026-10-12):** six pages x 5 languages live: `/services/conveyor-systems.html`, `concrete-plants.html`, `pumps-and-drives.html` (pumps + motors + gear reducers), `fabrication-and-machining.html` (machine shop + fabrication & welding), `structural-steel.html`, `geotechnical-equipment.html` (+ es/pt/nl/fr). Built by `scripts/build-service-pages.js` from `scripts/service-pages-content.js` (pages 1-2) and `service-pages-content-more.js` (pages 3-6); shell, nav and footer come from `about.html`, language pages have no client-side translation, part of `npm run build-all`. Pages 3-6 take their bullet lists from the homepage service-card strings (`supplyKeys`/`doKeys`, e.g. `c4_p1`), so they match the cards in every language (Title Case; pages 1-2 use sentence case, harmonise later if wanted). Optional page fields: `supplyNote(Html)`, `house` or `where`, `project`. To add a page: add a `PAGES` entry (all 5 languages), its URLs to `sitemap.xml`, a `svcp_*` link on the homepage row, `llms*.txt`, and its `serviceParam` to the `?service=` map in `index.html`. Content uses only site facts (no capacities, standards beyond those already on the site, or client names). nl/fr wording needs a native check. The **`/services/` hub** (`services/index.html`, `/es/services/` etc.) is built by the same script from `scripts/service-hub-content.js`: cards come from the six pages (name = heading, text = meta description) and the "how we work"/"where we work" blocks reuse `about.html` strings, so a new page appears on the hub automatically. Service pages' breadcrumbs are Home > Services > page, the hero label links to the hub, and the nav/footer "Services" link on these pages opens the hub. **Products pages:** see Open Items §2.
-- [ ] **Search Console housekeeping** — confirm the Domain property is verified (DNS TXT) and `sitemap.xml` is submitted and shows 75 discovered URLs (the 10 Products URLs were removed from the sitemap on 2026-10-14; resubmit it so Search Console drops them).
+- [ ] **Search Console housekeeping** — confirm the Domain property is verified (DNS TXT) and `sitemap.xml` is submitted and shows 85 discovered URLs (the 10 Products URLs were removed from the sitemap on 2026-10-14; resubmit it so Search Console drops them).
 - [ ] **Re-pull the Search results export** in ~4 weeks (Performance + Pages) and compare with the baseline above. Most queries are anonymised in exports.
 - [x] **"Q2 Machining"** (16 impressions, the #1 query): owner confirmed 2026-10-12 it is an acceptable name if it helps searchers find the business. Added as `alternateName` on the `Organization`/`LocalBusiness`/`WebSite` nodes, to the first FAQ answer in all 5 languages (visible + `FAQPage` schema, kept identical) and to the `llms.txt`/`llms-full.txt` intro. It is **not** in titles or headings. Re-check the query in the next Search Console export.
 
-### 2. Products catalogue (Sessions 23-24, merged to `master` 2026-11-05)
+### 2. Products catalogue (Sessions 23-26)
 
 The old section (PR #92) was removed 2026-10-14 and replaced by a clean-sheet catalogue (spec `docs/superpowers/specs/2026-10-14-products-catalogue-design.md`, plan `docs/superpowers/plans/2026-11-04-products-catalogue-stage-1-3.md`). Stages 1-3 are built; search (stage 2 of the spec's roadmap) is not.
 
-**What exists (5 languages each, 15 pages):**
+**What exists (5 languages each, 25 pages: gear reducers below, silos further down):**
 
 - Three levels: hub `/products/` (tile grid of top-level categories), category `/products/gear-reducers/` (breadcrumb, intro, tile grid of children), family `/products/gear-reducers/ocr-rp-series/`. Same URLs under `/es/ /pt/ /nl/ /fr/`.
 - A Categories tree in a 240 px left rail on desktop (on family pages with a table the tree sits in `#specs` and the rail holds the filters); stacked above the content on phones.
 - OCR RP Series family page: summary, facts strip, hero image, a **280-row rating table** (model, size, ratio, n2, n1, kW, torque; sticky header and sticky model column), client-side filters (size select; ratio, kW and torque min/max; Clear; state kept in the URL, other query params preserved), a "Download data sheet" link per model row, pointing at the language-matched PDF in `assets/products/ocr-rp/datasheets/` (the PDFs are the dimension source; the on-page drawings and lightbox were removed 2026-11-07), the migrated OCR copy (how it works, build, applications, support, FAQ with matching `FAQPage` schema), CTA.
 - Every row has a **Request quote** link `/<lang>/?service=reducers&item=<row id>#contact`: the home page selects "Motors & Gear Reducers" and starts the message with `quote_prefill` (`Enquiry about RP85-3.64-110: `). Nothing is submitted.
 - Products nav item (desktop + mobile menu) and footer link on every page; `nav_products` key in all 5 languages.
-- `sitemap.xml` has a generated block between `<!-- products:start -->` and `<!-- products:end -->` (15 URLs, sitemap total 75). `llms.txt` and `llms-full.txt` have a generated block between `# products:start` and `# products:end`. Both are rewritten by `build-product-pages.js`; do not hand-edit inside the markers.
+- `sitemap.xml` has a generated block between `<!-- products:start -->` and `<!-- products:end -->` (25 URLs, sitemap total 85). `llms.txt` and `llms-full.txt` have a generated block between `# products:start` and `# products:end`. Both are rewritten by `build-product-pages.js`; do not hand-edit inside the markers.
 - No `Product`/`Offer` schema (prices are on request); `BreadcrumbList`, `FAQPage` where there is a FAQ.
 
 **Where things live (`scripts/`):**
@@ -88,7 +88,7 @@ The old section (PR #92) was removed 2026-10-14 and replaced by a clean-sheet ca
 | `products-data/ocr-rp-rows.js` | Generated rows (do not edit by hand) |
 | `import-spec-table.js` | CSV → rows module |
 | `build-product-images.js` | Builds `assets/products/ocr-rp/` (tile, hero) from the source folder; run by hand |
-| `build-product-pages.js` | Generates the 15 pages, the sitemap and llms blocks; part of `npm run build-all` |
+| `build-product-pages.js` | Generates the 25 pages, the sitemap and llms blocks; part of `npm run build-all` |
 | `products-filters.js` | Client filter script, inlined into family pages at build time (no extra request) |
 | `verify-products.js` | Offline checks (structure, table, nav, tree, breadcrumbs, i18n, sitemap, llms, tracking, contrast, assets); must report `0 failed` |
 | `test-*.js` | Unit tests for the data, tree, importer and filters (`node test-products-data.js` etc.) |
@@ -105,18 +105,19 @@ The old section (PR #92) was removed 2026-10-14 and replaced by a clean-sheet ca
 
 **Verified locally (Sessions 23-24; merged 2026-11-05, live check still to do):** layout at 1280/390/320 px in en/nl/fr, filters by keyboard, quote links in en/nl/fr, Lighthouse mobile (numbers in the Session 23 entry). Not yet verified on the live site.
 
-**Silos line (added 2026-12-07; not yet on the live site):** `/products/silos/` and `/products/silos/cement-silos/` in 5 languages (catalogue now 25 pages, 25 sitemap URLs). Content is in `scripts/products-silos.js`, sizes in `scripts/products-data/silos.json`, images from `node build-silo-images.js`. Nodes with `layout: 'silo'` use their own layout (render, facts, to-scale elevations, 7-row table with no filters, equipment, construction, delivery, applications); quote links use `?service=concrete`. Spec: `docs/superpowers/specs/2026-12-07-silo-page-design.md`.
+**Silos line (live since 2026-12-07, PR #119):** `/products/silos/` and `/products/silos/cement-silos/` in 5 languages. Content is in `scripts/products-silos.js`, sizes in `scripts/products-data/silos.json`, images from `node build-silo-images.js`. Nodes with `layout: 'silo'` use their own layout (render, facts, to-scale elevations, 7-row table with no filters, equipment, construction, delivery, applications); quote links use `?service=concrete`. Spec: `docs/superpowers/specs/2026-12-07-silo-page-design.md`.
 
 - [ ] Silo data sheets are **not** linked yet (owner decision). The PDFs and their build scripts are uncommitted in the main checkout (`assets/products/silos/datasheets/`, `scripts/build-silo-datasheets.py`, `scripts/silo_datasheet_strings.py`).
 - [ ] Before publishing data sheets: their "40 ft flat rack" wording does not match the shipping widths (2.76 to 3.88 m, over-width). The web page omits it.
-- [ ] Confirm the claim "compliant with US and European design and safety standards"; native review of silo nl/fr text.
+- [ ] Confirm the claim "compliant with US and European design and safety standards" (published); native review of silo es/pt/nl/fr text.
+- [ ] Search Console: resubmit `sitemap.xml` (85 URLs) and request indexing for the silo pages.
 - [ ] The hub text says equipment comes "from manufacturers it represents"; silos are Q²M's own.
 
 **OWNER TODO (Products):**
 
 - [ ] Native review of nl and fr (and es, pt) strings: the `UI` keys in `scripts/products-data.js` (`products`, `all_categories`, `categories`, `crumb_home`, `request_quote`, `filter_models`, `filter_all`, `filter_clear`, `filter_count`, `filter_none`, `filter_min`, `filter_max`, `filter_active`, `col_*`, `spec_caption`, `crumbs_label`, `specs_heading`, `dims_heading`, `dims_weight`, `enquire_cta`, `brand_link`), the `HUB` and category texts, `nav_products` and `quote_prefill` in `index.html` translations. Terms to check in particular: **gear reducer**, **shaft-mounted**, **torque arm**, **rated power**.
 - [ ] Native review (nl, fr) of the data sheet text in `scripts/datasheet_strings.py` and the `datasheet_download` label (see Session 25).
-- [ ] After merge and deploy: Search Console → URL Inspection → Request indexing for the 5 hubs, the category and the family pages; resubmit `sitemap.xml` (75 URLs).
+- [ ] After merge and deploy: Search Console → URL Inspection → Request indexing for the 5 hubs, the category and the family pages; resubmit `sitemap.xml` (85 URLs).
 - [ ] Search across the catalogue (spec stage 2) is **not built**.
 - [ ] Delete stale files from the server by hand in cPanel File Manager (older copies of `docs/`, `handoff.md`, `CLAUDE.md` from earlier deploys). The deploy uses `--diff-filter=ACM`, so deleted or renamed files are never removed on the server, and these are still live.
 - [x] Quote-link scroll (found Session 23) fixed in 0f3ebc6, which removed the `setSelectionRange()` call from `prefillQuoteMessage()` in `index.html`. The 0f3ebc6 implementer could not reproduce the original mis-landing in its own hidden pane; the final reviewer measured `#contact` landing at the top in Chrome; re-check on the live site after deploy. Original symptom: on `/?service=reducers&item=…#contact` the page does not end at the contact form (measured: form top 1450-2300 px below the viewport top after load, vs 0 px for `?service=pumps#contact`). Cause: `msg.setSelectionRange()` in `prefillQuoteMessage()` in `index.html` stops Chrome's fragment scroll; with that call stubbed out the page lands on the form. The prefill itself works.
@@ -347,6 +348,18 @@ Visitors could click a drawing in `#dimensions` on the OCR RP family page (all 5
 
 ---
 
+## Session 26 — Cement silo pages
+
+**Date:** 2026-12-07 · PR #119 (merged and deployed)
+
+- Added `Products › Silos › Cement Silos` in 5 languages: 7 Q²M sizes (40 to 100 t). Details and open items are in Open Items §2.
+- Approved from a browser mockup before building. Data sheets left out on the owner's instruction.
+- Checked before merge: `verify-products.js` 2208 passed / 0 failed, `test-*.js` pass (OCR facts cross-check skipped: source file not on this machine), desktop and phone layout, quote prefill (local).
+- Checked live: hub, category, the 5 family pages and silo images return 200; sitemap lists the 10 silo URLs. Not checked live: quote form.
+- `npm run build-all` on Windows rewrites 20 language pages with line-ending changes only; restore them before committing.
+
+---
+
 ## Key Lessons (carried forward)
 
 1. **`$('head').append(canonical)` adds a second canonical** (Google uses the first). Replace in place: `$('link[rel="canonical"]').attr('href', url)`. This once kept all language pages out of the index.
@@ -391,6 +404,7 @@ Visitors could click a drawing in `#dimensions` on the OCR RP family page (all 5
 | 23 | 2026-11-05 | Products catalogue rebuilt clean-sheet: tree data model, hub/category/family pages, 280-row OCR RP rating table with filters, quote links, nav/footer, sitemap and llms blocks, `verify-products.js` (PR #97; polish #98-#101). |
 | 24 | 2026-11-05 | Click-to-enlarge lightbox for the 8 dimension drawings (PR #102); removed again in Session 25. |
 | 25 | 2026-11-07 | New gear-reducers intro, OCR authorised-agent sentence dropped (#104); Latin footer line `lang="la" translate="no"` (#105); 40 OCR RP data sheet PDFs, drawings and lightbox removed (#106). |
+| 26 | 2026-12-07 | Cement silo category and product pages in 5 languages, to-scale size comparison, quote links; data sheets not linked (PR #119). |
 
 ---
 
