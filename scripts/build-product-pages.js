@@ -287,7 +287,8 @@ function specsHtml(lang, page, opts = {}) {
   const cols = n.specs.columns;
   const capId = `spec-cap-${n.id}`;
   const head = cols.map((c) => {
-    const unit = c.unit ? ` <span class="unit">(${esc(c.unit)})</span>` : '';
+    const conv = n.capUnits && c.key === 'cap';
+    const unit = c.unit ? ` <span class="unit"${conv ? ' data-cap-unit' : ''}>(${esc(c.unit)})</span>` : '';
     const cls = c.key === 'model' ? 'col-model' : 'num';
     // Speed symbols n2 / n1 keep their case (.sym is excluded from the header's uppercase)
     const name = esc(colLabel(c, code)).replace(/(^|\s)(n[12])$/, '$1<span class="sym">$2</span>');
@@ -297,7 +298,7 @@ function specsHtml(lang, page, opts = {}) {
     const data = cols.filter((c) => c.key !== 'model').map((c) => ` data-${c.key}="${attr(r[c.key])}"`).join('');
     const cells = cols.map((c) => (c.key === 'model'
       ? `<th scope="row">${esc(r.model)}</th>`
-      : `<td class="num">${esc(r[c.key])}</td>`)).join('');
+      : `<td class="num"${n.capUnits && c.key === 'cap' ? ` data-t="${attr(r.cap)}" data-bare` : ''}>${esc(r[c.key])}</td>`)).join('');
     return `            <tr id="${attr(r.id)}"${data}>${cells}<td class="quote">${rowLink(n, r, code)}</td></tr>`;
   }).join('\n');
   return `
@@ -348,6 +349,15 @@ if (/<\/script/i.test(GEARBOX_JS)) throw new Error('products-gearbox.js must not
 const FILTERS_JS = fs.readFileSync(path.join(__dirname, 'products-filters.js'), 'utf-8').replace(/\r\n/g, '\n').trim();
 if (/<\/script/i.test(FILTERS_JS)) throw new Error('products-filters.js must not contain "</script"');
 
+const UNITS_JS = fs.readFileSync(path.join(__dirname, 'products-units.js'), 'utf-8').replace(/\r\n/g, '\n').trim();
+if (/<\/script/i.test(UNITS_JS)) throw new Error('products-units.js must not contain "</script"');
+function unitDefs(lang, n) {
+  const cap = n.specs.columns.find((c) => c.key === 'cap');
+  return JSON.stringify({ strings: n.capUnits[lang.code], capLabel: colLabel(cap, lang.code), decimal: lang.code === 'en' ? '.' : ',' }).replace(/</g, '\\u003c');
+}
+// Wraps "60 t" or "40–100 t" so the unit selector can rewrite it.
+const capSpans = (text) => esc(text).replace(/(\d+)(?:–(\d+))? t(?![\w/])/, (m, a, b) => `<span data-t="${a}"${b ? ` data-t2="${b}"` : ''}>${m}</span>`);
+
 // ── SILO LAYOUT (nodes with layout: 'silo') ─────────────────
 // Elevations of every size on one scale, drawn from the geometry in products-data/silos.json (mm).
 function elevationsSvg(sizes, aria) {
@@ -362,12 +372,12 @@ function elevationsSvg(sizes, aria) {
     const G = s.geo;
     const y = (mm) => px(base - mm * S);
     const leg = G.r_leg * S;
-    return `            <a href="#SILO-${s.code}" data-row="SILO-${s.code}" aria-label="Q²M ${s.code}, ${s.cap} t">
+    return `            <a href="#SILO-${s.code}" data-row="SILO-${s.code}" data-model="Q²M ${s.code}" aria-label="Q²M ${s.code}, ${s.cap} t">
               <rect class="hit" x="${cx - step / 2 + 4}" y="0" width="${step - 8}" height="346"/>
               <path class="sil" d="M${px(cx - r)} ${y(G.barrel_top)}h${px(2 * r)}V${y(G.barrel_bot)}L${cx + 4} ${y(G.outlet)}h-8L${px(cx - r)} ${y(G.barrel_bot)}Z"/>
               <rect class="sil" x="${px(cx - r * 0.35)}" y="${y(G.top)}" width="${px(r * 0.7)}" height="${px((G.top - G.barrel_top) * S)}"/>
               <path class="leg" d="M${px(cx - leg)} ${y(G.barrel_bot)}V${base}M${px(cx + leg)} ${y(G.barrel_bot)}V${base}M${px(cx - leg)} ${base}L${px(cx + leg)} ${y(G.barrel_bot * 0.55)}M${px(cx + leg)} ${base}L${px(cx - leg)} ${y(G.barrel_bot * 0.55)}"/>
-              <text class="m" x="${cx}" y="322">${s.code}</text><text class="c" x="${cx}" y="340">${s.cap} t</text>
+              <text class="m" x="${cx}" y="322">${s.code}</text><text class="c" x="${cx}" y="340" data-t="${s.cap}">${s.cap} t</text>
             </a>`;
   }).join('\n');
   return `
@@ -407,13 +417,13 @@ function siloHtml(lang, page) {
           <h1>${c.h1Html}</h1>
           <p class="fam-desc">${esc(c.lead)}</p>
           <div class="silo-facts">
-${c.facts.map(([v, l]) => `            <div class="fact"><strong>${esc(v)}</strong><span>${esc(l)}</span></div>`).join('\n')}
+${c.facts.map(([v, l]) => `            <div class="fact"><strong>${capSpans(v)}</strong><span>${esc(l)}</span></div>`).join('\n')}
           </div>
           <p class="silo-cta">${cta} <a class="silo-jump" href="#specs">${esc(c.compare)}</a></p>
         </div>
         <figure class="silo-render">
           <picture><source type="image/webp" srcset="${attr(asset(im.file))}"><img src="${attr(asset(im.jpg))}" width="${im.w}" height="${im.h}" alt="${attr(im.alt[code])}" decoding="async"></picture>
-          <figcaption>${esc(c.renderCaption)}</figcaption>
+          <figcaption>${capSpans(c.renderCaption)}</figcaption>
         </figure>
       </div>`,
     specsHtml(lang, page, { heading: c.rangeH, note: c.caption, before: `
@@ -608,6 +618,7 @@ const PRODUCTS_CSS = `
 .products-page .silo-range a:hover .sil,.products-page .silo-range a:focus-visible .sil{fill:var(--gold);opacity:1;}
 .products-page .silo-range a:hover .m,.products-page .silo-range a:focus-visible .m{fill:var(--gold);}
 .products-page .silo-range a.off{opacity:.18;pointer-events:none;}
+.products-page .filters .f-note{margin:8px 0 0;font-size:13px;line-height:1.45;color:var(--text-2);}
 .products-page .silo-equip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;}
 .products-page .spec-table tbody tr:target>*{background:linear-gradient(var(--gold-dim),var(--gold-dim)),var(--ink);}
 .products-page .spec-table tbody tr{scroll-margin-top:220px;}
@@ -853,6 +864,12 @@ ${FILTERS_JS}
 </script>
 `);
   }
+
+  if (page.node && page.node.capUnits) $('body').append(`<script type="application/json" id="unit-defs">${unitDefs(lang, page.node)}</script>
+<script>
+${UNITS_JS}
+</script>
+`);
 
   if (page.node && page.node.layout === 'silo') $('body').append(`<script>
 ${DRAWINGS_JS}

@@ -173,6 +173,16 @@ for (const fam of PN.filter((n) => n.specs && n.specs.rows && n.specs.rows.lengt
       check($('.prod-rail .cat-tree').length === 1 && $('#specs .cat-tree').length === 0, `${file}: the Categories tree must sit in the rail on a table without filters`);
       continue;
     }
+    // Silo capacity units: strings inline, and every capacity figure hooked for conversion
+    if ($('.silo-range').length) {
+      let u = null;
+      try { u = JSON.parse($('script#unit-defs[type="application/json"]').html()); } catch (e) { u = null; }
+      check(!!u && ['t', 'bbl', 'lt'].every((k) => u.strings.names[k] && u.strings.symbols[k]), `${file}: script#unit-defs missing or incomplete`);
+      const rowsN = $('.spec-table tbody tr[id]').length;
+      check($('.spec-table td[data-t][data-bare]').length === rowsN, `${file}: capacity cells without data-t`);
+      check($('.silo-range text[data-t]').length === rowsN, `${file}: size drawings without data-t`);
+      check($('[data-cap-unit]').length === 1 && $('.silo-facts [data-t][data-t2]').length === 1 && $('.silo-render [data-t]').length === 1, `${file}: capacity header, range fact or render caption not hooked`);
+    }
     // Filters: definitions inline, translated; no filter markup in the static HTML; script inlined once
     let defs = null;
     try { defs = JSON.parse($('script#filter-defs[type="application/json"]').html()); } catch (e) { defs = null; }

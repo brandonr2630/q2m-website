@@ -11,6 +11,9 @@ link per row, included equipment, construction, delivery and installation, appli
 - **No data sheet PDFs yet** (owner). The table's last column is "Request a quote".
 - **Filters in the left panel** (owner, after launch): capacity, diameter, total height min/max. Same
   behaviour as the reducer table; size drawings that do not match are faded.
+- **Capacity unit selector** (owner): metric tonnes, barrels (bbl), imperial tons. Converts every capacity
+  figure except the headline, page title and the 1.44 t/m³ note. bbl is the cement barrel of 376 lb (not
+  the 42 US gal volume barrel); the imperial ton is 2,240 lb. Kept in the URL as `?unit=bbl|lt`.
 - **No "40 ft flat rack" claim and no shipping dimensions**: shipping widths (2.76 to 3.88 m) exceed a
   flat rack deck, and the 10012 figures are marked approximate.
 - Quote links use `?service=concrete` (the existing "Concrete Plants" form option).
