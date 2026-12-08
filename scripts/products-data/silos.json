@@ -1,0 +1,199 @@
+{
+ "4008": {
+  "code": "4008",
+  "cap": 40,
+  "rated": 40.4,
+  "rho": 1.44,
+  "ID": 2590.8,
+  "H_total": 10773,
+  "clear": 1754,
+  "foot": 3359,
+  "plan": [
+   3443,
+   3443
+  ],
+  "mass_kg": 7582,
+  "geo": {
+   "barrel_bot": 3676,
+   "barrel_top": 9324,
+   "outlet": 1754,
+   "top": 10773,
+   "r_leg": 1426,
+   "bp": 508.0
+  },
+  "ship": {
+   "length": 7990.0,
+   "width": 2756.0,
+   "mass_kg": 4489.0
+  }
+ },
+ "4010": {
+  "code": "4010",
+  "cap": 40,
+  "rated": 41.1,
+  "rho": 1.44,
+  "ID": 3048.0,
+  "H_total": 9341,
+  "clear": 1754,
+  "foot": 3816,
+  "plan": [
+   3833,
+   3833
+  ],
+  "mass_kg": 7780,
+  "geo": {
+   "barrel_bot": 4072,
+   "barrel_top": 7892,
+   "outlet": 1754,
+   "top": 9341,
+   "r_leg": 1654,
+   "bp": 508.0
+  },
+  "ship": {
+   "length": 6557.0,
+   "width": 3213.0,
+   "mass_kg": 4597.0
+  }
+ },
+ "5008": {
+  "code": "5008",
+  "cap": 50,
+  "rated": 51.0,
+  "rho": 1.44,
+  "ID": 2590.8,
+  "H_total": 12450,
+  "clear": 1754,
+  "foot": 3388,
+  "plan": [
+   3457,
+   3457
+  ],
+  "mass_kg": 8790,
+  "geo": {
+   "barrel_bot": 3676,
+   "barrel_top": 11001,
+   "outlet": 1754,
+   "top": 12450,
+   "r_leg": 1429,
+   "bp": 530.0
+  },
+  "ship": {
+   "length": 9666.0,
+   "width": 2807.0,
+   "mass_kg": 5301.0
+  }
+ },
+ "6008": {
+  "code": "6008",
+  "cap": 60,
+  "rated": 60.6,
+  "rho": 1.44,
+  "ID": 2590.8,
+  "H_total": 13974,
+  "clear": 1754,
+  "foot": 3482,
+  "plan": [
+   3504,
+   3504
+  ],
+  "mass_kg": 9919,
+  "geo": {
+   "barrel_bot": 3676,
+   "barrel_top": 12525,
+   "outlet": 1754,
+   "top": 13974,
+   "r_leg": 1449,
+   "bp": 584.0
+  },
+  "ship": {
+   "length": 11190.0,
+   "width": 2807.0,
+   "mass_kg": 6081.0
+  }
+ },
+ "6010": {
+  "code": "6010",
+  "cap": 60,
+  "rated": 61.1,
+  "rho": 1.44,
+  "ID": 3048.0,
+  "H_total": 11627,
+  "clear": 1754,
+  "foot": 3939,
+  "plan": [
+   3939,
+   3939
+  ],
+  "mass_kg": 9857,
+  "geo": {
+   "barrel_bot": 4072,
+   "barrel_top": 10178,
+   "outlet": 1754,
+   "top": 11627,
+   "r_leg": 1678,
+   "bp": 584.0
+  },
+  "ship": {
+   "length": 8843.0,
+   "width": 3264.0,
+   "mass_kg": 5990.0
+  }
+ },
+ "8010": {
+  "code": "8010",
+  "cap": 80,
+  "rated": 82.4,
+  "rho": 1.44,
+  "ID": 3048.0,
+  "H_total": 14065,
+  "clear": 1754,
+  "foot": 4087,
+  "plan": [
+   4213,
+   4087
+  ],
+  "mass_kg": 12761,
+  "geo": {
+   "barrel_bot": 4072,
+   "barrel_top": 12616,
+   "outlet": 1754,
+   "top": 14065,
+   "r_leg": 1703,
+   "bp": 680.0
+  },
+  "ship": {
+   "length": 11281.0,
+   "width": 3264.0,
+   "mass_kg": 7504.0
+  }
+ },
+ "10012": {
+  "code": "10012",
+  "cap": 100,
+  "rated": 105.5,
+  "rho": 1.44,
+  "ID": 3657.6,
+  "H_total": 13374,
+  "clear": 1754,
+  "foot": 4700,
+  "plan": [
+   4826,
+   4700
+  ],
+  "mass_kg": 14392,
+  "geo": {
+   "barrel_bot": 4600,
+   "barrel_top": 11925,
+   "outlet": 1754,
+   "top": 13374,
+   "r_leg": 2010,
+   "bp": 680.0
+  },
+  "ship": {
+   "length": 10600.0,
+   "width": 3880.0,
+   "mass_kg": 8300.0,
+   "approx": true
+  }
+ }
+}

@@ -27,10 +27,12 @@ for (let i = 2; i < process.argv.length; i++) {
   else { console.error(`Unknown argument: ${a}`); process.exit(2); }
 }
 const LANGS = ['en', 'es', 'pt', 'nl', 'fr'];
-const PAGES = ['products/index.html', 'products/gear-reducers/index.html', 'products/gear-reducers/ocr-rp-series/index.html'];
+const PAGES = ['products/index.html', 'products/gear-reducers/index.html', 'products/gear-reducers/ocr-rp-series/index.html',
+  'products/silos/index.html', 'products/silos/cement-silos/index.html'];
 
 // Spec §7: facts strip directly after the one-line description, above the hero.
 const FAMILY_ORDER = 'crumbs h1 fam-desc #facts fam-hero #specs #how #build #apps #support #faq fam-cta';
+const SILO_ORDER = 'crumbs silo-top #specs #equipment #build #delivery #apps fam-cta';
 
 let failed = 0;
 let passed = 0;
@@ -65,14 +67,15 @@ for (const lang of LANGS) {
         check(img.attr('alt') === '', `${file}: tile image next to a visible name must have alt="" (got "${img.attr('alt')}")`);
       }
     });
-    if (rel.includes('ocr-rp-series')) {
+    if (rel.includes('ocr-rp-series') || rel.includes('cement-silos')) {
+      const wantOrder = rel.includes('cement-silos') ? SILO_ORDER : FAMILY_ORDER;
       const order = $('.prod-main').children().map((_, el) => {
         const id = $(el).attr('id');
         if (id) return `#${id}`;
         const cls = ($(el).attr('class') || '').split(/\s+/)[0];
         return cls || el.tagName;
       }).get().join(' ');
-      check(order === FAMILY_ORDER, `${file}: family section order is "${order}", expected "${FAMILY_ORDER}"`);
+      check(order === wantOrder, `${file}: family section order is "${order}", expected "${wantOrder}"`);
     }
     if (lang !== 'en') {
       const bad = raw.match(/(^|[^/\w.-])assets\/[^"' )]*/g) || [];
@@ -164,6 +167,12 @@ for (const fam of PN.filter((n) => n.specs && n.specs.rows && n.specs.rows.lengt
       }
     });
     check(bad.length === 0, `${file}: ${bad.length} table problem(s): ${bad.slice(0, 5).join('; ')}`);
+    // A table with no filterable column has no filter script and keeps the tree in the rail
+    if (!cols.some((c) => c.filter)) {
+      check($('script#filter-defs').length === 0 && $('.filters, .spec-filter-slot').length === 0, `${file}: filter markup on a table with no filterable column`);
+      check($('.prod-rail .cat-tree').length === 1 && $('#specs .cat-tree').length === 0, `${file}: the Categories tree must sit in the rail on a table without filters`);
+      continue;
+    }
     // Filters: definitions inline, translated; no filter markup in the static HTML; script inlined once
     let defs = null;
     try { defs = JSON.parse($('script#filter-defs[type="application/json"]').html()); } catch (e) { defs = null; }
@@ -193,8 +202,9 @@ const hubFile = path.join(ROOT, 'products/index.html');
 if (fs.existsSync(hubFile)) {
   const $ = cheerio.load(fs.readFileSync(hubFile, 'utf-8'));
   const tiles = $('a.tile');
-  check(tiles.length === 1, `products/index.html: expected exactly one a.tile, found ${tiles.length}`);
-  check(tiles.first().attr('href') === '/products/gear-reducers/', `products/index.html: tile href is ${tiles.first().attr('href')}, expected /products/gear-reducers/`);
+  const got = tiles.map((_, a) => $(a).attr('href')).get().join(' ');
+  const want = T.childrenOf(PN, null).map((n) => T.nodeUrl(PN, n.id, 'en')).join(' ');
+  check(got === want, `products/index.html: tile links are "${got}", expected "${want}"`);
 }
 
 // ── NAV (Task 7, spec §9) ───────────────────────────────────

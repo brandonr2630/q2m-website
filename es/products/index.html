@@ -79,6 +79,12 @@
           "position": 1,
           "name": "Reductores",
           "url": "https://www.q2m.io/es/products/gear-reducers/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Silos",
+          "url": "https://www.q2m.io/es/products/silos/"
         }
       ]
     },
@@ -332,6 +338,28 @@ footer{background:#F4F3EF;border-top:2px solid var(--gold);padding:16px 60px;pos
 .products-page .fact strong{font-family:'Oswald',sans-serif;font-size:21px;color:var(--gold);line-height:1.15;overflow-wrap:break-word;font-variant-numeric:tabular-nums;}
 .products-page .fact span{font-size:13px;color:var(--text-2);line-height:1.4;}
 .products-page .fam-cta{margin:8px 0 0;}
+.products-page .silo-top{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:32px;align-items:start;margin:0 0 48px;}
+.products-page .silo-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--border);border:1px solid var(--border);border-top:2px solid var(--gold);margin:0 0 28px;}
+.products-page .silo-cta{display:flex;flex-wrap:wrap;align-items:center;gap:20px;margin:0;}
+.products-page .silo-jump{color:var(--text-2);text-underline-offset:3px;}
+.products-page .silo-jump:hover,.products-page .silo-jump:focus-visible{color:var(--gold);}
+.products-page .silo-render{margin:0;background:#fff;border:1px solid var(--border);padding:16px;text-align:center;}
+.products-page .silo-render img{display:block;width:100%;height:520px;object-fit:contain;}
+.products-page .silo-render figcaption{color:#444;font-size:13px;margin-top:8px;}
+.products-page .silo-range{border:1px solid var(--border);background:var(--ink-3);padding:16px 8px 8px;margin:0 0 16px;overflow-x:auto;}
+.products-page .silo-range svg{display:block;width:100%;min-width:640px;height:auto;}
+.products-page .silo-range .hit{fill:transparent;}
+.products-page .silo-range .sil{fill:var(--text-2);opacity:.55;}
+.products-page .silo-range .leg{stroke:var(--text-2);stroke-width:1.5;fill:none;}
+.products-page .silo-range .grade{stroke:var(--border);stroke-width:2;}
+.products-page .silo-range text{text-anchor:middle;font-family:'Barlow Condensed',sans-serif;}
+.products-page .silo-range .m{fill:var(--text);font-size:17px;font-weight:700;}
+.products-page .silo-range .c{fill:var(--text-2);font-size:14px;}
+.products-page .silo-range a:hover .sil,.products-page .silo-range a:focus-visible .sil{fill:var(--gold);opacity:1;}
+.products-page .silo-range a:hover .m,.products-page .silo-range a:focus-visible .m{fill:var(--gold);}
+.products-page .silo-equip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;}
+.products-page .spec-table tbody tr:target>*{background:linear-gradient(var(--gold-dim),var(--gold-dim)),var(--ink);}
+.products-page .spec-table tbody tr{scroll-margin-top:220px;}
 .products-page .fam-cta .cta-btn{display:inline-block;}
 .products-page .spec-cats{margin:0 0 12px;}
 .products-page .spec-cats .cat-tree-box{border:1px solid var(--border);background:var(--ink-3);padding:4px 20px;}
@@ -393,7 +421,9 @@ footer{background:#F4F3EF;border-top:2px solid var(--gold);padding:16px 60px;pos
 .products-page .tree-branch>a{padding-right:52px;}
 .products-page .tree-toggle{width:44px;height:44px;}
 .products-page .facts-strip{grid-template-columns:repeat(2,1fr);}
-.products-page .fact:last-child{grid-column:1/-1;}
+.products-page .facts-strip .fact:last-child{grid-column:1/-1;}
+.products-page .silo-top,.products-page .silo-equip{grid-template-columns:minmax(0,1fr);}
+.products-page .silo-render img{height:380px;}
 }
 @media(max-width:768px){.products-page.page-section{padding-top:140px;}}
 </style>
@@ -470,6 +500,11 @@ footer{background:#F4F3EF;border-top:2px solid var(--gold);padding:16px 60px;pos
                 <li><a href="/es/products/gear-reducers/ocr-rp-series/">Reductores Montados en Eje</a></li>
               </ul>
             </details></li>
+            <li class="tree-branch"><a href="/es/products/silos/">Silos</a><details><summary class="tree-toggle"><span class="vh">Silos</span></summary>
+              <ul>
+                <li><a href="/es/products/silos/cement-silos/">Silos de Cemento</a></li>
+              </ul>
+            </details></li>
           </ul>
         </details>
       </div>
@@ -486,6 +521,7 @@ footer{background:#F4F3EF;border-top:2px solid var(--gold);padding:16px 60px;pos
       <h2 class="tiles-head">Todas las categorías</h2>
       <ul class="tiles">
         <li><a class="tile" href="/es/products/gear-reducers/"><span class="tile-img"><img src="/assets/products/ocr-rp/tile.webp" width="600" height="600" alt="" decoding="async"></span><span class="tile-name">Reductores</span></a></li>
+        <li><a class="tile" href="/es/products/silos/"><span class="tile-img"><img src="/assets/products/silos/tile.webp" width="600" height="600" alt="" decoding="async"></span><span class="tile-name">Silos</span></a></li>
       </ul>
       <div class="cat-note">
         <p>Estamos incorporando más líneas de productos.</p>

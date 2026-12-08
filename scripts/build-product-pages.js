@@ -270,6 +270,8 @@ const hasRows = (n) => !!(n && n.specs && n.specs.rows && n.specs.rows.length);
 const colLabel = (c, code) => UI[`col_${c.key}`][code];
 const datasheetHref = (n, size, code) => (n.datasheet ? asset(n.datasheet.replace('{size}', size).replace('{lang}', code === 'en' ? '' : `-${code}`)) : null);
 const DS_ICON = '/assets/products/icons/pdf-datasheet.webp';
+// Filters are shown only when a column asks for one; a short table keeps the Categories tree in the rail.
+const hasFilters = (n) => hasRows(n) && n.specs.columns.some((c) => c.filter);
 const quoteHref = (n, r) => `/?service=${n.serviceParam}&item=${encodeURIComponent(r.id)}#contact`;
 
 function rowLink(n, r, code) {
@@ -278,7 +280,8 @@ function rowLink(n, r, code) {
   return `<a href="${attr(quoteHref(n, r))}">${esc(UI.request_quote[code])}</a>`;
 }
 
-function specsHtml(lang, page) {
+// opts: heading / note override the defaults; before is extra HTML above the table.
+function specsHtml(lang, page, opts = {}) {
   const code = lang.code;
   const n = page.node;
   const cols = n.specs.columns;
@@ -299,13 +302,13 @@ function specsHtml(lang, page) {
   }).join('\n');
   return `
       <section id="specs" class="content-block">
-        <h2>${esc(UI.specs_heading[code])}</h2>
+        <h2>${esc(opts.heading || UI.specs_heading[code])}</h2>${opts.before || ''}${hasFilters(n) ? `
         <div class="spec-cats">${treeHtml(lang, page)}
         </div>
-        <div class="spec-filter-slot"></div>
+        <div class="spec-filter-slot"></div>` : ''}
         <div class="spec-scroll" tabindex="0" role="region" aria-labelledby="${capId}">
           <table class="spec-table">
-            <caption id="${capId}"><span class="cap-title">${esc(n.name[code])}: ${esc(UI.specs_heading[code])}</span> <span class="cap-note">${esc(UI.spec_caption[code])}</span></caption>
+            <caption id="${capId}"><span class="cap-title">${esc(n.name[code])}: ${esc(UI.specs_heading[code])}</span> <span class="cap-note">${esc(opts.note || UI.spec_caption[code])}</span></caption>
             <thead><tr>${head}${n.datasheet
               ? `<th scope="col" class="col-quote col-ds"><span class="col-name">${esc(UI.col_datasheet[code])}</span></th>`
               : `<th scope="col" class="col-quote"><span class="vh">${esc(UI.request_quote[code])}</span></th>`}</tr></thead>
@@ -344,6 +347,71 @@ const GEARBOX_JS = fs.readFileSync(path.join(__dirname, 'products-gearbox.js'), 
 if (/<\/script/i.test(GEARBOX_JS)) throw new Error('products-gearbox.js must not contain "</script"');
 const FILTERS_JS = fs.readFileSync(path.join(__dirname, 'products-filters.js'), 'utf-8').replace(/\r\n/g, '\n').trim();
 if (/<\/script/i.test(FILTERS_JS)) throw new Error('products-filters.js must not contain "</script"');
+
+// ── SILO LAYOUT (nodes with layout: 'silo') ─────────────────
+// Elevations of every size on one scale, drawn from the geometry in products-data/silos.json (mm).
+function elevationsSvg(sizes, aria) {
+  const S = 0.019;
+  const base = 300;
+  const step = 118;
+  const width = sizes.length * step + 6;
+  const px = (v) => Number(v.toFixed(1));
+  const items = sizes.map((s, i) => {
+    const cx = 62 + i * step;
+    const r = (s.ID / 2) * S;
+    const G = s.geo;
+    const y = (mm) => px(base - mm * S);
+    const leg = G.r_leg * S;
+    return `            <a href="#SILO-${s.code}" aria-label="Q²M ${s.code}, ${s.cap} t">
+              <rect class="hit" x="${cx - step / 2 + 4}" y="0" width="${step - 8}" height="346"/>
+              <path class="sil" d="M${px(cx - r)} ${y(G.barrel_top)}h${px(2 * r)}V${y(G.barrel_bot)}L${cx + 4} ${y(G.outlet)}h-8L${px(cx - r)} ${y(G.barrel_bot)}Z"/>
+              <rect class="sil" x="${px(cx - r * 0.35)}" y="${y(G.top)}" width="${px(r * 0.7)}" height="${px((G.top - G.barrel_top) * S)}"/>
+              <path class="leg" d="M${px(cx - leg)} ${y(G.barrel_bot)}V${base}M${px(cx + leg)} ${y(G.barrel_bot)}V${base}M${px(cx - leg)} ${base}L${px(cx + leg)} ${y(G.barrel_bot * 0.55)}M${px(cx + leg)} ${base}L${px(cx - leg)} ${y(G.barrel_bot * 0.55)}"/>
+              <text class="m" x="${cx}" y="322">${s.code}</text><text class="c" x="${cx}" y="340">${s.cap} t</text>
+            </a>`;
+  }).join('\n');
+  return `
+        <div class="silo-range">
+          <svg viewBox="0 0 ${width} 346" role="group" aria-label="${attr(aria)}">
+            <line class="grade" x1="0" y1="${base}" x2="${width}" y2="${base}"/>
+${items}
+          </svg>
+        </div>`;
+}
+
+function siloHtml(lang, page) {
+  const code = lang.code;
+  const n = page.node;
+  const c = n.copy[code];
+  const im = n.images[0];
+  const list = (arr) => `        <ul class="facts-list">\n${li(arr)}\n        </ul>`;
+  const cta = `<a class="cta-btn cta-btn-primary" href="${attr(ctaHref(page))}">${esc(UI.request_quote[code])}</a>`;
+  return [crumbsHtml(lang, page), `
+      <div class="silo-top">
+        <div>
+          <h1>${c.h1Html}</h1>
+          <p class="fam-desc">${esc(c.lead)}</p>
+          <div class="silo-facts">
+${c.facts.map(([v, l]) => `            <div class="fact"><strong>${esc(v)}</strong><span>${esc(l)}</span></div>`).join('\n')}
+          </div>
+          <p class="silo-cta">${cta} <a class="silo-jump" href="#specs">${esc(c.compare)}</a></p>
+        </div>
+        <figure class="silo-render">
+          <picture><source type="image/webp" srcset="${attr(asset(im.file))}"><img src="${attr(asset(im.jpg))}" width="${im.w}" height="${im.h}" alt="${attr(im.alt[code])}" decoding="async"></picture>
+          <figcaption>${esc(c.renderCaption)}</figcaption>
+        </figure>
+      </div>`,
+    specsHtml(lang, page, { heading: c.rangeH, note: c.caption, before: `
+        <p>${esc(c.rangeHint)}</p>${elevationsSvg(n.sizes, c.rangeAria)}` }),
+    sec('equipment', c.equipH, `        <div class="silo-equip">
+${c.equip.map(([h, items]) => `        <div>\n        <h3>${esc(h)}</h3>\n${list(items)}\n        </div>`).join('\n')}
+        </div>`),
+    sec('build', c.buildH, list(c.build)),
+    sec('delivery', c.deliveryH, list(c.delivery)),
+    sec('apps', c.appH, list(c.apps)),
+    `
+      <p class="fam-cta">${cta}</p>`].join('');
+}
 
 function familyHtml(lang, page) {
   const code = lang.code;
@@ -505,6 +573,28 @@ const PRODUCTS_CSS = `
 .products-page .fact strong{font-family:'Oswald',sans-serif;font-size:21px;color:var(--gold);line-height:1.15;overflow-wrap:break-word;font-variant-numeric:tabular-nums;}
 .products-page .fact span{font-size:13px;color:var(--text-2);line-height:1.4;}
 .products-page .fam-cta{margin:8px 0 0;}
+.products-page .silo-top{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:32px;align-items:start;margin:0 0 48px;}
+.products-page .silo-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--border);border:1px solid var(--border);border-top:2px solid var(--gold);margin:0 0 28px;}
+.products-page .silo-cta{display:flex;flex-wrap:wrap;align-items:center;gap:20px;margin:0;}
+.products-page .silo-jump{color:var(--text-2);text-underline-offset:3px;}
+.products-page .silo-jump:hover,.products-page .silo-jump:focus-visible{color:var(--gold);}
+.products-page .silo-render{margin:0;background:#fff;border:1px solid var(--border);padding:16px;text-align:center;}
+.products-page .silo-render img{display:block;width:100%;height:520px;object-fit:contain;}
+.products-page .silo-render figcaption{color:#444;font-size:13px;margin-top:8px;}
+.products-page .silo-range{border:1px solid var(--border);background:var(--ink-3);padding:16px 8px 8px;margin:0 0 16px;overflow-x:auto;}
+.products-page .silo-range svg{display:block;width:100%;min-width:640px;height:auto;}
+.products-page .silo-range .hit{fill:transparent;}
+.products-page .silo-range .sil{fill:var(--text-2);opacity:.55;}
+.products-page .silo-range .leg{stroke:var(--text-2);stroke-width:1.5;fill:none;}
+.products-page .silo-range .grade{stroke:var(--border);stroke-width:2;}
+.products-page .silo-range text{text-anchor:middle;font-family:'Barlow Condensed',sans-serif;}
+.products-page .silo-range .m{fill:var(--text);font-size:17px;font-weight:700;}
+.products-page .silo-range .c{fill:var(--text-2);font-size:14px;}
+.products-page .silo-range a:hover .sil,.products-page .silo-range a:focus-visible .sil{fill:var(--gold);opacity:1;}
+.products-page .silo-range a:hover .m,.products-page .silo-range a:focus-visible .m{fill:var(--gold);}
+.products-page .silo-equip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;}
+.products-page .spec-table tbody tr:target>*{background:linear-gradient(var(--gold-dim),var(--gold-dim)),var(--ink);}
+.products-page .spec-table tbody tr{scroll-margin-top:220px;}
 .products-page .fam-cta .cta-btn{display:inline-block;}
 .products-page .spec-cats{margin:0 0 12px;}
 .products-page .spec-cats .cat-tree-box{border:1px solid var(--border);background:var(--ink-3);padding:4px 20px;}
@@ -566,7 +656,9 @@ const PRODUCTS_CSS = `
 .products-page .tree-branch>a{padding-right:52px;}
 .products-page .tree-toggle{width:44px;height:44px;}
 .products-page .facts-strip{grid-template-columns:repeat(2,1fr);}
-.products-page .fact:last-child{grid-column:1/-1;}
+.products-page .facts-strip .fact:last-child{grid-column:1/-1;}
+.products-page .silo-top,.products-page .silo-equip{grid-template-columns:minmax(0,1fr);}
+.products-page .silo-render img{height:380px;}
 }
 @media(max-width:768px){.products-page.page-section{padding-top:140px;}}
 `;
@@ -598,10 +690,14 @@ function checkPage(page, lang) {
   if (p.description.length > MAX_DESC) throw new Error(`${label}: description is ${p.description.length} characters (max ${MAX_DESC})`);
   if (page.kind === 'family' && page.node.copy) {
     const c = page.node.copy[code];
-    for (const k of ['howH', 'how', 'buildH', 'buildNote', 'appH', 'supportH', 'supportHtml', 'faqH']) {
+    const silo = page.node.layout === 'silo';
+    const texts = silo
+      ? ['compare', 'renderCaption', 'rangeH', 'rangeHint', 'rangeAria', 'caption', 'equipH', 'buildH', 'deliveryH', 'appH']
+      : ['howH', 'how', 'buildH', 'buildNote', 'appH', 'supportH', 'supportHtml', 'faqH'];
+    for (const k of texts) {
       if (typeof c[k] !== 'string' || c[k].trim() === '') throw new Error(`${label}: copy.${k} missing or empty`);
     }
-    for (const k of ['facts', 'build', 'apps', 'faq']) {
+    for (const k of silo ? ['facts', 'equip', 'build', 'delivery', 'apps'] : ['facts', 'build', 'apps', 'faq']) {
       if (!Array.isArray(c[k]) || !c[k].length) throw new Error(`${label}: copy.${k} missing or empty`);
     }
   }
@@ -669,9 +765,10 @@ function build(page, lang) {
   if (hero.length !== 1 || content.length !== 1) throw new Error('about.html no longer has one .page-hero and one .page-section');
   hero.next('.gold-divider').remove();
   hero.remove();
-  const main = page.kind === 'family' ? familyHtml(lang, page) : listingHtml(lang, page);
-  // Family with rows: the rail is left empty for the filters (the tree sits in #specs); otherwise the tree.
-  const withTable = page.kind === 'family' && hasRows(page.node);
+  const main = page.kind !== 'family' ? listingHtml(lang, page)
+    : page.node.layout === 'silo' ? siloHtml(lang, page) : familyHtml(lang, page);
+  // Family with filters: the rail is left empty for them (the tree sits in #specs); otherwise the tree.
+  const withTable = page.kind === 'family' && hasFilters(page.node);
   const rail = withTable ? '<div class="prod-rail"></div>' : `<div class="prod-rail">${treeHtml(lang, page)}
     </div>`;
   content.replaceWith(`<main class="page-section products-page">
