@@ -16,6 +16,16 @@ const SILO_UI = {
   col_mass: { en: 'Empty mass', es: 'Masa en vacío', pt: 'Massa vazio', nl: 'Massa leeg', fr: 'Masse à vide' },
 };
 
+// Capacity unit selector (products-units.js). nl and fr need native review.
+const unitStrings = (label, t, bbl, lt, symLt, note) => ({ label, names: { t, bbl, lt }, symbols: { t: 't', bbl: 'bbl', lt: symLt }, note });
+const SILO_UNITS = {
+  en: unitStrings('Capacity units', 'Metric tonnes (t)', 'Barrels (bbl)', 'Imperial tons', 'imp. ton', '1 bbl of cement = 376 lb (170.55 kg). 1 imperial ton = 2,240 lb (1,016 kg).'),
+  es: unitStrings('Unidad de capacidad', 'Toneladas métricas (t)', 'Barriles (bbl)', 'Toneladas imperiales', 'ton imp.', '1 bbl de cemento = 376 lb (170,55 kg). 1 tonelada imperial = 2.240 lb (1.016 kg).'),
+  pt: unitStrings('Unidade de capacidade', 'Toneladas métricas (t)', 'Barris (bbl)', 'Toneladas imperiais', 'ton imp.', '1 bbl de cimento = 376 lb (170,55 kg). 1 tonelada imperial = 2.240 lb (1.016 kg).'),
+  nl: unitStrings('Capaciteitseenheid', 'Metrische ton (t)', 'Vaten (bbl)', 'Imperiale ton', 'imp. ton', '1 bbl cement = 376 lb (170,55 kg). 1 imperiale ton = 2.240 lb (1.016 kg).'),
+  fr: unitStrings('Unité de capacité', 'Tonnes métriques (t)', 'Barils (bbl)', 'Tonnes impériales', 'ton imp.', '1 bbl de ciment = 376 lb (170,55 kg). 1 tonne impériale = 2 240 lb (1 016 kg).'),
+};
+
 const rows = SIZES.map((s) => ({
   id: `SILO-${s.code}`,
   model: `Q²M ${s.code}`,
@@ -209,6 +219,7 @@ const SILO_NODES = [
     tileImage: { file: TILE, w: 600, h: 600, alt: tileAlt },
     images: [{ file: 'assets/products/silos/hero.webp', jpg: 'assets/products/silos/hero.jpg', w: 378, h: 1000, alt: renderAlt }],
     sizes: SIZES,
+    capUnits: SILO_UNITS,
     specs: {
       columns: [
         { key: 'model', type: 'text', sticky: true },
