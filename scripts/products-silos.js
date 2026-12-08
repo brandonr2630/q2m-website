@@ -212,9 +212,9 @@ const SILO_NODES = [
     specs: {
       columns: [
         { key: 'model', type: 'text', sticky: true },
-        { key: 'cap', type: 'number', unit: 't' },
-        { key: 'diameter', type: 'number', unit: 'mm' },
-        { key: 'height', type: 'number', unit: 'mm' },
+        { key: 'cap', type: 'number', unit: 't', filter: 'select' },
+        { key: 'diameter', type: 'number', unit: 'mm', filter: 'select' },
+        { key: 'height', type: 'number', unit: 'mm', filter: 'range' },
         { key: 'foot', type: 'text', unit: 'mm' },
         { key: 'mass', type: 'number', unit: 'kg' },
       ],

@@ -348,6 +348,7 @@ footer{background:#F4F3EF;border-top:2px solid var(--gold);padding:16px 60px;pos
 .products-page .silo-range .c{fill:var(--text-2);font-size:14px;}
 .products-page .silo-range a:hover .sil,.products-page .silo-range a:focus-visible .sil{fill:var(--gold);opacity:1;}
 .products-page .silo-range a:hover .m,.products-page .silo-range a:focus-visible .m{fill:var(--gold);}
+.products-page .silo-range a.off{opacity:.18;pointer-events:none;}
 .products-page .silo-equip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;}
 .products-page .spec-table tbody tr:target>*{background:linear-gradient(var(--gold-dim),var(--gold-dim)),var(--ink);}
 .products-page .spec-table tbody tr{scroll-margin-top:220px;}
@@ -480,26 +481,7 @@ footer{background:#F4F3EF;border-top:2px solid var(--gold);padding:16px 60px;pos
 <!-- ── CONTENT ── -->
 <main class="page-section products-page">
   <div class="prod-layout">
-    <div class="prod-rail">
-      <div class="cat-tree" role="navigation" aria-label="Categorieën">
-        <details class="cat-tree-box">
-          <summary class="cat-tree-head">Categorieën</summary>
-          <ul class="cat-tree-root">
-            <li><a href="/nl/products/">Alle categorieën</a></li>
-            <li class="tree-branch"><a href="/nl/products/gear-reducers/">Reductoren</a><details><summary class="tree-toggle"><span class="vh">Reductoren</span></summary>
-              <ul>
-                <li><a href="/nl/products/gear-reducers/ocr-rp-series/">Opsteekreductoren</a></li>
-              </ul>
-            </details></li>
-            <li class="tree-branch"><a href="/nl/products/silos/">Silo's</a><details open=""><summary class="tree-toggle"><span class="vh">Silo's</span></summary>
-              <ul>
-                <li><a href="/nl/products/silos/cement-silos/" aria-current="page">Cementsilo's</a></li>
-              </ul>
-            </details></li>
-          </ul>
-        </details>
-      </div>
-    </div>
+    <div class="prod-rail"></div>
     <div class="prod-main">
       <div class="crumbs" role="navigation" aria-label="Kruimelpad">
         <ol>
@@ -532,49 +514,49 @@ footer{background:#F4F3EF;border-top:2px solid var(--gold);padding:16px 60px;pos
         <div class="silo-range">
           <svg viewBox="0 0 832 346" role="group" aria-label="Alle silomaten op dezelfde schaal getekend">
             <line class="grade" x1="0" y1="300" x2="832" y2="300"></line>
-            <a href="#SILO-4008" aria-label="Q²M 4008, 40 t">
+            <a href="#SILO-4008" data-row="SILO-4008" aria-label="Q²M 4008, 40 t">
               <rect class="hit" x="7" y="0" width="110" height="346"></rect>
               <path class="sil" d="M37.4 122.8h49.2V230.2L66 266.7h-8L37.4 230.2Z"></path>
               <rect class="sil" x="53.4" y="95.3" width="17.2" height="27.5"></rect>
               <path class="leg" d="M34.9 230.2V300M89.1 230.2V300M34.9 300L89.1 261.6M89.1 300L34.9 261.6"></path>
               <text class="m" x="62" y="322">4008</text><text class="c" x="62" y="340">40 t</text>
             </a>
-            <a href="#SILO-4010" aria-label="Q²M 4010, 40 t">
+            <a href="#SILO-4010" data-row="SILO-4010" aria-label="Q²M 4010, 40 t">
               <rect class="hit" x="125" y="0" width="110" height="346"></rect>
               <path class="sil" d="M151 150.1h57.9V222.6L184 266.7h-8L151 222.6Z"></path>
               <rect class="sil" x="169.9" y="122.5" width="20.3" height="27.5"></rect>
               <path class="leg" d="M148.6 222.6V300M211.4 222.6V300M148.6 300L211.4 257.4M211.4 300L148.6 257.4"></path>
               <text class="m" x="180" y="322">4010</text><text class="c" x="180" y="340">40 t</text>
             </a>
-            <a href="#SILO-5008" aria-label="Q²M 5008, 50 t">
+            <a href="#SILO-5008" data-row="SILO-5008" aria-label="Q²M 5008, 50 t">
               <rect class="hit" x="243" y="0" width="110" height="346"></rect>
               <path class="sil" d="M273.4 91h49.2V230.2L302 266.7h-8L273.4 230.2Z"></path>
               <rect class="sil" x="289.4" y="63.5" width="17.2" height="27.5"></rect>
               <path class="leg" d="M270.8 230.2V300M325.2 230.2V300M270.8 300L325.2 261.6M325.2 300L270.8 261.6"></path>
               <text class="m" x="298" y="322">5008</text><text class="c" x="298" y="340">50 t</text>
             </a>
-            <a href="#SILO-6008" aria-label="Q²M 6008, 60 t">
+            <a href="#SILO-6008" data-row="SILO-6008" aria-label="Q²M 6008, 60 t">
               <rect class="hit" x="361" y="0" width="110" height="346"></rect>
               <path class="sil" d="M391.4 62h49.2V230.2L420 266.7h-8L391.4 230.2Z"></path>
               <rect class="sil" x="407.4" y="34.5" width="17.2" height="27.5"></rect>
               <path class="leg" d="M388.5 230.2V300M443.5 230.2V300M388.5 300L443.5 261.6M443.5 300L388.5 261.6"></path>
               <text class="m" x="416" y="322">6008</text><text class="c" x="416" y="340">60 t</text>
             </a>
-            <a href="#SILO-6010" aria-label="Q²M 6010, 60 t">
+            <a href="#SILO-6010" data-row="SILO-6010" aria-label="Q²M 6010, 60 t">
               <rect class="hit" x="479" y="0" width="110" height="346"></rect>
               <path class="sil" d="M505 106.6h57.9V222.6L538 266.7h-8L505 222.6Z"></path>
               <rect class="sil" x="523.9" y="79.1" width="20.3" height="27.5"></rect>
               <path class="leg" d="M502.1 222.6V300M565.9 222.6V300M502.1 300L565.9 257.4M565.9 300L502.1 257.4"></path>
               <text class="m" x="534" y="322">6010</text><text class="c" x="534" y="340">60 t</text>
             </a>
-            <a href="#SILO-8010" aria-label="Q²M 8010, 80 t">
+            <a href="#SILO-8010" data-row="SILO-8010" aria-label="Q²M 8010, 80 t">
               <rect class="hit" x="597" y="0" width="110" height="346"></rect>
               <path class="sil" d="M623 60.3h57.9V222.6L656 266.7h-8L623 222.6Z"></path>
               <rect class="sil" x="641.9" y="32.8" width="20.3" height="27.5"></rect>
               <path class="leg" d="M619.6 222.6V300M684.4 222.6V300M619.6 300L684.4 257.4M684.4 300L619.6 257.4"></path>
               <text class="m" x="652" y="322">8010</text><text class="c" x="652" y="340">80 t</text>
             </a>
-            <a href="#SILO-10012" aria-label="Q²M 10012, 100 t">
+            <a href="#SILO-10012" data-row="SILO-10012" aria-label="Q²M 10012, 100 t">
               <rect class="hit" x="715" y="0" width="110" height="346"></rect>
               <path class="sil" d="M735.3 73.4h69.5V212.6L774 266.7h-8L735.3 212.6Z"></path>
               <rect class="sil" x="757.8" y="45.9" width="24.3" height="27.5"></rect>
@@ -583,6 +565,27 @@ footer{background:#F4F3EF;border-top:2px solid var(--gold);padding:16px 60px;pos
             </a>
           </svg>
         </div>
+        <div class="spec-cats">
+      <div class="cat-tree" role="navigation" aria-label="Categorieën">
+        <details class="cat-tree-box">
+          <summary class="cat-tree-head">Categorieën</summary>
+          <ul class="cat-tree-root">
+            <li><a href="/nl/products/">Alle categorieën</a></li>
+            <li class="tree-branch"><a href="/nl/products/gear-reducers/">Reductoren</a><details><summary class="tree-toggle"><span class="vh">Reductoren</span></summary>
+              <ul>
+                <li><a href="/nl/products/gear-reducers/ocr-rp-series/">Opsteekreductoren</a></li>
+              </ul>
+            </details></li>
+            <li class="tree-branch"><a href="/nl/products/silos/">Silo's</a><details open=""><summary class="tree-toggle"><span class="vh">Silo's</span></summary>
+              <ul>
+                <li><a href="/nl/products/silos/cement-silos/" aria-current="page">Cementsilo's</a></li>
+              </ul>
+            </details></li>
+          </ul>
+        </details>
+      </div>
+        </div>
+        <div class="spec-filter-slot"></div>
         <div class="spec-scroll" tabindex="0" role="region" aria-labelledby="spec-cap-cement-silos">
           <table class="spec-table">
             <caption id="spec-cap-cement-silos"><span class="cap-title">Cementsilo's: Specificaties</span> <span class="cap-note">Capaciteit voor cement bij 1,44 t/m³. Maten voor ruimteplanning; gecertificeerde tekeningen en funderingsbelastingen worden bij de bestelling geleverd.</span></caption>
@@ -755,4 +758,151 @@ document.getElementById('footer-year').textContent = new Date().getFullYear();
 </script>
 
 
+<script type="application/json" id="filter-defs">{"columns":[{"key":"cap","type":"enum","label":"Capaciteit","unit":"t","options":["40","50","60","80","100"]},{"key":"diameter","type":"enum","label":"Doorsnede","unit":"mm","options":["2591","3048","3658"]},{"key":"height","type":"range","label":"Totale hoogte","unit":"mm","min":9341,"max":14065}],"strings":{"models":"Modellen filteren","all":"Alle","clear":"Filters wissen","count":"{n} van {total} modellen getoond","none":"Geen modellen voldoen aan deze filters.","min":"Min.","max":"Max.","active":"actief: {n}"}}</script>
+<script>
+/* Products spec-table filters, inlined on family pages by build-product-pages.js; reads script#filter-defs.
+   Pure helpers are exported for Node tests (test-products-filters*.js); no browser globals. */
+(function () {
+  'use strict';
+  var NUM = /^-?(\d+(\.\d*)?|\.\d+)$/;
+  function num(s) { s = String(s == null ? '' : s).trim(); return NUM.test(s) ? Number(s) : null; }
+  function fill(s, o) { return s.replace(/\{(\w+)\}/g, function (m, k) { return o[k] != null ? o[k] : m; }); }
+  function dec(s) { try { return decodeURIComponent(s.replace(/\+/g, ' ')); } catch (e) { return null; } }
+  // Query -> state { size: '105', 'kw-min': 5 }; unknown keys, bad numbers and values dropped.
+  function parseQuery(search, cols) {
+    var q = {}, st = {};
+    String(search || '').replace(/^\?/, '').split('&').forEach(function (p) {
+      var i = p.indexOf('='), k = dec(i < 0 ? p : p.slice(0, i)), v = dec(i < 0 ? '' : p.slice(i + 1));
+      if (k && v != null) q[k] = v;
+    });
+    cols.forEach(function (c) {
+      if (c.type === 'enum') { if (c.options.indexOf(q[c.key]) >= 0) st[c.key] = q[c.key]; return; }
+      ['min', 'max'].forEach(function (b) { var n = num(q[c.key + '-' + b]); if (n !== null) st[c.key + '-' + b] = n; });
+    });
+    return st;
+  }
+  function toQuery(st, cols) {
+    var out = [];
+    cols.forEach(function (c) {
+      (c.type === 'enum' ? [c.key] : [c.key + '-min', c.key + '-max']).forEach(function (k) {
+        if (st[k] != null && st[k] !== '') out.push(k + '=' + encodeURIComponent(st[k]));
+      });
+    });
+    return out.length ? '?' + out.join('&') : '';
+  }
+  // search with its filter params replaced by q; others (utm_* etc.) kept in order.
+  function withQuery(search, q, cols) {
+    var own = {};
+    cols.forEach(function (c) { own[c.key] = own[c.key + '-min'] = own[c.key + '-max'] = 1; });
+    var keep = String(search || '').replace(/^\?/, '').split('&').filter(function (p) { return p && !own[dec(p.split('=')[0])]; });
+    if (q) keep.push(q.slice(1));
+    return keep.length ? '?' + keep.join('&') : '';
+  }
+  // get(key) gives the row's data-* string. Min > max matches nothing.
+  function matches(get, st, cols) {
+    return cols.every(function (c) {
+      if (c.type === 'enum') return st[c.key] == null || get(c.key) === st[c.key];
+      var lo = st[c.key + '-min'], hi = st[c.key + '-max'];
+      if (lo == null && hi == null) return true;
+      var v = num(get(c.key));
+      return v !== null && (lo == null || v >= lo) && (hi == null || v <= hi);
+    });
+  }
+  function activeCount(st, cols) {
+    return cols.filter(function (c) { return st[c.key] != null || st[c.key + '-min'] != null || st[c.key + '-max'] != null; }).length;
+  }
+  var api = { num: num, fill: fill, parseQuery: parseQuery, toQuery: toQuery, withQuery: withQuery, matches: matches, activeCount: activeCount };
+  if (typeof module !== 'undefined' && module.exports) { module.exports = api; return; }
+
+  function init() {
+    var table = document.querySelector('.spec-table'), defsEl = document.getElementById('filter-defs');
+    if (!table || !defsEl) return;
+    var D = JSON.parse(defsEl.textContent), S = D.strings, cols = D.columns;
+    var rows = [].slice.call(table.tBodies[0].rows), total = rows.length, timer = 0;
+    var el = function (tag, props, kids) {
+      var e = document.createElement(tag);
+      for (var k in props) if (k === 'text') e.textContent = props[k]; else e.setAttribute(k, props[k]);
+      (kids || []).forEach(function (c) { e.appendChild(c); });
+      return e;
+    };
+    var inputs = {}, body = el('div', { class: 'filters-body' });
+    cols.forEach(function (c) {
+      var id = 'f-' + c.key, name = c.label + (c.unit ? ' (' + c.unit + ')' : '');
+      if (c.type === 'enum') {
+        var sel = inputs[c.key] = el('select', { id: id }, [el('option', { value: '', text: S.all })]);
+        c.options.forEach(function (o) { sel.appendChild(el('option', { value: o, text: o })); });
+        body.appendChild(el('div', { class: 'f-field' }, [el('label', { for: id, text: name }), sel]));
+        return;
+      }
+      var pair = el('div', { class: 'f-pair' });
+      ['min', 'max'].forEach(function (b) {
+        var k = c.key + '-' + b, i = inputs[k] = el('input', { id: id + '-' + b, type: 'number', inputmode: 'decimal', step: 'any', placeholder: String(c[b]) });
+        pair.appendChild(el('div', {}, [el('label', { for: i.id }, [el('span', { class: 'vh', text: name + ' ' }), document.createTextNode(S[b])]), i]));
+      });
+      body.appendChild(el('fieldset', { class: 'f-range' }, [el('legend', { text: name }), pair]));
+    });
+    var count = el('p', { class: 'filters-count', role: 'status', 'aria-live': 'polite' });
+    var clear = el('button', { type: 'button', class: 'filters-clear', text: S.clear });
+    var badge = el('span', { class: 'filters-n' });
+    body.appendChild(count); body.appendChild(clear);
+    var box = el('details', { class: 'filters' }, [el('summary', {}, [document.createTextNode(S.models + ' '), badge]), body]);
+    var clear2 = el('button', { type: 'button', class: 'filters-clear', text: S.clear });
+    var none = el('tr', { class: 'spec-none', hidden: '' }, [el('td', { colspan: String(table.tHead.rows[0].cells.length) }, [el('span', { text: S.none + ' ' }), clear2])]);
+    table.appendChild(el('tbody', { class: 'spec-none-body' }, [none]));
+
+    function read() {
+      var st = {};
+      cols.forEach(function (c) {
+        if (c.type === 'enum') { if (inputs[c.key].value) st[c.key] = inputs[c.key].value; return; }
+        ['min', 'max'].forEach(function (b) { var n = num(inputs[c.key + '-' + b].value); if (n !== null) st[c.key + '-' + b] = n; });
+      });
+      return st;
+    }
+    function apply(st, now) {
+      var n = 0, a = activeCount(st, cols);
+      rows.forEach(function (r) { var ok = matches(function (k) { return r.getAttribute('data-' + k); }, st, cols); r.hidden = !ok; if (ok) n++; });
+      none.hidden = n > 0;
+      clear.disabled = !a;
+      badge.textContent = a ? fill(S.active, { n: a }) : '';
+      var q = toQuery(st, cols); // URL rewritten only on change
+      if (q !== last) { last = q; history.replaceState(history.state, '', location.pathname + withQuery(location.search, q, cols) + location.hash); }
+      clearTimeout(timer);
+      var say = function () { count.textContent = fill(S.count, { n: n, total: total }); };
+      if (now) say(); else timer = setTimeout(say, 300);
+    }
+    function reset() { for (var k in inputs) inputs[k].value = ''; apply({}); box.open = true; inputs[cols[0].key + (cols[0].type === 'enum' ? '' : '-min')].focus(); }
+    body.addEventListener('input', function () { apply(read()); });
+    body.addEventListener('change', function () { apply(read()); });
+    clear.addEventListener('click', reset); clear2.addEventListener('click', reset);
+
+    // Desktop (>= 900 px): open, in the rail. Phones: closed disclosure above the table.
+    var rail = document.querySelector('.prod-rail'), slot = document.querySelector('.spec-filter-slot');
+    var mq = window.matchMedia('(min-width: 900px)');
+    function place() { (mq.matches && rail ? rail : slot).appendChild(box); if (mq.matches) box.open = true; }
+    if (mq.addEventListener) mq.addEventListener('change', place); else mq.addListener(place);
+
+    var st = parseQuery(location.search, cols), last = toQuery(st, cols);
+    for (var k in st) inputs[k].value = st[k];
+    if (activeCount(st, cols)) box.open = true;
+    place();
+    apply(st, true);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>
+<script>
+(function () {
+  var links = document.querySelectorAll('a[data-row]'), table = document.querySelector('.spec-table');
+  if (!links.length || !table || !window.MutationObserver) return;
+  function sync() {
+    [].forEach.call(links, function (a) {
+      var row = document.getElementById(a.getAttribute('data-row')), off = !!row && row.hidden;
+      a.classList.toggle('off', off);
+      a.setAttribute('tabindex', off ? '-1' : '0');
+    });
+  }
+  new MutationObserver(sync).observe(table, { subtree: true, attributes: true, attributeFilter: ['hidden'] });
+  sync();
+})();
+</script>
 </body></html>
