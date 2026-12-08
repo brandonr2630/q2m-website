@@ -15,7 +15,13 @@ const FACTS = process.env.FACTS_FILE ||
 assert.doesNotThrow(() => T.validate(NODES));
 
 // published set
-assert.deepStrictEqual([...T.published(NODES)].sort(), ['gear-reducers', 'ocr-rp-series']);
+assert.deepStrictEqual([...T.published(NODES)].sort(), ['cement-silos', 'gear-reducers', 'ocr-rp-series', 'silos']);
+
+// silos: 7 sizes in capacity order, one row each, no data sheets yet
+const silo = NODES.find((n) => n.id === 'cement-silos');
+assert.deepStrictEqual(silo.specs.rows.map((r) => r.id), ['4008', '4010', '5008', '6008', '6010', '8010', '10012'].map((c) => `SILO-${c}`));
+assert.strictEqual(silo.datasheet, undefined);
+assert.strictEqual(silo.serviceParam, 'concrete');
 
 const family = NODES.find((n) => n.id === 'ocr-rp-series');
 const category = NODES.find((n) => n.id === 'gear-reducers');
@@ -65,7 +71,7 @@ for (const n of NODES) {
 const UI_KEYS = ['products', 'all_categories', 'categories', 'crumb_home', 'request_quote', 'datasheet_download', 'filter_models', 'filter_all',
   'filter_clear', 'filter_count', 'filter_none', 'col_datasheet', 'col_model', 'col_size', 'col_ratio', 'col_n2', 'col_n1', 'col_kw',
   'col_torque', 'spec_caption', 'quote_prefill', 'enquire_cta', 'brand_link',
-  'filter_min', 'filter_max', 'filter_active'];
+  'filter_min', 'filter_max', 'filter_active', 'col_cap', 'col_diameter', 'col_height', 'col_foot', 'col_mass'];
 for (const k of UI_KEYS) langs5(UI[k], `UI.${k}`);
 for (const l of T.LANG_CODES) {
   assert.ok(UI.filter_active[l].includes('{n}'), `filter_active ${l}`);
@@ -85,8 +91,9 @@ for (const l of T.LANG_CODES) {
 
 // banned words anywhere in the nodes
 const dump = JSON.stringify(NODES) + JSON.stringify(HUB);
+// Whole words, capitalised as brand names (same rule as verify-products.js): "mobile crane" and "steel shell" are fine
 for (const w of ['Agip', 'Shell', 'Mobil', 'Castrol', 'Danfoss']) {
-  assert.ok(!new RegExp(w, 'i').test(dump), `banned word ${w}`);
+  assert.ok(!new RegExp(`\\b${w}\\b`).test(dump), `banned word ${w}`);
 }
 
 // family hero alt describes the hero photo itself (not the generic tile alt), in 5 languages,

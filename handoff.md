@@ -105,6 +105,13 @@ The old section (PR #92) was removed 2026-10-14 and replaced by a clean-sheet ca
 
 **Verified locally (Sessions 23-24; merged 2026-11-05, live check still to do):** layout at 1280/390/320 px in en/nl/fr, filters by keyboard, quote links in en/nl/fr, Lighthouse mobile (numbers in the Session 23 entry). Not yet verified on the live site.
 
+**Silos line (added 2026-12-07; not yet on the live site):** `/products/silos/` and `/products/silos/cement-silos/` in 5 languages (catalogue now 25 pages, 25 sitemap URLs). Content is in `scripts/products-silos.js`, sizes in `scripts/products-data/silos.json`, images from `node build-silo-images.js`. Nodes with `layout: 'silo'` use their own layout (render, facts, to-scale elevations, 7-row table with no filters, equipment, construction, delivery, applications); quote links use `?service=concrete`. Spec: `docs/superpowers/specs/2026-12-07-silo-page-design.md`.
+
+- [ ] Silo data sheets are **not** linked yet (owner decision). The PDFs and their build scripts are uncommitted in the main checkout (`assets/products/silos/datasheets/`, `scripts/build-silo-datasheets.py`, `scripts/silo_datasheet_strings.py`).
+- [ ] Before publishing data sheets: their "40 ft flat rack" wording does not match the shipping widths (2.76 to 3.88 m, over-width). The web page omits it.
+- [ ] Confirm the claim "compliant with US and European design and safety standards"; native review of silo nl/fr text.
+- [ ] The hub text says equipment comes "from manufacturers it represents"; silos are Q²M's own.
+
 **OWNER TODO (Products):**
 
 - [ ] Native review of nl and fr (and es, pt) strings: the `UI` keys in `scripts/products-data.js` (`products`, `all_categories`, `categories`, `crumb_home`, `request_quote`, `filter_models`, `filter_all`, `filter_clear`, `filter_count`, `filter_none`, `filter_min`, `filter_max`, `filter_active`, `col_*`, `spec_caption`, `crumbs_label`, `specs_heading`, `dims_heading`, `dims_weight`, `enquire_cta`, `brand_link`), the `HUB` and category texts, `nav_products` and `quote_prefill` in `index.html` translations. Terms to check in particular: **gear reducer**, **shaft-mounted**, **torque arm**, **rated power**.
