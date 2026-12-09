@@ -120,7 +120,8 @@ for (const fam of PN.filter((n) => n.specs && n.specs.rows && n.specs.rows.lengt
       const got = heads.eq(i).find('.col-name').text().trim();
       check(got === want, `${file}: header ${i + 1} is "${got}", expected "${want}"`);
       const unit = heads.eq(i).find('.unit').text().trim();
-      check(unit === (c.unit ? `(${c.unit})` : ''), `${file}: header ${c.key} unit "${unit}", expected "${c.unit ? `(${c.unit})` : ''}"`);
+      const wantUnit = c.unit ? `(${c.unit}${c.impUnit ? ` / ${c.impUnit}` : ''})` : '';
+      check(unit === wantUnit, `${file}: header ${c.key} unit "${unit}", expected "${wantUnit}"`);
       // Fix wave C4: the speed symbols n2 / n1 are not uppercased with the rest of the header
       if (c.key === 'n2' || c.key === 'n1') {
         const sym = heads.eq(i).find('.col-name .sym');
@@ -149,7 +150,10 @@ for (const fam of PN.filter((n) => n.specs && n.specs.rows && n.specs.rows.lengt
       if (!cells.eq(0).is('th[scope="row"]') || cells.eq(0).text().trim() !== String(r.model)) bad.push(`${r.id}: first cell is not th scope="row" "${r.model}"`);
       cols.forEach((c, j) => {
         if (c.key === 'model') return;
-        const cell = cells.eq(j).text().trim();
+        // The imperial equivalent sits under the metric figure; the data attribute holds the metric one
+        const imp = cells.eq(j).children('.imp');
+        if (!!imp.text().trim() !== !!c.impUnit) bad.push(`${r.id}: ${c.key} imperial figure ${c.impUnit ? 'missing' : 'unexpected'}`);
+        const cell = cells.eq(j).clone().find('.imp').remove().end().text().trim();
         const dv = tr.attr(`data-${c.key}`);
         if (dv !== String(r[c.key])) bad.push(`${r.id}: data-${c.key}="${dv}", data file has ${r[c.key]}`);
         if (cell !== dv) bad.push(`${r.id}: ${c.key} cell "${cell}" differs from data-${c.key}="${dv}"`);
@@ -182,7 +186,7 @@ for (const fam of PN.filter((n) => n.specs && n.specs.rows && n.specs.rows.lengt
       check(!!u && ['t', 'bbl', 'lt'].every((k) => u.strings.names[k] && u.strings.symbols[k]), `${file}: script#unit-defs missing or incomplete`);
       const rowsN = $('.spec-table tbody tr[id]').length;
       check($('.spec-table td[data-t][data-bare]').length === rowsN, `${file}: capacity cells without data-t`);
-      check($('.silo-range text[data-t]').length === rowsN, `${file}: size drawings without data-t`);
+      check($('.silo-range text[data-t]').length === fam.sizes.length, `${file}: size drawings without data-t`);
       check($('[data-cap-unit]').length === 1 && $('.silo-facts [data-t][data-t2]').length === 1 && $('.silo-render [data-t]').length === 1, `${file}: capacity header, range fact or render caption not hooked`);
     }
     // Filters: definitions inline, translated; no filter markup in the static HTML; script inlined once

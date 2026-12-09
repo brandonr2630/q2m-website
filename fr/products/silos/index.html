@@ -390,11 +390,15 @@ footer{background:#F4F3EF;border-top:2px solid var(--gold);padding:16px 60px;pos
 .products-page .spec-table caption{caption-side:top;text-align:left;padding:12px;background:var(--ink);}
 .products-page .cap-title{display:block;font-family:'Barlow Condensed',sans-serif;font-size:17px;font-weight:700;letter-spacing:.5px;color:var(--text);}
 .products-page .cap-note{display:block;font-size:14px;line-height:1.5;color:var(--text-2);}
-.products-page .spec-table th,.products-page .spec-table td{padding:8px 12px;border-bottom:1px solid var(--border);white-space:nowrap;text-align:left;color:var(--text);font-weight:400;}
+.products-page .spec-table th,.products-page .spec-table td{padding:8px 12px;border-bottom:1px solid var(--border);white-space:nowrap;text-align:center;color:var(--text);font-weight:400;}
 .products-page .spec-table thead th{position:sticky;top:0;z-index:2;background:var(--ink-3);vertical-align:bottom;font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;line-height:1.25;}
 .products-page .spec-table .unit{text-transform:none;color:var(--text-2);}
 .products-page .spec-table .sym{text-transform:none;}
-.products-page .spec-table .num{text-align:right;}
+.products-page .spec-table .imp{display:block;font-size:12px;color:var(--text-2);}
+/* Two-unit tables are wide: headings wrap, units take their own line, cells pack closer */
+.products-page .spec-table.dual th,.products-page .spec-table.dual td{padding-left:7px;padding-right:7px;}
+.products-page .spec-table.dual thead th{white-space:normal;}
+.products-page .spec-table.dual thead .unit{display:block;white-space:nowrap;}
 .products-page .spec-table tbody th{position:sticky;left:0;z-index:1;background:var(--ink);font-weight:600;}
 .products-page .spec-table thead th.col-model{left:0;z-index:3;}
 .products-page .spec-table tbody tr:hover>*{background:linear-gradient(var(--gold-dim),var(--gold-dim)),var(--ink);}
@@ -525,16 +529,16 @@ footer{background:#F4F3EF;border-top:2px solid var(--gold);padding:16px 60px;pos
       <h1>Silos</h1>
       <p class="cat-intro cat-wide">Un silo à ciment est le stockage en vrac en tête d'une exploitation de béton. Le ciment arrive par camion-citerne, est soufflé par une conduite jusque dans le silo, reste au sec et à l'abri des intempéries, et sort par le bas quand la centrale le demande. Par rapport au ciment en sacs, le stockage en vrac réduit la manutention, les pertes et la poussière, et permet à la centrale de prélever exactement ce que chaque gâchée exige.</p>
         <p class="cat-intro cat-narr">Le remplissage est pneumatique. Le camion se raccorde à une conduite de remplissage au niveau du sol et l'air comprimé porte le ciment au sommet du silo. Tout cet air doit ressortir : un filtre à poussière sur le toit laisse passer l'air et retient le ciment. Une soupape de surpression et de dépression protège le silo si le filtre se colmate ou si le remplissage est trop rapide, et des capteurs de niveau signalent quand le silo est presque plein ou presque vide.</p>
-        <p class="cat-intro cat-narr">La vidange se fait par gravité, aidée par la forme du fond. Le cône est raide, 60° sur les silos Q²M, pour que la poudre continue de glisser vers la sortie. Un ciment resté longtemps au repos peut néanmoins former une voûte au-dessus de la sortie ou ne s'écouler que par le centre (effet cheminée). Des coussins d'aération dans le cône insufflent de l'air à basse pression pour décompacter la poudre. Une vanne papillon ferme la sortie et, de là, une vis de transport conduit généralement le ciment à la bascule.</p>
+        <p class="cat-intro cat-narr">La vidange se fait par gravité, aidée par la forme du fond. La trémie est raide, 60° sur les silos Q2M, pour que la poudre continue de glisser vers la sortie. Un ciment resté longtemps au repos peut néanmoins former une voûte au-dessus de la sortie ou ne s'écouler que par le centre (effet cheminée). Des coussins d'aération dans la trémie insufflent de l'air à basse pression pour décompacter la poudre. Une vanne papillon ferme la sortie et, de là, une vis de transport conduit généralement le ciment à la bascule.</p>
       <figure class="gbx silo3d" id="silo3d" hidden="">
         <div class="gbx-stage" role="img" aria-label="Écorché animé du remplissage d'un silo à ciment : le ciment monte par la conduite de remplissage, le niveau s'élève et l'air sort par le filtre de toit">
           <canvas></canvas><div class="gbx-nogl">La vue 3D nécessite un navigateur avec WebGL.</div>
         </div>
-        <figcaption>Écorché du Q²M 6010 (60 t). Le niveau monte pendant que le camion souffle le ciment par la conduite de remplissage et que l'air sort par le filtre de toit. Illustration, pas un plan de construction.</figcaption>
+        <figcaption>Écorché du Q2M 6010 (60 t). Le niveau monte pendant que le camion souffle le ciment par la conduite de remplissage et que l'air sort par le filtre de toit. Illustration, pas un plan de construction.</figcaption>
       </figure>
       <section class="content-block cat-topic">
         <h2>Capacité du silo : tonnes, volume et barils</h2>
-        <p class="cat-intro cat-narr">Un silo a un volume fixe, mais le ciment s'achète au poids. Le lien entre les deux est la masse volumique apparente, le poids de la poudre en vrac par mètre cube. Les capacités Q²M sont données pour du ciment à 1,44 t/m³ : 60 tonnes occupent environ 42 m³.</p>
+        <p class="cat-intro cat-narr">Un silo a un volume fixe, mais le ciment s'achète au poids. Le lien entre les deux est la masse volumique apparente, le poids de la poudre en vrac par mètre cube. Les capacités Q2M sont données pour du ciment à 1,44 t/m³ : 60 tonnes occupent environ 42 m³.</p>
         <p class="cat-intro cat-narr">Le ciment fraîchement soufflé est plein d'air et prend plus de place tant qu'il ne s'est pas tassé ; le capteur de niveau haut peut donc se déclencher avant que le tonnage nominal soit entré. Des matériaux plus légers, comme les cendres volantes ou la chaux hydratée, remplissent le même silo avec moins de tonnes. Indiquez-nous le matériau et nous dimensionnons selon sa densité.</p>
         <p class="cat-intro cat-narr">La capacité est aussi exprimée en barils de ciment de 376 lb et en tonnes impériales de 2 240 lb. La page Silos à Ciment convertit entre les trois unités.</p>
       </section>
@@ -656,7 +660,7 @@ document.getElementById('footer-year').textContent = new Date().getFullYear();
 </script>
 
 
-<script type="application/json" id="silo3d-data">{"s":{"aria":"Écorché animé du remplissage d'un silo à ciment : le ciment monte par la conduite de remplissage, le niveau s'élève et l'air sort par le filtre de toit","caption":"Écorché du Q²M 6010 (60 t). Le niveau monte pendant que le camion souffle le ciment par la conduite de remplissage et que l'air sort par le filtre de toit. Illustration, pas un plan de construction.","nogl":"La vue 3D nécessite un navigateur avec WebGL.","lFill":"Conduite de remplissage","lFilter":"Filtre à poussière","lRelief":"Soupape","lHi":"Capteur niveau haut","lLo":"Capteur niveau bas","lAer":"Coussins d'aération","lValve":"Vanne de vidange","filling":"Remplissage"},"g":{"ID":3048,"geo":{"barrel_bot":4072,"barrel_top":10178,"outlet":1754,"top":11627,"r_leg":1678,"bp":584}},"mesh":"/assets/products/silos/silo-6010.js"}</script>
+<script type="application/json" id="silo3d-data">{"s":{"aria":"Écorché animé du remplissage d'un silo à ciment : le ciment monte par la conduite de remplissage, le niveau s'élève et l'air sort par le filtre de toit","caption":"Écorché du Q2M 6010 (60 t). Le niveau monte pendant que le camion souffle le ciment par la conduite de remplissage et que l'air sort par le filtre de toit. Illustration, pas un plan de construction.","nogl":"La vue 3D nécessite un navigateur avec WebGL.","lFill":"Conduite de remplissage","lFilter":"Filtre à poussière","lRelief":"Soupape","lHi":"Capteur niveau haut","lLo":"Capteur niveau bas","lAer":"Coussins d'aération","lValve":"Vanne de vidange","filling":"Remplissage"},"g":{"ID":3048,"geo":{"barrel_bot":4072,"barrel_top":10178,"outlet":1754,"top":11627,"r_leg":1682,"bp":600}},"mesh":"/assets/products/silos/silo-6010.js"}</script>
 <script>
 /* Silos category page: animated 3D cutaway of a cement silo being filled.
    Inlined at the end of the page by build-product-pages.js. three.js (self-hosted) and the mesh of our 6010

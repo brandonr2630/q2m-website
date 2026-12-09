@@ -268,6 +268,16 @@ ${figs.join('\n')}
 // .spec-filter-slot on phones. On these pages the Categories tree moves into #specs (spec revision).
 const hasRows = (n) => !!(n && n.specs && n.specs.rows && n.specs.rows.length);
 const colLabel = (c, code) => UI[`col_${c.key}`][code];
+// Imperial equivalent of a metric table figure; a footprint "A × B" converts both sides.
+// Lengths round to the nearest 1/2 in, as on the silo data sheets.
+function imperial(unit, value) {
+  if (unit === 'lb') return `${Math.round(value * 2.20462262)} lb`;
+  return String(value).split(' × ').map((mm) => {
+    const half = Math.round(mm / 25.4 * 2);
+    const inches = (half % 24) / 2;
+    return `${Math.floor(half / 24)}'-${Math.floor(inches)}${inches % 1 ? ' 1/2' : ''}"`;
+  }).join(' × ');
+}
 const datasheetHref = (n, size, code) => (n.datasheet ? asset(n.datasheet.replace('{size}', size).replace('{lang}', code === 'en' ? '' : `-${code}`)) : null);
 const DS_ICON = '/assets/products/icons/pdf-datasheet.webp';
 // Filters are shown only when a column asks for one; a short table keeps the Categories tree in the rail.
@@ -288,7 +298,7 @@ function specsHtml(lang, page, opts = {}) {
   const capId = `spec-cap-${n.id}`;
   const head = cols.map((c) => {
     const conv = n.capUnits && c.key === 'cap';
-    const unit = c.unit ? ` <span class="unit"${conv ? ' data-cap-unit' : ''}>(${esc(c.unit)})</span>` : '';
+    const unit = c.unit ? ` <span class="unit"${conv ? ' data-cap-unit' : ''}>(${esc(c.unit)}${c.impUnit ? ` / ${esc(c.impUnit)}` : ''})</span>` : '';
     const cls = c.key === 'model' ? 'col-model' : 'num';
     // Speed symbols n2 / n1 keep their case (.sym is excluded from the header's uppercase)
     const name = esc(colLabel(c, code)).replace(/(^|\s)(n[12])$/, '$1<span class="sym">$2</span>');
@@ -298,7 +308,7 @@ function specsHtml(lang, page, opts = {}) {
     const data = cols.filter((c) => c.key !== 'model').map((c) => ` data-${c.key}="${attr(r[c.key])}"`).join('');
     const cells = cols.map((c) => (c.key === 'model'
       ? `<th scope="row">${esc(r.model)}</th>`
-      : `<td class="num"${n.capUnits && c.key === 'cap' ? ` data-t="${attr(r.cap)}" data-bare` : ''}>${esc(r[c.key])}</td>`)).join('');
+      : `<td class="num"${n.capUnits && c.key === 'cap' ? ` data-t="${attr(r.cap)}" data-bare` : ''}>${esc(r[c.key])}${c.impUnit ? `<span class="imp">${esc(imperial(c.impUnit, r[c.key]))}</span>` : ''}</td>`)).join('');
     return `            <tr id="${attr(r.id)}"${data}>${cells}<td class="quote">${rowLink(n, r, code)}</td></tr>`;
   }).join('\n');
   return `
@@ -306,7 +316,7 @@ function specsHtml(lang, page, opts = {}) {
         <h2>${esc(opts.heading || UI.specs_heading[code])}</h2>${opts.before || ''}${hasFilters(n) ? `
         <div class="spec-filter-slot"></div>` : ''}
         <div class="spec-scroll" tabindex="0" role="region" aria-labelledby="${capId}">
-          <table class="spec-table">
+          <table class="spec-table${cols.some((c) => c.impUnit) ? ' dual' : ''}">
             <caption id="${capId}"><span class="cap-title">${esc(n.name[code])}: ${esc(UI.specs_heading[code])}</span> <span class="cap-note">${esc(opts.note || UI.spec_caption[code])}</span></caption>
             <thead><tr>${head}${n.datasheet
               ? `<th scope="col" class="col-quote col-ds"><span class="col-name">${esc(UI.col_datasheet[code])}</span></th>`
@@ -372,7 +382,7 @@ function elevationsSvg(sizes, aria) {
     const G = s.geo;
     const y = (mm) => px(base - mm * S);
     const leg = G.r_leg * S;
-    return `            <a href="#SILO-${s.code}" data-row="SILO-${s.code}" data-model="Q²M ${s.code}" aria-label="Q²M ${s.code}, ${s.cap} t">
+    return `            <a href="#SILO-${s.code}-AC" data-size="${s.code}" data-model="Q2M ${s.code}" aria-label="Q2M ${s.code}, ${s.cap} t">
               <rect class="hit" x="${cx - step / 2 + 4}" y="0" width="${step - 8}" height="346"/>
               <path class="sil" d="M${px(cx - r)} ${y(G.barrel_top)}h${px(2 * r)}V${y(G.barrel_bot)}L${cx + 4} ${y(G.outlet)}h-8L${px(cx - r)} ${y(G.barrel_bot)}Z"/>
               <rect class="sil" x="${px(cx - r * 0.35)}" y="${y(G.top)}" width="${px(r * 0.7)}" height="${px((G.top - G.barrel_top) * S)}"/>
@@ -389,13 +399,16 @@ ${items}
         </div>`;
 }
 
-// Fades the drawings whose table row the filters have hidden.
+// Fades the drawings whose table rows the filters have hidden; the link goes to the first row still shown.
 const DRAWINGS_JS = `(function () {
-  var links = document.querySelectorAll('a[data-row]'), table = document.querySelector('.spec-table');
+  var links = document.querySelectorAll('a[data-size]'), table = document.querySelector('.spec-table');
   if (!links.length || !table || !window.MutationObserver) return;
   function sync() {
     [].forEach.call(links, function (a) {
-      var row = document.getElementById(a.getAttribute('data-row')), off = !!row && row.hidden;
+      var size = a.getAttribute('data-size'), row = document.getElementById('SILO-' + size + '-AC');
+      if (!row || row.hidden) row = document.getElementById('SILO-' + size + '-D');
+      var off = !!row && row.hidden;
+      if (row) a.setAttribute('href', '#' + row.id);
       a.classList.toggle('off', off);
       a.setAttribute('tabindex', off ? '-1' : '0');
     });
@@ -649,11 +662,15 @@ const PRODUCTS_CSS = `
 .products-page .spec-table caption{caption-side:top;text-align:left;padding:12px;background:var(--ink);}
 .products-page .cap-title{display:block;font-family:'Barlow Condensed',sans-serif;font-size:17px;font-weight:700;letter-spacing:.5px;color:var(--text);}
 .products-page .cap-note{display:block;font-size:14px;line-height:1.5;color:var(--text-2);}
-.products-page .spec-table th,.products-page .spec-table td{padding:8px 12px;border-bottom:1px solid var(--border);white-space:nowrap;text-align:left;color:var(--text);font-weight:400;}
+.products-page .spec-table th,.products-page .spec-table td{padding:8px 12px;border-bottom:1px solid var(--border);white-space:nowrap;text-align:center;color:var(--text);font-weight:400;}
 .products-page .spec-table thead th{position:sticky;top:0;z-index:2;background:var(--ink-3);vertical-align:bottom;font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;line-height:1.25;}
 .products-page .spec-table .unit{text-transform:none;color:var(--text-2);}
 .products-page .spec-table .sym{text-transform:none;}
-.products-page .spec-table .num{text-align:right;}
+.products-page .spec-table .imp{display:block;font-size:12px;color:var(--text-2);}
+/* Two-unit tables are wide: headings wrap, units take their own line, cells pack closer */
+.products-page .spec-table.dual th,.products-page .spec-table.dual td{padding-left:7px;padding-right:7px;}
+.products-page .spec-table.dual thead th{white-space:normal;}
+.products-page .spec-table.dual thead .unit{display:block;white-space:nowrap;}
 .products-page .spec-table tbody th{position:sticky;left:0;z-index:1;background:var(--ink);font-weight:600;}
 .products-page .spec-table thead th.col-model{left:0;z-index:3;}
 .products-page .spec-table tbody tr:hover>*{background:linear-gradient(var(--gold-dim),var(--gold-dim)),var(--ink);}

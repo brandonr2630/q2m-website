@@ -390,11 +390,15 @@ footer{background:#F4F3EF;border-top:2px solid var(--gold);padding:16px 60px;pos
 .products-page .spec-table caption{caption-side:top;text-align:left;padding:12px;background:var(--ink);}
 .products-page .cap-title{display:block;font-family:'Barlow Condensed',sans-serif;font-size:17px;font-weight:700;letter-spacing:.5px;color:var(--text);}
 .products-page .cap-note{display:block;font-size:14px;line-height:1.5;color:var(--text-2);}
-.products-page .spec-table th,.products-page .spec-table td{padding:8px 12px;border-bottom:1px solid var(--border);white-space:nowrap;text-align:left;color:var(--text);font-weight:400;}
+.products-page .spec-table th,.products-page .spec-table td{padding:8px 12px;border-bottom:1px solid var(--border);white-space:nowrap;text-align:center;color:var(--text);font-weight:400;}
 .products-page .spec-table thead th{position:sticky;top:0;z-index:2;background:var(--ink-3);vertical-align:bottom;font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;line-height:1.25;}
 .products-page .spec-table .unit{text-transform:none;color:var(--text-2);}
 .products-page .spec-table .sym{text-transform:none;}
-.products-page .spec-table .num{text-align:right;}
+.products-page .spec-table .imp{display:block;font-size:12px;color:var(--text-2);}
+/* Two-unit tables are wide: headings wrap, units take their own line, cells pack closer */
+.products-page .spec-table.dual th,.products-page .spec-table.dual td{padding-left:7px;padding-right:7px;}
+.products-page .spec-table.dual thead th{white-space:normal;}
+.products-page .spec-table.dual thead .unit{display:block;white-space:nowrap;}
 .products-page .spec-table tbody th{position:sticky;left:0;z-index:1;background:var(--ink);font-weight:600;}
 .products-page .spec-table thead th.col-model{left:0;z-index:3;}
 .products-page .spec-table tbody tr:hover>*{background:linear-gradient(var(--gold-dim),var(--gold-dim)),var(--ink);}
@@ -525,16 +529,16 @@ footer{background:#F4F3EF;border-top:2px solid var(--gold);padding:16px 60px;pos
       <h1>Silo's</h1>
       <p class="cat-intro cat-wide">Een cementsilo is de bulkopslag aan het begin van een betonbedrijf. Cement komt per bulkwagen aan, wordt door een leiding de silo in geblazen, blijft droog en afgesloten van het weer en verlaat de silo onderaan wanneer de centrale erom vraagt. Vergeleken met zakgoed vraagt bulkopslag minder handwerk, geeft het minder verlies en stof en kan de menginstallatie precies doseren wat elk mengsel nodig heeft.</p>
         <p class="cat-intro cat-narr">Het vullen gebeurt pneumatisch. De bulkwagen koppelt aan een vulleiding op maaiveld en perslucht voert het cement naar de top van de silo. Al die lucht moet er weer uit, daarom laat een stoffilter op het dak de lucht door en houdt het cement tegen. Een over- en onderdrukventiel beschermt de silo als het filter verstopt raakt of te snel wordt gevuld, en niveausensoren geven aan wanneer de silo bijna vol of bijna leeg is.</p>
-        <p class="cat-intro cat-narr">Het lossen gaat op zwaartekracht, geholpen door de vorm van de bodem. De kegel is steil, 60° bij Q²M-silo's, zodat het poeder naar de uitloop blijft glijden. Cement dat een tijd heeft gestaan kan toch een brug vormen boven de uitloop of alleen in het midden wegzakken (rattengaten). Beluchtingspads in de kegel blazen lucht onder lage druk in het poeder om het los te maken. Een vlinderklep sluit de uitloop en van daaruit brengt meestal een transportschroef het cement naar de weegbunker.</p>
+        <p class="cat-intro cat-narr">Het lossen gaat op zwaartekracht, geholpen door de vorm van de bodem. De trechter is steil, 60° bij Q2M-silo's, zodat het poeder naar de uitloop blijft glijden. Cement dat een tijd heeft gestaan kan toch een brug vormen boven de uitloop of alleen in het midden wegzakken (rattengaten). Beluchtingspads in de trechter blazen lucht onder lage druk in het poeder om het los te maken. Een vlinderklep sluit de uitloop en van daaruit brengt meestal een transportschroef het cement naar de weegbunker.</p>
       <figure class="gbx silo3d" id="silo3d" hidden="">
         <div class="gbx-stage" role="img" aria-label="Geanimeerde doorsnede van het vullen van een cementsilo: cement gaat door de vulleiding omhoog, het niveau stijgt en de lucht ontsnapt door het dakfilter">
           <canvas></canvas><div class="gbx-nogl">De 3D-weergave vraagt een browser met WebGL.</div>
         </div>
-        <figcaption>Doorsnede van de Q²M 6010 (60 t). Het niveau stijgt terwijl de bulkwagen cement door de vulleiding blaast en de lucht door het dakfilter ontsnapt. Illustratie, geen constructietekening.</figcaption>
+        <figcaption>Doorsnede van de Q2M 6010 (60 t). Het niveau stijgt terwijl de bulkwagen cement door de vulleiding blaast en de lucht door het dakfilter ontsnapt. Illustratie, geen constructietekening.</figcaption>
       </figure>
       <section class="content-block cat-topic">
         <h2>Silocapaciteit: tonnen, volume en vaten</h2>
-        <p class="cat-intro cat-narr">Een silo heeft een vast volume, maar cement wordt op gewicht gekocht. De schakel is de stortdichtheid, het gewicht van los poeder per kubieke meter. Q²M-capaciteiten gelden voor cement bij 1,44 t/m³, dus 60 ton neemt ongeveer 42 m³ in.</p>
+        <p class="cat-intro cat-narr">Een silo heeft een vast volume, maar cement wordt op gewicht gekocht. De schakel is de stortdichtheid, het gewicht van los poeder per kubieke meter. Q2M-capaciteiten gelden voor cement bij 1,44 t/m³, dus 60 ton neemt ongeveer 42 m³ in.</p>
         <p class="cat-intro cat-narr">Vers ingeblazen cement zit vol lucht en neemt meer ruimte in tot het is ingezakt, daarom kan de sensor voor hoog niveau aanspreken voordat de nominale tonnage erin zit. Lichtere materialen zoals vliegas of gebluste kalk vullen dezelfde silo met minder tonnen. Noem ons het materiaal en we dimensioneren op de dichtheid ervan.</p>
         <p class="cat-intro cat-narr">Capaciteit wordt ook uitgedrukt in cementvaten van 376 lb en in imperiale tonnen van 2.240 lb. De pagina Cementsilo's rekent tussen de drie om.</p>
       </section>
@@ -656,7 +660,7 @@ document.getElementById('footer-year').textContent = new Date().getFullYear();
 </script>
 
 
-<script type="application/json" id="silo3d-data">{"s":{"aria":"Geanimeerde doorsnede van het vullen van een cementsilo: cement gaat door de vulleiding omhoog, het niveau stijgt en de lucht ontsnapt door het dakfilter","caption":"Doorsnede van de Q²M 6010 (60 t). Het niveau stijgt terwijl de bulkwagen cement door de vulleiding blaast en de lucht door het dakfilter ontsnapt. Illustratie, geen constructietekening.","nogl":"De 3D-weergave vraagt een browser met WebGL.","lFill":"Vulleiding","lFilter":"Stoffilter","lRelief":"Drukventiel","lHi":"Sensor hoog niveau","lLo":"Sensor laag niveau","lAer":"Beluchtingspads","lValve":"Losklep","filling":"Vullen"},"g":{"ID":3048,"geo":{"barrel_bot":4072,"barrel_top":10178,"outlet":1754,"top":11627,"r_leg":1678,"bp":584}},"mesh":"/assets/products/silos/silo-6010.js"}</script>
+<script type="application/json" id="silo3d-data">{"s":{"aria":"Geanimeerde doorsnede van het vullen van een cementsilo: cement gaat door de vulleiding omhoog, het niveau stijgt en de lucht ontsnapt door het dakfilter","caption":"Doorsnede van de Q2M 6010 (60 t). Het niveau stijgt terwijl de bulkwagen cement door de vulleiding blaast en de lucht door het dakfilter ontsnapt. Illustratie, geen constructietekening.","nogl":"De 3D-weergave vraagt een browser met WebGL.","lFill":"Vulleiding","lFilter":"Stoffilter","lRelief":"Drukventiel","lHi":"Sensor hoog niveau","lLo":"Sensor laag niveau","lAer":"Beluchtingspads","lValve":"Losklep","filling":"Vullen"},"g":{"ID":3048,"geo":{"barrel_bot":4072,"barrel_top":10178,"outlet":1754,"top":11627,"r_leg":1682,"bp":600}},"mesh":"/assets/products/silos/silo-6010.js"}</script>
 <script>
 /* Silos category page: animated 3D cutaway of a cement silo being filled.
    Inlined at the end of the page by build-product-pages.js. three.js (self-hosted) and the mesh of our 6010

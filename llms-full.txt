@@ -116,7 +116,7 @@ Silos: https://www.q2m.io/products/silos/
 Welded steel silos for cement and other free-flowing powders, designed, built and supported by Q² Machines in Trinidad.
 
 Cement Silos: https://www.q2m.io/products/silos/cement-silos/
-Q²M cement silos from 40 to 100 tonnes, with filter, valves, level sensors and safe roof access. Designed and built by Q² Machines in Trinidad.
+Q2M cement silos from 40 to 100 tonnes, with filter, valves, level sensors and safe roof access. Designed and built by Q² Machines in Trinidad.
 # products:end
 
 ## About page and Privacy Policy
