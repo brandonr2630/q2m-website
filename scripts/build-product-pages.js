@@ -309,7 +309,7 @@ function specsHtml(lang, page, opts = {}) {
     const cells = cols.map((c) => (c.key === 'model'
       ? `<th scope="row">${esc(r.model)}</th>`
       : `<td class="num"${n.capUnits && c.key === 'cap' ? ` data-t="${attr(r.cap)}" data-bare` : ''}>${esc(r[c.key])}${c.impUnit ? `<span class="imp">${esc(imperial(c.impUnit, r[c.key]))}</span>` : ''}</td>`)).join('');
-    return `            <tr id="${attr(r.id)}"${data}>${cells}<td class="quote">${rowLink(n, r, code)}</td></tr>`;
+    return `            <tr id="${attr(r.id)}"${data}>${cells}${n.rowLinks === false ? '' : `<td class="quote">${rowLink(n, r, code)}</td>`}</tr>`;
   }).join('\n');
   return `
       <section id="specs" class="content-block">
@@ -318,7 +318,7 @@ function specsHtml(lang, page, opts = {}) {
         <div class="spec-scroll" tabindex="0" role="region" aria-labelledby="${capId}">
           <table class="spec-table${cols.some((c) => c.impUnit) ? ' dual' : ''}">
             <caption id="${capId}"><span class="cap-title">${esc(n.name[code])}: ${esc(UI.specs_heading[code])}</span> <span class="cap-note">${esc(opts.note || UI.spec_caption[code])}</span></caption>
-            <thead><tr>${head}${n.datasheet
+            <thead><tr>${head}${n.rowLinks === false ? '' : n.datasheet
               ? `<th scope="col" class="col-quote col-ds"><span class="col-name">${esc(UI.col_datasheet[code])}</span></th>`
               : `<th scope="col" class="col-quote"><span class="vh">${esc(UI.request_quote[code])}</span></th>`}</tr></thead>
             <tbody>
