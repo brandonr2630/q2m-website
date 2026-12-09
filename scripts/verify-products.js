@@ -113,8 +113,9 @@ for (const fam of PN.filter((n) => n.specs && n.specs.rows && n.specs.rows.lengt
     check(scroll.length === 1 && scroll.attr('tabindex') === '0' && scroll.attr('role') === 'region' && scroll.attr('aria-labelledby') === capId,
       `${file}: table must sit in .spec-scroll with tabindex="0", role="region", aria-labelledby="${capId}"`);
     const heads = table.find('thead th');
-    check(heads.length === cols.length + 1 && heads.filter('[scope="col"]').length === heads.length,
-      `${file}: expected ${cols.length + 1} th scope="col" (columns + quote), found ${heads.filter('[scope="col"]').length}/${heads.length}`);
+    const nHeads = cols.length + (fam.rowLinks === false ? 0 : 1);
+    check(heads.length === nHeads && heads.filter('[scope="col"]').length === heads.length,
+      `${file}: expected ${nHeads} th scope="col", found ${heads.filter('[scope="col"]').length}/${heads.length}`);
     cols.forEach((c, i) => {
       const want = UI[`col_${c.key}`][lang];
       const got = heads.eq(i).find('.col-name').text().trim();
@@ -159,6 +160,10 @@ for (const fam of PN.filter((n) => n.specs && n.specs.rows && n.specs.rows.lengt
         if (cell !== dv) bad.push(`${r.id}: ${c.key} cell "${cell}" differs from data-${c.key}="${dv}"`);
         if (c.type === 'number' && !/^-?\d+(\.\d+)?$/.test(cell)) bad.push(`${r.id}: ${c.key} cell "${cell}" is not a plain point-decimal number`);
       });
+      if (fam.rowLinks === false) {
+        if (cells.length !== cols.length || tr.find('a').length) bad.push(`${r.id}: unexpected link column`);
+        return;
+      }
       const a = cells.last().find('a');
       if (fam.datasheet) {
         const href = '/' + fam.datasheet.replace('{size}', r.size).replace('{lang}', lang === 'en' ? '' : '-' + lang);
