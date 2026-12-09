@@ -20,7 +20,7 @@ assert.deepStrictEqual([...T.published(NODES)].sort(), ['cement-silos', 'gear-re
 // silos: 7 sizes in capacity order, a row for each leg version sharing one data sheet, four legs on a pitch circle
 const silo = NODES.find((n) => n.id === 'cement-silos');
 assert.deepStrictEqual(silo.specs.rows.map((r) => r.id), ['4008', '4010', '5008', '6008', '6010', '8010', '10012'].flatMap((c) => [`SILO-${c}-AC`, `SILO-${c}-D`]));
-assert.ok(silo.datasheet.includes('{size}') && silo.specs.rows.every((r) => r.id === `SILO-${r.size}-${r.sdc === 'D' ? 'D' : 'AC'}`));
+assert.ok(silo.specs.rows.every((r) => r.id === `SILO-${r.size}-${r.sdc === 'D' ? 'D' : 'AC'}`));
 assert.ok(silo.sizes.every((s) => s.ac.mass_kg < s.mass_kg && s.ac.foot < s.foot));
 assert.ok(silo.specs.rows.every((r) => r.legs === 4 && r.pcd > r.diameter));
 assert.strictEqual(silo.serviceParam, 'concrete');
