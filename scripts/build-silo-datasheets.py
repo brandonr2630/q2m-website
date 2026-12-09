@@ -675,14 +675,31 @@ def speed(ms):
 
 
 def basis_table(c, x, y, width, title, rows):
+    """Code title over one sub-column per leg version; a value common to both spans the two."""
     rh, head = 6.4 * mm, 6.4 * mm
+    split = 42 * mm
+    col = (width - split) / len(SEISMIC)
+
+    def centred(text, font, size, left, room):
+        c.setFont(font, fit(text, font, size, room - 2 * mm))
+        c.drawCentredString(left + room / 2, y - rh + 2.1 * mm, text)
+
     c.setFillColor(NAVY)
     c.rect(x, y - head, width, head, stroke=0, fill=1)
     c.setFillColor(GOLD)
     c.setFont(FB, fit(title, FB, 9.4, width - 4 * mm))
     c.drawString(x + 2 * mm, y - head + 2.1 * mm, title)
     y -= head
-    split = 49 * mm
+    c.setFillColor(BAND)
+    c.rect(x, y - rh, width, rh, stroke=0, fill=1)
+    c.setFillColor(NAVY)
+    for i, version in enumerate(SEISMIC):
+        centred('SDC %s' % version[0], FB, 9, x + split + i * col, col)
+    c.setStrokeColor(NAVY)
+    c.setLineWidth(0.6)
+    c.line(x + split, y - rh, x + width, y - rh)
+    c.line(x + split + col, y, x + split + col, y - rh)
+    y -= rh
     for k_, (label, value) in enumerate(rows):
         if k_ % 2 == 1:
             c.setFillColor(BAND)
@@ -691,8 +708,14 @@ def basis_table(c, x, y, width, title, rows):
         c.setFont(F, fit(label, F, 9, split - 3 * mm))
         c.drawString(x + 2 * mm, y - rh + 2.1 * mm, label)
         c.setFillColor(NAVY)
-        c.setFont(FB, fit(value, FB, 9, width - split - 1.5 * mm))
-        c.drawString(x + split, y - rh + 2.1 * mm, value)
+        if isinstance(value, str):
+            centred(value, FB, 9, x + split, width - split)
+        else:
+            for i, v in enumerate(value):
+                centred(v, FB, 9, x + split + i * col, col)
+            c.setStrokeColor(NAVY)
+            c.setLineWidth(0.4)
+            c.line(x + split + col, y, x + split + col, y - rh)
         y -= rh
     c.setStrokeColor(NAVY)
     c.setLineWidth(0.6)
@@ -712,10 +735,10 @@ def design_basis(c, y):
         return dec(v, len(('%g' % v).partition('.')[2]))
 
     asce = [(T('t_vasce'), speed(WIND_MS)), (T('t_exp'), 'D'), (T('t_risk'), 'II'), (T('t_ie'), dec(IE)), (T('t_class'), 'D')]
-    asce += [('Ss / S1, SDC %s' % v, '%s g / %s g' % (num(ss), num(s1))) for v, ss, s1, _ in SEISMIC]
+    asce += [('Ss / S1', ['%s / %s g' % (num(ss), num(s1)) for _, ss, s1, _ in SEISMIC])]
     euro = [(T('t_vb'), speed(EN_VB)), (T('t_terr'), '0'), (T('t_co'), dec(EN_CO)), (T('t_gi'), '%s (II)' % dec(EN_GI)),
             (T('t_ground'), T('v_ground'))]
-    euro += [('agR, SDC %s' % v, '%s g' % num(agr)) for v, _, _, agr in SEISMIC]
+    euro += [('agR', ['%s g' % num(agr) for _, _, _, agr in SEISMIC])]
     y = min(basis_table(c, M, top, width, 'ASCE 7-16', asce),
             basis_table(c, M + width + gap, top, width, 'EN 1991-1-4 / EN 1998', euro))
     y -= 5.5 * mm
