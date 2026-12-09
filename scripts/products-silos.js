@@ -229,7 +229,8 @@ const SILO_NODES = [
     images: [{ file: 'assets/products/silos/hero.webp', jpg: 'assets/products/silos/hero.jpg', w: 378, h: 1000, alt: renderAlt }],
     sizes: SIZES,
     capUnits: SILO_UNITS,
-    datasheet: 'assets/products/silos/datasheets/Q2M-SILO-{size}-data-sheet{lang}.pdf',
+    // Data sheet column off while the sheets are under review. To restore:
+    // datasheet: 'assets/products/silos/datasheets/Q2M-SILO-{size}-data-sheet{lang}.pdf',
     specs: {
       columns: [
         { key: 'model', type: 'text', sticky: true },

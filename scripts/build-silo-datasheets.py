@@ -674,48 +674,70 @@ def speed(ms):
     return '%d m/s' % ms + (' [%d mph]' % round(ms * 2.236936) if imperial() else '')
 
 
-def basis_table(c, x, y, width, title, rows):
-    """Code title over one sub-column per leg version; a value common to both spans the two."""
-    rh, head = 6.4 * mm, 6.4 * mm
+def basis_table(c, x, y, width, title, wind, seismic, heading):
+    """Wind block (one value, same for both leg versions), then seismic block with a sub-column per version.
+
+    In the seismic block a value common to both versions spans the two sub-columns."""
+    rh, head = 5.6 * mm, 6.2 * mm
     split = 42 * mm
     col = (width - split) / len(SEISMIC)
+    base = 1.8 * mm
 
     def centred(text, font, size, left, room):
         c.setFont(font, fit(text, font, size, room - 2 * mm))
-        c.drawCentredString(left + room / 2, y - rh + 2.1 * mm, text)
+        c.drawCentredString(left + room / 2, y - rh + base, text)
 
-    c.setFillColor(NAVY)
-    c.rect(x, y - head, width, head, stroke=0, fill=1)
-    c.setFillColor(GOLD)
-    c.setFont(FB, fit(title, FB, 9.4, width - 4 * mm))
-    c.drawString(x + 2 * mm, y - head + 2.1 * mm, title)
-    y -= head
-    c.setFillColor(BAND)
-    c.rect(x, y - rh, width, rh, stroke=0, fill=1)
-    c.setFillColor(NAVY)
-    for i, version in enumerate(SEISMIC):
-        centred('SDC %s' % version[0], FB, 9, x + split + i * col, col)
-    c.setStrokeColor(NAVY)
-    c.setLineWidth(0.6)
-    c.line(x + split, y - rh, x + width, y - rh)
-    c.line(x + split + col, y, x + split + col, y - rh)
-    y -= rh
-    for k_, (label, value) in enumerate(rows):
+    def divider():
+        c.setStrokeColor(NAVY)
+        c.setLineWidth(0.4)
+        c.line(x + split + col, y, x + split + col, y - rh)
+
+    def bar(label):
+        c.setFillColor(BAND)
+        c.rect(x, y - rh, width, rh, stroke=0, fill=1)
+        c.setFillColor(NAVY)
+        c.setFont(FB, fit(label, FB, 9, split - 3 * mm))
+        c.drawString(x + 2 * mm, y - rh + base, label)
+        c.setStrokeColor(NAVY)
+        c.setLineWidth(0.6)
+        c.line(x, y - rh, x + width, y - rh)
+
+    def row(k_, label, value):
         if k_ % 2 == 1:
             c.setFillColor(BAND)
             c.rect(x, y - rh, width, rh, stroke=0, fill=1)
         c.setFillColor(GREY)
         c.setFont(F, fit(label, F, 9, split - 3 * mm))
-        c.drawString(x + 2 * mm, y - rh + 2.1 * mm, label)
+        c.drawString(x + 2 * mm, y - rh + base, label)
         c.setFillColor(NAVY)
         if isinstance(value, str):
             centred(value, FB, 9, x + split, width - split)
         else:
             for i, v in enumerate(value):
                 centred(v, FB, 9, x + split + i * col, col)
-            c.setStrokeColor(NAVY)
-            c.setLineWidth(0.4)
-            c.line(x + split + col, y, x + split + col, y - rh)
+            divider()
+
+    c.setFillColor(NAVY)
+    c.rect(x, y - head, width, head, stroke=0, fill=1)
+    c.setFillColor(GOLD)
+    c.setFont(FB, fit(title, FB, 9.4, width - 4 * mm))
+    c.drawString(x + 2 * mm, y - head + 2 * mm, title)
+    y -= head
+    bar(T('sec_wind').upper())
+    y -= rh
+    for k_, (label, value) in enumerate(wind):
+        row(k_, label, value)
+        y -= rh
+    c.setStrokeColor(NAVY)
+    c.setLineWidth(0.6)
+    c.line(x, y, x + width, y)
+    bar(T('sec_seis').upper())
+    for i, version in enumerate(SEISMIC):
+        centred(heading(version[0]), FB, 9, x + split + i * col, col)
+    divider()
+    y -= rh
+    for k_, (label, value) in enumerate(seismic):
+        row(k_, label, value)
         y -= rh
     c.setStrokeColor(NAVY)
     c.setLineWidth(0.6)
@@ -727,20 +749,23 @@ def design_basis(c, y):
     """Core codes, then the wind and seismic inputs of each code family and the limitation on them."""
     y = sec_title(c, y, T('code_title'))
     y = bullets(c, M, y, ['%s: %s' % (code, T(key)) for code, key in CODES], CW, 10, 5 * mm)
-    y = sec_title(c, y - 3.5 * mm, T('dp_title'))
+    y = sec_title(c, y - 2.2 * mm, T('dp_title'))
     gap = 4 * mm
     width = (CW - gap) / 2
     top = y + 2.5 * mm
     def num(v):
         return dec(v, len(('%g' % v).partition('.')[2]))
 
-    asce = [(T('t_vasce'), speed(WIND_MS)), (T('t_exp'), 'D'), (T('t_risk'), 'II'), (T('t_ie'), dec(IE)), (T('t_class'), 'D')]
-    asce += [('Ss / S1', ['%s / %s g' % (num(ss), num(s1)) for _, ss, s1, _ in SEISMIC])]
-    euro = [(T('t_vb'), speed(EN_VB)), (T('t_terr'), '0'), (T('t_co'), dec(EN_CO)), (T('t_gi'), '%s (II)' % dec(EN_GI)),
-            (T('t_ground'), T('v_ground'))]
-    euro += [('agR', ['%s g' % num(agr) for _, _, _, agr in SEISMIC])]
-    y = min(basis_table(c, M, top, width, 'ASCE 7-16', asce),
-            basis_table(c, M + width + gap, top, width, 'EN 1991-1-4 / EN 1998', euro))
+    asce_wind = [(T('t_vasce'), speed(WIND_MS)), (T('t_exp'), 'D'), (T('t_risk'), 'II')]
+    asce_seis = [(T('t_ie'), dec(IE)), (T('t_class'), 'D'),
+                 ('Ss', ['%s g' % num(ss) for _, ss, _, _ in SEISMIC]),
+                 ('S1', ['%s g' % num(s1) for _, _, s1, _ in SEISMIC])]
+    en_wind = [(T('t_vb'), speed(EN_VB)), (T('t_terr'), '0'), (T('t_co'), dec(EN_CO))]
+    en_seis = [(T('t_gi'), '%s (II)' % dec(EN_GI)), (T('t_ground'), T('v_ground')),
+               ('agR', ['%s g' % num(agr) for _, _, _, agr in SEISMIC])]
+    y = min(basis_table(c, M, top, width, 'ASCE 7-16', asce_wind, asce_seis, 'SDC {}'.format),
+            basis_table(c, M + width + gap, top, width, 'EN 1991-1-4 / EN 1998', en_wind, en_seis,
+                        lambda v: T('leg_ver', v=v)))
     y -= 5.5 * mm
     c.setFillColor(NAVY)
     c.setFont(FB, fit(T('dp_fill'), FB, 9.2, CW))
@@ -796,13 +821,13 @@ def check_fit(y, s, page):
 
 def page2(c, s):
     top = header(c, s)
-    y = H - top - 9 * mm
+    y = H - top - 7 * mm
     y = sec_title(c, y, T('ft_title'))
     y = bullets(c, M, y, [T('c%d' % i) for i in (1, 2, 4, 6)], CW, 10, 5 * mm)
-    y = sec_title(c, y - 3.5 * mm, T('ap_title'))
+    y = sec_title(c, y - 2.2 * mm, T('ap_title'))
     y = bullets(c, M, y, [T('ap%d' % i) for i in range(1, 5)], CW, 10, 5 * mm)
-    y = design_basis(c, y - 3.5 * mm)
-    y = sec_title(c, y - 3.5 * mm, T('notes'))
+    y = design_basis(c, y - 2.2 * mm)
+    y = sec_title(c, y - 2.2 * mm, T('notes'))
     y = bullets(c, M, y, [T('n1'), T('n3'), T('n4')], CW, 10, 5 * mm)
     check_fit(y, s, 2)
     footer(c, s['code'], 2)

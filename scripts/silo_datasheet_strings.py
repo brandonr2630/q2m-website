@@ -8,16 +8,19 @@ the only structural detail; no member sizes, connection details or design loads.
 LANGS = ['en', 'es', 'pt', 'nl', 'fr']
 
 S = {
+    'sec_wind': ('Wind', 'Viento', 'Vento', 'Wind', 'Vent'),
+    'sec_seis': ('Seismic', 'Sismo', 'Sismo', 'Aardbeving', 'Séisme'),
     # ------------------------------------------------------------ leg versions by seismic design category
     'ver_title': ('Legs by seismic design category', 'Patas según categoría de diseño sísmico', 'Pernas por categoria de projeto sísmico',
                   'Poten per seismische ontwerpcategorie', 'Pieds selon la catégorie de conception sismique'),
     'r_bodym': ('Silo body shipping mass', 'Masa de envío del cuerpo', 'Massa de transporte do corpo', 'Transportmassa silolichaam', 'Masse du corps à l\'expédition'),
     'dw_ver': ('SDC {v} LEGS', 'PATAS SDC {v}', 'PERNAS SDC {v}', 'POTEN SDC {v}', 'PIEDS SDC {v}'),
-    'dp_sdc': ('Two leg versions are built: SDC A–C and SDC D. Choose by the Seismic Design Category of the site (IBC / ASCE 7, Risk Category II). Each version is also limited to the ground motion values above.',
-               'Se fabrican dos versiones de patas: SDC A–C y SDC D. Elija según la categoría de diseño sísmico del sitio (IBC / ASCE 7, categoría de riesgo II). Cada versión se limita además a los valores sísmicos indicados arriba.',
-               'São fabricadas duas versões de pernas: SDC A–C e SDC D. Escolha pela categoria de projeto sísmico do local (IBC / ASCE 7, categoria de risco II). Cada versão também se limita aos valores sísmicos acima.',
-               'Er zijn twee pootuitvoeringen: SDC A–C en SDC D. Kies volgens de seismische ontwerpcategorie van de locatie (IBC / ASCE 7, risicocategorie II). Elke uitvoering is bovendien begrensd tot de bovenstaande aardbevingswaarden.',
-               'Deux versions de pieds sont fabriquées : SDC A–C et SDC D. Choisissez selon la catégorie de conception sismique du site (IBC / ASCE 7, catégorie de risque II). Chaque version est aussi limitée aux valeurs sismiques ci-dessus.'),
+    'leg_ver': ('Legs {v}', 'Patas {v}', 'Pernas {v}', 'Poten {v}', 'Pieds {v}'),
+    'dp_sdc': ('Two leg versions are built: SDC A–C and SDC D. Choose by the Seismic Design Category of the site (IBC / ASCE 7, Risk Category II). Each version is also limited to the ground motion values above. Eurocode 8 has no design category: there, choose by the site agR, on ground types A to D.',
+               'Se fabrican dos versiones de patas: SDC A–C y SDC D. Elija según la categoría de diseño sísmico del sitio (IBC / ASCE 7, categoría de riesgo II). Cada versión se limita además a los valores sísmicos indicados arriba. El Eurocódigo 8 no tiene categoría de diseño: en ese caso, elija según el agR del sitio, en terrenos tipo A a D.',
+               'São fabricadas duas versões de pernas: SDC A–C e SDC D. Escolha pela categoria de projeto sísmico do local (IBC / ASCE 7, categoria de risco II). Cada versão também se limita aos valores sísmicos acima. O Eurocódigo 8 não tem categoria de projeto: nesse caso, escolha pelo agR do local, em solos tipo A a D.',
+               'Er zijn twee pootuitvoeringen: SDC A–C en SDC D. Kies volgens de seismische ontwerpcategorie van de locatie (IBC / ASCE 7, risicocategorie II). Elke uitvoering is bovendien begrensd tot de bovenstaande aardbevingswaarden. Eurocode 8 kent geen ontwerpcategorie: kies dan volgens de agR van de locatie, op grondtype A tot en met D.',
+               'Deux versions de pieds sont fabriquées : SDC A–C et SDC D. Choisissez selon la catégorie de conception sismique du site (IBC / ASCE 7, catégorie de risque II). Chaque version est aussi limitée aux valeurs sismiques ci-dessus. L’Eurocode 8 n’a pas de catégorie de conception : choisissez alors selon l’agR du site, sur des sols de classe A à D.'),
 
     # ------------------------------------------------------------ header / footer
     'hdr_title': ('PRODUCT DATA SHEET', 'FICHA TÉCNICA DEL PRODUCTO', 'FICHA TÉCNICA DO PRODUTO', 'PRODUCTDATABLAD', 'FICHE TECHNIQUE DU PRODUIT'),
