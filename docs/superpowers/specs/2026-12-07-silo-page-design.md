@@ -43,3 +43,15 @@ Same pattern as the Gear Reducers category page: product tiles first, then headi
   deployed. Level sensors and aeration pads are not in the CAD model and are drawn by the viewer.
   Lazy-loads the self-hosted three.js and the mesh; reduced motion shows a still frame.
 - Chosen over a flat labelled diagram to match the reducer page.
+
+## Update 2026-12-08: table, data sheets and design basis (owner)
+
+- Model numbers are written `Q2M ####`. The company name stays "Q² Machines".
+- The table shows ft-in under mm and lb under kg, adds Legs and Column PCD, and its last column is the data
+  sheet PDF. This replaces "No data sheet PDFs yet" above.
+- Each size is offered with two leg versions, SDC A-C and SDC D (IBC / ASCE 7, Risk Category II). The web
+  table has one row per size and category.
+- Data sheets (`scripts/build-silo-datasheets.py`) are four pages: technical data, features and design basis,
+  then one drawing per leg version. Linework comes from `scripts/export-silo-views.py` (`--ac` for A-C).
+- Content stays at function, space and shipping level: plate thickness is the only structural detail.
+- Engineering review notes are kept with the design files, not in this repository.

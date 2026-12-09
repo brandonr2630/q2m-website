@@ -390,11 +390,15 @@ footer{background:#F4F3EF;border-top:2px solid var(--gold);padding:16px 60px;pos
 .products-page .spec-table caption{caption-side:top;text-align:left;padding:12px;background:var(--ink);}
 .products-page .cap-title{display:block;font-family:'Barlow Condensed',sans-serif;font-size:17px;font-weight:700;letter-spacing:.5px;color:var(--text);}
 .products-page .cap-note{display:block;font-size:14px;line-height:1.5;color:var(--text-2);}
-.products-page .spec-table th,.products-page .spec-table td{padding:8px 12px;border-bottom:1px solid var(--border);white-space:nowrap;text-align:left;color:var(--text);font-weight:400;}
+.products-page .spec-table th,.products-page .spec-table td{padding:8px 12px;border-bottom:1px solid var(--border);white-space:nowrap;text-align:center;color:var(--text);font-weight:400;}
 .products-page .spec-table thead th{position:sticky;top:0;z-index:2;background:var(--ink-3);vertical-align:bottom;font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;line-height:1.25;}
 .products-page .spec-table .unit{text-transform:none;color:var(--text-2);}
 .products-page .spec-table .sym{text-transform:none;}
-.products-page .spec-table .num{text-align:right;}
+.products-page .spec-table .imp{display:block;font-size:12px;color:var(--text-2);}
+/* Two-unit tables are wide: headings wrap, units take their own line, cells pack closer */
+.products-page .spec-table.dual th,.products-page .spec-table.dual td{padding-left:7px;padding-right:7px;}
+.products-page .spec-table.dual thead th{white-space:normal;}
+.products-page .spec-table.dual thead .unit{display:block;white-space:nowrap;}
 .products-page .spec-table tbody th{position:sticky;left:0;z-index:1;background:var(--ink);font-weight:600;}
 .products-page .spec-table thead th.col-model{left:0;z-index:3;}
 .products-page .spec-table tbody tr:hover>*{background:linear-gradient(var(--gold-dim),var(--gold-dim)),var(--ink);}
@@ -525,16 +529,16 @@ footer{background:#F4F3EF;border-top:2px solid var(--gold);padding:16px 60px;pos
       <h1>Silos</h1>
       <p class="cat-intro cat-wide">Um silo de cimento é o estoque a granel no início de uma operação de concreto. O cimento chega em caminhão-silo, é soprado por uma tubulação até o silo, permanece seco e protegido do tempo e sai pela parte inferior quando a central pede. Em comparação com o cimento ensacado, o armazenamento a granel reduz o manuseio, o desperdício e a poeira, e permite que a central dosadora retire exatamente o que cada traço precisa.</p>
         <p class="cat-intro cat-narr">O enchimento é pneumático. O caminhão se conecta a um tubo de enchimento no nível do piso e o ar comprimido leva o cimento até o topo do silo. Todo esse ar precisa sair, por isso um filtro de pó no teto deixa o ar passar e retém o cimento. Uma válvula de alívio de pressão e vácuo protege o silo se o filtro entupir ou o enchimento for rápido demais, e os sensores de nível indicam quando o silo está quase cheio ou quase vazio.</p>
-        <p class="cat-intro cat-narr">O esvaziamento é por gravidade, ajudado pela forma do fundo. O cone é íngreme, 60° nos silos Q²M, para que o pó continue deslizando em direção à saída. Mesmo assim, cimento parado por algum tempo pode formar um arco sobre a saída (efeito ponte) ou escoar apenas pelo centro (efeito funil). Os aeradores do cone sopram ar de baixa pressão no pó para soltá-lo. Uma válvula borboleta fecha a saída e, dali, um transportador helicoidal normalmente leva o cimento à balança.</p>
+        <p class="cat-intro cat-narr">O esvaziamento é por gravidade, ajudado pela forma do fundo. A tremonha é íngreme, 60° nos silos Q2M, para que o pó continue deslizando em direção à saída. Mesmo assim, cimento parado por algum tempo pode formar um arco sobre a saída (efeito ponte) ou escoar apenas pelo centro (efeito funil). Os aeradores da tremonha sopram ar de baixa pressão no pó para soltá-lo. Uma válvula borboleta fecha a saída e, dali, um transportador helicoidal normalmente leva o cimento à balança.</p>
       <figure class="gbx silo3d" id="silo3d" hidden="">
         <div class="gbx-stage" role="img" aria-label="Corte animado do enchimento de um silo de cimento: o cimento sobe pelo tubo de enchimento, o nível aumenta e o ar sai pelo filtro no teto">
           <canvas></canvas><div class="gbx-nogl">A vista 3D precisa de um navegador com WebGL.</div>
         </div>
-        <figcaption>Corte do Q²M 6010 (60 t). O nível sobe enquanto o caminhão sopra cimento pelo tubo de enchimento e o ar sai pelo filtro no teto. Ilustrativo, não é desenho de construção.</figcaption>
+        <figcaption>Corte do Q2M 6010 (60 t). O nível sobe enquanto o caminhão sopra cimento pelo tubo de enchimento e o ar sai pelo filtro no teto. Ilustrativo, não é desenho de construção.</figcaption>
       </figure>
       <section class="content-block cat-topic">
         <h2>Capacidade do silo: toneladas, volume e barris</h2>
-        <p class="cat-intro cat-narr">Um silo tem volume fixo, mas o cimento é comprado por peso. Os dois se ligam pela densidade aparente, o peso do pó solto em cada metro cúbico. As capacidades Q²M são informadas para cimento a 1,44 t/m³, de modo que 60 toneladas ocupam cerca de 42 m³.</p>
+        <p class="cat-intro cat-narr">Um silo tem volume fixo, mas o cimento é comprado por peso. Os dois se ligam pela densidade aparente, o peso do pó solto em cada metro cúbico. As capacidades Q2M são informadas para cimento a 1,44 t/m³, de modo que 60 toneladas ocupam cerca de 42 m³.</p>
         <p class="cat-intro cat-narr">O cimento recém-soprado está cheio de ar e ocupa mais espaço até assentar, por isso o sensor de nível alto pode atuar antes de entrar a tonelagem nominal. Materiais mais leves, como cinza volante ou cal hidratada, enchem o mesmo silo com menos toneladas. Informe o material e dimensionamos pela densidade dele.</p>
         <p class="cat-intro cat-narr">A capacidade também é expressa em barris de cimento de 376 lb e em toneladas imperiais de 2.240 lb. A página Silos de Cimento converte entre as três unidades.</p>
       </section>
@@ -656,7 +660,7 @@ document.getElementById('footer-year').textContent = new Date().getFullYear();
 </script>
 
 
-<script type="application/json" id="silo3d-data">{"s":{"aria":"Corte animado do enchimento de um silo de cimento: o cimento sobe pelo tubo de enchimento, o nível aumenta e o ar sai pelo filtro no teto","caption":"Corte do Q²M 6010 (60 t). O nível sobe enquanto o caminhão sopra cimento pelo tubo de enchimento e o ar sai pelo filtro no teto. Ilustrativo, não é desenho de construção.","nogl":"A vista 3D precisa de um navegador com WebGL.","lFill":"Tubo de enchimento","lFilter":"Filtro de pó","lRelief":"Válvula de alívio","lHi":"Sensor de nível alto","lLo":"Sensor de nível baixo","lAer":"Aeradores","lValve":"Válvula de descarga","filling":"Enchendo"},"g":{"ID":3048,"geo":{"barrel_bot":4072,"barrel_top":10178,"outlet":1754,"top":11627,"r_leg":1678,"bp":584}},"mesh":"/assets/products/silos/silo-6010.js"}</script>
+<script type="application/json" id="silo3d-data">{"s":{"aria":"Corte animado do enchimento de um silo de cimento: o cimento sobe pelo tubo de enchimento, o nível aumenta e o ar sai pelo filtro no teto","caption":"Corte do Q2M 6010 (60 t). O nível sobe enquanto o caminhão sopra cimento pelo tubo de enchimento e o ar sai pelo filtro no teto. Ilustrativo, não é desenho de construção.","nogl":"A vista 3D precisa de um navegador com WebGL.","lFill":"Tubo de enchimento","lFilter":"Filtro de pó","lRelief":"Válvula de alívio","lHi":"Sensor de nível alto","lLo":"Sensor de nível baixo","lAer":"Aeradores","lValve":"Válvula de descarga","filling":"Enchendo"},"g":{"ID":3048,"geo":{"barrel_bot":4072,"barrel_top":10178,"outlet":1754,"top":11627,"r_leg":1682,"bp":600}},"mesh":"/assets/products/silos/silo-6010.js"}</script>
 <script>
 /* Silos category page: animated 3D cutaway of a cement silo being filled.
    Inlined at the end of the page by build-product-pages.js. three.js (self-hosted) and the mesh of our 6010

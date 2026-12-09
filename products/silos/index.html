@@ -398,11 +398,15 @@ footer{background:#F4F3EF;border-top:2px solid var(--gold);padding:16px 60px;pos
 .products-page .spec-table caption{caption-side:top;text-align:left;padding:12px;background:var(--ink);}
 .products-page .cap-title{display:block;font-family:'Barlow Condensed',sans-serif;font-size:17px;font-weight:700;letter-spacing:.5px;color:var(--text);}
 .products-page .cap-note{display:block;font-size:14px;line-height:1.5;color:var(--text-2);}
-.products-page .spec-table th,.products-page .spec-table td{padding:8px 12px;border-bottom:1px solid var(--border);white-space:nowrap;text-align:left;color:var(--text);font-weight:400;}
+.products-page .spec-table th,.products-page .spec-table td{padding:8px 12px;border-bottom:1px solid var(--border);white-space:nowrap;text-align:center;color:var(--text);font-weight:400;}
 .products-page .spec-table thead th{position:sticky;top:0;z-index:2;background:var(--ink-3);vertical-align:bottom;font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;line-height:1.25;}
 .products-page .spec-table .unit{text-transform:none;color:var(--text-2);}
 .products-page .spec-table .sym{text-transform:none;}
-.products-page .spec-table .num{text-align:right;}
+.products-page .spec-table .imp{display:block;font-size:12px;color:var(--text-2);}
+/* Two-unit tables are wide: headings wrap, units take their own line, cells pack closer */
+.products-page .spec-table.dual th,.products-page .spec-table.dual td{padding-left:7px;padding-right:7px;}
+.products-page .spec-table.dual thead th{white-space:normal;}
+.products-page .spec-table.dual thead .unit{display:block;white-space:nowrap;}
 .products-page .spec-table tbody th{position:sticky;left:0;z-index:1;background:var(--ink);font-weight:600;}
 .products-page .spec-table thead th.col-model{left:0;z-index:3;}
 .products-page .spec-table tbody tr:hover>*{background:linear-gradient(var(--gold-dim),var(--gold-dim)),var(--ink);}
@@ -533,16 +537,16 @@ footer{background:#F4F3EF;border-top:2px solid var(--gold);padding:16px 60px;pos
       <h1>Silos</h1>
       <p class="cat-intro cat-wide">A cement silo is the bulk store at the head of a concrete operation. Cement arrives by bulk tanker, is blown up a pipe into the silo, stays dry and sealed from the weather, and leaves from the bottom when the plant calls for it. Compared with bagged cement, bulk storage cuts handling, waste and dust, and lets the batching plant draw exactly what each mix needs.</p>
         <p class="cat-intro cat-narr">Filling is pneumatic. The tanker connects to a fill pipe at ground level and compressed air carries the cement to the top of the silo. All of that air has to get out again, so a dust filter on the roof lets the air through and holds the cement back. A pressure and vacuum relief valve protects the silo if the filter blocks or the fill is too fast, and level sensors show when the silo is nearly full or nearly empty.</p>
-        <p class="cat-intro cat-narr">Emptying relies on gravity, helped by the shape of the bottom. The cone is steep, 60° on Q²M silos, so that powder keeps sliding toward the outlet. Cement that has stood for some time can still arch over the outlet (bridging) or drain only down the middle (rat-holing). Aeration pads in the cone blow low-pressure air into the powder to loosen it. A butterfly valve closes the outlet, and a screw conveyor usually carries the cement from there to the weigh hopper.</p>
+        <p class="cat-intro cat-narr">Emptying relies on gravity, helped by the shape of the bottom. The hopper is steep, 60° on Q2M silos, so that powder keeps sliding toward the outlet. Cement that has stood for some time can still arch over the outlet (bridging) or drain only down the middle (rat-holing). Aeration pads in the hopper blow low-pressure air into the powder to loosen it. A butterfly valve closes the outlet, and a screw conveyor usually carries the cement from there to the weigh hopper.</p>
       <figure class="gbx silo3d" id="silo3d" hidden="">
         <div class="gbx-stage" role="img" aria-label="Animated cutaway of a cement silo being filled: cement is blown up the fill pipe, the level rises and the air leaves through the roof filter">
           <canvas></canvas><div class="gbx-nogl">The 3D view needs a browser with WebGL.</div>
         </div>
-        <figcaption>Cutaway of the Q²M 6010 (60 t). The level rises as the tanker blows cement up the fill pipe and the air leaves through the roof filter. Illustrative, not a construction drawing.</figcaption>
+        <figcaption>Cutaway of the Q2M 6010 (60 t). The level rises as the tanker blows cement up the fill pipe and the air leaves through the roof filter. Illustrative, not a construction drawing.</figcaption>
       </figure>
       <section class="content-block cat-topic">
         <h2>Silo capacity: tonnes, volume and barrels</h2>
-        <p class="cat-intro cat-narr">A silo holds a fixed volume, but cement is bought by weight. The two are linked by bulk density, the weight of loose powder in each cubic metre. Q²M capacities are stated for cement at 1.44 t/m³, so 60 tonnes occupies about 42 m³.</p>
+        <p class="cat-intro cat-narr">A silo holds a fixed volume, but cement is bought by weight. The two are linked by bulk density, the weight of loose powder in each cubic metre. Q2M capacities are stated for cement at 1.44 t/m³, so 60 tonnes occupies about 42 m³.</p>
         <p class="cat-intro cat-narr">Freshly blown cement is full of air and takes up more room until it settles, so the high-level sensor can trip before the rated tonnage is in. Lighter materials such as fly ash or hydrated lime fill the same silo with fewer tonnes. Tell us the material and we size on its density.</p>
         <p class="cat-intro cat-narr">Capacity is also quoted in cement barrels of 376 lb and in imperial tons of 2,240 lb. The Cement Silos page converts between the three.</p>
       </section>
@@ -664,7 +668,7 @@ document.getElementById('footer-year').textContent = new Date().getFullYear();
 </script>
 
 
-<script type="application/json" id="silo3d-data">{"s":{"aria":"Animated cutaway of a cement silo being filled: cement is blown up the fill pipe, the level rises and the air leaves through the roof filter","caption":"Cutaway of the Q²M 6010 (60 t). The level rises as the tanker blows cement up the fill pipe and the air leaves through the roof filter. Illustrative, not a construction drawing.","nogl":"The 3D view needs a browser with WebGL.","lFill":"Fill pipe","lFilter":"Dust filter","lRelief":"Relief valve","lHi":"High-level sensor","lLo":"Low-level sensor","lAer":"Aeration pads","lValve":"Discharge valve","filling":"Filling"},"g":{"ID":3048,"geo":{"barrel_bot":4072,"barrel_top":10178,"outlet":1754,"top":11627,"r_leg":1678,"bp":584}},"mesh":"/assets/products/silos/silo-6010.js"}</script>
+<script type="application/json" id="silo3d-data">{"s":{"aria":"Animated cutaway of a cement silo being filled: cement is blown up the fill pipe, the level rises and the air leaves through the roof filter","caption":"Cutaway of the Q2M 6010 (60 t). The level rises as the tanker blows cement up the fill pipe and the air leaves through the roof filter. Illustrative, not a construction drawing.","nogl":"The 3D view needs a browser with WebGL.","lFill":"Fill pipe","lFilter":"Dust filter","lRelief":"Relief valve","lHi":"High-level sensor","lLo":"Low-level sensor","lAer":"Aeration pads","lValve":"Discharge valve","filling":"Filling"},"g":{"ID":3048,"geo":{"barrel_bot":4072,"barrel_top":10178,"outlet":1754,"top":11627,"r_leg":1682,"bp":600}},"mesh":"/assets/products/silos/silo-6010.js"}</script>
 <script>
 /* Silos category page: animated 3D cutaway of a cement silo being filled.
    Inlined at the end of the page by build-product-pages.js. three.js (self-hosted) and the mesh of our 6010

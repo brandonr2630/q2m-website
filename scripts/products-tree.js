@@ -62,7 +62,7 @@ function validate(nodes, opts) {
       const rows = n.specs.rows;
       if (!Array.isArray(cols)) fail(n, 'specs.columns', 'must be an array');
       if (!Array.isArray(rows)) fail(n, 'specs.rows', 'must be an array');
-      const allowed = new Set(['id']);
+      const allowed = new Set(['id', 'size']);   // size: names the row's data sheet file
       for (const c of cols) allowed.add(typeof c === 'string' ? c : c && c.key);
       rows.forEach((row, i) => {
         if (!row || typeof row !== 'object' || Array.isArray(row)) fail(n, `specs.rows[${i}]`, 'must be an object');

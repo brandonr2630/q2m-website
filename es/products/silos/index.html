@@ -390,11 +390,15 @@ footer{background:#F4F3EF;border-top:2px solid var(--gold);padding:16px 60px;pos
 .products-page .spec-table caption{caption-side:top;text-align:left;padding:12px;background:var(--ink);}
 .products-page .cap-title{display:block;font-family:'Barlow Condensed',sans-serif;font-size:17px;font-weight:700;letter-spacing:.5px;color:var(--text);}
 .products-page .cap-note{display:block;font-size:14px;line-height:1.5;color:var(--text-2);}
-.products-page .spec-table th,.products-page .spec-table td{padding:8px 12px;border-bottom:1px solid var(--border);white-space:nowrap;text-align:left;color:var(--text);font-weight:400;}
+.products-page .spec-table th,.products-page .spec-table td{padding:8px 12px;border-bottom:1px solid var(--border);white-space:nowrap;text-align:center;color:var(--text);font-weight:400;}
 .products-page .spec-table thead th{position:sticky;top:0;z-index:2;background:var(--ink-3);vertical-align:bottom;font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;line-height:1.25;}
 .products-page .spec-table .unit{text-transform:none;color:var(--text-2);}
 .products-page .spec-table .sym{text-transform:none;}
-.products-page .spec-table .num{text-align:right;}
+.products-page .spec-table .imp{display:block;font-size:12px;color:var(--text-2);}
+/* Two-unit tables are wide: headings wrap, units take their own line, cells pack closer */
+.products-page .spec-table.dual th,.products-page .spec-table.dual td{padding-left:7px;padding-right:7px;}
+.products-page .spec-table.dual thead th{white-space:normal;}
+.products-page .spec-table.dual thead .unit{display:block;white-space:nowrap;}
 .products-page .spec-table tbody th{position:sticky;left:0;z-index:1;background:var(--ink);font-weight:600;}
 .products-page .spec-table thead th.col-model{left:0;z-index:3;}
 .products-page .spec-table tbody tr:hover>*{background:linear-gradient(var(--gold-dim),var(--gold-dim)),var(--ink);}
@@ -525,16 +529,16 @@ footer{background:#F4F3EF;border-top:2px solid var(--gold);padding:16px 60px;pos
       <h1>Silos</h1>
       <p class="cat-intro cat-wide">Un silo de cemento es el almacén a granel al inicio de una operación de concreto. El cemento llega en camión cisterna, se impulsa por una tubería hasta el silo, permanece seco y protegido de la intemperie, y sale por la parte inferior cuando la planta lo pide. Frente al cemento en sacos, el almacenamiento a granel reduce la manipulación, el desperdicio y el polvo, y permite que la planta dosificadora tome exactamente lo que cada mezcla necesita.</p>
         <p class="cat-intro cat-narr">El llenado es neumático. La cisterna se conecta a una tubería de llenado a nivel del suelo y el aire comprimido lleva el cemento hasta la parte alta del silo. Todo ese aire tiene que salir, por lo que un filtro de polvo en el techo deja pasar el aire y retiene el cemento. Una válvula de alivio de presión y vacío protege el silo si el filtro se obstruye o el llenado es demasiado rápido, y los sensores de nivel indican cuándo el silo está casi lleno o casi vacío.</p>
-        <p class="cat-intro cat-narr">El vaciado se hace por gravedad, ayudado por la forma del fondo. El cono es empinado, de 60° en los silos Q²M, para que el polvo siga deslizándose hacia la salida. Aun así, el cemento que ha reposado puede formar un arco sobre la salida (efecto puente) o vaciarse solo por el centro (efecto chimenea). Los aireadores del cono inyectan aire a baja presión en el polvo para soltarlo. Una válvula mariposa cierra la salida y, desde allí, un transportador de tornillo suele llevar el cemento a la tolva de pesaje.</p>
+        <p class="cat-intro cat-narr">El vaciado se hace por gravedad, ayudado por la forma del fondo. La tolva es empinada, de 60° en los silos Q2M, para que el polvo siga deslizándose hacia la salida. Aun así, el cemento que ha reposado puede formar un arco sobre la salida (efecto puente) o vaciarse solo por el centro (efecto chimenea). Los aireadores de la tolva inyectan aire a baja presión en el polvo para soltarlo. Una válvula mariposa cierra la salida y, desde allí, un transportador de tornillo suele llevar el cemento a la tolva de pesaje.</p>
       <figure class="gbx silo3d" id="silo3d" hidden="">
         <div class="gbx-stage" role="img" aria-label="Corte animado del llenado de un silo de cemento: el cemento sube por la tubería de llenado, el nivel crece y el aire sale por el filtro del techo">
           <canvas></canvas><div class="gbx-nogl">La vista 3D necesita un navegador con WebGL.</div>
         </div>
-        <figcaption>Corte del Q²M 6010 (60 t). El nivel sube mientras la cisterna impulsa cemento por la tubería de llenado y el aire sale por el filtro del techo. Ilustrativo, no es un plano de construcción.</figcaption>
+        <figcaption>Corte del Q2M 6010 (60 t). El nivel sube mientras la cisterna impulsa cemento por la tubería de llenado y el aire sale por el filtro del techo. Ilustrativo, no es un plano de construcción.</figcaption>
       </figure>
       <section class="content-block cat-topic">
         <h2>Capacidad del silo: toneladas, volumen y barriles</h2>
-        <p class="cat-intro cat-narr">Un silo tiene un volumen fijo, pero el cemento se compra por peso. Ambos se relacionan mediante la densidad aparente, el peso del polvo suelto en cada metro cúbico. Las capacidades Q²M se indican para cemento a 1,44 t/m³, de modo que 60 toneladas ocupan unos 42 m³.</p>
+        <p class="cat-intro cat-narr">Un silo tiene un volumen fijo, pero el cemento se compra por peso. Ambos se relacionan mediante la densidad aparente, el peso del polvo suelto en cada metro cúbico. Las capacidades Q2M se indican para cemento a 1,44 t/m³, de modo que 60 toneladas ocupan unos 42 m³.</p>
         <p class="cat-intro cat-narr">El cemento recién impulsado está lleno de aire y ocupa más espacio hasta que se asienta, por lo que el sensor de nivel alto puede activarse antes de que entre el tonelaje nominal. Materiales más ligeros, como la ceniza volante o la cal hidratada, llenan el mismo silo con menos toneladas. Díganos el material y dimensionamos según su densidad.</p>
         <p class="cat-intro cat-narr">La capacidad también se expresa en barriles de cemento de 376 lb y en toneladas imperiales de 2.240 lb. La página Silos de Cemento convierte entre las tres unidades.</p>
       </section>
@@ -656,7 +660,7 @@ document.getElementById('footer-year').textContent = new Date().getFullYear();
 </script>
 
 
-<script type="application/json" id="silo3d-data">{"s":{"aria":"Corte animado del llenado de un silo de cemento: el cemento sube por la tubería de llenado, el nivel crece y el aire sale por el filtro del techo","caption":"Corte del Q²M 6010 (60 t). El nivel sube mientras la cisterna impulsa cemento por la tubería de llenado y el aire sale por el filtro del techo. Ilustrativo, no es un plano de construcción.","nogl":"La vista 3D necesita un navegador con WebGL.","lFill":"Tubería de llenado","lFilter":"Filtro de polvo","lRelief":"Válvula de alivio","lHi":"Sensor de nivel alto","lLo":"Sensor de nivel bajo","lAer":"Aireadores","lValve":"Válvula de descarga","filling":"Llenando"},"g":{"ID":3048,"geo":{"barrel_bot":4072,"barrel_top":10178,"outlet":1754,"top":11627,"r_leg":1678,"bp":584}},"mesh":"/assets/products/silos/silo-6010.js"}</script>
+<script type="application/json" id="silo3d-data">{"s":{"aria":"Corte animado del llenado de un silo de cemento: el cemento sube por la tubería de llenado, el nivel crece y el aire sale por el filtro del techo","caption":"Corte del Q2M 6010 (60 t). El nivel sube mientras la cisterna impulsa cemento por la tubería de llenado y el aire sale por el filtro del techo. Ilustrativo, no es un plano de construcción.","nogl":"La vista 3D necesita un navegador con WebGL.","lFill":"Tubería de llenado","lFilter":"Filtro de polvo","lRelief":"Válvula de alivio","lHi":"Sensor de nivel alto","lLo":"Sensor de nivel bajo","lAer":"Aireadores","lValve":"Válvula de descarga","filling":"Llenando"},"g":{"ID":3048,"geo":{"barrel_bot":4072,"barrel_top":10178,"outlet":1754,"top":11627,"r_leg":1682,"bp":600}},"mesh":"/assets/products/silos/silo-6010.js"}</script>
 <script>
 /* Silos category page: animated 3D cutaway of a cement silo being filled.
    Inlined at the end of the page by build-product-pages.js. three.js (self-hosted) and the mesh of our 6010
