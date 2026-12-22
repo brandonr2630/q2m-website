@@ -44,10 +44,10 @@ function front(cx, cy, s) {
 
 // Section, axis horizontal: flange on the left, barrel tapering to the right, hub on the taper
 function section(x0, cy) {
-  const x1 = x0 + 0.75 * S;
-  const xe = x0 + 2.625 * S;
+  const x1 = x0 + 0.875 * S;
+  const xe = x0 + 2.75 * S;
   const c = 1.917 * S;
-  const e = c - ((2.625 - 0.75) * S * 0.0625) / 2;
+  const e = c - ((2.75 - 0.875) * S * 0.0625) / 2;
   const b = 1.1 * S;
   const g = 0.2 * S;                       // gap flange to hub
   const hx = x1 + g;
@@ -67,8 +67,8 @@ function section(x0, cy) {
 function hero() {
   const cy = 430;
   const x0 = 300;
-  const x1 = x0 + 0.75 * S;
-  const xe = x0 + 2.625 * S;
+  const x1 = x0 + 0.875 * S;
+  const xe = x0 + 2.75 * S;
   const c = 1.917 * S;
   const fx = 1130;
   const R = 3 * S;

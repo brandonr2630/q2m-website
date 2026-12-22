@@ -2,7 +2,8 @@
 /**
  * Shaft bushings: the "shaft-bushings" category and the "qd-bushings" family (sizes E and F, made in-house, steel).
  * Dimensions are the nominal QD E and F envelope (inch); torque ratings come from calc-qd-torque.js.
- * TO CONFIRM against the Q2M FreeCAD models before release: dimensions, taper, bore limits, screw grade.
+ * Owner confirmed (2026-12-22): grade 5 screws, 60 / 75 ft-lb, full bore range. E flange, bolt circle and length match the
+ * Q2M FreeCAD model. BLOCKING: that model's taper is 1.5 in/ft, double the QD standard; size F not checked yet.
  * Metric bores will be added later (owner, 2026-12-22). es, pt, nl and fr need native review.
  */
 const { RATING } = require('./calc-qd-torque');
@@ -21,7 +22,7 @@ const QD_UI = {
 };
 
 const rows = [
-  { id: 'QD-E', model: 'QD E', flange: '6.000', boltcircle: '5.000', taper: '3.834', length: '2.625', bore: '7/8 – 3 1/2', screws: '3 × 1/2-13 × 2 3/4', tighten: 60, rating: RATING.E },
+  { id: 'QD-E', model: 'QD E', flange: '6.000', boltcircle: '5.000', taper: '3.834', length: '2.750', bore: '7/8 – 3 1/2', screws: '3 × 1/2-13 × 2 3/4', tighten: 60, rating: RATING.E },
   { id: 'QD-F', model: 'QD F', flange: '6.625', boltcircle: '5.625', taper: '4.437', length: '3.625', bore: '1 – 4', screws: '3 × 9/16-12 × 3 5/8', tighten: 75, rating: RATING.F },
 ];
 
