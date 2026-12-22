@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Draws the QD bushing schematic (section + front view, letters only) into assets/products/qd-bushings/.
- * Proportions follow size E. Replace with renders of the Q2M FreeCAD models when available.
+ * and converts the CAD renders in products-data/qd/ (Q2M FreeCAD model, size E, 2 1/16 in bore) to the hero and tile.
  * Run by hand:  cd scripts && node build-qd-images.js
  */
 'use strict';
@@ -67,7 +67,6 @@ function section(x0, cy) {
 function hero() {
   const cy = 430;
   const x0 = 300;
-  const x1 = x0 + 0.875 * S;
   const xe = x0 + 2.75 * S;
   const c = 1.917 * S;
   const fx = 1130;
@@ -76,18 +75,20 @@ function hero() {
 ${section(x0, cy)}
 ${line(`M${x0 - 6} ${cy - R}H170M${x0 - 6} ${cy + R}H170`)}${arrow(`M186 ${cy - R}V${cy + R}`)}${text(146, cy + 15, 'A')}
 ${line(`M${x0} ${cy + R + 12}V800M${xe} ${cy + c + 6}V800`)}${arrow(`M${x0} 784H${xe}`)}${text((x0 + xe) / 2, 840, 'L')}
-${line(`M${x1} ${f(cy - c)}H660M${x1} ${f(cy + c)}H660`)}${arrow(`M644 ${f(cy - c)}V${f(cy + c)}`)}${text(690, cy + 15, 'C')}
 ${front(fx, cy, S)}
 ${line(`M${f(fx - 2.5 * S)} ${cy}V800M${f(fx + 2.5 * S)} ${cy}V800`)}${arrow(`M${f(fx - 2.5 * S)} 784H${f(fx + 2.5 * S)}`)}${text(fx, 840, 'B')}
 </svg>`;
 }
-const tile = () => `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">${defs}<rect width="600" height="600" fill="#fff"/>${front(300, 300, 88)}</svg>`;
 
 async function main() {
   fs.mkdirSync(OUT, { recursive: true });
   const h = sharp(Buffer.from(hero()));
-  await h.clone().webp({ quality: 90 }).toFile(path.join(OUT, 'hero.webp'));
-  await h.clone().flatten({ background: '#fff' }).jpeg({ quality: 88, mozjpeg: true }).toFile(path.join(OUT, 'hero.jpg'));
-  await sharp(Buffer.from(tile())).webp({ quality: 90 }).toFile(path.join(OUT, 'tile.webp'));
+  await h.clone().webp({ quality: 90 }).toFile(path.join(OUT, 'section.webp'));
+  await h.clone().flatten({ background: '#fff' }).jpeg({ quality: 88, mozjpeg: true }).toFile(path.join(OUT, 'section.jpg'));
+  const SRC = path.join(__dirname, 'products-data', 'qd');
+  const r = sharp(path.join(SRC, 'e-2_0625-render.png')).resize({ width: 1600 });
+  await r.clone().webp({ quality: 86 }).toFile(path.join(OUT, 'hero.webp'));
+  await r.clone().jpeg({ quality: 86, mozjpeg: true }).toFile(path.join(OUT, 'hero.jpg'));
+  await sharp(path.join(SRC, 'e-2_0625-tile.png')).resize({ width: 600 }).webp({ quality: 86 }).toFile(path.join(OUT, 'tile.webp'));
 }
 main().catch((e) => { console.error(e.message); process.exit(1); });

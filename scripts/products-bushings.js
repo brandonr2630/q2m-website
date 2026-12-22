@@ -3,7 +3,7 @@
  * Shaft bushings: the "shaft-bushings" category and the "qd-bushings" family (sizes E and F, made in-house, steel).
  * Dimensions are the nominal QD E and F envelope (inch); torque ratings come from calc-qd-torque.js.
  * Owner confirmed (2026-12-22): grade 5 screws, 60 / 75 ft-lb, full bore range. E flange, bolt circle and length match the
- * Q2M FreeCAD model. BLOCKING: that model's taper is 1.5 in/ft, double the QD standard; size F not checked yet.
+ * Q2M FreeCAD model. The taper is not dimensioned on the page (owner): the models are corrected before manufacture, see handoff.md.
  * Metric bores will be added later (owner, 2026-12-22). es, pt, nl and fr need native review.
  */
 const { RATING } = require('./calc-qd-torque');
@@ -13,7 +13,6 @@ const l5 = (en, es, pt, nl, fr) => ({ en, es, pt, nl, fr });
 const QD_UI = {
   col_flange: l5('Flange A', 'Brida A', 'Flange A', 'Flens A', 'Bride A'),
   col_boltcircle: l5('Bolt circle B', 'Círculo de pernos B', 'Círculo de furos B', 'Steekcirkel B', 'Cercle de perçage B'),
-  col_taper: l5('Large taper C', 'Cono mayor C', 'Cone maior C', 'Grootste conus C', 'Grand cône C'),
   col_length: l5('Length L', 'Longitud L', 'Comprimento L', 'Lengte L', 'Longueur L'),
   col_bore: l5('Bore range', 'Rango de agujeros', 'Faixa de furos', 'Boringbereik', "Plage d'alésage"),
   col_screws: l5('Cap screws', 'Tornillos', 'Parafusos', 'Bouten', 'Vis'),
@@ -22,8 +21,8 @@ const QD_UI = {
 };
 
 const rows = [
-  { id: 'QD-E', model: 'QD E', flange: '6.000', boltcircle: '5.000', taper: '3.834', length: '2.750', bore: '7/8 – 3 1/2', screws: '3 × 1/2-13 × 2 3/4', tighten: 60, rating: RATING.E },
-  { id: 'QD-F', model: 'QD F', flange: '6.625', boltcircle: '5.625', taper: '4.437', length: '3.625', bore: '1 – 4', screws: '3 × 9/16-12 × 3 5/8', tighten: 75, rating: RATING.F },
+  { id: 'QD-E', model: 'QD E', flange: '6.000', boltcircle: '5.000', length: '2.750', bore: '7/8 – 3 1/2', screws: '3 × 1/2-13 × 2 3/4', tighten: 60, rating: RATING.E },
+  { id: 'QD-F', model: 'QD F', flange: '6.625', boltcircle: '5.625', length: '3.625', bore: '1 – 4', screws: '3 × 9/16-12 × 3 5/8', tighten: 75, rating: RATING.F },
 ];
 
 // Standard inch keyways (width × depth) by bore: [bore range, keyway]
@@ -36,11 +35,18 @@ const geom = KEYWAYS.map(([b, k], i) => [nb(b), nb(k), nb(FITS[i])]);
 
 const tileAlt = l5('QD shaft bushing schematic', 'Esquema de buje QD', 'Esquema de bucha QD', 'Schema van QD-klembus', 'Schéma de moyeu amovible QD');
 const heroAlt = l5(
-  'Section and front view of a QD bushing: flange A, bolt circle B, large end of the taper C and length L, with a hub mounted on the taper',
-  'Sección y vista frontal de un buje QD: brida A, círculo de pernos B, extremo mayor del cono C y longitud L, con un cubo montado en el cono',
-  'Corte e vista frontal de uma bucha QD: flange A, círculo de furos B, extremidade maior do cone C e comprimento L, com um cubo montado no cone',
-  'Doorsnede en vooraanzicht van een QD-klembus: flens A, steekcirkel B, grootste conusdiameter C en lengte L, met een naaf op de conus',
-  "Coupe et vue de face d'un moyeu amovible QD : bride A, cercle de perçage B, grand diamètre du cône C et longueur L, avec un moyeu monté sur le cône");
+  'Section and front view of a QD bushing: flange A, bolt circle B and length L, with a hub mounted on the taper',
+  'Sección y vista frontal de un buje QD: brida A, círculo de pernos B y longitud L, con un cubo montado en el cono',
+  'Corte e vista frontal de uma bucha QD: flange A, círculo de furos B e comprimento L, com um cubo montado no cone',
+  'Doorsnede en vooraanzicht van een QD-klembus: flens A, steekcirkel B en lengte L, met een naaf op de conus',
+  "Coupe et vue de face d'un moyeu amovible QD : bride A, cercle de perçage B et longueur L, avec un moyeu monté sur le cône");
+
+const renderAlt = l5(
+  'QD size E steel bushing seen from the flange side and from the taper side, with keyway, saw cut and six screw holes',
+  'Buje QD de acero tamaño E visto por el lado de la brida y por el lado del cono, con chavetero, corte y seis agujeros para tornillos',
+  'Bucha QD de aço tamanho E vista pelo lado do flange e pelo lado do cone, com rasgo de chaveta, corte e seis furos para parafusos',
+  'Stalen QD-klembus maat E, gezien vanaf de flenszijde en de conuszijde, met spiebaan, zaagsnede en zes boutgaten',
+  'Moyeu amovible QD en acier, taille E, vu côté bride et côté cône, avec rainure de clavette, fente et six trous de vis');
 
 const description = l5(
   'Steel QD bushings in sizes E and F, made in-house in Trinidad and interchangeable with standard QD hubs. Inch bores to 4 in, up to 28,000 in-lb.',
@@ -57,7 +63,7 @@ const copy = {
     h1Html: 'QD Bushings<br><span>Sizes E and F</span>',
     lead: 'Split taper bushings that lock a hub to a shaft and come off again without damage. Q² Machines makes them in-house from steel, to the standard QD E and F sizes, for pulleys, sheaves, sprockets, couplings and any other hub bored for a QD bushing.',
     facts: [['E and F', 'standard QD sizes'], ['Steel', 'made in-house'], ['7/8 – 4 in', 'bore range'], ['28,000 in-lb', 'highest torque rating'], ['3 screws', 'to fit or remove']],
-    heroCaption: 'Schematic, not to scale. A to L are the columns in the table below.',
+    heroCaption: 'Top: CAD model, size E with a 2 1/16 in bore. Bottom: schematic, not to scale; A, B and L are columns in the table below.',
     specNote: 'Dimensions in inches with millimetres below. Torque ratings are calculated for slip at the taper, with a safety factor of at least 1.5, dry clean surfaces and the screw tightening shown. The shaft or key can limit the drive first, so contact us to check your duty.',
     geomH: 'Bores and keyways',
     geomNote: 'Standard inch keyways, width × depth in inches. Larger bores, up to 3 1/2 in (E) and 4 in (F), use a shallow keyway or none.',
@@ -86,7 +92,7 @@ const copy = {
     h1Html: 'Bujes QD<br><span>Tamaños E y F</span>',
     lead: 'Bujes cónicos partidos que fijan un cubo a un eje y se retiran sin dañarlo. Q² Machines los fabrica en acero en su propio taller, en los tamaños QD estándar E y F, para poleas, piñones, acoples y cualquier otro cubo mecanizado para buje QD.',
     facts: [['E y F', 'tamaños QD estándar'], ['Acero', 'fabricación propia'], ['7/8 – 4 in', 'rango de agujeros'], ['28.000 in-lb', 'par nominal máximo'], ['3 tornillos', 'para montar o retirar']],
-    heroCaption: 'Esquema, no a escala. Las letras A a L son las columnas de la tabla siguiente.',
+    heroCaption: 'Arriba: modelo CAD, tamaño E con agujero de 2 1/16 in. Abajo: esquema, no a escala; las letras A, B y L son columnas de la tabla siguiente.',
     specNote: 'Dimensiones en pulgadas, con milímetros debajo; decimales con punto. El par nominal se calcula para deslizamiento en el cono, con un factor de seguridad mínimo de 1,5, superficies secas y limpias y el apriete indicado. El eje o la chaveta pueden limitar antes la transmisión; contáctenos para verificar su servicio.',
     geomH: 'Agujeros y chaveteros',
     geomNote: 'Chaveteros estándar en pulgadas, ancho × profundidad. Los agujeros mayores, hasta 3 1/2 in (E) y 4 in (F), usan un chavetero poco profundo o ninguno.',
@@ -115,7 +121,7 @@ const copy = {
     h1Html: 'Buchas QD<br><span>Tamanhos E e F</span>',
     lead: 'Buchas cônicas bipartidas que fixam um cubo a um eixo e podem ser retiradas sem danos. A Q² Machines as fabrica em aço na própria oficina, nos tamanhos QD padrão E e F, para polias, rodas dentadas, acoplamentos e qualquer outro cubo usinado para bucha QD.',
     facts: [['E e F', 'tamanhos QD padrão'], ['Aço', 'fabricação própria'], ['7/8 – 4 in', 'faixa de furos'], ['28.000 in-lb', 'maior torque nominal'], ['3 parafusos', 'para montar ou retirar']],
-    heroCaption: 'Esquema, fora de escala. As letras A a L são as colunas da tabela abaixo.',
+    heroCaption: 'Acima: modelo CAD, tamanho E com furo de 2 1/16 in. Abaixo: esquema, fora de escala; as letras A, B e L são colunas da tabela abaixo.',
     specNote: 'Dimensões em polegadas, com milímetros abaixo; decimais com ponto. O torque nominal é calculado para deslizamento no cone, com fator de segurança mínimo de 1,5, superfícies secas e limpas e o aperto indicado. O eixo ou a chaveta podem limitar antes a transmissão; fale conosco para verificar a sua aplicação.',
     geomH: 'Furos e rasgos de chaveta',
     geomNote: 'Rasgos padrão em polegadas, largura × profundidade. Furos maiores, até 3 1/2 in (E) e 4 in (F), usam rasgo raso ou nenhum.',
@@ -144,7 +150,7 @@ const copy = {
     h1Html: 'QD-klembussen<br><span>Maat E en F</span>',
     lead: 'Gespleten conische klembussen die een naaf op een as vastzetten en zonder schade weer loskomen. Q² Machines maakt ze zelf van staal in de standaard QD-maten E en F, voor trommels, riemschijven, kettingwielen, koppelingen en elke andere naaf met QD-boring.',
     facts: [['E en F', 'standaard QD-maten'], ['Staal', 'eigen fabricage'], ['7/8 – 4 in', 'boringbereik'], ['28.000 in-lb', 'hoogste nominale koppel'], ['3 bouten', 'voor montage en demontage']],
-    heroCaption: 'Schema, niet op schaal. De letters A tot en met L zijn de kolommen in de tabel hieronder.',
+    heroCaption: 'Boven: CAD-model, maat E met boring van 2 1/16 in. Onder: schema, niet op schaal; de letters A, B en L zijn kolommen in de tabel hieronder.',
     specNote: 'Maten in inch met millimeters eronder; decimalen met punt. Het nominale koppel is berekend op slip in de conus, met een veiligheidsfactor van minimaal 1,5, droge schone vlakken en het vermelde aanhaalmoment. De as of spie kan eerder de grens bepalen; neem contact op om uw toepassing te controleren.',
     geomH: 'Boringen en spiebanen',
     geomNote: 'Standaard spiebanen in inch, breedte × diepte. Grotere boringen, tot 3 1/2 in (E) en 4 in (F), hebben een ondiepe of geen spiebaan.',
@@ -173,7 +179,7 @@ const copy = {
     h1Html: 'Moyeux Amovibles QD<br><span>Tailles E et F</span>',
     lead: "Des bagues coniques fendues qui bloquent un moyeu sur un arbre et se retirent sans dommage. Q² Machines les fabrique en acier dans son atelier, aux tailles QD standard E et F, pour tambours, poulies, pignons, accouplements et tout autre moyeu alésé pour bague QD.",
     facts: [['E et F', 'tailles QD standard'], ['Acier', 'fabrication interne'], ['7/8 – 4 in', "plage d'alésage"], ['28 000 in-lb', 'couple nominal maximal'], ['3 vis', 'pour monter ou retirer']],
-    heroCaption: 'Schéma, non à l’échelle. Les lettres A à L sont les colonnes du tableau ci-dessous.',
+    heroCaption: 'En haut : modèle CAO, taille E avec alésage de 2 1/16 in. En bas : schéma, non à l’échelle ; les lettres A, B et L sont des colonnes du tableau ci-dessous.',
     specNote: "Cotes en pouces, millimètres en dessous ; décimales avec point. Le couple nominal est calculé au glissement sur le cône, avec un coefficient de sécurité d'au moins 1,5, des surfaces sèches et propres et le serrage indiqué. L'arbre ou la clavette peuvent limiter la transmission avant ; contactez-nous pour vérifier votre service.",
     geomH: 'Alésages et rainures de clavette',
     geomNote: "Rainures standard en pouces, largeur × profondeur. Les alésages plus grands, jusqu'à 3 1/2 in (E) et 4 in (F), ont une rainure peu profonde ou aucune.",
@@ -230,13 +236,15 @@ const BUSHING_NODES = [
     name: l5('QD Bushings', 'Bujes QD', 'Buchas QD', 'QD-klembussen', 'Moyeux Amovibles QD'),
     description,
     tileImage: { file: `${IMG}/tile.webp`, w: 600, h: 600, alt: tileAlt },
-    images: [{ file: `${IMG}/hero.webp`, jpg: `${IMG}/hero.jpg`, w: 1600, h: 900, alt: heroAlt }],
+    images: [
+      { file: `${IMG}/hero.webp`, jpg: `${IMG}/hero.jpg`, w: 1600, h: 900, alt: renderAlt },
+      { file: `${IMG}/section.webp`, jpg: `${IMG}/section.jpg`, w: 1600, h: 900, alt: heroAlt },
+    ],
     specs: {
       columns: [
         { key: 'model', type: 'text', sticky: true },
         { key: 'flange', type: 'text', unit: 'in', impUnit: 'mm' },
         { key: 'boltcircle', type: 'text', unit: 'in', impUnit: 'mm' },
-        { key: 'taper', type: 'text', unit: 'in', impUnit: 'mm' },
         { key: 'length', type: 'text', unit: 'in', impUnit: 'mm' },
         { key: 'bore', type: 'text', unit: 'in' },
         { key: 'screws', type: 'text', unit: 'in' },

@@ -41,7 +41,6 @@ for (const r of NODES.find((n) => n.id === 'qd-bushings').specs.rows) {
   assert.strictEqual(r.rating, QD.RATING[k]);
   assert.ok(QD.calc(QD.SIZES[k]).slip / r.rating >= 1.5, `QD ${k} safety factor`);
   assert.strictEqual(r.tighten * 12, QD.SIZES[k].wrench);
-  assert.strictEqual(Number(r.taper), QD.SIZES[k].D);
   assert.strictEqual(Number(r.length), QD.SIZES[k].L);
 }
 
