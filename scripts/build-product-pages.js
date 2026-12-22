@@ -638,7 +638,6 @@ const PRODUCTS_CSS = `
 .products-page .cat-tree a[aria-current="page"]{color:var(--gold);font-weight:600;}
 .products-page .cat-tree-root>li>a{font-family:'Oswald',sans-serif;font-size:15px;letter-spacing:.3px;color:var(--text);}
 .products-page .cat-tree-root>li>a[aria-current="page"]{color:var(--gold);}
-@media(max-width:340px){.products-page .cat-tree-root>li>a{font-size:14px;letter-spacing:0;}}
 .products-page .cat-tree summary{cursor:pointer;}
 .products-page .cat-tree-head::marker{color:var(--text-2);}
 .products-page .vh{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;}
@@ -771,6 +770,7 @@ const PRODUCTS_CSS = `
 .products-page .silo-render img{height:380px;}
 }
 @media(max-width:768px){.products-page.page-section{padding-top:140px;}}
+@media(max-width:340px){.products-page .cat-tree-box{padding:4px 12px;}.products-page .cat-tree-root>li>a{font-size:14px;letter-spacing:0;}.products-page .tree-branch>a{padding-right:44px;}}
 `;
 
 const FLAG_SCRIPT = `// ── LANGUAGE FLAGS ────────────────────────────────────────
