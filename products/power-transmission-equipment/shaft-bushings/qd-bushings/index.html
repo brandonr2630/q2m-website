@@ -381,6 +381,16 @@ footer{background:#F4F3EF;border-top:2px solid var(--gold);padding:16px 60px;pos
 .products-page .fam-hero img{display:block;width:100%;height:auto;}
 .products-page .fam-hero figcaption{color:#444;font-size:13px;line-height:1.45;padding:10px 14px 12px;border-top:1px solid #ddd;}
 .products-page .fam-sheet{margin:0 0 44px;}
+.products-page .fam-top{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:32px;align-items:center;margin:0 0 32px;}
+.products-page .fam-top .fam-desc{margin:0;}
+.products-page .fam-top figure{margin:0;padding:10px;background:#fff;border:1px solid var(--border);}
+.products-page .fam-top img,.products-page .geom-drawing img{display:block;width:100%;height:auto;}
+.products-page .geom-side{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:stretch;margin:16px 0 0;}
+.products-page .geom-side .geom-scroll{margin:0;}
+.products-page .geom-side .geom-table{height:100%;font-size:14px;}
+.products-page .geom-side .geom-table th,.products-page .geom-side .geom-table td{padding:6px 10px;}
+.products-page .geom-drawing{margin:0;padding:12px;background:#fff;border:1px solid var(--border);display:flex;flex-direction:column;justify-content:center;}
+.products-page .geom-drawing figcaption{color:#444;font-size:12px;line-height:1.4;margin-top:8px;}
 .products-page .fam-sheet .cta-btn{display:inline-block;}
 .products-page .geom-scroll{overflow-x:auto;border:1px solid var(--border);margin:16px 0 0;}
 .products-page .geom-scroll:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
@@ -479,7 +489,11 @@ footer{background:#F4F3EF;border-top:2px solid var(--gold);padding:16px 60px;pos
 .products-page .tree-toggle{width:44px;height:44px;}
 .products-page .facts-strip{grid-template-columns:repeat(2,1fr);}
 .products-page .facts-strip .fact:last-child{grid-column:1/-1;}
-.products-page .silo-top,.products-page .silo-equip{grid-template-columns:minmax(0,1fr);}
+.products-page .silo-top,.products-page .silo-equip,.products-page .geom-side{grid-template-columns:minmax(0,1fr);}
+.products-page .geom-side{gap:8px;}
+.products-page .geom-drawing{padding:8px;}
+.products-page .fam-top{grid-template-columns:minmax(0,1fr) 110px;gap:16px;align-items:start;}
+.products-page .fam-top figure{padding:6px;}
 .products-page .silo-render img{height:380px;}
 }
 @media(max-width:768px){.products-page.page-section{padding-top:140px;}}
@@ -594,8 +608,13 @@ footer{background:#F4F3EF;border-top:2px solid var(--gold);padding:16px 60px;pos
         <li><span aria-current="page">QD Bushings</span></li>
         </ol>
       </div>
-      <h1>QD Bushings<br><span>Type E</span></h1>
-      <p class="fam-desc">Split taper bushings that lock a hub to a shaft and come off again without damage. Q² Machines makes them in its own workshop, in ductile iron or steel, to the standard QD Type E size, for pulleys, sheaves, sprockets, couplings and any other hub bored for a QD bushing.</p>
+      <div class="fam-top">
+        <div>
+          <h1>QD Bushings<br><span>Type E</span></h1>
+          <p class="fam-desc">Split taper bushings that lock a hub to a shaft and come off again without damage. Q² Machines makes them in its own workshop, in ductile iron or steel, to the standard QD Type E size, for pulleys, sheaves, sprockets, couplings and any other hub bored for a QD bushing.</p>
+        </div>
+        <figure><picture><source type="image/webp" srcset="/assets/products/qd-bushings/render.webp"><img src="/assets/products/qd-bushings/render.jpg" width="598" height="653" alt="Q2M QD Type E bushing with keyway, saw cut, set screw hole and six flange holes" decoding="async"></picture></figure>
+      </div>
       <section id="facts" class="facts-strip">
         <div class="fact"><strong>Type E</strong><span>standard QD size</span></div>
         <div class="fact"><strong>38 bores</strong><span>7/8 to 3-1/2 in</span></div>
@@ -603,15 +622,14 @@ footer{background:#F4F3EF;border-top:2px solid var(--gold);padding:16px 60px;pos
         <div class="fact"><strong>3/4 in per ft</strong><span>taper on diameter</span></div>
         <div class="fact"><strong>3 bolts</strong><span>to fit or remove</span></div>
       </section>
-      <figure class="fam-hero">
-        <picture><source type="image/webp" srcset="/assets/products/qd-bushings/hero.webp"><img src="/assets/products/qd-bushings/hero.jpg" width="1200" height="700" alt="Q2M QD Type E bushing with keyway, saw cut, set screw hole and six flange holes" decoding="async"></picture>
-        <picture><source type="image/webp" srcset="/assets/products/qd-bushings/drawing.webp"><img src="/assets/products/qd-bushings/drawing.jpg" width="1600" height="1034" alt="Drawing of the QD Type E bushing: view on the flange face and section through the bolt holes, with dimension letters A, B, D, E, F, L and BC" loading="lazy" decoding="async"></picture>
-        <figcaption>Drawing letters refer to the dimensions table below.</figcaption>
-      </figure>
-      <p class="fam-sheet"><a class="cta-btn cta-btn-primary" href="/assets/products/qd-bushings/datasheets/Q2M-QD-Bushing-Type-E-data-sheet.pdf" download="">Download data sheet (PDF)</a></p>
       <section id="geometry" class="content-block">
         <h2>Dimensions</h2>
         <p>Dimensions are for selection. Confirm the mating hub, shaft and key sizes before ordering.</p>
+        <div class="geom-side">
+          <figure class="geom-drawing">
+            <picture><source type="image/webp" srcset="/assets/products/qd-bushings/drawing.webp"><img src="/assets/products/qd-bushings/drawing.jpg" width="1600" height="1034" alt="Drawing of the QD Type E bushing: view on the flange face and section through the bolt holes, with dimension letters A, B, D, E, F, L and BC" decoding="async"></picture>
+            <figcaption>Letters refer to the dimensions table.</figcaption>
+          </figure>
         <div class="geom-scroll" tabindex="0" role="region" aria-label="Dimensions: Dimension">
           <table class="geom-table">
             <thead><tr><th scope="col">Ref</th><th scope="col">Dimension</th><th scope="col">in</th><th scope="col">mm</th></tr></thead>
@@ -625,6 +643,7 @@ footer{background:#F4F3EF;border-top:2px solid var(--gold);padding:16px 60px;pos
             <tr><th scope="row">BC</th><td>Bolt circle</td><td>5.000</td><td>127.0</td></tr>
             </tbody>
           </table>
+        </div>
         </div>
         <div class="geom-scroll" tabindex="0" role="region" aria-label="Dimensions: Feature">
           <table class="geom-table">
@@ -641,6 +660,7 @@ footer{background:#F4F3EF;border-top:2px solid var(--gold);padding:16px 60px;pos
           </table>
         </div>
       </section>
+      <p class="fam-sheet"><a class="cta-btn cta-btn-primary" href="/assets/products/qd-bushings/datasheets/Q2M-QD-Bushing-Type-E-data-sheet.pdf" download="">Download data sheet (PDF)</a></p>
       <section id="specs" class="content-block">
         <h2>38 bores, keyways and weights</h2>
         <div class="spec-scroll" tabindex="0" role="region" aria-labelledby="spec-cap-qd-bushings">

@@ -35,7 +35,7 @@ const PAGES = ['products/index.html', 'products/power-transmission-equipment/ind
 
 // Spec §7: facts strip directly after the one-line description, above the hero.
 const FAMILY_ORDER = 'crumbs h1 fam-desc #facts fam-hero #specs #how #build #apps #support #faq fam-cta';
-const QD_ORDER = 'crumbs h1 fam-desc #facts fam-hero fam-sheet #geometry #specs #how #build #apps #support #faq fam-cta';
+const QD_ORDER = 'crumbs fam-top #facts #geometry fam-sheet #specs #how #build #apps #support #faq fam-cta';
 const DCP_ORDER = 'crumbs h1 fam-desc #facts fam-hero #geometry #how #build #apps #support #faq fam-cta';
 const SILO_ORDER = 'crumbs silo-top #specs #equipment #build #delivery #apps fam-cta';
 

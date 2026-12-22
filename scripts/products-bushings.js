@@ -73,7 +73,7 @@ const copy = {
     h1Html: "QD Bushings<br><span>Type E</span>",
     lead: 'Split taper bushings that lock a hub to a shaft and come off again without damage. Q² Machines makes them in its own workshop, in ductile iron or steel, to the standard QD Type E size, for pulleys, sheaves, sprockets, couplings and any other hub bored for a QD bushing.',
     facts: [["Type E", "standard QD size"], ["38 bores", "7/8 to 3-1/2 in"], ["2 materials", "ductile iron or steel"], ["3/4 in per ft", "taper on diameter"], ["3 bolts", "to fit or remove"]],
-    heroCaption: "Drawing letters refer to the dimensions table below.",
+    heroCaption: "Letters refer to the dimensions table.",
     specH: '38 bores, keyways and weights',
     specNote: "Keyway is key width × keyseat depth. † Shallow keyway: needs a shallower than standard key. Weights are calculated for ductile iron. Other bores on application.",
     geomH: "Dimensions",
@@ -105,7 +105,7 @@ const copy = {
     h1Html: "Bujes QD<br><span>Tipo E</span>",
     lead: 'Bujes cónicos partidos que fijan un cubo a un eje y se retiran sin dañarlo. Q² Machines los fabrica en su propio taller, en hierro dúctil o acero, en el tamaño QD estándar tipo E, para poleas, piñones, acoples y cualquier otro cubo mecanizado para buje QD.',
     facts: [["Tipo E", "tamaño QD estándar"], ["38 agujeros", "de 7/8 a 3-1/2 in"], ["2 materiales", "hierro dúctil o acero"], ["3/4 in por pie", "conicidad en el diámetro"], ["3 tornillos", "para montar o retirar"]],
-    heroCaption: "Las letras del plano corresponden a la tabla de dimensiones siguiente.",
+    heroCaption: "Las letras corresponden a la tabla de dimensiones.",
     specH: '38 agujeros, chaveteros y pesos',
     specNote: "Chavetero: ancho de chaveta × profundidad. † Chavetero poco profundo: requiere una chaveta más baja que la estándar. Pesos calculados para hierro dúctil; decimales con punto. Otros agujeros a consultar.",
     geomH: "Dimensiones",
@@ -137,7 +137,7 @@ const copy = {
     h1Html: "Buchas QD<br><span>Tipo E</span>",
     lead: 'Buchas cônicas bipartidas que fixam um cubo a um eixo e podem ser retiradas sem danos. A Q² Machines as fabrica na própria oficina, em ferro dúctil ou aço, no tamanho QD padrão tipo E, para polias, rodas dentadas, acoplamentos e qualquer outro cubo usinado para bucha QD.',
     facts: [["Tipo E", "tamanho QD padrão"], ["38 furos", "de 7/8 a 3-1/2 in"], ["2 materiais", "ferro dúctil ou aço"], ["3/4 in por pé", "conicidade no diâmetro"], ["3 parafusos", "para montar ou retirar"]],
-    heroCaption: "As letras do desenho correspondem à tabela de dimensões abaixo.",
+    heroCaption: "As letras correspondem à tabela de dimensões.",
     specH: '38 furos, rasgos e pesos',
     specNote: "Rasgo: largura da chaveta × profundidade. † Rasgo raso: exige chaveta mais baixa que a padrão. Pesos calculados para ferro dúctil; decimais com ponto. Outros furos sob consulta.",
     geomH: "Dimensões",
@@ -169,7 +169,7 @@ const copy = {
     h1Html: "QD-klembussen<br><span>Type E</span>",
     lead: 'Gespleten conische klembussen die een naaf op een as vastzetten en zonder schade weer loskomen. Q² Machines maakt ze in de eigen werkplaats van nodulair gietijzer of staal, in de standaard QD-maat type E, voor trommels, riemschijven, kettingwielen, koppelingen en elke andere naaf met QD-boring.',
     facts: [["Type E", "standaard QD-maat"], ["38 boringen", "van 7/8 tot 3-1/2 in"], ["2 materialen", "nodulair gietijzer of staal"], ["3/4 in per voet", "coniciteit op de diameter"], ["3 bouten", "voor montage en demontage"]],
-    heroCaption: "De letters in de tekening verwijzen naar de maattabel hieronder.",
+    heroCaption: "De letters verwijzen naar de maattabel.",
     specH: '38 boringen, spiebanen en gewichten',
     specNote: "Spiebaan: spiebreedte × diepte. † Ondiepe spiebaan: vraagt een lagere spie dan standaard. Gewichten berekend voor nodulair gietijzer; decimalen met punt. Andere boringen op aanvraag.",
     geomH: "Afmetingen",
@@ -201,7 +201,7 @@ const copy = {
     h1Html: "Moyeux Amovibles QD<br><span>Type E</span>",
     lead: "Des bagues coniques fendues qui bloquent un moyeu sur un arbre et se retirent sans dommage. Q² Machines les fabrique dans son atelier, en fonte ductile ou en acier, à la taille QD standard type E, pour tambours, poulies, pignons, accouplements et tout autre moyeu alésé pour bague QD.",
     facts: [["Type E", "taille QD standard"], ["38 alésages", "de 7/8 à 3-1/2 in"], ["2 matériaux", "fonte ductile ou acier"], ["3/4 in par pied", "conicité sur le diamètre"], ["3 vis", "pour monter ou retirer"]],
-    heroCaption: "Les lettres du plan renvoient au tableau des cotes ci-dessous.",
+    heroCaption: "Les lettres renvoient au tableau des cotes.",
     specH: '38 alésages, rainures et poids',
     specNote: "Rainure : largeur de clavette × profondeur. † Rainure peu profonde : demande une clavette plus basse que la standard. Poids calculés pour la fonte ductile ; décimales avec point. Autres alésages sur demande.",
     geomH: "Cotes",
@@ -261,10 +261,9 @@ const BUSHING_NODES = [
     name: l5('QD Bushings', 'Bujes QD', 'Buchas QD', 'QD-klembussen', 'Moyeux Amovibles QD'),
     description,
     tileImage: { file: `${IMG}/tile.webp`, w: 600, h: 600, alt: tileAlt },
-    images: [
-      { file: `${IMG}/hero.webp`, jpg: `${IMG}/hero.jpg`, w: 1200, h: 700, alt: renderAlt },
-      { file: `${IMG}/drawing.webp`, jpg: `${IMG}/drawing.jpg`, w: 1600, h: 1034, alt: drawingAlt },
-    ],
+    compact: true,   // render beside the title; the drawing sits beside the dimensions table
+    images: [{ file: `${IMG}/render.webp`, jpg: `${IMG}/render.jpg`, w: 598, h: 653, alt: renderAlt }],
+    drawing: { file: `${IMG}/drawing.webp`, jpg: `${IMG}/drawing.jpg`, w: 1600, h: 1034, alt: drawingAlt },
     sheet: `${IMG}/datasheets/Q2M-QD-Bushing-Type-E-data-sheet.pdf`,   // English only
     geomFirst: true,   // dimensions table before the bore table
     specs: {

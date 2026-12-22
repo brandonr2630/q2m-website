@@ -249,6 +249,8 @@ const sec = (id, heading, inner) => `
 ${inner}
       </section>`;
 
+const pictureHtml = (im, code) => `<picture><source type="image/webp" srcset="${attr(asset(im.file))}"><img src="${attr(asset(im.jpg))}" width="${im.w}" height="${im.h}" alt="${attr(im.alt[code])}" decoding="async"></picture>`;
+
 function heroHtml(lang, n) {
   const ims = n.images || [];
   if (!ims.length) return '';
@@ -456,7 +458,8 @@ ${c.equip.map(([h, items]) => `        <div>\n        <h3>${esc(h)}</h3>\n${list
 
 // Requirements table of a test standard (optional copy.geom: [item, requirement, tolerance] rows).
 // copy.geomExtra (with geomExtraCols) adds a second table under it.
-function geometryHtml(c) {
+// With node.drawing the drawing sits beside the first table, so its letters can be read against the figures.
+function geometryHtml(c, n, code) {
   const table = (cols, data) => `
         <div class="geom-scroll" tabindex="0" role="region" aria-label="${attr(`${c.geomH}: ${cols[cols.length > 2 ? 1 : 0]}`)}">
           <table class="geom-table">
@@ -466,7 +469,13 @@ ${data.map(([k, ...rest]) => `            <tr><th scope="row">${esc(k)}</th>${re
             </tbody>
           </table>
         </div>`;
-  return sec('geometry', c.geomH, `        <p>${esc(c.geomNote)}</p>${table(c.geomCols, c.geom)}${c.geomExtra ? table(c.geomExtraCols, c.geomExtra) : ''}`);
+  return sec('geometry', c.geomH, `        <p>${esc(c.geomNote)}</p>${n.drawing ? `
+        <div class="geom-side">
+          <figure class="geom-drawing">
+            ${pictureHtml(n.drawing, code)}
+            <figcaption>${esc(c.heroCaption)}</figcaption>
+          </figure>${table(c.geomCols, c.geom)}
+        </div>` : table(c.geomCols, c.geom)}${c.geomExtra ? table(c.geomExtraCols, c.geomExtra) : ''}`);
 }
 
 function familyHtml(lang, page) {
@@ -474,7 +483,15 @@ function familyHtml(lang, page) {
   const n = page.node;
   const c = n.copy ? n.copy[code] : null;
   const p = pageText(page, code);
-  const parts = [crumbsHtml(lang, page), `
+  // node.compact: small product image beside the title instead of the full-width hero
+  const parts = [crumbsHtml(lang, page), n.compact ? `
+      <div class="fam-top">
+        <div>
+          <h1>${p.h1Html}</h1>
+          <p class="fam-desc">${esc(p.lead)}</p>
+        </div>
+        <figure>${pictureHtml(n.images[0], code)}</figure>
+      </div>` : `
       <h1>${p.h1Html}</h1>
       <p class="fam-desc">${esc(p.lead)}</p>`];
   // Spec §7: the facts strip is the summary, directly under the description and above the hero
@@ -484,12 +501,12 @@ function familyHtml(lang, page) {
 ${c.facts.map(([v, l]) => `        <div class="fact"><strong>${esc(v)}</strong><span>${esc(l)}</span></div>`).join('\n')}
       </section>`);
   }
-  parts.push(heroHtml(lang, n));
-  if (n.sheet) parts.push(`
-      <p class="fam-sheet"><a class="cta-btn cta-btn-primary" href="${attr(asset(n.sheet))}" download>${esc(UI.datasheet_download[code])} (PDF${code === 'en' ? '' : ', EN'})</a></p>`);
+  if (!n.compact) parts.push(heroHtml(lang, n));
+  const sheet = !n.sheet ? '' : `
+      <p class="fam-sheet"><a class="cta-btn cta-btn-primary" href="${attr(asset(n.sheet))}" download>${esc(UI.datasheet_download[code])} (PDF${code === 'en' ? '' : ', EN'})</a></p>`;
   const specs = hasRows(n) ? specsHtml(lang, page, { heading: c && c.specH, note: c && c.specNote }) : '';
-  const geom = c && c.geom ? geometryHtml(c) : '';
-  parts.push(...(n.geomFirst ? [geom, specs] : [specs, geom]));
+  const geom = c && c.geom ? geometryHtml(c, n, code) : '';
+  parts.push(...(n.geomFirst ? [geom, sheet, specs] : [sheet, specs, geom]));
   if (c) {
     parts.push(sec('how', c.howH, `        <p>${esc(c.how)}</p>`));
     parts.push(sec('build', c.buildH, `        <ul class="facts-list">\n${li(c.build)}\n        </ul>\n        <p>${esc(c.buildNote)}</p>`));
@@ -632,6 +649,16 @@ const PRODUCTS_CSS = `
 .products-page .fam-hero img{display:block;width:100%;height:auto;}
 .products-page .fam-hero figcaption{color:#444;font-size:13px;line-height:1.45;padding:10px 14px 12px;border-top:1px solid #ddd;}
 .products-page .fam-sheet{margin:0 0 44px;}
+.products-page .fam-top{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:32px;align-items:center;margin:0 0 32px;}
+.products-page .fam-top .fam-desc{margin:0;}
+.products-page .fam-top figure{margin:0;padding:10px;background:#fff;border:1px solid var(--border);}
+.products-page .fam-top img,.products-page .geom-drawing img{display:block;width:100%;height:auto;}
+.products-page .geom-side{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:stretch;margin:16px 0 0;}
+.products-page .geom-side .geom-scroll{margin:0;}
+.products-page .geom-side .geom-table{height:100%;font-size:14px;}
+.products-page .geom-side .geom-table th,.products-page .geom-side .geom-table td{padding:6px 10px;}
+.products-page .geom-drawing{margin:0;padding:12px;background:#fff;border:1px solid var(--border);display:flex;flex-direction:column;justify-content:center;}
+.products-page .geom-drawing figcaption{color:#444;font-size:12px;line-height:1.4;margin-top:8px;}
 .products-page .fam-sheet .cta-btn{display:inline-block;}
 .products-page .geom-scroll{overflow-x:auto;border:1px solid var(--border);margin:16px 0 0;}
 .products-page .geom-scroll:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
@@ -730,7 +757,11 @@ const PRODUCTS_CSS = `
 .products-page .tree-toggle{width:44px;height:44px;}
 .products-page .facts-strip{grid-template-columns:repeat(2,1fr);}
 .products-page .facts-strip .fact:last-child{grid-column:1/-1;}
-.products-page .silo-top,.products-page .silo-equip{grid-template-columns:minmax(0,1fr);}
+.products-page .silo-top,.products-page .silo-equip,.products-page .geom-side{grid-template-columns:minmax(0,1fr);}
+.products-page .geom-side{gap:8px;}
+.products-page .geom-drawing{padding:8px;}
+.products-page .fam-top{grid-template-columns:minmax(0,1fr) 110px;gap:16px;align-items:start;}
+.products-page .fam-top figure{padding:6px;}
 .products-page .silo-render img{height:380px;}
 }
 @media(max-width:768px){.products-page.page-section{padding-top:140px;}}
