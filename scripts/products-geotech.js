@@ -194,7 +194,8 @@ const GEOTECH_NODES = [
     id: 'geotechnical-testing-equipment',
     parent: null,
     slug: 'geotechnical-testing-equipment',
-    order: 30,
+    order: 80,
+    card: 'c7',   // landing page service card with the same name
     name: { en: 'Geotechnical Testing Equipment', es: 'Equipos de Ensayo Geotécnico', pt: 'Equipamentos de Ensaio Geotécnico', nl: 'Geotechnische Testapparatuur', fr: "Équipements d'Essai Géotechnique" },
     description: {
       en: 'Field and laboratory equipment for testing soils and pavement layers, supplied, calibrated and supported by Q² Machines from Trinidad.',

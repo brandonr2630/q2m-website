@@ -15,8 +15,8 @@ const FACTS = process.env.FACTS_FILE ||
 assert.doesNotThrow(() => T.validate(NODES));
 
 // published set
-assert.deepStrictEqual([...T.published(NODES)].sort(), ['cement-silos', 'dynamic-cone-penetrometer', 'gear-reducers',
-  'geotechnical-testing-equipment', 'ocr-rp-series', 'silos']);
+assert.deepStrictEqual([...T.published(NODES)].sort(), ['bulk-material-handling', 'cement-silos', 'dynamic-cone-penetrometer', 'gear-reducers',
+  'geotechnical-testing-equipment', 'motors-gear-reducers', 'ocr-rp-series', 'silos']);
 
 // DCP: same requirement rows in every language, and the quote link reaches the geotechnical form option
 const dcp = NODES.find((n) => n.id === 'dynamic-cone-penetrometer');

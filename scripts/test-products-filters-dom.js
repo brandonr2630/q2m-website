@@ -23,12 +23,12 @@ const { NODES } = require('./products-data');
 
 const ROOT = path.resolve(__dirname, '..');
 const SRC = fs.readFileSync(path.join(__dirname, 'products-filters.js'), 'utf-8');
-const PAGE = 'products/gear-reducers/ocr-rp-series/index.html';
+const PAGE = 'products/motors-gear-reducers/gear-reducers/ocr-rp-series/index.html';
 const $ = cheerio.load(fs.readFileSync(path.join(ROOT, PAGE), 'utf-8'));
 const DEFS = $('script#filter-defs').html();
 const D = JSON.parse(DEFS);
 const ROWS = NODES.find((n) => n.id === 'ocr-rp-series').specs.rows;
-const PATHNAME = '/products/gear-reducers/ocr-rp-series/';
+const PATHNAME = '/products/motors-gear-reducers/gear-reducers/ocr-rp-series/';
 
 // ── minimal DOM stub ───────────────────────────────────────
 class Text { constructor(s) { this.textContent = String(s); this.parentNode = null; } }

@@ -182,31 +182,31 @@
   </url>
   <url>
     <loc>https://www.q2m.io/services/concrete-plants.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.q2m.io/es/services/concrete-plants.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.q2m.io/pt/services/concrete-plants.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.q2m.io/nl/services/concrete-plants.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.q2m.io/fr/services/concrete-plants.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -392,121 +392,181 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.q2m.io/products/gear-reducers/</loc>
+    <loc>https://www.q2m.io/products/bulk-material-handling/</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.q2m.io/es/products/gear-reducers/</loc>
+    <loc>https://www.q2m.io/es/products/bulk-material-handling/</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.q2m.io/pt/products/gear-reducers/</loc>
+    <loc>https://www.q2m.io/pt/products/bulk-material-handling/</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.q2m.io/nl/products/gear-reducers/</loc>
+    <loc>https://www.q2m.io/nl/products/bulk-material-handling/</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.q2m.io/fr/products/gear-reducers/</loc>
+    <loc>https://www.q2m.io/fr/products/bulk-material-handling/</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.q2m.io/products/gear-reducers/ocr-rp-series/</loc>
+    <loc>https://www.q2m.io/products/bulk-material-handling/silos/</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.q2m.io/es/products/gear-reducers/ocr-rp-series/</loc>
+    <loc>https://www.q2m.io/es/products/bulk-material-handling/silos/</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.q2m.io/pt/products/gear-reducers/ocr-rp-series/</loc>
+    <loc>https://www.q2m.io/pt/products/bulk-material-handling/silos/</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.q2m.io/nl/products/gear-reducers/ocr-rp-series/</loc>
+    <loc>https://www.q2m.io/nl/products/bulk-material-handling/silos/</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.q2m.io/fr/products/gear-reducers/ocr-rp-series/</loc>
+    <loc>https://www.q2m.io/fr/products/bulk-material-handling/silos/</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.q2m.io/products/silos/</loc>
+    <loc>https://www.q2m.io/products/bulk-material-handling/silos/cement-silos/</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.q2m.io/es/products/silos/</loc>
+    <loc>https://www.q2m.io/es/products/bulk-material-handling/silos/cement-silos/</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.q2m.io/pt/products/silos/</loc>
+    <loc>https://www.q2m.io/pt/products/bulk-material-handling/silos/cement-silos/</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.q2m.io/nl/products/silos/</loc>
+    <loc>https://www.q2m.io/nl/products/bulk-material-handling/silos/cement-silos/</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.q2m.io/fr/products/silos/</loc>
+    <loc>https://www.q2m.io/fr/products/bulk-material-handling/silos/cement-silos/</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.q2m.io/products/silos/cement-silos/</loc>
+    <loc>https://www.q2m.io/products/motors-gear-reducers/</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.q2m.io/es/products/silos/cement-silos/</loc>
+    <loc>https://www.q2m.io/es/products/motors-gear-reducers/</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.q2m.io/pt/products/silos/cement-silos/</loc>
+    <loc>https://www.q2m.io/pt/products/motors-gear-reducers/</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.q2m.io/nl/products/silos/cement-silos/</loc>
+    <loc>https://www.q2m.io/nl/products/motors-gear-reducers/</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.q2m.io/fr/products/silos/cement-silos/</loc>
+    <loc>https://www.q2m.io/fr/products/motors-gear-reducers/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.q2m.io/products/motors-gear-reducers/gear-reducers/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.q2m.io/es/products/motors-gear-reducers/gear-reducers/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.q2m.io/pt/products/motors-gear-reducers/gear-reducers/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.q2m.io/nl/products/motors-gear-reducers/gear-reducers/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.q2m.io/fr/products/motors-gear-reducers/gear-reducers/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.q2m.io/products/motors-gear-reducers/gear-reducers/ocr-rp-series/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.q2m.io/es/products/motors-gear-reducers/gear-reducers/ocr-rp-series/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.q2m.io/pt/products/motors-gear-reducers/gear-reducers/ocr-rp-series/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.q2m.io/nl/products/motors-gear-reducers/gear-reducers/ocr-rp-series/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.q2m.io/fr/products/motors-gear-reducers/gear-reducers/ocr-rp-series/</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>

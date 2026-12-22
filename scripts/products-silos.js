@@ -202,9 +202,9 @@ const copy = {
 const SILO_NODES = [
   {
     id: 'silos',
-    parent: null,
+    parent: 'bulk-material-handling',
     slug: 'silos',
-    order: 20,
+    order: 10,
     name: { en: 'Silos', es: 'Silos', pt: 'Silos', nl: "Silo's", fr: 'Silos' },
     description: {
       en: 'Welded steel silos for cement and other free-flowing powders, designed, built and supported by Q² Machines in Trinidad.',
