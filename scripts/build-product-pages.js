@@ -69,6 +69,7 @@ function checkImages() {
   const need = (f, where) => { if (!f || !fs.existsSync(path.join(ROOT, f))) missing.push(`${where}: ${f}`); };
   for (const n of PNODES) {
     if (n.tileImage) need(n.tileImage.file, `${n.id}.tileImage.file`);
+    if (n.hub) { need(n.hub.drawing.file, `${n.id}.hub.drawing.file`); need(n.hub.drawing.jpg, `${n.id}.hub.drawing.jpg`); need(n.hub.sheet, `${n.id}.hub.sheet`); }
     if (n.drawing) { need(n.drawing.file, `${n.id}.drawing.file`); need(n.drawing.jpg, `${n.id}.drawing.jpg`); }
     (n.images || []).forEach((im, i) => { need(im.file, `${n.id}.images[${i}].file`); if (im.jpg) need(im.jpg, `${n.id}.images[${i}].jpg`); });
   }
@@ -482,6 +483,16 @@ function geometryHtml(c, n, code) {
         </div>` : table(c.geomCols, c.geom)}`);
 }
 
+// Matching part (optional node.hub + copy.hub): text, drawing beside its size table, data sheet button (English PDF)
+const hubHtml = (c, n, code) => sec('hub', c.hub.h, `        <p>${esc(c.hub.text)}</p>
+        <div class="geom-side">
+          <figure class="geom-drawing">
+            ${pictureHtml(n.hub.drawing, code)}
+            <figcaption>${esc(c.hub.caption)}</figcaption>
+          </figure>${plainTable(c.hub.h, c.geomCols, c.hub.rows)}
+        </div>
+        <p class="hub-sheet"><a class="cta-btn cta-btn-primary" href="${attr(asset(n.hub.sheet))}" download>${esc(c.hub.button)} (PDF${code === 'en' ? '' : ', EN'})</a></p>`);
+
 const featuresHtml = (c, code) => sec('features', UI.specs_heading[code], plainTable(UI.specs_heading[code], c.geomExtraCols, c.geomExtra));
 
 function familyHtml(lang, page) {
@@ -515,6 +526,7 @@ ${c.facts.map(([v, l]) => `        <div class="fact"><strong>${esc(v)}</strong><
   // Specifications and the data sheet come before the drawing, so the size table follows it directly (owner request)
   if (c && c.geomExtra) parts.push(featuresHtml(c, code));
   parts.push(sheet, ...(n.geomFirst ? [geom, specs] : [specs, geom]));
+  if (n.hub && c && c.hub) parts.push(hubHtml(c, n, code));
   if (c) {
     parts.push(sec('how', c.howH, `        <p>${esc(c.how)}</p>`));
     parts.push(sec('build', c.buildH, `        <ul class="facts-list">\n${li(c.build)}\n        </ul>\n        <p>${esc(c.buildNote)}</p>`));
@@ -664,7 +676,8 @@ const PRODUCTS_CSS = `
 @media (max-width:1100px){.products-page .geom-side .geom-table{font-size:13px;}.products-page .geom-side .geom-table th,.products-page .geom-side .geom-table td{padding:6px;}.products-page .geom-side .geom-table thead th{font-size:12px;letter-spacing:.3px;}}
 .products-page .geom-drawing{margin:0;padding:12px;background:#fff;border:1px solid var(--border);display:flex;flex-direction:column;justify-content:center;}
 .products-page .geom-drawing figcaption{color:#444;font-size:12px;line-height:1.4;margin-top:8px;}
-.products-page .fam-sheet .cta-btn{display:inline-block;}
+.products-page .fam-sheet .cta-btn,.products-page .hub-sheet .cta-btn{display:inline-block;}
+.products-page .hub-sheet{margin:20px 0 0;}.products-page #hub .hub-sheet a.cta-btn{color:var(--ink);text-decoration:none;}
 .products-page .geom-scroll{overflow-x:auto;border:1px solid var(--border);margin:16px 0 0;}
 .products-page .geom-scroll:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
 .products-page .geom-table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums;}

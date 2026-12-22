@@ -44,6 +44,7 @@ qd.specs.rows.forEach((r, i, all) => {
   if (i) assert.ok(inch > Number(all[i - 1].id.replace('QD-E-', '')) && Number(r.lb) < Number(all[i - 1].lb));
 });
 assert.ok(fs.existsSync(path.join(ROOT, qd.sheet)));
+for (const l of ['en', 'es', 'pt', 'nl', 'fr']) for (const [ref, , inch, mm] of qd.copy[l].hub.rows) assert.ok(Math.abs(inch * 25.4 - mm) < 0.06, `hub ${ref}`);
 
 const family = NODES.find((n) => n.id === 'ocr-rp-series');
 const category = NODES.find((n) => n.id === 'gear-reducers');

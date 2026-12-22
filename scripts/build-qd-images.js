@@ -20,6 +20,7 @@ async function main() {
   const render = path.join(SRC, 'e-render.png');
   await save(sharp(render), 'render');
   await save(sharp(path.join(SRC, 'e-drawing.png')).resize({ width: 1600 }), 'drawing');
+  await save(sharp(path.join(SRC, 'hub-drawing.png')).resize({ width: 1600 }), 'hub-drawing');
   await sharp(render).resize({ width: 600, height: 600, fit: 'contain', background: WHITE }).webp({ quality: 86 }).toFile(path.join(OUT, 'tile.webp'));
 }
 main().catch((e) => { console.error(e.message); process.exit(1); });
