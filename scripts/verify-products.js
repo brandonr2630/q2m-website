@@ -315,7 +315,7 @@ for (const rel of ['index.html', 'about.html', 'depot.html', 'projects.html', 'p
 }
 {
   const home = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf-8');
-  check(/reducers:\s*'Power Transmission Equipment'/.test(home), 'index.html: ?service= map has no reducers entry');
+  check(/reducers:\s*'Mechanical Power Transmission Equipment'/.test(home), 'index.html: ?service= map has no reducers entry');
   check(home.includes('^[A-Za-z0-9 ._/-]{1,60}$'), 'index.html: ?item= validation pattern missing');
 }
 // Fix round 2: the prefill must not move the scroll position away from #contact (setSelectionRange on

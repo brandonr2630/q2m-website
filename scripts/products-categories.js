@@ -37,7 +37,7 @@ const CATEGORY_NODES = [
     slug: 'power-transmission-equipment',
     order: 30,
     card: 'c3',
-    name: { en: 'Power Transmission Equipment', es: 'Equipos de Transmisión de Potencia', pt: 'Equipamentos de Transmissão de Potência', nl: 'Aandrijftechniek', fr: 'Équipements de Transmission de Puissance' },
+    name: { en: 'Mechanical Power Transmission Equipment', es: 'Equipos de Transmisión Mecánica de Potencia', pt: 'Equipamentos de Transmissão Mecânica de Potência', nl: 'Mechanische Aandrijftechniek', fr: 'Équipements de Transmission Mécanique de Puissance' },
     description: {
       en: 'Mechanical drive equipment for industrial machinery, supplied, repaired and serviced by Q² Machines from Trinidad.',
       es: 'Equipos de accionamiento mecánico para maquinaria industrial, suministrados, reparados y mantenidos por Q² Machines desde Trinidad.',
