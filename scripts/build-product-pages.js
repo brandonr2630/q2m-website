@@ -456,12 +456,8 @@ ${c.equip.map(([h, items]) => `        <div>\n        <h3>${esc(h)}</h3>\n${list
       <p class="fam-cta">${cta}</p>`].join('');
 }
 
-// Requirements table of a test standard (optional copy.geom: [item, requirement, tolerance] rows).
-// copy.geomExtra (with geomExtraCols) adds a second table under it.
-// With node.drawing the drawing sits beside the first table, so its letters can be read against the figures.
-function geometryHtml(c, n, code) {
-  const table = (cols, data) => `
-        <div class="geom-scroll" tabindex="0" role="region" aria-label="${attr(`${c.geomH}: ${cols[cols.length > 2 ? 1 : 0]}`)}">
+const plainTable = (label, cols, data) => `
+        <div class="geom-scroll" tabindex="0" role="region" aria-label="${attr(label)}">
           <table class="geom-table">
             <thead><tr>${cols.map((h) => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead>
             <tbody>
@@ -469,14 +465,22 @@ ${data.map(([k, ...rest]) => `            <tr><th scope="row">${esc(k)}</th>${re
             </tbody>
           </table>
         </div>`;
+
+// Requirements table of a test standard (optional copy.geom: [item, requirement, tolerance] rows).
+// copy.geomExtra (with geomExtraCols) is a feature / specification table in its own section, see featuresHtml.
+// With node.drawing the drawing sits beside the first table, so its letters can be read against the figures.
+function geometryHtml(c, n, code) {
+  const table = (cols, data) => plainTable(c.geomH, cols, data);
   return sec('geometry', c.geomH, `        <p>${esc(c.geomNote)}</p>${n.drawing ? `
         <div class="geom-side">
           <figure class="geom-drawing">
             ${pictureHtml(n.drawing, code)}
             <figcaption>${esc(c.heroCaption)}</figcaption>
           </figure>${table(c.geomCols, c.geom)}
-        </div>` : table(c.geomCols, c.geom)}${c.geomExtra ? table(c.geomExtraCols, c.geomExtra) : ''}`);
+        </div>` : table(c.geomCols, c.geom)}`);
 }
+
+const featuresHtml = (c, code) => sec('features', UI.specs_heading[code], plainTable(UI.specs_heading[code], c.geomExtraCols, c.geomExtra));
 
 function familyHtml(lang, page) {
   const code = lang.code;
@@ -506,7 +510,9 @@ ${c.facts.map(([v, l]) => `        <div class="fact"><strong>${esc(v)}</strong><
       <p class="fam-sheet"><a class="cta-btn cta-btn-primary" href="${attr(asset(n.sheet))}" download>${esc(UI.datasheet_download[code])} (PDF${code === 'en' ? '' : ', EN'})</a></p>`;
   const specs = hasRows(n) ? specsHtml(lang, page, { heading: c && c.specH, note: c && c.specNote }) : '';
   const geom = c && c.geom ? geometryHtml(c, n, code) : '';
-  parts.push(...(n.geomFirst ? [geom, sheet, specs] : [sheet, specs, geom]));
+  // Specifications and the data sheet come before the drawing, so the size table follows it directly (owner request)
+  if (c && c.geomExtra) parts.push(featuresHtml(c, code));
+  parts.push(sheet, ...(n.geomFirst ? [geom, specs] : [specs, geom]));
   if (c) {
     parts.push(sec('how', c.howH, `        <p>${esc(c.how)}</p>`));
     parts.push(sec('build', c.buildH, `        <ul class="facts-list">\n${li(c.build)}\n        </ul>\n        <p>${esc(c.buildNote)}</p>`));

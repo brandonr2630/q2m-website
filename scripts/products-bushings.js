@@ -18,7 +18,7 @@ const QD_UI = {
   col_kg: l5('Weight', 'Peso', 'Peso', 'Gewicht', 'Poids'),
 };
 
-// Row ids use the decimal bore (QD-E-2.0625): they end up in the enquiry message and in the page address
+// Row ids use the decimal bore (QD-E-2.0625); an id can go in a ?item= quote link
 const decimal = (b) => b.split('-').reduce((sum, p) => sum + p.split('/').map(Number).reduce((a, n) => a / n), 0);
 const rows = BORES.map(([bore, boremm, keyway, lb, kg]) => ({ id: `QD-E-${decimal(bore)}`, model: `QD E ${bore}`, bore, boremm, keyway, lb, kg }));
 
@@ -265,6 +265,7 @@ const BUSHING_NODES = [
     images: [{ file: `${IMG}/render.webp`, jpg: `${IMG}/render.jpg`, w: 598, h: 653, alt: renderAlt }],
     drawing: { file: `${IMG}/drawing.webp`, jpg: `${IMG}/drawing.jpg`, w: 1600, h: 1034, alt: drawingAlt },
     sheet: `${IMG}/datasheets/Q2M-QD-Bushing-Type-E-data-sheet.pdf`,   // English only
+    rowLinks: false,   // no quote column (owner request); the quote button stays at the foot of the page
     geomFirst: true,   // dimensions table before the bore table
     specs: {
       columns: [
