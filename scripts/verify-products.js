@@ -27,8 +27,9 @@ for (let i = 2; i < process.argv.length; i++) {
   else { console.error(`Unknown argument: ${a}`); process.exit(2); }
 }
 const LANGS = ['en', 'es', 'pt', 'nl', 'fr'];
-const PAGES = ['products/index.html', 'products/gear-reducers/index.html', 'products/gear-reducers/ocr-rp-series/index.html',
-  'products/silos/index.html', 'products/silos/cement-silos/index.html',
+const PAGES = ['products/index.html', 'products/motors-gear-reducers/index.html', 'products/motors-gear-reducers/gear-reducers/index.html',
+  'products/motors-gear-reducers/gear-reducers/ocr-rp-series/index.html', 'products/bulk-material-handling/index.html',
+  'products/bulk-material-handling/silos/index.html', 'products/bulk-material-handling/silos/cement-silos/index.html',
   'products/geotechnical-testing-equipment/index.html', 'products/geotechnical-testing-equipment/dynamic-cone-penetrometer/index.html'];
 
 // Spec §7: facts strip directly after the one-line description, above the hero.
@@ -302,6 +303,10 @@ for (const rel of ['index.html', 'about.html', 'depot.html', 'projects.html', 'p
   for (const lang of LANGS) {
     check(!!(t[lang] && typeof t[lang].nav_products === 'string' && t[lang].nav_products.trim()), `${rel}: translations.${lang}.nav_products missing`);
     if (rel === 'index.html') {
+      // Top-level Products categories carry the landing page service card names
+      for (const n of PN.filter((x) => x.parent == null)) {
+        check(!!n.card && n.name[lang] === t[lang][`${n.card}_name`], `${n.id}: name.${lang} "${n.name[lang]}" differs from the landing page card ${n.card} "${n.card && t[lang][`${n.card}_name`]}"`);
+      }
       const q = t[lang] && t[lang].quote_prefill;
       check(typeof q === 'string' && q.includes('{model}'), `${rel}: translations.${lang}.quote_prefill missing or without {model}`);
       check(q === UI.quote_prefill[lang], `${rel}: translations.${lang}.quote_prefill "${q}" differs from UI.quote_prefill.${lang}`);
@@ -454,6 +459,18 @@ SECTION = 'populated';
   }
   // Orphans: every file in the five products/ trees is an expected page (spec §10 stale output)
   const want = new Set(EXPECTED.map((e) => e.file));
+  // Moved pages: the old address holds a redirect page to the new one and is not in the sitemap
+  const { MOVED } = require('./products-categories');
+  for (const [old, id] of Object.entries(MOVED)) {
+    for (const lang of LANGS) {
+      const f = `${lang === 'en' ? '' : `${lang}/`}products/${old}/index.html`;
+      const to = BASE + urlOf(id, lang);
+      want.add(f);
+      const raw = readRoot(f) || '';
+      check(raw.includes(`content="0; url=${to}"`) && raw.includes(`<link rel="canonical" href="${to}">`), `${f}: must redirect to ${to}`);
+      check(!sm.includes(`<loc>${BASE}/${f.replace('index.html', '')}</loc>`), `${f}: old address still in sitemap.xml`);
+    }
+  }
   const walk = (dir, out) => {
     if (!fs.existsSync(dir)) return out;
     for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {

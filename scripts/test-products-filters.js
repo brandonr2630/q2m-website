@@ -109,7 +109,7 @@ t('fill replaces {n} and {total}', () => {
 });
 
 // ── generated English family page ──────────────────────────
-const file = 'products/gear-reducers/ocr-rp-series/index.html';
+const file = 'products/motors-gear-reducers/gear-reducers/ocr-rp-series/index.html';
 const $ = cheerio.load(fs.readFileSync(path.join(ROOT, file), 'utf-8'));
 const trs = $('table.spec-table tbody tr');
 t(`${file}: 280 rows with ids in data order`, () => {

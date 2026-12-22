@@ -28,6 +28,7 @@ const vm      = require('vm');
 const cheerio = require('cheerio');
 const T       = require('./products-tree');
 const { UI, NODES, HUB } = require('./products-data');
+const { MOVED } = require('./products-categories');
 
 const ROOT = path.resolve(__dirname, '..');
 const BASE = 'https://www.q2m.io';
@@ -944,6 +945,28 @@ ${GEARBOX_JS}
   return { rel, html: $.html().replace(/\r?\n/g, '\r\n') };
 }
 
+// ── MOVED PAGES ─────────────────────────────────────────────
+// Redirect page at each old address (see MOVED in products-categories.js), one per language.
+function movedPages() {
+  return Object.entries(MOVED).flatMap(([old, id]) => LANGS.map((lang) => {
+    const url = BASE + T.nodeUrl(PNODES, id, lang.code);
+    const name = esc(nodeById.get(id).name[lang.code]);
+    const html = `<!DOCTYPE html>
+<html lang="${lang.htmlLang}">
+<head>
+<meta charset="UTF-8">
+<title>${name} | Q² Machines</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="${url}">
+<meta http-equiv="refresh" content="0; url=${url}">
+</head>
+<body><p><a href="${url}">${name}</a></p></body>
+</html>
+`;
+    return { rel: `${lang.dir}products/${old}/index.html`, html: html.replace(/\n/g, '\r\n') };
+  }));
+}
+
 // ── STALE OUTPUT ────────────────────────────────────────────
 // Deletes generated .html files that are no longer in the published set, inside the five products/ trees only.
 function removeStale(written) {
@@ -1112,6 +1135,7 @@ function main() {
   for (const pg of pages) for (const lang of LANGS) checkPage(pg, lang);
   const rendered = [];
   for (const pg of pages) for (const lang of LANGS) rendered.push(build(pg, lang));
+  const moved = movedPages();
   const blocks = blockFiles(NODES);
   let changed = 0;
   for (const r of rendered) {
@@ -1119,12 +1143,13 @@ function main() {
     if (w) changed++;
     console.log(`${w ? '✓ ' : '= '} ${r.rel}`);
   }
+  for (const m of moved) writeIfChanged(m.rel, m.html);
   for (const b of blocks) {
     const w = writeIfChanged(b.rel, b.html);
     console.log(`${w ? '✓ ' : '= '} ${b.rel} (products block${w ? ' updated' : ' unchanged'})`);
   }
   const written = rendered.map((r) => r.rel);
-  const removed = removeStale(written);
+  const removed = removeStale(written.concat(moved.map((m) => m.rel)));
   for (const r of removed) console.log(`✗  removed stale ${r}`);
   console.log(`Done: ${written.length} pages (${pages.length} × ${LANGS.length} languages), ${changed} rewritten, ${written.length - changed} unchanged.`);
 }
