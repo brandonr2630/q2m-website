@@ -273,8 +273,10 @@ const hasRows = (n) => !!(n && n.specs && n.specs.rows && n.specs.rows.length);
 const colLabel = (c, code) => UI[`col_${c.key}`][code];
 // Imperial equivalent of a metric table figure; a footprint "A × B" converts both sides.
 // Lengths round to the nearest 1/2 in, as on the silo data sheets.
-function imperial(unit, value) {
+function imperial(unit, value, from) {
+  if (unit === 'Nm') return `${Math.round(value * (from === 'ft-lb' ? 1.35582 : 0.112985))} Nm`;
   if (unit === 'lb') return `${Math.round(value * 2.20462262)} lb`;
+  if (unit === 'mm') return `${(value * 25.4).toFixed(1)} mm`;   // inch tables (QD bushings)
   return String(value).split(' × ').map((mm) => {
     const half = Math.round(mm / 25.4 * 2);
     const inches = (half % 24) / 2;
@@ -311,7 +313,7 @@ function specsHtml(lang, page, opts = {}) {
     const data = cols.filter((c) => c.key !== 'model').map((c) => ` data-${c.key}="${attr(r[c.key])}"`).join('');
     const cells = cols.map((c) => (c.key === 'model'
       ? `<th scope="row">${esc(r.model)}</th>`
-      : `<td class="num"${n.capUnits && c.key === 'cap' ? ` data-t="${attr(r.cap)}" data-bare` : ''}>${esc(r[c.key])}${c.impUnit ? `<span class="imp">${esc(imperial(c.impUnit, r[c.key]))}</span>` : ''}</td>`)).join('');
+      : `<td class="num"${n.capUnits && c.key === 'cap' ? ` data-t="${attr(r.cap)}" data-bare` : ''}>${esc(r[c.key])}${c.impUnit ? `<span class="imp">${esc(imperial(c.impUnit, r[c.key], c.unit))}</span>` : ''}</td>`)).join('');
     return `            <tr id="${attr(r.id)}"${data}>${cells}${n.rowLinks === false ? '' : `<td class="quote">${rowLink(n, r, code)}</td>`}</tr>`;
   }).join('\n');
   return `
@@ -456,7 +458,7 @@ ${c.equip.map(([h, items]) => `        <div>\n        <h3>${esc(h)}</h3>\n${list
 
 // Requirements table of a test standard (optional copy.geom: [item, requirement, tolerance] rows).
 function geometryHtml(c) {
-  const rows = c.geom.map(([k, v, tol]) => `            <tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td><td>${esc(tol)}</td></tr>`).join('\n');
+  const rows = c.geom.map(([k, ...rest]) => `            <tr><th scope="row">${esc(k)}</th>${rest.map((v) => `<td>${esc(v)}</td>`).join('')}</tr>`).join('\n');
   return sec('geometry', c.geomH, `        <p>${esc(c.geomNote)}</p>
         <div class="geom-scroll" tabindex="0" role="region" aria-label="${attr(c.geomH)}">
           <table class="geom-table">
@@ -484,7 +486,7 @@ ${c.facts.map(([v, l]) => `        <div class="fact"><strong>${esc(v)}</strong><
       </section>`);
   }
   parts.push(heroHtml(lang, n));
-  if (hasRows(n)) parts.push(specsHtml(lang, page));
+  if (hasRows(n)) parts.push(specsHtml(lang, page, { note: c && c.specNote }));
   if (c && c.geom) parts.push(geometryHtml(c));
   if (c) {
     parts.push(sec('how', c.howH, `        <p>${esc(c.how)}</p>`));
