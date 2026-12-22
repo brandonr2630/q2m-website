@@ -236,6 +236,7 @@ const BUSHING_NODES = [
     slug: 'shaft-bushings',
     order: 20,
     name: l5('Shaft Bushings', 'Bujes para Eje', 'Buchas para Eixo', 'Klembussen', "Moyeux Amovibles pour Arbre"),
+    menu: l5('Shaft Bushings', 'Bujes para Eje', 'Buchas para Eixo', 'Klembussen', 'Moyeux Amovibles'),
     description: l5(
       'Bushings that secure pulleys, sprockets and other hubs to a shaft, made by Q2 Machines in Trinidad.',
       'Bujes que fijan poleas, piñones y otros cubos a un eje, fabricados por Q2 Machines en su taller de Trinidad.',

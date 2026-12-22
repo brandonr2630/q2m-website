@@ -200,15 +200,16 @@ function treeHtml(lang, page) {
   const current = nodeId(page);
   const onPath = new Set(current ? T.pathTo(PNODES, current).map((n) => n.id) : []);
   const cur = (id) => (id === current ? ' aria-current="page"' : '');
+  const label = (n) => (n.menu || n.name)[code];   // short side panel label where the name would wrap
   const link = (id, name) => `<a href="${attr(T.nodeUrl(PNODES, id, code))}"${cur(id)}>${esc(name)}</a>`;
   const level = (parent, depth) => {
     const pad = '  '.repeat(depth);
     return kids(parent).map((n) => {
       const ch = kids(n.id);
-      if (!ch.length) return `${pad}<li>${link(n.id, n.name[code])}</li>`;
+      if (!ch.length) return `${pad}<li>${link(n.id, label(n))}</li>`;
       // Branch: the link and the disclosure are siblings, so no link sits inside <summary> (axe nested-interactive).
       // The summary is a 44 px toggle named after the node; its children list sits below the link.
-      return `${pad}<li class="tree-branch">${link(n.id, n.name[code])}<details${onPath.has(n.id) ? ' open' : ''}><summary class="tree-toggle"><span class="vh">${esc(n.name[code])}</span></summary>\n${pad}  <ul>\n${level(n.id, depth + 2)}\n${pad}  </ul>\n${pad}</details></li>`;
+      return `${pad}<li class="tree-branch">${link(n.id, label(n))}<details${onPath.has(n.id) ? ' open' : ''}><summary class="tree-toggle"><span class="vh">${esc(label(n))}</span></summary>\n${pad}  <ul>\n${level(n.id, depth + 2)}\n${pad}  </ul>\n${pad}</details></li>`;
     }).join('\n');
   };
   return `
@@ -769,6 +770,7 @@ const PRODUCTS_CSS = `
 .products-page .silo-render img{height:380px;}
 }
 @media(max-width:768px){.products-page.page-section{padding-top:140px;}}
+@media(max-width:340px){.products-page .cat-tree-box{padding:4px 12px;}.products-page .cat-tree-root>li>a{font-size:14px;letter-spacing:0;}.products-page .tree-branch>a{padding-right:44px;}}
 `;
 
 const FLAG_SCRIPT = `// ── LANGUAGE FLAGS ────────────────────────────────────────

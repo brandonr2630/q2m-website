@@ -2,7 +2,7 @@
 /**
  * Top-level Products categories that group the product lines the way the landing page service cards do.
  * Names must equal the landing page card names (index.html translations, `card` = c1, c7 ...) in every
- * language; verify-products.js checks this. es, pt, nl and fr descriptions and intros need native review.
+ * language; verify-products.js checks this. `menu` is the short label for the side panel, one line each. es, pt, nl and fr descriptions and intros need native review.
  */
 const SILO_TILE = { file: 'assets/products/silos/tile.webp', w: 600, h: 600, alt: { en: 'Q2M cement silo', es: 'Silo de cemento Q2M', pt: 'Silo de cimento Q2M', nl: 'Q2M-cementsilo', fr: 'Silo à ciment Q2M' } };
 const GEAR_TILE = { file: 'assets/products/ocr-rp/tile.webp', w: 600, h: 600, alt: { en: 'OCR RP Series shaft-mounted gear reducer', es: 'Reductor montado en eje OCR Serie RP', pt: 'Redutor de eixo montado OCR Série RP', nl: 'OCR RP-serie opsteekreductor', fr: 'Réducteur pendulaire OCR Série RP' } };
@@ -15,6 +15,7 @@ const CATEGORY_NODES = [
     order: 10,
     card: 'c1',
     name: { en: 'Bulk Material Handling Systems', es: 'Sistemas de Manejo de Materiales a Granel', pt: 'Sistemas de Manuseio de Materiais a Granel', nl: 'Bulkgoederen Verwerkingssystemen', fr: 'Systèmes de Manutention de Matériaux en Vrac' },
+    menu: { en: 'Bulk Material Handling', es: 'Manejo a Granel', pt: 'Manuseio a Granel', nl: 'Bulkverwerking', fr: 'Manutention en Vrac' },
     description: {
       en: 'Equipment for storing and moving bulk materials, designed, built and supported by Q2 Machines in Trinidad.',
       es: 'Equipos para almacenar y mover materiales a granel, diseñados, fabricados y respaldados por Q2 Machines en Trinidad.',
@@ -38,6 +39,7 @@ const CATEGORY_NODES = [
     order: 30,
     card: 'c3',
     name: { en: 'Mechanical Power Transmission Equipment', es: 'Equipos de Transmisión Mecánica de Potencia', pt: 'Equipamentos de Transmissão Mecânica de Potência', nl: 'Mechanische Aandrijftechniek', fr: 'Équipements de Transmission Mécanique de Puissance' },
+    menu: { en: 'Mechanical Power Transmission', es: 'Transmisión Mecánica', pt: 'Transmissão Mecânica', nl: 'Aandrijftechniek', fr: 'Transmission Mécanique' },
     description: {
       en: 'Mechanical drive equipment for industrial machinery, supplied, repaired and serviced by Q2 Machines from Trinidad.',
       es: 'Equipos de accionamiento mecánico para maquinaria industrial, suministrados, reparados y mantenidos por Q2 Machines desde Trinidad.',
