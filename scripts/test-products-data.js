@@ -34,15 +34,16 @@ assert.ok(silo.sizes.every((s) => s.ac.mass_kg < s.mass_kg && s.ac.foot < s.foot
 assert.ok(silo.specs.rows.every((r) => r.legs === 4 && r.pcd > r.diameter));
 assert.strictEqual(silo.serviceParam, 'concrete');
 
-// QD bushings: published torque ratings keep the calculated safety factor of at least 1.5
-const QD = require('./calc-qd-torque');
-for (const r of NODES.find((n) => n.id === 'qd-bushings').specs.rows) {
-  const k = r.model.slice(-1);
-  assert.strictEqual(r.rating, QD.RATING[k]);
-  assert.ok(QD.calc(QD.SIZES[k]).slip / r.rating >= 1.5, `QD ${k} safety factor`);
-  assert.strictEqual(r.tighten * 12, QD.SIZES[k].wrench);
-  assert.strictEqual(Number(r.length), QD.SIZES[k].L);
-}
+// QD Type E: 38 bores in order, inch and millimetre agree, and the data sheet file exists
+const qd = NODES.find((n) => n.id === 'qd-bushings');
+assert.strictEqual(qd.specs.rows.length, 38);
+qd.specs.rows.forEach((r, i, all) => {
+  const inch = Number(r.id.replace('QD-E-', ''));
+  assert.ok(Math.abs(inch * 25.4 - Number(r.boremm)) < 0.06, `${r.id}: ${r.boremm} mm`);
+  assert.ok(Math.abs(Number(r.lb) * 0.4536 - Number(r.kg)) < 0.08, `${r.id}: weight`);
+  if (i) assert.ok(inch > Number(all[i - 1].id.replace('QD-E-', '')) && Number(r.lb) < Number(all[i - 1].lb));
+});
+assert.ok(fs.existsSync(path.join(ROOT, qd.sheet)));
 
 const family = NODES.find((n) => n.id === 'ocr-rp-series');
 const category = NODES.find((n) => n.id === 'gear-reducers');

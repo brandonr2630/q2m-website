@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 /**
+ * Working estimate, NOT published: the data sheet and page say "on application" (2026-12-22).
  * Torque capacity of the QD bushings (inch-pound units), from the slip limit at the taper.
  *   screw preload      P = T / (K d)
  *   normal force       N = n P / (sin a + mu cos a)      a = taper half-angle
@@ -8,17 +9,17 @@
  * Assumptions: dry, clean taper; mu 0.15 (checked 0.10 to 0.20); K 0.20 (checked to 0.25); SAE grade 5
  * cap screws; taper 3/4 in per foot on diameter; nominal QD dimensions.
  * Grade 5 screws and the tightening torques are confirmed by the owner (2026-12-22). Valid only for the standard taper:
- * the Q2M E model received has 3.576 deg per side instead of 1.79. Needs an engineer's sign-off.
+ * the data sheet gives 1.79 deg per side (the first FreeCAD files had 3.576). Needs an engineer's sign-off.
  * Run:  cd scripts && node calc-qd-torque.js
  */
 'use strict';
 const TAPER = 0.75 / 12;             // on diameter
 const PROOF = 85000;                 // psi, SAE grade 5
 const SIZES = {
-  E: { D: 3.834, engaged: 1.625, L: 2.75, n: 3, d: 0.5, As: 0.1419, wrench: 720, hubOD: 6.25 },
+  E: { D: 3.834, engaged: 1.625, L: 2.625, n: 3, d: 0.5, As: 0.1419, wrench: 720, hubOD: 6.25 },
   F: { D: 4.437, engaged: 2.5, L: 3.625, n: 3, d: 0.5625, As: 0.182, wrench: 900, hubOD: 7.0 },
 };
-const RATING = { E: 20000, F: 28000 };   // in-lb, published
+const RATING = { E: 20000, F: 28000 };   // in-lb, not published
 
 function calc(s, mu = 0.15, K = 0.2) {
   const a = Math.atan(TAPER / 2);
