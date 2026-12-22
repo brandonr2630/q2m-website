@@ -240,7 +240,8 @@ ${items.join('\n')}
 }
 
 // ── FAMILY SECTIONS ─────────────────────────────────────────
-const li = (arr) => arr.map((x) => `          <li>${esc(x)}</li>`).join('\n');
+// "DCP^1.12" in the data becomes a superscript
+const li = (arr) => arr.map((x) => `          <li>${esc(x).replace(/\^(\d+(?:[.,]\d+)?)/g, '<sup>$1</sup>')}</li>`).join('\n');
 const sec = (id, heading, inner) => `
       <section id="${id}" class="content-block">
         <h2>${esc(heading)}</h2>
@@ -258,7 +259,8 @@ function heroHtml(lang, n) {
   });
   return `
       <figure class="fam-hero">
-${figs.join('\n')}
+${figs.join('\n')}${n.copy && n.copy[lang.code].heroCaption ? `
+        <figcaption>${esc(n.copy[lang.code].heroCaption)}</figcaption>` : ''}
       </figure>`;
 }
 
@@ -451,6 +453,20 @@ ${c.equip.map(([h, items]) => `        <div>\n        <h3>${esc(h)}</h3>\n${list
       <p class="fam-cta">${cta}</p>`].join('');
 }
 
+// Requirements table of a test standard (optional copy.geom: [item, requirement, tolerance] rows).
+function geometryHtml(c) {
+  const rows = c.geom.map(([k, v, tol]) => `            <tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td><td>${esc(tol)}</td></tr>`).join('\n');
+  return sec('geometry', c.geomH, `        <p>${esc(c.geomNote)}</p>
+        <div class="geom-scroll" tabindex="0" role="region" aria-label="${attr(c.geomH)}">
+          <table class="geom-table">
+            <thead><tr>${c.geomCols.map((h) => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead>
+            <tbody>
+${rows}
+            </tbody>
+          </table>
+        </div>`);
+}
+
 function familyHtml(lang, page) {
   const code = lang.code;
   const n = page.node;
@@ -468,6 +484,7 @@ ${c.facts.map(([v, l]) => `        <div class="fact"><strong>${esc(v)}</strong><
   }
   parts.push(heroHtml(lang, n));
   if (hasRows(n)) parts.push(specsHtml(lang, page));
+  if (c && c.geom) parts.push(geometryHtml(c));
   if (c) {
     parts.push(sec('how', c.howH, `        <p>${esc(c.how)}</p>`));
     parts.push(sec('build', c.buildH, `        <ul class="facts-list">\n${li(c.build)}\n        </ul>\n        <p>${esc(c.buildNote)}</p>`));
@@ -535,7 +552,8 @@ function listingHtml(lang, page) {
   return parts.join('');
 }
 
-const ctaHref = (page) => (page.kind === 'family' && page.node.serviceParam ? `/?service=${page.node.serviceParam}#contact` : '/#contact');
+const ctaHref = (page) => (page.kind === 'family' && page.node.serviceParam
+  ? `/?service=${page.node.serviceParam}${page.node.quoteItem ? `&item=${encodeURIComponent(page.node.quoteItem)}` : ''}#contact` : '/#contact');
 
 // ── CSS / JS ────────────────────────────────────────────────
 // Scoped under .products-page. Text colours use --text / --text-2 only (never --text-3).
@@ -607,6 +625,13 @@ const PRODUCTS_CSS = `
 .products-page .tree-toggle:focus-visible{color:var(--gold);outline:2px solid var(--gold);outline-offset:-2px;}
 .products-page .fam-hero{margin:0 0 40px;background:#fff;border:1px solid var(--border);}
 .products-page .fam-hero img{display:block;width:100%;height:auto;}
+.products-page .fam-hero figcaption{color:#444;font-size:13px;line-height:1.45;padding:10px 14px 12px;border-top:1px solid #ddd;}
+.products-page .geom-scroll{overflow-x:auto;border:1px solid var(--border);margin:16px 0 0;}
+.products-page .geom-scroll:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
+.products-page .geom-table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums;}
+.products-page .geom-table th,.products-page .geom-table td{padding:10px 14px;text-align:left;color:var(--text);border-bottom:1px solid var(--border);font-weight:400;}
+.products-page .geom-table thead th{background:var(--ink-3);font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;letter-spacing:1px;text-transform:uppercase;}
+.products-page .geom-table tbody tr:last-child>*{border-bottom:0;}
 .products-page .content-block h3{font-family:'Barlow Condensed',sans-serif;font-size:19px;font-weight:700;letter-spacing:.5px;color:var(--text);margin:22px 0 8px;text-transform:none;}
 .products-page .facts-strip{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-top:2px solid var(--gold);margin:0 0 48px;}
 .products-page .fact{background:var(--ink-3);padding:18px 14px;display:flex;flex-direction:column;gap:6px;min-width:0;}

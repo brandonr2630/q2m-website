@@ -9,6 +9,7 @@
 const rows = require('./products-data/ocr-rp-rows');
 const GEAR = require('./products-gear-intro');
 const { SILO_NODES, SILO_UI } = require('./products-silos');
+const { GEOTECH_NODES } = require('./products-geotech');
 
 // UI strings used by the catalogue page build. {n}, {total}, {kg}, {model} are placeholders.
 // native review: all nl and fr strings in UI are new
@@ -489,6 +490,7 @@ const NODES = [
   },
   },
   ...SILO_NODES,
+  ...GEOTECH_NODES,
 ];
 
 // Migrated verbatim from the previous Products hub text.

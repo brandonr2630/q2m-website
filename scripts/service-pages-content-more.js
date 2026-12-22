@@ -246,6 +246,7 @@ const PAGES = [
       description: 'Q² Machines supplies, calibrates and supports geotechnical testing equipment, including cone penetrometers, CBR equipment and ASTM molds, from Trinidad.',
       h1Html: 'Geotechnical <span>Testing Equipment</span>',
       lead: 'Q² Machines supplies, calibrates and supports geotechnical testing equipment, including dynamic cone penetrometers, CBR equipment, compaction hammers and ASTM molds, from our facility in Trinidad.',
+      supplyNoteHtml: 'See the <a href="/products/geotechnical-testing-equipment/dynamic-cone-penetrometer/">Dynamic Cone Penetrometer (DCP)</a> product page.',
       where: 'We supply clients across the Caribbean, Venezuela, Colombia, Guyana and South America from our facility in Trinidad.',
       faq: [
         ['What geotechnical testing equipment do you supply?', 'We supply dynamic cone penetrometers, density drive samplers, CBR molds and hardware, manual CBR load presses, soil sample ejectors, soil core samplers, soil compaction hammers and molds, ASTM concrete cylinder molds, ASTM beam forms and buoyancy balance frames.'],
@@ -258,6 +259,7 @@ const PAGES = [
       description: 'Q² Machines suministra, calibra y da soporte a equipos de ensayo geotécnico, como penetrómetros de cono, equipos CBR y moldes ASTM, desde Trinidad.',
       h1Html: 'Equipos de Ensayo <span>Geotécnico</span>',
       lead: 'Q² Machines suministra, calibra y da soporte a equipos de ensayo geotécnico, incluidos penetrómetros dinámicos de cono, equipos CBR, martillos de compactación y moldes ASTM, desde nuestras instalaciones en Trinidad.',
+      supplyNoteHtml: 'Consulte la página del <a href="/products/geotechnical-testing-equipment/dynamic-cone-penetrometer/">Penetrómetro Dinámico de Cono (DCP)</a>.',
       where: 'Atendemos clientes en el Caribe, Venezuela, Colombia, Guyana y Suramérica desde nuestras instalaciones en Trinidad.',
       faq: [
         ['¿Qué equipos de ensayo geotécnico suministran?', 'Suministramos penetrómetros dinámicos de cono, muestreadores de densidad de empuje, moldes CBR y hardware, prensas de carga CBR manuales, extractores de muestras de suelo, muestreadores de núcleo de suelo, martillos y moldes de compactación de suelos, moldes para cilindros de concreto ASTM, formas de viga ASTM y marcos de balanza de flotabilidad.'],
@@ -270,6 +272,7 @@ const PAGES = [
       description: 'A Q² Machines fornece, calibra e dá suporte a equipamentos de ensaio geotécnico, como penetrômetros de cone, equipamentos CBR e moldes ASTM, desde Trinidad.',
       h1Html: 'Equipamentos de Ensaio <span>Geotécnico</span>',
       lead: 'A Q² Machines fornece, calibra e dá suporte a equipamentos de ensaio geotécnico, incluindo penetrômetros dinâmicos de cone, equipamentos CBR, martelos de compactação e moldes ASTM, a partir de nossas instalações em Trinidad.',
+      supplyNoteHtml: 'Veja a página do <a href="/products/geotechnical-testing-equipment/dynamic-cone-penetrometer/">Penetrômetro Dinâmico de Cone (DCP)</a>.',
       where: 'Atendemos clientes no Caribe, na Venezuela, na Colômbia, na Guiana e na América do Sul a partir de nossas instalações em Trinidad.',
       faq: [
         ['Que equipamentos de ensaio geotécnico vocês fornecem?', 'Fornecemos penetrômetros dinâmicos de cone, amostradores de densidade por cravação, moldes CBR e hardware, prensas de carga CBR manuais, extratores de amostras de solo, amostradores de núcleo de solo, martelos e moldes de compactação de solo, moldes para cilindros de concreto ASTM, formas de viga ASTM e estruturas de balança de flutuação.'],
@@ -282,6 +285,7 @@ const PAGES = [
       description: 'Q² Machines levert, kalibreert en ondersteunt geotechnische testapparatuur, zoals kegelpentrometers, CBR-apparatuur en ASTM-vormen, vanuit Trinidad.',
       h1Html: 'Geotechnische <span>Testapparatuur</span>',
       lead: 'Q² Machines levert, kalibreert en ondersteunt geotechnische testapparatuur, waaronder dynamische kegelpentrometers, CBR-apparatuur, grondverdichtingshamers en ASTM-vormen, vanuit onze vestiging in Trinidad.',
+      supplyNoteHtml: 'Bekijk de productpagina van de <a href="/products/geotechnical-testing-equipment/dynamic-cone-penetrometer/">Dynamische Kegelpenetrometer (DCP)</a>.',
       where: 'Vanuit onze vestiging in Trinidad bedienen wij klanten in het Caribisch gebied, Venezuela, Colombia, Guyana en Zuid-Amerika.',
       faq: [
         ['Welke geotechnische testapparatuur leveren jullie?', 'Wij leveren dynamische kegelpentrometers, dichtheid bemonsteringsapparaten, CBR-mallen en hardware, handmatige CBR-belastingpersen, grondmonsteruitdrijvers, grondkernbemonsteraars, grondverdichtingshamers en -mallen, ASTM betoncilindervormen, ASTM balkvormen en drijfvermogenbalansframes.'],
@@ -294,6 +298,7 @@ const PAGES = [
       description: 'Q² Machines fournit, étalonne et assure le support d\'équipements d\'essai géotechnique, dont pénétromètres à cône, matériel CBR et moules ASTM, depuis Trinidad.',
       h1Html: 'Équipements d\'Essai <span>Géotechnique</span>',
       lead: 'Q² Machines fournit, étalonne et assure le support d\'équipements d\'essai géotechnique, notamment des pénétromètres dynamiques à cône, du matériel CBR, des marteaux de compactage et des moules ASTM, depuis notre site de Trinidad.',
+      supplyNoteHtml: 'Voir la page du <a href="/products/geotechnical-testing-equipment/dynamic-cone-penetrometer/">Pénétromètre Dynamique à Cône (DCP)</a>.',
       where: 'Depuis notre site de Trinidad, nous servons des clients dans les Caraïbes, au Venezuela, en Colombie, au Guyana et en Amérique du Sud.',
       faq: [
         ['Quels équipements d\'essai géotechnique fournissez-vous ?', 'Nous fournissons des pénétromètres dynamiques à cône, des échantillonneurs à densité par enfoncement, des moules et du matériel CBR, des presses de charge CBR manuelles, des extracteurs d\'échantillons de sol, des échantillonneurs à carotte de sol, des marteaux et moules de compactage des sols, des moules pour cylindres en béton ASTM, des coffrages de poutre ASTM et des cadres de balance de flottabilité.'],

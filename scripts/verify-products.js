@@ -28,10 +28,12 @@ for (let i = 2; i < process.argv.length; i++) {
 }
 const LANGS = ['en', 'es', 'pt', 'nl', 'fr'];
 const PAGES = ['products/index.html', 'products/gear-reducers/index.html', 'products/gear-reducers/ocr-rp-series/index.html',
-  'products/silos/index.html', 'products/silos/cement-silos/index.html'];
+  'products/silos/index.html', 'products/silos/cement-silos/index.html',
+  'products/geotechnical-testing-equipment/index.html', 'products/geotechnical-testing-equipment/dynamic-cone-penetrometer/index.html'];
 
 // Spec §7: facts strip directly after the one-line description, above the hero.
 const FAMILY_ORDER = 'crumbs h1 fam-desc #facts fam-hero #specs #how #build #apps #support #faq fam-cta';
+const DCP_ORDER = 'crumbs h1 fam-desc #facts fam-hero #geometry #how #build #apps #support #faq fam-cta';
 const SILO_ORDER = 'crumbs silo-top #specs #equipment #build #delivery #apps fam-cta';
 
 let failed = 0;
@@ -69,8 +71,8 @@ for (const lang of LANGS) {
         check(img.attr('alt') === '', `${file}: tile image next to a visible name must have alt="" (got "${img.attr('alt')}")`);
       }
     });
-    if (rel.includes('ocr-rp-series') || rel.includes('cement-silos')) {
-      const wantOrder = rel.includes('cement-silos') ? SILO_ORDER : FAMILY_ORDER;
+    if (rel.includes('ocr-rp-series') || rel.includes('cement-silos') || rel.includes('dynamic-cone')) {
+      const wantOrder = rel.includes('cement-silos') ? SILO_ORDER : rel.includes('dynamic-cone') ? DCP_ORDER : FAMILY_ORDER;
       const order = $('.prod-main').children().map((_, el) => {
         const id = $(el).attr('id');
         if (id) return `#${id}`;

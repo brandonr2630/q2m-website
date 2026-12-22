@@ -117,6 +117,12 @@ Welded steel silos for cement and other free-flowing powders, designed, built an
 
 Cement Silos: https://www.q2m.io/products/silos/cement-silos/
 Q2M cement silos from 40 to 100 tonnes, with filter, valves, level sensors and safe roof access. Designed and built by Q² Machines in Trinidad.
+
+Geotechnical Testing Equipment: https://www.q2m.io/products/geotechnical-testing-equipment/
+Field and laboratory equipment for testing soils and pavement layers, supplied, calibrated and supported by Q² Machines from Trinidad.
+
+Dynamic Cone Penetrometer: https://www.q2m.io/products/geotechnical-testing-equipment/dynamic-cone-penetrometer/
+Dynamic cone penetrometers (DCP) for in-situ CBR estimates of subgrade and base layers. Supply, calibration, training and spares from Trinidad.
 # products:end
 
 ## About page and Privacy Policy
