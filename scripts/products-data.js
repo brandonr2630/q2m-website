@@ -80,7 +80,7 @@ const NODES = [
   ...CATEGORY_NODES,
   {
     id: 'gear-reducers',
-    parent: 'motors-gear-reducers',
+    parent: 'power-transmission-equipment',
     slug: 'gear-reducers',
     order: 10,
     name: {

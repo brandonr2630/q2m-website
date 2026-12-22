@@ -27,8 +27,8 @@ for (let i = 2; i < process.argv.length; i++) {
   else { console.error(`Unknown argument: ${a}`); process.exit(2); }
 }
 const LANGS = ['en', 'es', 'pt', 'nl', 'fr'];
-const PAGES = ['products/index.html', 'products/motors-gear-reducers/index.html', 'products/motors-gear-reducers/gear-reducers/index.html',
-  'products/motors-gear-reducers/gear-reducers/ocr-rp-series/index.html', 'products/bulk-material-handling/index.html',
+const PAGES = ['products/index.html', 'products/power-transmission-equipment/index.html', 'products/power-transmission-equipment/gear-reducers/index.html',
+  'products/power-transmission-equipment/gear-reducers/ocr-rp-series/index.html', 'products/bulk-material-handling/index.html',
   'products/bulk-material-handling/silos/index.html', 'products/bulk-material-handling/silos/cement-silos/index.html',
   'products/geotechnical-testing-equipment/index.html', 'products/geotechnical-testing-equipment/dynamic-cone-penetrometer/index.html'];
 
@@ -315,7 +315,7 @@ for (const rel of ['index.html', 'about.html', 'depot.html', 'projects.html', 'p
 }
 {
   const home = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf-8');
-  check(/reducers:\s*'Motors & Gear Reducers'/.test(home), 'index.html: ?service= map has no reducers entry');
+  check(/reducers:\s*'Mechanical Power Transmission Equipment'/.test(home), 'index.html: ?service= map has no reducers entry');
   check(home.includes('^[A-Za-z0-9 ._/-]{1,60}$'), 'index.html: ?item= validation pattern missing');
 }
 // Fix round 2: the prefill must not move the scroll position away from #contact (setSelectionRange on
