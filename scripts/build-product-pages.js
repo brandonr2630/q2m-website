@@ -273,10 +273,8 @@ const hasRows = (n) => !!(n && n.specs && n.specs.rows && n.specs.rows.length);
 const colLabel = (c, code) => UI[`col_${c.key}`][code];
 // Imperial equivalent of a metric table figure; a footprint "A × B" converts both sides.
 // Lengths round to the nearest 1/2 in, as on the silo data sheets.
-function imperial(unit, value, from) {
-  if (unit === 'Nm') return `${Math.round(value * (from === 'ft-lb' ? 1.35582 : 0.112985))} Nm`;
+function imperial(unit, value) {
   if (unit === 'lb') return `${Math.round(value * 2.20462262)} lb`;
-  if (unit === 'mm') return `${(value * 25.4).toFixed(1)} mm`;   // inch tables (QD bushings)
   return String(value).split(' × ').map((mm) => {
     const half = Math.round(mm / 25.4 * 2);
     const inches = (half % 24) / 2;
@@ -313,7 +311,7 @@ function specsHtml(lang, page, opts = {}) {
     const data = cols.filter((c) => c.key !== 'model').map((c) => ` data-${c.key}="${attr(r[c.key])}"`).join('');
     const cells = cols.map((c) => (c.key === 'model'
       ? `<th scope="row">${esc(r.model)}</th>`
-      : `<td class="num"${n.capUnits && c.key === 'cap' ? ` data-t="${attr(r.cap)}" data-bare` : ''}>${esc(r[c.key])}${c.impUnit ? `<span class="imp">${esc(imperial(c.impUnit, r[c.key], c.unit))}</span>` : ''}</td>`)).join('');
+      : `<td class="num"${n.capUnits && c.key === 'cap' ? ` data-t="${attr(r.cap)}" data-bare` : ''}>${esc(r[c.key])}${c.impUnit ? `<span class="imp">${esc(imperial(c.impUnit, r[c.key]))}</span>` : ''}</td>`)).join('');
     return `            <tr id="${attr(r.id)}"${data}>${cells}${n.rowLinks === false ? '' : `<td class="quote">${rowLink(n, r, code)}</td>`}</tr>`;
   }).join('\n');
   return `
@@ -457,17 +455,18 @@ ${c.equip.map(([h, items]) => `        <div>\n        <h3>${esc(h)}</h3>\n${list
 }
 
 // Requirements table of a test standard (optional copy.geom: [item, requirement, tolerance] rows).
+// copy.geomExtra (with geomExtraCols) adds a second table under it.
 function geometryHtml(c) {
-  const rows = c.geom.map(([k, ...rest]) => `            <tr><th scope="row">${esc(k)}</th>${rest.map((v) => `<td>${esc(v)}</td>`).join('')}</tr>`).join('\n');
-  return sec('geometry', c.geomH, `        <p>${esc(c.geomNote)}</p>
-        <div class="geom-scroll" tabindex="0" role="region" aria-label="${attr(c.geomH)}">
+  const table = (cols, data) => `
+        <div class="geom-scroll" tabindex="0" role="region" aria-label="${attr(`${c.geomH}: ${cols[cols.length > 2 ? 1 : 0]}`)}">
           <table class="geom-table">
-            <thead><tr>${c.geomCols.map((h) => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead>
+            <thead><tr>${cols.map((h) => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead>
             <tbody>
-${rows}
+${data.map(([k, ...rest]) => `            <tr><th scope="row">${esc(k)}</th>${rest.map((v) => `<td>${esc(v)}</td>`).join('')}</tr>`).join('\n')}
             </tbody>
           </table>
-        </div>`);
+        </div>`;
+  return sec('geometry', c.geomH, `        <p>${esc(c.geomNote)}</p>${table(c.geomCols, c.geom)}${c.geomExtra ? table(c.geomExtraCols, c.geomExtra) : ''}`);
 }
 
 function familyHtml(lang, page) {
@@ -486,8 +485,11 @@ ${c.facts.map(([v, l]) => `        <div class="fact"><strong>${esc(v)}</strong><
       </section>`);
   }
   parts.push(heroHtml(lang, n));
-  if (hasRows(n)) parts.push(specsHtml(lang, page, { note: c && c.specNote }));
-  if (c && c.geom) parts.push(geometryHtml(c));
+  if (n.sheet) parts.push(`
+      <p class="fam-sheet"><a class="cta-btn cta-btn-primary" href="${attr(asset(n.sheet))}" download>${esc(UI.datasheet_download[code])} (PDF${code === 'en' ? '' : ', EN'})</a></p>`);
+  const specs = hasRows(n) ? specsHtml(lang, page, { heading: c && c.specH, note: c && c.specNote }) : '';
+  const geom = c && c.geom ? geometryHtml(c) : '';
+  parts.push(...(n.geomFirst ? [geom, specs] : [specs, geom]));
   if (c) {
     parts.push(sec('how', c.howH, `        <p>${esc(c.how)}</p>`));
     parts.push(sec('build', c.buildH, `        <ul class="facts-list">\n${li(c.build)}\n        </ul>\n        <p>${esc(c.buildNote)}</p>`));
@@ -629,6 +631,8 @@ const PRODUCTS_CSS = `
 .products-page .fam-hero{margin:0 0 40px;background:#fff;border:1px solid var(--border);}
 .products-page .fam-hero img{display:block;width:100%;height:auto;}
 .products-page .fam-hero figcaption{color:#444;font-size:13px;line-height:1.45;padding:10px 14px 12px;border-top:1px solid #ddd;}
+.products-page .fam-sheet{margin:0 0 44px;}
+.products-page .fam-sheet .cta-btn{display:inline-block;}
 .products-page .geom-scroll{overflow-x:auto;border:1px solid var(--border);margin:16px 0 0;}
 .products-page .geom-scroll:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
 .products-page .geom-table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums;}
