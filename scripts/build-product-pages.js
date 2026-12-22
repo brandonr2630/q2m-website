@@ -458,7 +458,7 @@ ${c.equip.map(([h, items]) => `        <div>\n        <h3>${esc(h)}</h3>\n${list
 
 // Requirements table of a test standard (optional copy.geom: [item, requirement, tolerance] rows).
 function geometryHtml(c) {
-  const rows = c.geom.map(([k, v, tol]) => `            <tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td><td>${esc(tol)}</td></tr>`).join('\n');
+  const rows = c.geom.map(([k, ...rest]) => `            <tr><th scope="row">${esc(k)}</th>${rest.map((v) => `<td>${esc(v)}</td>`).join('')}</tr>`).join('\n');
   return sec('geometry', c.geomH, `        <p>${esc(c.geomNote)}</p>
         <div class="geom-scroll" tabindex="0" role="region" aria-label="${attr(c.geomH)}">
           <table class="geom-table">
