@@ -119,6 +119,10 @@ The old section (PR #92) was removed 2026-10-14 and replaced by a clean-sheet ca
 - [x] QD: the first FreeCAD files had twice the standard taper (`Pad002` -3.576 per side; correct is -1.79). The data sheet gives the correct taper; owner reports all drawings corrected (2026-12-22).
 - [ ] QD: add Type F when drawn, metric bores later, and translated data sheets if wanted. Native review of es, pt, nl and fr.
 
+**Weld-on hub (2026-12-22):** section `#hub` on the QD page (`hub` / `copy.hub`), made to order, ASTM A36. Data sheet from `python3 scripts/build-qd-hub-datasheet.py`; drawing from the owner's FreeCAD model `QD-E_HUB` (corrected taper 1.79 per side, 6.25 / 6.00 in, holes tapped through).
+
+- [ ] Hub: manufacturing tolerances still open on the owner's drawing; test-fit the first hub with a genuine QD E bushing.
+
 **Geotechnical line (added 2026-12-22):** `/products/geotechnical-testing-equipment/` and `/products/geotechnical-testing-equipment/dynamic-cone-penetrometer/` in 5 languages. Content is in `scripts/products-geotech.js`, images from `node build-dcp-images.js` (own schematic, figures only, one image for all languages). The family uses the standard layout plus an optional `copy.geom` requirements table (`#geometry`) and `copy.heroCaption`; `quoteItem` prefills the enquiry. Since 2026-12-22 it uses the QD layout (`compact`, `drawing`): schematic beside the geometry table. The geotechnical service page links to it.
 
 - [ ] **DCP: replace the generic content with the Q2M unit** (owner is preparing drawings). All figures on the page are ASTM D6951/D6951M requirements, attributed to the standard; nothing claims our unit conforms. Needed: drawing or photo (tile + hero), overall dimensions, materials, assembled mass, kit contents, whether the 4.6 kg hammer, disposable cones and extraction jack are offered, and confirmation of conformity.

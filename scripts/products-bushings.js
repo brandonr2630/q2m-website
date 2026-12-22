@@ -44,6 +44,24 @@ const FEATURES = [
 const dims = (l) => DIMS.map(([ref, name, inch, mm]) => [ref, name[l], inch, mm]);
 const features = (l) => FEATURES.map(([k, v]) => [k[l], v[l]]);
 
+// Matching weld-on hub (data sheet Q2M-QD-Hub-Type-E; owner's FreeCAD model QD-E_HUB, ASTM A36): [ref, name, in, mm]
+const HUB_DIMS = [
+  ['A', DIMS[0][1], '0.325', '8.3'],
+  ['B', l5('Bore, large end', 'Agujero, extremo mayor', 'Furo, extremidade maior', 'Boring, grootste diameter', 'Alésage, grand diamètre'), '3.830', '97.3'],
+  ['C', l5('Bore, small end', 'Agujero, extremo menor', 'Furo, extremidade menor', 'Boring, kleinste diameter', 'Alésage, petit diamètre'), '3.728', '94.7'],
+  ['D', DIMS[2][1], '6.250', '158.8'],
+  ['P', l5('Body diameter', 'Diámetro del cuerpo', 'Diâmetro do corpo', 'Diameter van het lichaam', 'Diamètre du corps'), '6.000', '152.4'],
+  ['L', DIMS[5][1], '1.625', '41.3'],
+  ['BC', DIMS[6][1], '5.000', '127.0'],
+];
+const hubDims = (l) => HUB_DIMS.map(([ref, name, inch, mm]) => [ref, name[l], inch, mm]);
+const hubAlt = l5(
+  'Drawing of the weld-on hub for QD Type E bushings: view on the bushing side and section through a bolt hole, with dimension letters A, B, C, D, P, L and BC',
+  'Plano del cubo soldable para bujes QD tipo E: vista del lado del buje y sección por un agujero, con las cotas A, B, C, D, P, L y BC',
+  'Desenho do cubo soldável para buchas QD tipo E: vista do lado da bucha e corte por um furo, com as cotas A, B, C, D, P, L e BC',
+  'Tekening van de lasnaaf voor QD-klembussen type E: aanzicht op de buszijde en doorsnede door een boutgat, met maatletters A, B, C, D, P, L en BC',
+  'Plan du moyeu à souder pour bagues QD type E : vue côté bague et coupe par un trou, avec les cotes A, B, C, D, P, L et BC');
+
 const tileAlt = l5('QD shaft bushing schematic', 'Esquema de buje QD', 'Esquema de bucha QD', 'Schema van QD-klembus', 'Schéma de moyeu amovible QD');
 const renderAlt = l5(
   'Q2M QD Type E bushing with keyway, saw cut, set screw hole and six flange holes',
@@ -82,6 +100,7 @@ const copy = {
     geom: dims('en'),
     geomExtraCols: ["Feature", "Specification"],
     geomExtra: features('en'),
+    hub: { h: "Matching weld-on hub", text: "A hub for Type E bushings, made to order in ASTM A36 steel, for welding into conveyor pulleys and other fabricated parts. The body locates in the end disc, and the bushing fits from the flange side. Three 1/2-13 UNC holes are tapped through for the bushing bolts, and the taper matches the bushing. Finish the taper after welding.", caption: "Letters refer to the hub table.", button: "Hub data sheet", rows: hubDims('en') },
     howH: 'How a QD bushing works',
     how: 'The bushing is split and has a tapered barrel that fits a matching taper in the hub. Three cap screws pull the two together, and the taper closes the bushing onto the shaft with an even grip. To remove it, the same screws go into the threaded holes and push the hub off the taper.',
     buildH: 'Fitting and removal',
@@ -114,6 +133,7 @@ const copy = {
     geom: dims('es'),
     geomExtraCols: ["Característica", "Especificación"],
     geomExtra: features('es'),
+    hub: { h: "Cubo soldable a juego", text: "Un cubo para bujes tipo E, fabricado bajo pedido en acero ASTM A36, para soldar en poleas de transportadores y otras piezas fabricadas. El cuerpo se centra en el disco lateral y el buje entra por el lado de la brida. Tres agujeros 1/2-13 UNC roscados pasantes reciben los tornillos del buje, y el cono coincide con el del buje. Termine el cono después de soldar.", caption: "Las letras corresponden a la tabla del cubo.", button: "Ficha técnica del cubo", rows: hubDims('es') },
     howH: 'Cómo funciona un buje QD',
     how: 'El buje está partido y tiene un cuerpo cónico que encaja en un cono igual en el cubo. Tres tornillos juntan ambas piezas y el cono cierra el buje sobre el eje con un agarre uniforme. Para retirarlo, los mismos tornillos se colocan en los agujeros roscados y empujan el cubo fuera del cono.',
     buildH: 'Montaje y desmontaje',
@@ -146,6 +166,7 @@ const copy = {
     geom: dims('pt'),
     geomExtraCols: ["Característica", "Especificação"],
     geomExtra: features('pt'),
+    hub: { h: "Cubo soldável correspondente", text: "Um cubo para buchas tipo E, fabricado sob encomenda em aço ASTM A36, para soldar em tambores de transportadores e outras peças fabricadas. O corpo se centra no disco lateral e a bucha entra pelo lado do flange. Três furos 1/2-13 UNC roscados passantes recebem os parafusos da bucha, e o cone corresponde ao da bucha. Faça o acabamento do cone depois de soldar.", caption: "As letras correspondem à tabela do cubo.", button: "Ficha técnica do cubo", rows: hubDims('pt') },
     howH: 'Como funciona uma bucha QD',
     how: 'A bucha é bipartida e tem um corpo cônico que se encaixa em um cone igual no cubo. Três parafusos aproximam as duas peças e o cone fecha a bucha sobre o eixo com aperto uniforme. Para retirá-la, os mesmos parafusos vão nos furos roscados e empurram o cubo para fora do cone.',
     buildH: 'Montagem e desmontagem',
@@ -178,6 +199,7 @@ const copy = {
     geom: dims('nl'),
     geomExtraCols: ["Kenmerk", "Specificatie"],
     geomExtra: features('nl'),
+    hub: { h: "Bijpassende lasnaaf", text: "Een naaf voor klembussen type E, op bestelling gemaakt van staal ASTM A36, om in transportbandtrommels en andere constructies te lassen. Het lichaam centreert in de eindschijf en de bus gaat er vanaf de flenszijde in. Drie doorlopend getapte gaten 1/2-13 UNC zijn voor de busbouten, en de conus past bij die van de bus. Werk de conus na het lassen af.", caption: "De letters verwijzen naar de naaftabel.", button: "Datasheet naaf", rows: hubDims('nl') },
     howH: 'Hoe een QD-klembus werkt',
     how: 'De bus is gespleten en heeft een conisch lichaam dat in een gelijke conus in de naaf past. Drie bouten trekken beide delen samen en de conus klemt de bus gelijkmatig op de as. Voor demontage gaan dezelfde bouten in de draadgaten en drukken ze de naaf van de conus.',
     buildH: 'Montage en demontage',
@@ -210,6 +232,7 @@ const copy = {
     geom: dims('fr'),
     geomExtraCols: ["Caractéristique", "Spécification"],
     geomExtra: features('fr'),
+    hub: { h: "Moyeu à souder assorti", text: "Un moyeu pour bagues type E, fabriqué sur commande en acier ASTM A36, à souder dans les tambours de convoyeurs et autres pièces fabriquées. Le corps se centre dans le flasque et la bague s'introduit côté bride. Trois trous 1/2-13 UNC taraudés débouchants reçoivent les vis de la bague, et le cône correspond à celui de la bague. Finissez le cône après soudage.", caption: "Les lettres renvoient au tableau du moyeu.", button: "Fiche technique du moyeu", rows: hubDims('fr') },
     howH: 'Fonctionnement d’un moyeu QD',
     how: "La bague est fendue et son corps conique s'ajuste dans un cône identique du moyeu. Trois vis rapprochent les deux pièces et le cône referme la bague sur l'arbre avec un serrage uniforme. Pour la retirer, les mêmes vis se placent dans les trous taraudés et repoussent le moyeu hors du cône.",
     buildH: 'Montage et démontage',
@@ -267,6 +290,8 @@ const BUSHING_NODES = [
     drawing: { file: `${IMG}/drawing.webp`, jpg: `${IMG}/drawing.jpg`, w: 1600, h: 1034, alt: drawingAlt },
     sheet: `${IMG}/datasheets/Q2M-QD-Bushing-Type-E-data-sheet.pdf`,   // English only
     rowLinks: false,   // no quote column (owner request); the quote button stays at the foot of the page
+    // Matching weld-on hub section (copy.hub)
+    hub: { drawing: { file: `${IMG}/hub-drawing.webp`, jpg: `${IMG}/hub-drawing.jpg`, w: 1600, h: 1000, alt: hubAlt }, sheet: `${IMG}/datasheets/Q2M-QD-Hub-Type-E-data-sheet.pdf` },
     geomFirst: true,   // dimensions table before the bore table
     specs: {
       columns: [
