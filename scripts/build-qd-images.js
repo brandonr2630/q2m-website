@@ -18,7 +18,7 @@ async function save(img, name) {
 }
 async function main() {
   const render = path.join(SRC, 'e-render.png');
-  await save(sharp(render).resize({ width: 1200, height: 700, fit: 'contain', background: WHITE, withoutEnlargement: true }), 'hero');
+  await save(sharp(render), 'render');
   await save(sharp(path.join(SRC, 'e-drawing.png')).resize({ width: 1600 }), 'drawing');
   await sharp(render).resize({ width: 600, height: 600, fit: 'contain', background: WHITE }).webp({ quality: 86 }).toFile(path.join(OUT, 'tile.webp'));
 }

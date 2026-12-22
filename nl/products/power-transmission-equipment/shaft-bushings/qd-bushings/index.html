@@ -373,6 +373,16 @@ footer{background:#F4F3EF;border-top:2px solid var(--gold);padding:16px 60px;pos
 .products-page .fam-hero img{display:block;width:100%;height:auto;}
 .products-page .fam-hero figcaption{color:#444;font-size:13px;line-height:1.45;padding:10px 14px 12px;border-top:1px solid #ddd;}
 .products-page .fam-sheet{margin:0 0 44px;}
+.products-page .fam-top{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:32px;align-items:center;margin:0 0 32px;}
+.products-page .fam-top .fam-desc{margin:0;}
+.products-page .fam-top figure{margin:0;padding:10px;background:#fff;border:1px solid var(--border);}
+.products-page .fam-top img,.products-page .geom-drawing img{display:block;width:100%;height:auto;}
+.products-page .geom-side{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:stretch;margin:16px 0 0;}
+.products-page .geom-side .geom-scroll{margin:0;}
+.products-page .geom-side .geom-table{height:100%;font-size:14px;}
+.products-page .geom-side .geom-table th,.products-page .geom-side .geom-table td{padding:6px 10px;}
+.products-page .geom-drawing{margin:0;padding:12px;background:#fff;border:1px solid var(--border);display:flex;flex-direction:column;justify-content:center;}
+.products-page .geom-drawing figcaption{color:#444;font-size:12px;line-height:1.4;margin-top:8px;}
 .products-page .fam-sheet .cta-btn{display:inline-block;}
 .products-page .geom-scroll{overflow-x:auto;border:1px solid var(--border);margin:16px 0 0;}
 .products-page .geom-scroll:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
@@ -471,7 +481,11 @@ footer{background:#F4F3EF;border-top:2px solid var(--gold);padding:16px 60px;pos
 .products-page .tree-toggle{width:44px;height:44px;}
 .products-page .facts-strip{grid-template-columns:repeat(2,1fr);}
 .products-page .facts-strip .fact:last-child{grid-column:1/-1;}
-.products-page .silo-top,.products-page .silo-equip{grid-template-columns:minmax(0,1fr);}
+.products-page .silo-top,.products-page .silo-equip,.products-page .geom-side{grid-template-columns:minmax(0,1fr);}
+.products-page .geom-side{gap:8px;}
+.products-page .geom-drawing{padding:8px;}
+.products-page .fam-top{grid-template-columns:minmax(0,1fr) 110px;gap:16px;align-items:start;}
+.products-page .fam-top figure{padding:6px;}
 .products-page .silo-render img{height:380px;}
 }
 @media(max-width:768px){.products-page.page-section{padding-top:140px;}}
@@ -586,8 +600,13 @@ footer{background:#F4F3EF;border-top:2px solid var(--gold);padding:16px 60px;pos
         <li><span aria-current="page">QD-klembussen</span></li>
         </ol>
       </div>
-      <h1>QD-klembussen<br><span>Type E</span></h1>
-      <p class="fam-desc">Gespleten conische klembussen die een naaf op een as vastzetten en zonder schade weer loskomen. Q² Machines maakt ze in de eigen werkplaats van nodulair gietijzer of staal, in de standaard QD-maat type E, voor trommels, riemschijven, kettingwielen, koppelingen en elke andere naaf met QD-boring.</p>
+      <div class="fam-top">
+        <div>
+          <h1>QD-klembussen<br><span>Type E</span></h1>
+          <p class="fam-desc">Gespleten conische klembussen die een naaf op een as vastzetten en zonder schade weer loskomen. Q² Machines maakt ze in de eigen werkplaats van nodulair gietijzer of staal, in de standaard QD-maat type E, voor trommels, riemschijven, kettingwielen, koppelingen en elke andere naaf met QD-boring.</p>
+        </div>
+        <figure><picture><source type="image/webp" srcset="/assets/products/qd-bushings/render.webp"><img src="/assets/products/qd-bushings/render.jpg" width="598" height="653" alt="Q2M QD-klembus type E met spiebaan, zaagsnede, gat voor stelschroef en zes flensgaten" decoding="async"></picture></figure>
+      </div>
       <section id="facts" class="facts-strip">
         <div class="fact"><strong>Type E</strong><span>standaard QD-maat</span></div>
         <div class="fact"><strong>38 boringen</strong><span>van 7/8 tot 3-1/2 in</span></div>
@@ -595,15 +614,14 @@ footer{background:#F4F3EF;border-top:2px solid var(--gold);padding:16px 60px;pos
         <div class="fact"><strong>3/4 in per voet</strong><span>coniciteit op de diameter</span></div>
         <div class="fact"><strong>3 bouten</strong><span>voor montage en demontage</span></div>
       </section>
-      <figure class="fam-hero">
-        <picture><source type="image/webp" srcset="/assets/products/qd-bushings/hero.webp"><img src="/assets/products/qd-bushings/hero.jpg" width="1200" height="700" alt="Q2M QD-klembus type E met spiebaan, zaagsnede, gat voor stelschroef en zes flensgaten" decoding="async"></picture>
-        <picture><source type="image/webp" srcset="/assets/products/qd-bushings/drawing.webp"><img src="/assets/products/qd-bushings/drawing.jpg" width="1600" height="1034" alt="Tekening van de QD-klembus type E: aanzicht op de flens en doorsnede door de boutgaten, met maatletters A, B, D, E, F, L en BC" loading="lazy" decoding="async"></picture>
-        <figcaption>De letters in de tekening verwijzen naar de maattabel hieronder.</figcaption>
-      </figure>
-      <p class="fam-sheet"><a class="cta-btn cta-btn-primary" href="/assets/products/qd-bushings/datasheets/Q2M-QD-Bushing-Type-E-data-sheet.pdf" download="">Datasheet downloaden (PDF, EN)</a></p>
       <section id="geometry" class="content-block">
         <h2>Afmetingen</h2>
         <p>Maten voor selectie. Controleer naaf, as en spie voordat u bestelt. Decimalen met punt.</p>
+        <div class="geom-side">
+          <figure class="geom-drawing">
+            <picture><source type="image/webp" srcset="/assets/products/qd-bushings/drawing.webp"><img src="/assets/products/qd-bushings/drawing.jpg" width="1600" height="1034" alt="Tekening van de QD-klembus type E: aanzicht op de flens en doorsnede door de boutgaten, met maatletters A, B, D, E, F, L en BC" decoding="async"></picture>
+            <figcaption>De letters verwijzen naar de maattabel.</figcaption>
+          </figure>
         <div class="geom-scroll" tabindex="0" role="region" aria-label="Afmetingen: Maat">
           <table class="geom-table">
             <thead><tr><th scope="col">Ref.</th><th scope="col">Maat</th><th scope="col">in</th><th scope="col">mm</th></tr></thead>
@@ -617,6 +635,7 @@ footer{background:#F4F3EF;border-top:2px solid var(--gold);padding:16px 60px;pos
             <tr><th scope="row">BC</th><td>Steekcirkel</td><td>5.000</td><td>127.0</td></tr>
             </tbody>
           </table>
+        </div>
         </div>
         <div class="geom-scroll" tabindex="0" role="region" aria-label="Afmetingen: Kenmerk">
           <table class="geom-table">
@@ -633,6 +652,7 @@ footer{background:#F4F3EF;border-top:2px solid var(--gold);padding:16px 60px;pos
           </table>
         </div>
       </section>
+      <p class="fam-sheet"><a class="cta-btn cta-btn-primary" href="/assets/products/qd-bushings/datasheets/Q2M-QD-Bushing-Type-E-data-sheet.pdf" download="">Datasheet downloaden (PDF, EN)</a></p>
       <section id="specs" class="content-block">
         <h2>38 boringen, spiebanen en gewichten</h2>
         <div class="spec-scroll" tabindex="0" role="region" aria-labelledby="spec-cap-qd-bushings">

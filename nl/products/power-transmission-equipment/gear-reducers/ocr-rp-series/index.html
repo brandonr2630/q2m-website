@@ -374,6 +374,16 @@ footer{background:#F4F3EF;border-top:2px solid var(--gold);padding:16px 60px;pos
 .products-page .fam-hero img{display:block;width:100%;height:auto;}
 .products-page .fam-hero figcaption{color:#444;font-size:13px;line-height:1.45;padding:10px 14px 12px;border-top:1px solid #ddd;}
 .products-page .fam-sheet{margin:0 0 44px;}
+.products-page .fam-top{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:32px;align-items:center;margin:0 0 32px;}
+.products-page .fam-top .fam-desc{margin:0;}
+.products-page .fam-top figure{margin:0;padding:10px;background:#fff;border:1px solid var(--border);}
+.products-page .fam-top img,.products-page .geom-drawing img{display:block;width:100%;height:auto;}
+.products-page .geom-side{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:stretch;margin:16px 0 0;}
+.products-page .geom-side .geom-scroll{margin:0;}
+.products-page .geom-side .geom-table{height:100%;font-size:14px;}
+.products-page .geom-side .geom-table th,.products-page .geom-side .geom-table td{padding:6px 10px;}
+.products-page .geom-drawing{margin:0;padding:12px;background:#fff;border:1px solid var(--border);display:flex;flex-direction:column;justify-content:center;}
+.products-page .geom-drawing figcaption{color:#444;font-size:12px;line-height:1.4;margin-top:8px;}
 .products-page .fam-sheet .cta-btn{display:inline-block;}
 .products-page .geom-scroll{overflow-x:auto;border:1px solid var(--border);margin:16px 0 0;}
 .products-page .geom-scroll:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
@@ -472,7 +482,11 @@ footer{background:#F4F3EF;border-top:2px solid var(--gold);padding:16px 60px;pos
 .products-page .tree-toggle{width:44px;height:44px;}
 .products-page .facts-strip{grid-template-columns:repeat(2,1fr);}
 .products-page .facts-strip .fact:last-child{grid-column:1/-1;}
-.products-page .silo-top,.products-page .silo-equip{grid-template-columns:minmax(0,1fr);}
+.products-page .silo-top,.products-page .silo-equip,.products-page .geom-side{grid-template-columns:minmax(0,1fr);}
+.products-page .geom-side{gap:8px;}
+.products-page .geom-drawing{padding:8px;}
+.products-page .fam-top{grid-template-columns:minmax(0,1fr) 110px;gap:16px;align-items:start;}
+.products-page .fam-top figure{padding:6px;}
 .products-page .silo-render img{height:380px;}
 }
 @media(max-width:768px){.products-page.page-section{padding-top:140px;}}
