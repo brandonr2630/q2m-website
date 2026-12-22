@@ -49,6 +49,7 @@ function validate(nodes, opts) {
     siblingSlugs.set(key, true);
     if (typeof n.order !== 'number' || Number.isNaN(n.order)) fail(n, 'order', 'must be a number');
     checkLangs(n, 'name', n.name);
+    if (n.menu !== undefined) checkLangs(n, 'menu', n.menu);
     checkLangs(n, 'description', n.description, MAX_DESC);
     // A category (no specs, not live, no migrated copy) needs its one-paragraph intro (spec §5).
     if (n.intro !== undefined || (n.specs === undefined && !n.live && !n.copy)) checkLangs(n, 'intro', n.intro);

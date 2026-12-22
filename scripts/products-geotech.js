@@ -197,6 +197,7 @@ const GEOTECH_NODES = [
     order: 80,
     card: 'c7',   // landing page service card with the same name
     name: { en: 'Geotechnical Testing Equipment', es: 'Equipos de Ensayo Geotécnico', pt: 'Equipamentos de Ensaio Geotécnico', nl: 'Geotechnische Testapparatuur', fr: "Équipements d'Essai Géotechnique" },
+    menu: { en: 'Geotechnical Testing', es: 'Ensayo Geotécnico', pt: 'Ensaio Geotécnico', nl: 'Geotechnische Tests', fr: 'Essai Géotechnique' },
     description: {
       en: 'Field and laboratory equipment for testing soils and pavement layers, supplied, calibrated and supported by Q2 Machines from Trinidad.',
       es: 'Equipos de campo y laboratorio para ensayar suelos y capas de pavimento, suministrados, calibrados y respaldados por Q2 Machines desde Trinidad.',
