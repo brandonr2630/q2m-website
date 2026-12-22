@@ -27,8 +27,8 @@ for (let i = 2; i < process.argv.length; i++) {
   else { console.error(`Unknown argument: ${a}`); process.exit(2); }
 }
 const LANGS = ['en', 'es', 'pt', 'nl', 'fr'];
-const PAGES = ['products/index.html', 'products/motors-gear-reducers/index.html', 'products/motors-gear-reducers/gear-reducers/index.html',
-  'products/motors-gear-reducers/gear-reducers/ocr-rp-series/index.html', 'products/bulk-material-handling/index.html',
+const PAGES = ['products/index.html', 'products/power-transmission-equipment/index.html', 'products/power-transmission-equipment/gear-reducers/index.html',
+  'products/power-transmission-equipment/gear-reducers/ocr-rp-series/index.html', 'products/bulk-material-handling/index.html',
   'products/bulk-material-handling/silos/index.html', 'products/bulk-material-handling/silos/cement-silos/index.html',
   'products/geotechnical-testing-equipment/index.html', 'products/geotechnical-testing-equipment/dynamic-cone-penetrometer/index.html'];
 
@@ -305,7 +305,7 @@ for (const rel of ['index.html', 'about.html', 'depot.html', 'projects.html', 'p
     if (rel === 'index.html') {
       // Top-level Products categories carry the landing page service card names
       for (const n of PN.filter((x) => x.parent == null)) {
-        check(!!n.card && n.name[lang] === t[lang][`${n.card}_name`], `${n.id}: name.${lang} "${n.name[lang]}" differs from the landing page card ${n.card} "${n.card && t[lang][`${n.card}_name`]}"`);
+        check(n.ownName === true || !!n.card && n.name[lang] === t[lang][`${n.card}_name`], `${n.id}: name.${lang} "${n.name[lang]}" differs from the landing page card ${n.card} "${n.card && t[lang][`${n.card}_name`]}"`);
       }
       const q = t[lang] && t[lang].quote_prefill;
       check(typeof q === 'string' && q.includes('{model}'), `${rel}: translations.${lang}.quote_prefill missing or without {model}`);

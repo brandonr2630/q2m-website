@@ -2,7 +2,8 @@ RewriteEngine On
 
 # Products moved under the landing page categories (2026-12-22); one hop, any language
 RewriteRule ^((?:(?:es|pt|nl|fr)/)?)products/silos(?:/(.*))?$ https://www.q2m.io/$1products/bulk-material-handling/silos/$2 [R=301,L]
-RewriteRule ^((?:(?:es|pt|nl|fr)/)?)products/gear-reducers(?:/(.*))?$ https://www.q2m.io/$1products/motors-gear-reducers/gear-reducers/$2 [R=301,L]
+RewriteRule ^((?:(?:es|pt|nl|fr)/)?)products/gear-reducers(?:/(.*))?$ https://www.q2m.io/$1products/power-transmission-equipment/gear-reducers/$2 [R=301,L]
+RewriteRule ^((?:(?:es|pt|nl|fr)/)?)products/motors-gear-reducers(?:/(.*))?$ https://www.q2m.io/$1products/power-transmission-equipment/$2 [R=301,L]
 
 # Redirect non-www to www
 RewriteCond %{HTTP_HOST} ^q2m\.io [NC]

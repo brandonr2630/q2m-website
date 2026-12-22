@@ -1,8 +1,8 @@
 'use strict';
 /**
  * Top-level Products categories that group the product lines the way the landing page service cards do.
- * Names must equal the landing page card names (index.html translations, `card` = c1, c3 ...) in every
- * language; verify-products.js checks this. es, pt, nl and fr descriptions and intros need native review.
+ * Names must equal the landing page card names (index.html translations, `card` = c1, c7 ...) in every
+ * language; verify-products.js checks this. A category with `ownName: true` is the owner's exception. es, pt, nl and fr descriptions and intros need native review.
  */
 const SILO_TILE = { file: 'assets/products/silos/tile.webp', w: 600, h: 600, alt: { en: 'Q2M cement silo', es: 'Silo de cemento Q2M', pt: 'Silo de cimento Q2M', nl: 'Q2M-cementsilo', fr: 'Silo à ciment Q2M' } };
 const GEAR_TILE = { file: 'assets/products/ocr-rp/tile.webp', w: 600, h: 600, alt: { en: 'OCR RP Series shaft-mounted gear reducer', es: 'Reductor montado en eje OCR Serie RP', pt: 'Redutor de eixo montado OCR Série RP', nl: 'OCR RP-serie opsteekreductor', fr: 'Réducteur pendulaire OCR Série RP' } };
@@ -32,25 +32,25 @@ const CATEGORY_NODES = [
     tileImage: SILO_TILE,
   },
   {
-    id: 'motors-gear-reducers',
+    id: 'power-transmission-equipment',
     parent: null,
-    slug: 'motors-gear-reducers',
+    slug: 'power-transmission-equipment',
     order: 30,
-    card: 'c3',
-    name: { en: 'Motors & Gear Reducers', es: 'Motores y Reductores', pt: 'Motores e Redutores', nl: 'Motoren en Tandwielreductoren', fr: 'Moteurs et Réducteurs' },
+    ownName: true,   // owner's choice; the landing page card stays "Motors & Gear Reducers"
+    name: { en: 'Power Transmission Equipment', es: 'Equipos de Transmisión de Potencia', pt: 'Equipamentos de Transmissão de Potência', nl: 'Aandrijftechniek', fr: 'Équipements de Transmission de Puissance' },
     description: {
-      en: 'Drive equipment for industrial machinery, supplied, repaired and serviced by Q² Machines from Trinidad.',
-      es: 'Equipos de accionamiento para maquinaria industrial, suministrados, reparados y mantenidos por Q² Machines desde Trinidad.',
-      pt: 'Equipamentos de acionamento para máquinas industriais, fornecidos, reparados e mantidos pela Q² Machines desde Trinidad.',
-      nl: 'Aandrijfapparatuur voor industriële machines, geleverd, gerepareerd en onderhouden door Q² Machines vanuit Trinidad.',
-      fr: "Équipements d'entraînement pour machines industrielles, fournis, réparés et entretenus par Q² Machines depuis Trinidad.",
+      en: 'Mechanical drive equipment for industrial machinery, supplied, repaired and serviced by Q² Machines from Trinidad.',
+      es: 'Equipos de accionamiento mecánico para maquinaria industrial, suministrados, reparados y mantenidos por Q² Machines desde Trinidad.',
+      pt: 'Equipamentos de acionamento mecânico para máquinas industriais, fornecidos, reparados e mantidos pela Q² Machines desde Trinidad.',
+      nl: 'Mechanische aandrijfapparatuur voor industriële machines, geleverd, gerepareerd en onderhouden door Q² Machines vanuit Trinidad.',
+      fr: "Équipements d'entraînement mécanique pour machines industrielles, fournis, réparés et entretenus par Q² Machines depuis Trinidad.",
     },
     intro: {
-      en: 'Drive equipment for conveyors, mixers, crushers and other industrial machinery. Q² Machines supplies, repairs and services it from Trinidad. Contact us for motors, which are supplied to your specification.',
-      es: 'Equipos de accionamiento para transportadores, mezcladoras, trituradoras y otra maquinaria industrial. Q² Machines los suministra, repara y mantiene desde Trinidad. Contáctenos para motores, que se suministran según su especificación.',
-      pt: 'Equipamentos de acionamento para transportadores, misturadores, britadores e outras máquinas industriais. A Q² Machines fornece, repara e faz a manutenção desde Trinidad. Entre em contato para motores, fornecidos conforme a sua especificação.',
-      nl: 'Aandrijfapparatuur voor transportbanden, mengers, brekers en andere industriële machines. Q² Machines levert, repareert en onderhoudt deze vanuit Trinidad. Neem contact op voor motoren; die leveren wij volgens uw specificatie.',
-      fr: "Équipements d'entraînement pour convoyeurs, malaxeurs, concasseurs et autres machines industrielles. Q² Machines les fournit, les répare et les entretient depuis Trinidad. Contactez-nous pour les moteurs, fournis selon votre spécification.",
+      en: 'Mechanical drive equipment for conveyors, mixers, crushers and other industrial machinery. Q² Machines supplies, repairs and services it from Trinidad. Contact us for motors, which are supplied to your specification.',
+      es: 'Equipos de accionamiento mecánico para transportadores, mezcladoras, trituradoras y otra maquinaria industrial. Q² Machines los suministra, repara y mantiene desde Trinidad. Contáctenos para motores, que se suministran según su especificación.',
+      pt: 'Equipamentos de acionamento mecânico para transportadores, misturadores, britadores e outras máquinas industriais. A Q² Machines fornece, repara e faz a manutenção desde Trinidad. Entre em contato para motores, fornecidos conforme a sua especificação.',
+      nl: 'Mechanische aandrijfapparatuur voor transportbanden, mengers, brekers en andere industriële machines. Q² Machines levert, repareert en onderhoudt deze vanuit Trinidad. Neem contact op voor motoren; die leveren wij volgens uw specificatie.',
+      fr: "Équipements d'entraînement mécanique pour convoyeurs, malaxeurs, concasseurs et autres machines industrielles. Q² Machines les fournit, les répare et les entretient depuis Trinidad. Contactez-nous pour les moteurs, fournis selon votre spécification.",
     },
     tileImage: GEAR_TILE,
   },
@@ -64,6 +64,9 @@ const MOVED = {
   'silos/cement-silos': 'cement-silos',
   'gear-reducers': 'gear-reducers',
   'gear-reducers/ocr-rp-series': 'ocr-rp-series',
+  'motors-gear-reducers': 'power-transmission-equipment',
+  'motors-gear-reducers/gear-reducers': 'gear-reducers',
+  'motors-gear-reducers/gear-reducers/ocr-rp-series': 'ocr-rp-series',
 };
 
 module.exports = { CATEGORY_NODES, MOVED };
