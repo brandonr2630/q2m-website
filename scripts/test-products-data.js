@@ -16,7 +16,7 @@ assert.doesNotThrow(() => T.validate(NODES));
 
 // published set
 assert.deepStrictEqual([...T.published(NODES)].sort(), ['bulk-material-handling', 'cement-silos', 'dynamic-cone-penetrometer', 'gear-reducers',
-  'geotechnical-testing-equipment', 'ocr-rp-series', 'power-transmission-equipment', 'silos']);
+  'geotechnical-testing-equipment', 'ocr-rp-series', 'power-transmission-equipment', 'qd-bushings', 'shaft-bushings', 'silos']);
 
 // DCP: same requirement rows in every language, and the quote link reaches the geotechnical form option
 const dcp = NODES.find((n) => n.id === 'dynamic-cone-penetrometer');
@@ -33,6 +33,17 @@ assert.ok(silo.specs.rows.every((r) => r.id === `SILO-${r.size}-${r.sdc === 'D' 
 assert.ok(silo.sizes.every((s) => s.ac.mass_kg < s.mass_kg && s.ac.foot < s.foot));
 assert.ok(silo.specs.rows.every((r) => r.legs === 4 && r.pcd > r.diameter));
 assert.strictEqual(silo.serviceParam, 'concrete');
+
+// QD bushings: published torque ratings keep the calculated safety factor of at least 1.5
+const QD = require('./calc-qd-torque');
+for (const r of NODES.find((n) => n.id === 'qd-bushings').specs.rows) {
+  const k = r.model.slice(-1);
+  assert.strictEqual(r.rating, QD.RATING[k]);
+  assert.ok(QD.calc(QD.SIZES[k]).slip / r.rating >= 1.5, `QD ${k} safety factor`);
+  assert.strictEqual(r.tighten * 12, QD.SIZES[k].wrench);
+  assert.strictEqual(Number(r.taper), QD.SIZES[k].D);
+  assert.strictEqual(Number(r.length), QD.SIZES[k].L);
+}
 
 const family = NODES.find((n) => n.id === 'ocr-rp-series');
 const category = NODES.find((n) => n.id === 'gear-reducers');

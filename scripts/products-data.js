@@ -11,11 +11,13 @@ const GEAR = require('./products-gear-intro');
 const { SILO_NODES, SILO_UI } = require('./products-silos');
 const { GEOTECH_NODES } = require('./products-geotech');
 const { CATEGORY_NODES } = require('./products-categories');
+const { BUSHING_NODES, QD_UI } = require('./products-bushings');
 
 // UI strings used by the catalogue page build. {n}, {total}, {kg}, {model} are placeholders.
 // native review: all nl and fr strings in UI are new
 const UI = {
   ...SILO_UI,
+  ...QD_UI,
   products: { en: 'Products', es: 'Productos', pt: 'Produtos', nl: 'Producten', fr: 'Produits' },
   all_categories: { en: 'All categories', es: 'Todas las categorías', pt: 'Todas as categorias', nl: 'Alle categorieën', fr: 'Toutes les catégories' },
   categories: { en: 'Categories', es: 'Categorías', pt: 'Categorias', nl: 'Categorieën', fr: 'Catégories' },
@@ -493,6 +495,7 @@ const NODES = [
   },
   ...SILO_NODES,
   ...GEOTECH_NODES,
+  ...BUSHING_NODES,
 ];
 
 // Migrated verbatim from the previous Products hub text.
