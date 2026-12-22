@@ -235,7 +235,7 @@ function tilesHtml(lang, parent) {
     return `        <li><a class="tile" href="${href}"><span class="tile-img"><img src="${attr(asset(im.file))}" width="${im.w}" height="${im.h}" alt=""${lazy} decoding="async"></span>${name}</a></li>`;
   });
   return `
-      <ul class="tiles">
+      <ul class="tiles" aria-label="${attr(parent == null ? UI.all_categories[code] : nodeById.get(parent).name[code])}">
 ${items.join('\n')}
       </ul>`;
 }
@@ -561,17 +561,14 @@ function listingHtml(lang, page) {
   const p = pageText(page, code);
   const parts = [crumbsHtml(lang, page)];
   const nar = page.node && page.node.narrative && page.node.narrative[code];
-  // With a narrative the product tiles come first, above the heading
-  if (nar) parts.push(`
+  // The tiles come first on every listing page, above the heading and text (owner request)
+  parts.push(`
       <div class="tiles-first">${tilesHtml(lang, nodeId(page))}
       </div>`);
   parts.push(`
       <h1>${p.h1Html}</h1>
       <p class="cat-intro${nar ? ' cat-wide' : ''}">${esc(p.lead)}</p>`);
   if (nar) parts.push(narrativeHtml(code, nar, page.node));
-  if (page.kind === 'hub') parts.push(`
-      <h2 class="tiles-head">${esc(UI.all_categories[code])}</h2>`);
-  if (!nar) parts.push(tilesHtml(lang, nodeId(page)));
   if (page.kind === 'hub') parts.push(`
       <div class="cat-note">
         <p>${esc(HUB[code].moreLine)}</p>
@@ -598,7 +595,6 @@ const PRODUCTS_CSS = `
 .products-page h1{font-family:'Oswald',sans-serif;font-size:clamp(32px,4.5vw,52px);font-weight:700;letter-spacing:-.5px;line-height:1.1;text-wrap:balance;overflow-wrap:break-word;margin:0 0 14px;color:var(--text);}
 .products-page h1 span{color:var(--gold);}
 .products-page .cat-intro,.products-page .fam-desc{font-size:16px;color:var(--text-2);line-height:1.7;max-width:720px;margin:0 0 32px;}
-.products-page .tiles-head{font-family:'Oswald',sans-serif;font-size:22px;font-weight:700;letter-spacing:.3px;color:var(--text);margin:0 0 16px;}
 .products-page .tiles{list-style:none;margin:0 0 40px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;}
 .products-page .tile{display:flex;flex-direction:column;height:100%;min-height:44px;background:var(--ink-3);border:1px solid var(--border);border-radius:2px;text-decoration:none;color:var(--text);transition:border-color .2s;}
 .products-page .tile:hover,.products-page .tile:focus-visible{border-color:var(--gold);outline:none;}

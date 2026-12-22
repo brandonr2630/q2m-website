@@ -286,7 +286,6 @@ footer{background:#F4F3EF;border-top:2px solid var(--gold);padding:16px 60px;pos
 .products-page h1{font-family:'Oswald',sans-serif;font-size:clamp(32px,4.5vw,52px);font-weight:700;letter-spacing:-.5px;line-height:1.1;text-wrap:balance;overflow-wrap:break-word;margin:0 0 14px;color:var(--text);}
 .products-page h1 span{color:var(--gold);}
 .products-page .cat-intro,.products-page .fam-desc{font-size:16px;color:var(--text-2);line-height:1.7;max-width:720px;margin:0 0 32px;}
-.products-page .tiles-head{font-family:'Oswald',sans-serif;font-size:22px;font-weight:700;letter-spacing:.3px;color:var(--text);margin:0 0 16px;}
 .products-page .tiles{list-style:none;margin:0 0 40px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;}
 .products-page .tile{display:flex;flex-direction:column;height:100%;min-height:44px;background:var(--ink-3);border:1px solid var(--border);border-radius:2px;text-decoration:none;color:var(--text);transition:border-color .2s;}
 .products-page .tile:hover,.products-page .tile:focus-visible{border-color:var(--gold);outline:none;}
@@ -567,14 +566,15 @@ footer{background:#F4F3EF;border-top:2px solid var(--gold);padding:16px 60px;pos
         <li><span aria-current="page">Produtos</span></li>
         </ol>
       </div>
-      <h1>Produtos</h1>
-      <p class="cat-intro">A Q² Machines fornece equipamentos industriais de fabricantes que representa, apoiados pela nossa própria capacidade de reparo, rebobinamento, fabricação e comissionamento em Trinidad.</p>
-      <h2 class="tiles-head">Todas as categorias</h2>
-      <ul class="tiles">
+      <div class="tiles-first">
+      <ul class="tiles" aria-label="Todas as categorias">
         <li><a class="tile" href="/pt/products/bulk-material-handling/"><span class="tile-img"><img src="/assets/products/silos/tile.webp" width="600" height="600" alt="" decoding="async"></span><span class="tile-name">Sistemas de Manuseio de Materiais a Granel</span></a></li>
         <li><a class="tile" href="/pt/products/power-transmission-equipment/"><span class="tile-img"><img src="/assets/products/ocr-rp/tile.webp" width="600" height="600" alt="" decoding="async"></span><span class="tile-name">Equipamentos de Transmissão Mecânica de Potência</span></a></li>
         <li><a class="tile" href="/pt/products/geotechnical-testing-equipment/"><span class="tile-img"><img src="/assets/products/dcp/tile.webp" width="600" height="600" alt="" decoding="async"></span><span class="tile-name">Equipamentos de Ensaio Geotécnico</span></a></li>
       </ul>
+      </div>
+      <h1>Produtos</h1>
+      <p class="cat-intro">A Q² Machines fornece equipamentos industriais de fabricantes que representa, apoiados pela nossa própria capacidade de reparo, rebobinamento, fabricação e comissionamento em Trinidad.</p>
       <div class="cat-note">
         <p>Estamos adicionando mais linhas de produtos.</p>
         <p>Veja nossos <a href="/pt/services/">serviços</a> ou o <a href="/pt/depot.html">Depósito de Equipamentos</a> para unidades em estoque.</p>
