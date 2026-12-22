@@ -69,6 +69,7 @@ function checkImages() {
   const need = (f, where) => { if (!f || !fs.existsSync(path.join(ROOT, f))) missing.push(`${where}: ${f}`); };
   for (const n of PNODES) {
     if (n.tileImage) need(n.tileImage.file, `${n.id}.tileImage.file`);
+    if (n.drawing) { need(n.drawing.file, `${n.id}.drawing.file`); need(n.drawing.jpg, `${n.id}.drawing.jpg`); }
     (n.images || []).forEach((im, i) => { need(im.file, `${n.id}.images[${i}].file`); if (im.jpg) need(im.jpg, `${n.id}.images[${i}].jpg`); });
   }
   if (missing.length) throw new Error(`missing image file(s):\n  ${missing.join('\n  ')}`);
@@ -659,6 +660,7 @@ const PRODUCTS_CSS = `
 .products-page .geom-side .geom-scroll{margin:0;}
 .products-page .geom-side .geom-table{height:100%;font-size:14px;}
 .products-page .geom-side .geom-table th,.products-page .geom-side .geom-table td{padding:6px 10px;}
+@media (max-width:1100px){.products-page .geom-side .geom-table{font-size:13px;}.products-page .geom-side .geom-table th,.products-page .geom-side .geom-table td{padding:6px;}.products-page .geom-side .geom-table thead th{font-size:12px;letter-spacing:.3px;}}
 .products-page .geom-drawing{margin:0;padding:12px;background:#fff;border:1px solid var(--border);display:flex;flex-direction:column;justify-content:center;}
 .products-page .geom-drawing figcaption{color:#444;font-size:12px;line-height:1.4;margin-top:8px;}
 .products-page .fam-sheet .cta-btn{display:inline-block;}

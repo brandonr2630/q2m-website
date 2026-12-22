@@ -374,6 +374,7 @@ footer{background:#F4F3EF;border-top:2px solid var(--gold);padding:16px 60px;pos
 .products-page .geom-side .geom-scroll{margin:0;}
 .products-page .geom-side .geom-table{height:100%;font-size:14px;}
 .products-page .geom-side .geom-table th,.products-page .geom-side .geom-table td{padding:6px 10px;}
+@media (max-width:1100px){.products-page .geom-side .geom-table{font-size:13px;}.products-page .geom-side .geom-table th,.products-page .geom-side .geom-table td{padding:6px;}.products-page .geom-side .geom-table thead th{font-size:12px;letter-spacing:.3px;}}
 .products-page .geom-drawing{margin:0;padding:12px;background:#fff;border:1px solid var(--border);display:flex;flex-direction:column;justify-content:center;}
 .products-page .geom-drawing figcaption{color:#444;font-size:12px;line-height:1.4;margin-top:8px;}
 .products-page .fam-sheet .cta-btn{display:inline-block;}
@@ -592,8 +593,13 @@ footer{background:#F4F3EF;border-top:2px solid var(--gold);padding:16px 60px;pos
         <li><span aria-current="page">Pénétromètre Dynamique à Cône</span></li>
         </ol>
       </div>
-      <h1>Pénétromètre Dynamique<br><span>à Cône (DCP)</span></h1>
-      <p class="fam-desc">Un instrument de terrain manuel pour contrôler la résistance des sols supports, couches de fondation et de base sans creuser de fouille. Q2 Machines fournit, étalonne et assure le support des DCP depuis Trinidad.</p>
+      <div class="fam-top">
+        <div>
+          <h1>Pénétromètre Dynamique<br><span>à Cône (DCP)</span></h1>
+          <p class="fam-desc">Un instrument de terrain manuel pour contrôler la résistance des sols supports, couches de fondation et de base sans creuser de fouille. Q2 Machines fournit, étalonne et assure le support des DCP depuis Trinidad.</p>
+        </div>
+        <figure><picture><source type="image/webp" srcset="/assets/products/dcp/tile.webp"><img src="/assets/products/dcp/tile.jpg" width="600" height="600" alt="Schéma de pénétromètre dynamique à cône" decoding="async"></picture></figure>
+      </div>
       <section id="facts" class="facts-strip">
         <div class="fact"><strong>8 kg</strong><span>marteau (ASTM D6951)</span></div>
         <div class="fact"><strong>575 mm</strong><span>hauteur de chute</span></div>
@@ -601,13 +607,14 @@ footer{background:#F4F3EF;border-top:2px solid var(--gold);padding:16px 60px;pos
         <div class="fact"><strong>1&nbsp;000&nbsp;mm</strong><span>profondeur d'essai courante</span></div>
         <div class="fact"><strong>CBR</strong><span>estimé in situ</span></div>
       </section>
-      <figure class="fam-hero">
-        <picture><source type="image/webp" srcset="/assets/products/dcp/hero.webp"><img src="/assets/products/dcp/hero.jpg" width="1600" height="1040" alt="Schéma d'un pénétromètre dynamique à cône dans le sol : poignée, marteau coulissant de 8 kg avec chute de 575 mm, enclume, tige de 16 mm et détail du cône de 60 degrés à base de 20 mm" decoding="async"></picture>
-        <figcaption>Schéma de la configuration d'essai selon ASTM D6951/D6951M. Ce n'est pas le plan d'un modèle précis.</figcaption>
-      </figure>
       <section id="geometry" class="content-block">
         <h2>Géométrie d'essai</h2>
         <p>Exigences de l'appareil selon ASTM D6951/D6951M. Les corrélations CBR publiées ne sont valables que pour cette configuration.</p>
+        <div class="geom-side">
+          <figure class="geom-drawing">
+            <picture><source type="image/webp" srcset="/assets/products/dcp/hero.webp"><img src="/assets/products/dcp/hero.jpg" width="1600" height="1040" alt="Schéma d'un pénétromètre dynamique à cône dans le sol : poignée, marteau coulissant de 8 kg avec chute de 575 mm, enclume, tige de 16 mm et détail du cône de 60 degrés à base de 20 mm" decoding="async"></picture>
+            <figcaption>Schéma de la configuration d'essai selon ASTM D6951/D6951M. Ce n'est pas le plan d'un modèle précis.</figcaption>
+          </figure>
         <div class="geom-scroll" tabindex="0" role="region" aria-label="Géométrie d'essai">
           <table class="geom-table">
             <thead><tr><th scope="col">Élément</th><th scope="col">Exigence</th><th scope="col">Tolérance</th></tr></thead>
@@ -620,6 +627,7 @@ footer{background:#F4F3EF;border-top:2px solid var(--gold);padding:16px 60px;pos
             <tr><th scope="row">Diamètre de la tige</th><td>16&nbsp;mm (5/8&nbsp;in)</td><td>–</td></tr>
             </tbody>
           </table>
+        </div>
         </div>
       </section>
       <section id="how" class="content-block">

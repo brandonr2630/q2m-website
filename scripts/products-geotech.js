@@ -224,7 +224,9 @@ const GEOTECH_NODES = [
     name: { en: 'Dynamic Cone Penetrometer', es: 'Penetrómetro Dinámico de Cono', pt: 'Penetrômetro Dinâmico de Cone', nl: 'Dynamische Kegelpenetrometer', fr: 'Pénétromètre Dynamique à Cône' },
     description,
     tileImage: { file: `${IMG}/tile.webp`, w: 600, h: 600, alt: tileAlt },
-    images: [{ file: `${IMG}/hero.webp`, jpg: `${IMG}/hero.jpg`, w: 1600, h: 1040, alt: heroAlt }],
+    compact: true,   // small image beside the title; the schematic sits beside the test geometry table (as QD Bushings)
+    images: [{ file: `${IMG}/tile.webp`, jpg: `${IMG}/tile.jpg`, w: 600, h: 600, alt: tileAlt }],
+    drawing: { file: `${IMG}/hero.webp`, jpg: `${IMG}/hero.jpg`, w: 1600, h: 1040, alt: heroAlt },
     copy,
   },
 ];
