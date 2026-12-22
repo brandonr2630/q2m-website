@@ -374,6 +374,7 @@ footer{background:#F4F3EF;border-top:2px solid var(--gold);padding:16px 60px;pos
 .products-page .geom-side .geom-scroll{margin:0;}
 .products-page .geom-side .geom-table{height:100%;font-size:14px;}
 .products-page .geom-side .geom-table th,.products-page .geom-side .geom-table td{padding:6px 10px;}
+@media (max-width:1100px){.products-page .geom-side .geom-table{font-size:13px;}.products-page .geom-side .geom-table th,.products-page .geom-side .geom-table td{padding:6px;}.products-page .geom-side .geom-table thead th{font-size:12px;letter-spacing:.3px;}}
 .products-page .geom-drawing{margin:0;padding:12px;background:#fff;border:1px solid var(--border);display:flex;flex-direction:column;justify-content:center;}
 .products-page .geom-drawing figcaption{color:#444;font-size:12px;line-height:1.4;margin-top:8px;}
 .products-page .fam-sheet .cta-btn{display:inline-block;}
@@ -592,8 +593,13 @@ footer{background:#F4F3EF;border-top:2px solid var(--gold);padding:16px 60px;pos
         <li><span aria-current="page">Penetrómetro Dinámico de Cono</span></li>
         </ol>
       </div>
-      <h1>Penetrómetro Dinámico<br><span>de Cono (DCP)</span></h1>
-      <p class="fam-desc">Instrumento de campo manual para comprobar la resistencia de subrasantes, subbases y bases sin excavar calicatas. Q2 Machines suministra, calibra y da soporte a equipos DCP desde Trinidad.</p>
+      <div class="fam-top">
+        <div>
+          <h1>Penetrómetro Dinámico<br><span>de Cono (DCP)</span></h1>
+          <p class="fam-desc">Instrumento de campo manual para comprobar la resistencia de subrasantes, subbases y bases sin excavar calicatas. Q2 Machines suministra, calibra y da soporte a equipos DCP desde Trinidad.</p>
+        </div>
+        <figure><picture><source type="image/webp" srcset="/assets/products/dcp/tile.webp"><img src="/assets/products/dcp/tile.jpg" width="600" height="600" alt="Esquema de penetrómetro dinámico de cono" decoding="async"></picture></figure>
+      </div>
       <section id="facts" class="facts-strip">
         <div class="fact"><strong>8 kg</strong><span>martillo (ASTM D6951)</span></div>
         <div class="fact"><strong>575 mm</strong><span>caída del martillo</span></div>
@@ -601,13 +607,14 @@ footer{background:#F4F3EF;border-top:2px solid var(--gold);padding:16px 60px;pos
         <div class="fact"><strong>1.000 mm</strong><span>profundidad típica de ensayo</span></div>
         <div class="fact"><strong>CBR</strong><span>estimado in situ</span></div>
       </section>
-      <figure class="fam-hero">
-        <picture><source type="image/webp" srcset="/assets/products/dcp/hero.webp"><img src="/assets/products/dcp/hero.jpg" width="1600" height="1040" alt="Esquema de un penetrómetro dinámico de cono en el suelo: mango, martillo deslizante de 8 kg con caída de 575 mm, yunque, varilla de 16 mm y detalle del cono de 60 grados con base de 20 mm" decoding="async"></picture>
-        <figcaption>Esquema de la configuración de ensayo de ASTM D6951/D6951M. No es un plano de un modelo específico.</figcaption>
-      </figure>
       <section id="geometry" class="content-block">
         <h2>Geometría de ensayo</h2>
         <p>Requisitos del equipo según ASTM D6951/D6951M. Las correlaciones de CBR publicadas solo son válidas para esta configuración.</p>
+        <div class="geom-side">
+          <figure class="geom-drawing">
+            <picture><source type="image/webp" srcset="/assets/products/dcp/hero.webp"><img src="/assets/products/dcp/hero.jpg" width="1600" height="1040" alt="Esquema de un penetrómetro dinámico de cono en el suelo: mango, martillo deslizante de 8 kg con caída de 575 mm, yunque, varilla de 16 mm y detalle del cono de 60 grados con base de 20 mm" decoding="async"></picture>
+            <figcaption>Esquema de la configuración de ensayo de ASTM D6951/D6951M. No es un plano de un modelo específico.</figcaption>
+          </figure>
         <div class="geom-scroll" tabindex="0" role="region" aria-label="Geometría de ensayo">
           <table class="geom-table">
             <thead><tr><th scope="col">Elemento</th><th scope="col">Requisito</th><th scope="col">Tolerancia</th></tr></thead>
@@ -620,6 +627,7 @@ footer{background:#F4F3EF;border-top:2px solid var(--gold);padding:16px 60px;pos
             <tr><th scope="row">Diámetro de la varilla</th><td>16&nbsp;mm (5/8&nbsp;in)</td><td>–</td></tr>
             </tbody>
           </table>
+        </div>
         </div>
       </section>
       <section id="how" class="content-block">

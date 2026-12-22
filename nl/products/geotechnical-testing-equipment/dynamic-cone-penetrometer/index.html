@@ -374,6 +374,7 @@ footer{background:#F4F3EF;border-top:2px solid var(--gold);padding:16px 60px;pos
 .products-page .geom-side .geom-scroll{margin:0;}
 .products-page .geom-side .geom-table{height:100%;font-size:14px;}
 .products-page .geom-side .geom-table th,.products-page .geom-side .geom-table td{padding:6px 10px;}
+@media (max-width:1100px){.products-page .geom-side .geom-table{font-size:13px;}.products-page .geom-side .geom-table th,.products-page .geom-side .geom-table td{padding:6px;}.products-page .geom-side .geom-table thead th{font-size:12px;letter-spacing:.3px;}}
 .products-page .geom-drawing{margin:0;padding:12px;background:#fff;border:1px solid var(--border);display:flex;flex-direction:column;justify-content:center;}
 .products-page .geom-drawing figcaption{color:#444;font-size:12px;line-height:1.4;margin-top:8px;}
 .products-page .fam-sheet .cta-btn{display:inline-block;}
@@ -592,8 +593,13 @@ footer{background:#F4F3EF;border-top:2px solid var(--gold);padding:16px 60px;pos
         <li><span aria-current="page">Dynamische Kegelpenetrometer</span></li>
         </ol>
       </div>
-      <h1>Dynamische<br><span>Kegelpenetrometer (DCP)</span></h1>
-      <p class="fam-desc">Een handbediend veldinstrument om de sterkte van ondergrond en funderingslagen te controleren zonder een proefsleuf te graven. Q2 Machines levert, kalibreert en ondersteunt DCP's vanuit Trinidad.</p>
+      <div class="fam-top">
+        <div>
+          <h1>Dynamische<br><span>Kegelpenetrometer (DCP)</span></h1>
+          <p class="fam-desc">Een handbediend veldinstrument om de sterkte van ondergrond en funderingslagen te controleren zonder een proefsleuf te graven. Q2 Machines levert, kalibreert en ondersteunt DCP's vanuit Trinidad.</p>
+        </div>
+        <figure><picture><source type="image/webp" srcset="/assets/products/dcp/tile.webp"><img src="/assets/products/dcp/tile.jpg" width="600" height="600" alt="Schema van dynamische kegelpenetrometer" decoding="async"></picture></figure>
+      </div>
       <section id="facts" class="facts-strip">
         <div class="fact"><strong>8 kg</strong><span>hamer (ASTM D6951)</span></div>
         <div class="fact"><strong>575 mm</strong><span>valhoogte</span></div>
@@ -601,13 +607,14 @@ footer{background:#F4F3EF;border-top:2px solid var(--gold);padding:16px 60px;pos
         <div class="fact"><strong>1.000 mm</strong><span>gebruikelijke testdiepte</span></div>
         <div class="fact"><strong>CBR</strong><span>in situ geschat</span></div>
       </section>
-      <figure class="fam-hero">
-        <picture><source type="image/webp" srcset="/assets/products/dcp/hero.webp"><img src="/assets/products/dcp/hero.jpg" width="1600" height="1040" alt="Schema van een dynamische kegelpenetrometer in de grond: handgreep, schuifhamer van 8 kg met valhoogte 575 mm, aambeeld, stang van 16 mm en detail van de 60-gradenkegel met basis van 20 mm" decoding="async"></picture>
-        <figcaption>Schema van de testopstelling volgens ASTM D6951/D6951M. Geen tekening van een specifiek model.</figcaption>
-      </figure>
       <section id="geometry" class="content-block">
         <h2>Testgeometrie</h2>
         <p>Eisen aan het apparaat volgens ASTM D6951/D6951M. De gepubliceerde CBR-correlaties gelden alleen voor deze configuratie.</p>
+        <div class="geom-side">
+          <figure class="geom-drawing">
+            <picture><source type="image/webp" srcset="/assets/products/dcp/hero.webp"><img src="/assets/products/dcp/hero.jpg" width="1600" height="1040" alt="Schema van een dynamische kegelpenetrometer in de grond: handgreep, schuifhamer van 8 kg met valhoogte 575 mm, aambeeld, stang van 16 mm en detail van de 60-gradenkegel met basis van 20 mm" decoding="async"></picture>
+            <figcaption>Schema van de testopstelling volgens ASTM D6951/D6951M. Geen tekening van een specifiek model.</figcaption>
+          </figure>
         <div class="geom-scroll" tabindex="0" role="region" aria-label="Testgeometrie">
           <table class="geom-table">
             <thead><tr><th scope="col">Onderdeel</th><th scope="col">Eis</th><th scope="col">Tolerantie</th></tr></thead>
@@ -620,6 +627,7 @@ footer{background:#F4F3EF;border-top:2px solid var(--gold);padding:16px 60px;pos
             <tr><th scope="row">Stangdiameter</th><td>16&nbsp;mm (5/8&nbsp;in)</td><td>–</td></tr>
             </tbody>
           </table>
+        </div>
         </div>
       </section>
       <section id="how" class="content-block">

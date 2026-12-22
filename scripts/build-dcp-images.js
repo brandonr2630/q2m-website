@@ -88,6 +88,8 @@ async function main() {
   const h = sharp(Buffer.from(hero()));
   await h.clone().webp({ quality: 90 }).toFile(path.join(OUT, 'hero.webp'));
   await h.clone().flatten({ background: '#fff' }).jpeg({ quality: 88, mozjpeg: true }).toFile(path.join(OUT, 'hero.jpg'));
-  await sharp(Buffer.from(tile())).webp({ quality: 90 }).toFile(path.join(OUT, 'tile.webp'));
+  const t = sharp(Buffer.from(tile()));
+  await t.clone().webp({ quality: 90 }).toFile(path.join(OUT, 'tile.webp'));
+  await t.clone().flatten({ background: '#fff' }).jpeg({ quality: 88, mozjpeg: true }).toFile(path.join(OUT, 'tile.jpg'));
 }
 main().catch((e) => { console.error(e.message); process.exit(1); });
