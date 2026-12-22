@@ -15,7 +15,16 @@ const FACTS = process.env.FACTS_FILE ||
 assert.doesNotThrow(() => T.validate(NODES));
 
 // published set
-assert.deepStrictEqual([...T.published(NODES)].sort(), ['cement-silos', 'gear-reducers', 'ocr-rp-series', 'silos']);
+assert.deepStrictEqual([...T.published(NODES)].sort(), ['cement-silos', 'dynamic-cone-penetrometer', 'gear-reducers',
+  'geotechnical-testing-equipment', 'ocr-rp-series', 'silos']);
+
+// DCP: same requirement rows in every language, and the quote link reaches the geotechnical form option
+const dcp = NODES.find((n) => n.id === 'dynamic-cone-penetrometer');
+assert.strictEqual(dcp.serviceParam, 'geotechnical');
+for (const l of T.LANG_CODES) {
+  assert.deepStrictEqual(dcp.copy[l].geom.map((r) => r.slice(1).join('|').replace(/,/g, '.')), dcp.copy.en.geom.map((r) => r.slice(1).join('|')), `DCP geometry ${l}`);
+  assert.strictEqual(dcp.copy[l].faq.length, dcp.copy.en.faq.length);
+}
 
 // silos: 7 sizes in capacity order, a row for each leg version sharing one data sheet, four legs on a pitch circle
 const silo = NODES.find((n) => n.id === 'cement-silos');
