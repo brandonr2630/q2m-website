@@ -1,4 +1,4 @@
-# Q² Machines colour codes
+# Q2 Machines colour codes
 
 Colours of q2m.io, for signage, uniforms, stationery, vehicles and promotional items.
 

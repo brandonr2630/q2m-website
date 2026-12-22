@@ -43,8 +43,8 @@ const LANGS = [
     dir:         'es',
     canonical:   'https://www.q2m.io/es/projects.html',
     ogLocale:    'es_419',
-    title:       'Proyectos de Ingeniería — Sistemas Transportadores y Plantas de Concreto | Q² Machines',
-    description: "Proyectos de ingeniería de Q² Machines en el Caribe — sistemas transportadores, plantas de concreto, estructuras de acero y puesta en marcha.",
+    title:       'Proyectos de Ingeniería — Sistemas Transportadores y Plantas de Concreto | Q2 Machines',
+    description: "Proyectos de ingeniería de Q2 Machines en el Caribe — sistemas transportadores, plantas de concreto, estructuras de acero y puesta en marcha.",
   },
   {
     code:        'pt',
@@ -52,8 +52,8 @@ const LANGS = [
     dir:         'pt',
     canonical:   'https://www.q2m.io/pt/projects.html',
     ogLocale:    'pt_BR',
-    title:       'Projetos de Engenharia — Sistemas de Esteiras e Usinas de Concreto | Q² Machines',
-    description: "Projetos de engenharia da Q² Machines no Caribe — sistemas de esteiras, usinas de concreto, estruturas metálicas e comissionamento de máquinas.",
+    title:       'Projetos de Engenharia — Sistemas de Esteiras e Usinas de Concreto | Q2 Machines',
+    description: "Projetos de engenharia da Q2 Machines no Caribe — sistemas de esteiras, usinas de concreto, estruturas metálicas e comissionamento de máquinas.",
   },
   {
     code:        'nl',
@@ -61,8 +61,8 @@ const LANGS = [
     dir:         'nl',
     canonical:   'https://www.q2m.io/nl/projects.html',
     ogLocale:    'nl_NL',
-    title:       'Technische Projecten — Transportbandsystemen & Betonplanten | Q² Machines',
-    description: "Technische projecten van Q² Machines in het Caribisch gebied — transportbandsystemen, betonplanten, staalconstructies en inbedrijfstelling.",
+    title:       'Technische Projecten — Transportbandsystemen & Betonplanten | Q2 Machines',
+    description: "Technische projecten van Q2 Machines in het Caribisch gebied — transportbandsystemen, betonplanten, staalconstructies en inbedrijfstelling.",
   },
   {
     code:        'fr',
@@ -70,8 +70,8 @@ const LANGS = [
     dir:         'fr',
     canonical:   'https://www.q2m.io/fr/projects.html',
     ogLocale:    'fr_FR',
-    title:       "Projets d'Ingénierie — Systèmes Convoyeurs et Centrales à Béton | Q² Machines",
-    description: "Projets d'ingénierie de Q² Machines dans les Caraïbes — systèmes convoyeurs, centrales à béton, charpentes métalliques et mise en service.",
+    title:       "Projets d'Ingénierie — Systèmes Convoyeurs et Centrales à Béton | Q2 Machines",
+    description: "Projets d'ingénierie de Q2 Machines dans les Caraïbes — systèmes convoyeurs, centrales à béton, charpentes métalliques et mise en service.",
   },
 ];
 

@@ -218,15 +218,10 @@ def footer(c, size, page):
     c.line(M, 20 * mm, W - M, 20 * mm)
     c.setFont(FB, 9)
     c.setFillColor(INK)
-    c.drawString(M, 15 * mm, 'Q\u00b2 Machines')
+    c.drawString(M, 15 * mm, 'Q2 Machines')
     c.setFont(F, 8.5)
     c.setFillColor(GREY)
     c.drawString(M, 11 * mm, '71 Warren Road, Bejucal, Cunupia, Trinidad  |  +1 (868) 230-9702  |  qhub@q2m.io  |  www.q2m.io')
-    fs = 8.5
-    while fs > 6 and pdfmetrics.stringWidth(T('foot_note'), F, fs) > CW - 40 * mm + 38 * mm:
-        fs -= 0.25
-    c.setFont(F, fs)
-    c.drawString(M, 7.5 * mm, T('foot_note'))
     c.drawRightString(W - M, 15 * mm, T('foot_page', size=size, p=page, n=TOTAL))
 
 
@@ -458,6 +453,7 @@ def page2(c, size, pts, eff, spd):
     c.rect(M, y - 2 * mm, 12 * mm, 0.9 * mm, stroke=0, fill=1)
     notes = [
         T('note1'),
+        T('note_confirm'),
         T('note2', max=spd.get('input_rpm_max', '1400'), pref=spd.get('input_rpm_preferred', '710')),
         T('note3', e1=nf(eff.get('efficiency_single_stage', '0.98')), e2=nf(eff.get('efficiency_double_stage', '0.96'))),
         T('note4'),
@@ -472,6 +468,8 @@ def page2(c, size, pts, eff, spd):
         for ln in simpleSplit(t, F, 9.5, CW - 4 * mm):
             c.drawString(M + 4 * mm, yy, ln)
             yy -= 4.6 * mm
+    if yy + 4.6 * mm < 21 * mm:
+        print('warning: notes overrun the footer', size, LANG, file=sys.stderr)
     footer(c, size, 2)
     c.showPage()
 
@@ -690,8 +688,8 @@ def build(size, lang, pts, weight, eff, spd):
     os.makedirs(OUT, exist_ok=True)
     path = os.path.join(OUT, out_name(size, lang))
     c = canvas.Canvas(path, pagesize=A4)
-    c.setTitle('Q\u00b2 Machines | OCR RP %s | %s' % (size, T('hdr_title').title()))
-    c.setAuthor('Q\u00b2 Machines')
+    c.setTitle('Q2 Machines | OCR RP %s | %s' % (size, T('hdr_title').title()))
+    c.setAuthor('Q2 Machines')
     c.setSubject('OCR RP Series, size %s' % size)
     page1(c, size, pts, weight)
     page2(c, size, pts, eff, spd)

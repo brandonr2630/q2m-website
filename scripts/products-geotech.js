@@ -48,10 +48,10 @@ const description = {
 
 const copy = {
   en: {
-    title: 'Dynamic Cone Penetrometer (DCP) — Trinidad | Q² Machines',
+    title: 'Dynamic Cone Penetrometer (DCP) — Trinidad | Q2 Machines',
     description: description.en,
     h1Html: 'Dynamic Cone<br><span>Penetrometer (DCP)</span>',
-    lead: 'A hand-operated field instrument for checking the strength of subgrade, subbase and base layers without digging a test pit. Q² Machines supplies, calibrates and supports DCPs from Trinidad.',
+    lead: 'A hand-operated field instrument for checking the strength of subgrade, subbase and base layers without digging a test pit. Q2 Machines supplies, calibrates and supports DCPs from Trinidad.',
     facts: [['8 kg', 'hammer (ASTM D6951)'], ['575 mm', 'hammer drop'], ['60° / 20 mm', 'cone angle and base'], ['1,000 mm', 'typical test depth'], ['CBR', 'estimated in place']],
     heroCaption: 'Schematic of the test configuration in ASTM D6951/D6951M. Not a drawing of a specific model.',
     geomH: 'Test geometry',
@@ -65,7 +65,7 @@ const copy = {
     buildNote: 'The result is an estimate of the in-situ CBR at the moisture and density on the day. It does not normally match a laboratory or soaked CBR of the same material, so it complements laboratory CBR testing and does not replace it.',
     appH: 'Applications',
     apps: ['Subgrade and base checks for roads, yards and hardstands', 'Finding soft or under-compacted spots before paving', 'Estimating layer thickness in existing pavements', 'Checking ground below floor slabs', 'Testing below a bound layer through a drilled or cored hole'],
-    supportH: 'Support from Q² Machines',
+    supportH: 'Support from Q2 Machines',
     supportHtml: 'We offer calibration and certification, operator training, repair and spare parts. Model, kit contents and options are confirmed with your quotation. See our <a href="/services/geotechnical-equipment.html">geotechnical equipment service</a> for the full range of soil and concrete testing equipment.',
     faqH: 'Frequently asked questions',
     faq: [
@@ -76,10 +76,10 @@ const copy = {
     ],
   },
   es: {
-    title: 'Penetrómetro Dinámico de Cono (DCP) — Trinidad | Q² Machines',
+    title: 'Penetrómetro Dinámico de Cono (DCP) — Trinidad | Q2 Machines',
     description: description.es,
     h1Html: 'Penetrómetro Dinámico<br><span>de Cono (DCP)</span>',
-    lead: 'Instrumento de campo manual para comprobar la resistencia de subrasantes, subbases y bases sin excavar calicatas. Q² Machines suministra, calibra y da soporte a equipos DCP desde Trinidad.',
+    lead: 'Instrumento de campo manual para comprobar la resistencia de subrasantes, subbases y bases sin excavar calicatas. Q2 Machines suministra, calibra y da soporte a equipos DCP desde Trinidad.',
     facts: [['8 kg', 'martillo (ASTM D6951)'], ['575 mm', 'caída del martillo'], ['60° / 20 mm', 'ángulo y base del cono'], ['1.000 mm', 'profundidad típica de ensayo'], ['CBR', 'estimado in situ']],
     heroCaption: 'Esquema de la configuración de ensayo de ASTM D6951/D6951M. No es un plano de un modelo específico.',
     geomH: 'Geometría de ensayo',
@@ -93,7 +93,7 @@ const copy = {
     buildNote: 'El resultado es una estimación del CBR in situ con la humedad y densidad del día. Normalmente no coincide con un CBR de laboratorio o saturado del mismo material, por lo que complementa el ensayo de laboratorio y no lo sustituye.',
     appH: 'Aplicaciones',
     apps: ['Control de subrasantes y bases en carreteras, patios y explanadas', 'Localización de zonas blandas o mal compactadas antes de pavimentar', 'Estimación del espesor de capas en pavimentos existentes', 'Comprobación del terreno bajo losas de piso', 'Ensayo bajo una capa ligada a través de una perforación'],
-    supportH: 'Soporte de Q² Machines',
+    supportH: 'Soporte de Q2 Machines',
     supportHtml: 'Ofrecemos calibración y certificación, capacitación de operadores, reparación y repuestos. El modelo, el contenido del kit y las opciones se confirman con su cotización. Consulte nuestro <a href="/services/geotechnical-equipment.html">servicio de equipos geotécnicos</a> para ver toda la gama de equipos de ensayo de suelos y concreto.',
     faqH: 'Preguntas frecuentes',
     faq: [
@@ -104,10 +104,10 @@ const copy = {
     ],
   },
   pt: {
-    title: 'Penetrômetro Dinâmico de Cone (DCP) — Trinidad | Q² Machines',
+    title: 'Penetrômetro Dinâmico de Cone (DCP) — Trinidad | Q2 Machines',
     description: description.pt,
     h1Html: 'Penetrômetro Dinâmico<br><span>de Cone (DCP)</span>',
-    lead: 'Instrumento de campo manual para verificar a resistência de subleitos, sub-bases e bases sem abrir poços de inspeção. A Q² Machines fornece, calibra e dá suporte a equipamentos DCP desde Trinidad.',
+    lead: 'Instrumento de campo manual para verificar a resistência de subleitos, sub-bases e bases sem abrir poços de inspeção. A Q2 Machines fornece, calibra e dá suporte a equipamentos DCP desde Trinidad.',
     facts: [['8 kg', 'martelo (ASTM D6951)'], ['575 mm', 'queda do martelo'], ['60° / 20 mm', 'ângulo e base do cone'], ['1.000 mm', 'profundidade típica de ensaio'], ['CBR', 'estimado in situ']],
     heroCaption: 'Esquema da configuração de ensaio da ASTM D6951/D6951M. Não é o desenho de um modelo específico.',
     geomH: 'Geometria de ensaio',
@@ -121,7 +121,7 @@ const copy = {
     buildNote: 'O resultado é uma estimativa do CBR in situ na umidade e densidade do dia. Normalmente não coincide com um CBR de laboratório ou saturado do mesmo material; por isso complementa o ensaio de laboratório e não o substitui.',
     appH: 'Aplicações',
     apps: ['Verificação de subleitos e bases em estradas, pátios e plataformas', 'Localização de pontos moles ou mal compactados antes da pavimentação', 'Estimativa da espessura de camadas em pavimentos existentes', 'Verificação do terreno sob lajes de piso', 'Ensaio abaixo de uma camada ligada através de um furo'],
-    supportH: 'Suporte da Q² Machines',
+    supportH: 'Suporte da Q2 Machines',
     supportHtml: 'Oferecemos calibração e certificação, treinamento de operadores, reparo e peças de reposição. O modelo, o conteúdo do kit e as opções são confirmados no orçamento. Veja nosso <a href="/services/geotechnical-equipment.html">serviço de equipamentos geotécnicos</a> para conhecer toda a linha de equipamentos de ensaio de solos e concreto.',
     faqH: 'Perguntas frequentes',
     faq: [
@@ -132,10 +132,10 @@ const copy = {
     ],
   },
   nl: {
-    title: 'Dynamische Kegelpenetrometer (DCP) — Trinidad | Q² Machines',
+    title: 'Dynamische Kegelpenetrometer (DCP) — Trinidad | Q2 Machines',
     description: description.nl,
     h1Html: 'Dynamische<br><span>Kegelpenetrometer (DCP)</span>',
-    lead: "Een handbediend veldinstrument om de sterkte van ondergrond en funderingslagen te controleren zonder een proefsleuf te graven. Q² Machines levert, kalibreert en ondersteunt DCP's vanuit Trinidad.",
+    lead: "Een handbediend veldinstrument om de sterkte van ondergrond en funderingslagen te controleren zonder een proefsleuf te graven. Q2 Machines levert, kalibreert en ondersteunt DCP's vanuit Trinidad.",
     facts: [['8 kg', 'hamer (ASTM D6951)'], ['575 mm', 'valhoogte'], ['60° / 20 mm', 'kegelhoek en basis'], ['1.000 mm', 'gebruikelijke testdiepte'], ['CBR', 'in situ geschat']],
     heroCaption: 'Schema van de testopstelling volgens ASTM D6951/D6951M. Geen tekening van een specifiek model.',
     geomH: 'Testgeometrie',
@@ -149,7 +149,7 @@ const copy = {
     buildNote: 'Het resultaat is een schatting van de in-situ CBR bij het vochtgehalte en de dichtheid van die dag. Het komt normaal niet overeen met een laboratorium-CBR of verzadigde CBR van hetzelfde materiaal en is dus een aanvulling op laboratoriumproeven, geen vervanging.',
     appH: 'Toepassingen',
     apps: ['Controle van ondergrond en fundering bij wegen, terreinen en opstelplaatsen', 'Zachte of slecht verdichte plekken vinden vóór het verharden', 'Laagdikte schatten in bestaande verhardingen', 'Controle van de grond onder vloerplaten', 'Testen onder een gebonden laag via een boorgat'],
-    supportH: 'Ondersteuning door Q² Machines',
+    supportH: 'Ondersteuning door Q2 Machines',
     supportHtml: 'Wij bieden kalibratie en certificering, operatortraining, reparatie en reserveonderdelen. Model, inhoud van de set en opties worden bij uw offerte bevestigd. Bekijk onze <a href="/services/geotechnical-equipment.html">dienst geotechnische apparatuur</a> voor het volledige aanbod aan testapparatuur voor grond en beton.',
     faqH: 'Veelgestelde vragen',
     faq: [
@@ -160,10 +160,10 @@ const copy = {
     ],
   },
   fr: {
-    title: 'Pénétromètre Dynamique à Cône (DCP) — Trinidad | Q² Machines',
+    title: 'Pénétromètre Dynamique à Cône (DCP) — Trinidad | Q2 Machines',
     description: description.fr,
     h1Html: 'Pénétromètre Dynamique<br><span>à Cône (DCP)</span>',
-    lead: "Un instrument de terrain manuel pour contrôler la résistance des sols supports, couches de fondation et de base sans creuser de fouille. Q² Machines fournit, étalonne et assure le support des DCP depuis Trinidad.",
+    lead: "Un instrument de terrain manuel pour contrôler la résistance des sols supports, couches de fondation et de base sans creuser de fouille. Q2 Machines fournit, étalonne et assure le support des DCP depuis Trinidad.",
     facts: [['8 kg', 'marteau (ASTM D6951)'], ['575 mm', 'hauteur de chute'], ['60° / 20 mm', 'angle et base du cône'], ['1 000 mm', "profondeur d'essai courante"], ['CBR', 'estimé in situ']],
     heroCaption: "Schéma de la configuration d'essai selon ASTM D6951/D6951M. Ce n'est pas le plan d'un modèle précis.",
     geomH: "Géométrie d'essai",
@@ -177,7 +177,7 @@ const copy = {
     buildNote: "Le résultat est une estimation du CBR in situ à la teneur en eau et à la densité du jour. Il ne correspond normalement pas au CBR de laboratoire ou après imbibition du même matériau : il complète l'essai de laboratoire sans le remplacer.",
     appH: 'Applications',
     apps: ['Contrôle des sols supports et assises de routes, cours et plateformes', 'Repérage des zones molles ou mal compactées avant revêtement', "Estimation de l'épaisseur des couches de chaussées existantes", 'Contrôle du sol sous les dallages', 'Essai sous une couche liée par un trou foré ou carotté'],
-    supportH: 'Le soutien de Q² Machines',
+    supportH: 'Le soutien de Q2 Machines',
     supportHtml: "Nous proposons l'étalonnage et la certification, la formation des opérateurs, la réparation et les pièces détachées. Le modèle, le contenu du kit et les options sont confirmés avec votre devis. Consultez notre <a href=\"/services/geotechnical-equipment.html\">service d'équipements géotechniques</a> pour toute la gamme d'essais des sols et du béton.",
     faqH: 'Questions fréquentes',
     faq: [
@@ -198,11 +198,11 @@ const GEOTECH_NODES = [
     card: 'c7',   // landing page service card with the same name
     name: { en: 'Geotechnical Testing Equipment', es: 'Equipos de Ensayo Geotécnico', pt: 'Equipamentos de Ensaio Geotécnico', nl: 'Geotechnische Testapparatuur', fr: "Équipements d'Essai Géotechnique" },
     description: {
-      en: 'Field and laboratory equipment for testing soils and pavement layers, supplied, calibrated and supported by Q² Machines from Trinidad.',
-      es: 'Equipos de campo y laboratorio para ensayar suelos y capas de pavimento, suministrados, calibrados y respaldados por Q² Machines desde Trinidad.',
-      pt: 'Equipamentos de campo e laboratório para ensaio de solos e camadas de pavimento, fornecidos e calibrados pela Q² Machines desde Trinidad.',
-      nl: 'Veld- en laboratoriumapparatuur voor het testen van grond en verhardingslagen, geleverd en gekalibreerd door Q² Machines vanuit Trinidad.',
-      fr: "Équipements de terrain et de laboratoire pour l'essai des sols et des couches de chaussée, fournis et étalonnés par Q² Machines depuis Trinidad.",
+      en: 'Field and laboratory equipment for testing soils and pavement layers, supplied, calibrated and supported by Q2 Machines from Trinidad.',
+      es: 'Equipos de campo y laboratorio para ensayar suelos y capas de pavimento, suministrados, calibrados y respaldados por Q2 Machines desde Trinidad.',
+      pt: 'Equipamentos de campo e laboratório para ensaio de solos e camadas de pavimento, fornecidos e calibrados pela Q2 Machines desde Trinidad.',
+      nl: 'Veld- en laboratoriumapparatuur voor het testen van grond en verhardingslagen, geleverd en gekalibreerd door Q2 Machines vanuit Trinidad.',
+      fr: "Équipements de terrain et de laboratoire pour l'essai des sols et des couches de chaussée, fournis et étalonnés par Q2 Machines depuis Trinidad.",
     },
     intro: {
       en: 'Field and laboratory equipment for testing soils and pavement layers. We supply it, calibrate it, train operators and keep it running with repairs and spare parts, all from Trinidad.',

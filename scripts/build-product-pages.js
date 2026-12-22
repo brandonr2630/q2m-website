@@ -95,7 +95,7 @@ function pageText(page, code) {
     return { title: c.title, description: c.description, h1Html: c.h1Html, lead: c.lead };
   }
   return {
-    title: `${n.name[code]} — ${UI.products[code]} | Q² Machines`,
+    title: `${n.name[code]} — ${UI.products[code]} | Q2 Machines`,
     description: n.description[code],
     h1Html: esc(n.name[code]),
     lead: n.intro ? n.intro[code] : n.description[code],
@@ -994,7 +994,7 @@ function movedPages() {
 <html lang="${lang.htmlLang}">
 <head>
 <meta charset="UTF-8">
-<title>${name} | Q² Machines</title>
+<title>${name} | Q2 Machines</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="canonical" href="${url}">
 <meta http-equiv="refresh" content="0; url=${url}">

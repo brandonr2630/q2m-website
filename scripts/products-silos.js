@@ -64,7 +64,7 @@ const renderAlt = {
 const TILE = 'assets/products/silos/tile.webp';
 
 const description = {
-  en: 'Q2M cement silos from 40 to 100 tonnes, with filter, valves, level sensors and safe roof access. Designed and built by Q² Machines in Trinidad.',
+  en: 'Q2M cement silos from 40 to 100 tonnes, with filter, valves, level sensors and safe roof access. Designed and built by Q2 Machines in Trinidad.',
   es: 'Silos de cemento Q2M de 40 a 100 toneladas, con filtro, válvulas, sensores de nivel y acceso seguro. Diseñados y fabricados en Trinidad.',
   pt: 'Silos de cimento Q2M de 40 a 100 toneladas, com filtro, válvulas, sensores de nível e acesso seguro. Projetados e fabricados em Trinidad.',
   nl: "Q2M-cementsilo's van 40 tot 100 ton met filter, kleppen, niveausensoren en veilige daktoegang. Ontworpen en gebouwd in Trinidad.",
@@ -73,10 +73,10 @@ const description = {
 
 const copy = {
   en: {
-    title: 'Cement Silos 40–100 Tonne — Trinidad | Q² Machines',
+    title: 'Cement Silos 40–100 Tonne — Trinidad | Q2 Machines',
     description: description.en,
     h1Html: 'Cement Silos<br><span>Q2M 40 to 100 tonne</span>',
-    lead: 'Welded steel cement silos designed, built and supported by Q² Machines. Delivered with filter, valves, level sensors and safe roof access, and bolted together on site.',
+    lead: 'Welded steel cement silos designed, built and supported by Q2 Machines. Delivered with filter, valves, level sensors and safe roof access, and bolted together on site.',
     facts: [['40–100 t', '7 sizes'], ['60°', 'discharge hopper'], ['1,754 mm', 'clear under outlet'], ['No site welding', 'bolted erection']],
     compare: 'Compare sizes ↓',
     renderCaption: 'Q2M 6010 (60 t)',
@@ -98,10 +98,10 @@ const copy = {
     apps: ['Ready-mix and precast concrete plants', 'Block, paver and pipe plants', 'Project sites, quarries and dry-mortar plants', 'Fly ash, lime and other free-flowing powders'],
   },
   es: {
-    title: 'Silos de Cemento de 40–100 t — Trinidad | Q² Machines',
+    title: 'Silos de Cemento de 40–100 t — Trinidad | Q2 Machines',
     description: description.es,
     h1Html: 'Silos de Cemento<br><span>Q2M de 40 a 100 toneladas</span>',
-    lead: 'Silos de cemento de acero soldado diseñados, fabricados y respaldados por Q² Machines. Se entregan con filtro, válvulas, sensores de nivel y acceso seguro al techo, y se arman con pernos en el sitio.',
+    lead: 'Silos de cemento de acero soldado diseñados, fabricados y respaldados por Q2 Machines. Se entregan con filtro, válvulas, sensores de nivel y acceso seguro al techo, y se arman con pernos en el sitio.',
     facts: [['40–100 t', '7 tamaños'], ['60°', 'tolva de descarga'], ['1.754 mm', 'libre bajo la salida'], ['Sin soldadura en sitio', 'montaje apernado']],
     compare: 'Comparar tamaños ↓',
     renderCaption: 'Q2M 6010 (60 t)',
@@ -123,10 +123,10 @@ const copy = {
     apps: ['Plantas de concreto premezclado y prefabricados', 'Plantas de bloques, adoquines y tubos', 'Obras, canteras y plantas de mortero seco', 'Ceniza volante, cal y otros polvos fluidos'],
   },
   pt: {
-    title: 'Silos de Cimento de 40–100 t — Trinidad | Q² Machines',
+    title: 'Silos de Cimento de 40–100 t — Trinidad | Q2 Machines',
     description: description.pt,
     h1Html: 'Silos de Cimento<br><span>Q2M de 40 a 100 toneladas</span>',
-    lead: 'Silos de cimento em aço soldado projetados, fabricados e apoiados pela Q² Machines. Entregues com filtro, válvulas, sensores de nível e acesso seguro ao teto, e montados com parafusos no local.',
+    lead: 'Silos de cimento em aço soldado projetados, fabricados e apoiados pela Q2 Machines. Entregues com filtro, válvulas, sensores de nível e acesso seguro ao teto, e montados com parafusos no local.',
     facts: [['40–100 t', '7 tamanhos'], ['60°', 'tremonha de descarga'], ['1.754 mm', 'livre sob a saída'], ['Sem solda em campo', 'montagem parafusada']],
     compare: 'Comparar tamanhos ↓',
     renderCaption: 'Q2M 6010 (60 t)',
@@ -148,10 +148,10 @@ const copy = {
     apps: ['Centrais de concreto e pré-moldados', 'Fábricas de blocos, pavers e tubos', 'Obras, pedreiras e fábricas de argamassa', 'Cinza volante, cal e outros pós fluidos'],
   },
   nl: {
-    title: "Cementsilo's van 40–100 ton — Trinidad | Q² Machines",
+    title: "Cementsilo's van 40–100 ton — Trinidad | Q2 Machines",
     description: description.nl,
     h1Html: "Cementsilo's<br><span>Q2M van 40 tot 100 ton</span>",
-    lead: "Gelaste stalen cementsilo's, ontworpen, gebouwd en ondersteund door Q² Machines. Geleverd met filter, kleppen, niveausensoren en veilige daktoegang, en op locatie met bouten gemonteerd.",
+    lead: "Gelaste stalen cementsilo's, ontworpen, gebouwd en ondersteund door Q2 Machines. Geleverd met filter, kleppen, niveausensoren en veilige daktoegang, en op locatie met bouten gemonteerd.",
     facts: [['40–100 t', '7 maten'], ['60°', 'losconus'], ['1.754 mm', 'vrij onder de uitloop'], ['Geen laswerk op locatie', 'geboute montage']],
     compare: 'Maten vergelijken ↓',
     renderCaption: 'Q2M 6010 (60 t)',
@@ -173,10 +173,10 @@ const copy = {
     apps: ['Betoncentrales en prefab', 'Blokken-, klinker- en buizenfabrieken', 'Bouwplaatsen, groeven en droogmortel', 'Vliegas, kalk en andere vrij vloeiende poeders'],
   },
   fr: {
-    title: 'Silos à Ciment de 40–100 t — Trinidad | Q² Machines',
+    title: 'Silos à Ciment de 40–100 t — Trinidad | Q2 Machines',
     description: description.fr,
     h1Html: 'Silos à Ciment<br><span>Q2M de 40 à 100 tonnes</span>',
-    lead: 'Silos à ciment en acier soudé conçus, fabriqués et soutenus par Q² Machines. Livrés avec filtre, vannes, capteurs de niveau et accès sûr au toit, et assemblés par boulonnage sur site.',
+    lead: 'Silos à ciment en acier soudé conçus, fabriqués et soutenus par Q2 Machines. Livrés avec filtre, vannes, capteurs de niveau et accès sûr au toit, et assemblés par boulonnage sur site.',
     facts: [['40–100 t', '7 tailles'], ['60°', 'trémie de vidange'], ['1 754 mm', 'libre sous la sortie'], ['Sans soudure sur site', 'montage boulonné']],
     compare: 'Comparer les tailles ↓',
     renderCaption: 'Q2M 6010 (60 t)',
@@ -207,11 +207,11 @@ const SILO_NODES = [
     order: 10,
     name: { en: 'Silos', es: 'Silos', pt: 'Silos', nl: "Silo's", fr: 'Silos' },
     description: {
-      en: 'Welded steel silos for cement and other free-flowing powders, designed, built and supported by Q² Machines in Trinidad.',
-      es: 'Silos de acero soldado para cemento y otros polvos fluidos, diseñados, fabricados y respaldados por Q² Machines en Trinidad.',
-      pt: 'Silos de aço soldado para cimento e outros pós fluidos, projetados, fabricados e apoiados pela Q² Machines em Trinidad.',
-      nl: "Gelaste stalen silo's voor cement en andere vrij vloeiende poeders, ontworpen, gebouwd en ondersteund door Q² Machines in Trinidad.",
-      fr: 'Silos en acier soudé pour le ciment et autres poudres fluides, conçus, fabriqués et soutenus par Q² Machines à Trinidad.',
+      en: 'Welded steel silos for cement and other free-flowing powders, designed, built and supported by Q2 Machines in Trinidad.',
+      es: 'Silos de acero soldado para cemento y otros polvos fluidos, diseñados, fabricados y respaldados por Q2 Machines en Trinidad.',
+      pt: 'Silos de aço soldado para cimento e outros pós fluidos, projetados, fabricados e apoiados pela Q2 Machines em Trinidad.',
+      nl: "Gelaste stalen silo's voor cement en andere vrij vloeiende poeders, ontworpen, gebouwd en ondersteund door Q2 Machines in Trinidad.",
+      fr: 'Silos en acier soudé pour le ciment et autres poudres fluides, conçus, fabriqués et soutenus par Q2 Machines à Trinidad.',
     },
     tileImage: { file: TILE, w: 600, h: 600, alt: tileAlt },
   },
