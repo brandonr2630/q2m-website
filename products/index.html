@@ -156,6 +156,8 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
 /* ── NAV ── */
 nav{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;align-items:flex-end;justify-content:space-between;padding:16px 60px 18px;background:#F4F3EF;border-bottom:2px solid var(--gold);transition:padding .3s;gap:32px;overflow:hidden;}
 nav.scrolled{background:#F4F3EF;box-shadow:0 2px 16px rgba(0,0,0,0.12);padding-top:10px;padding-bottom:10px;}
+/* Logo lines up with the side panel text on the Products pages (28px) */
+@media (min-width:769px){nav#navbar{padding-left:28px;}nav#navbar .nav-logo-img{object-position:left center;}}
 nav.scrolled .nav-logo-mark{width:80px;height:80px;}
 nav.scrolled .nav-logo-name{font-size:32px;}
 nav.scrolled .nav-logo-mark,nav.scrolled .nav-logo-name{transition:all .3s;}
