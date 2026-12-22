@@ -93,11 +93,11 @@ const NODES = [
       fr: 'Réducteurs', // native review
     },
     description: {
-      en: 'Shaft-mounted gear reducers supplied by Q² Machines from Trinidad, backed by our repair and servicing capability.',
-      es: 'Reductores montados en eje que suministra Q² Machines desde Trinidad, con el respaldo de nuestra capacidad de reparación y mantenimiento.',
-      pt: 'Redutores de eixo montado fornecidos pela Q² Machines a partir de Trinidad, com o apoio da nossa capacidade de reparo e manutenção.',
-      nl: 'Opsteekreductoren geleverd door Q² Machines vanuit Trinidad, ondersteund door onze reparatie- en onderhoudscapaciteit.', // native review
-      fr: "Réducteurs pendulaires fournis par Q² Machines depuis Trinidad, avec l'appui de nos capacités de réparation et d'entretien.", // native review
+      en: 'Shaft-mounted gear reducers supplied by Q2 Machines from Trinidad, backed by our repair and servicing capability.',
+      es: 'Reductores montados en eje que suministra Q2 Machines desde Trinidad, con el respaldo de nuestra capacidad de reparación y mantenimiento.',
+      pt: 'Redutores de eixo montado fornecidos pela Q2 Machines a partir de Trinidad, com o apoio da nossa capacidade de reparo e manutenção.',
+      nl: 'Opsteekreductoren geleverd door Q2 Machines vanuit Trinidad, ondersteund door onze reparatie- en onderhoudscapaciteit.', // native review
+      fr: "Réducteurs pendulaires fournis par Q2 Machines depuis Trinidad, avec l'appui de nos capacités de réparation et d'entretien.", // native review
     },
     // Intro = opening paragraph of the narrative; the page renders the rest of it (products-gear-intro.js)
     intro: Object.fromEntries(Object.entries(GEAR.NARRATIVE).map(([l, v]) => [l, v.p1])),
@@ -120,11 +120,11 @@ const NODES = [
     "fr": "Réducteurs Pendulaires"
   },
     description: {
-    "en": "Q² Machines is the authorised agent for OCR RP Series shaft-mounted gear reducers: 8 sizes, 0.6–155 kW, up to 11,280 Nm. Supplied from Trinidad.",
-    "es": "Q² Machines es el agente autorizado de los reductores montados en eje OCR Serie RP: 8 tamaños, 0,6–155 kW, hasta 11.280 Nm. Suministro desde Trinidad.",
-    "pt": "A Q² Machines é a agente autorizada dos redutores de eixo montado OCR Série RP: 8 tamanhos, 0,6–155 kW, até 11.280 Nm. Fornecimento a partir de Trinidad.",
-    "nl": "Q² Machines is de erkende agent voor OCR RP-serie opsteekreductoren: 8 maten, 0,6–155 kW, tot 11.280 Nm. Geleverd vanuit Trinidad.",
-    "fr": "Q² Machines est l'agent agréé des réducteurs pendulaires OCR Série RP : 8 tailles, 0,6–155 kW, jusqu'à 11 280 Nm. Fourniture depuis Trinidad."
+    "en": "Q2 Machines is the authorised agent for OCR RP Series shaft-mounted gear reducers: 8 sizes, 0.6–155 kW, up to 11,280 Nm. Supplied from Trinidad.",
+    "es": "Q2 Machines es el agente autorizado de los reductores montados en eje OCR Serie RP: 8 tamaños, 0,6–155 kW, hasta 11.280 Nm. Suministro desde Trinidad.",
+    "pt": "A Q2 Machines é a agente autorizada dos redutores de eixo montado OCR Série RP: 8 tamanhos, 0,6–155 kW, até 11.280 Nm. Fornecimento a partir de Trinidad.",
+    "nl": "Q2 Machines is de erkende agent voor OCR RP-serie opsteekreductoren: 8 maten, 0,6–155 kW, tot 11.280 Nm. Geleverd vanuit Trinidad.",
+    "fr": "Q2 Machines est l'agent agréé des réducteurs pendulaires OCR Série RP : 8 tailles, 0,6–155 kW, jusqu'à 11 280 Nm. Fourniture depuis Trinidad."
   },
     tileImage: { file: TILE, w: 600, h: 600, alt: tileAlt },
     images: [
@@ -153,8 +153,8 @@ const NODES = [
     copy: {
     "en": {
       "label": "Products",
-      "title": "Shaft Mount Gear Reducers – OCR Reducers - RP Series — Trinidad | Q² Machines",
-      "description": "Q² Machines is the authorised agent for OCR RP Series shaft-mounted gear reducers: 8 sizes, 0.6–155 kW, up to 11,280 Nm. Supplied from Trinidad.",
+      "title": "Shaft Mount Gear Reducers – OCR Reducers - RP Series — Trinidad | Q2 Machines",
+      "description": "Q2 Machines is the authorised agent for OCR RP Series shaft-mounted gear reducers: 8 sizes, 0.6–155 kW, up to 11,280 Nm. Supplied from Trinidad.",
       "h1Html": "Shaft Mount Gear Reducers<br><span>OCR Reducers - RP Series</span>",
       "lead": "The RP Series shaft-mounted reducers are built for conveyors, screw conveyors, elevators, mixers and crushers, and are supplied and supported by our team.",
       "facts": [
@@ -201,7 +201,7 @@ const NODES = [
         "Crushers",
         "Feeders, screens and stackers"
       ],
-      "supportH": "Support from Q² Machines",
+      "supportH": "Support from Q2 Machines",
       "supportHtml": "We supply the RP Series with spares and drawings (DXF, PDF, STEP) on request, and help you select the right size for your duty. Repair, rewinding and servicing of gear reducers is covered on our <a href=\"/services/pumps-and-drives.html\">Pumps, Motors &amp; Gear Reducers</a> page.",
       "faqH": "Frequently asked questions",
       "faq": [
@@ -221,8 +221,8 @@ const NODES = [
     },
     "es": {
       "label": "Productos",
-      "title": "Reductores Montados en Eje – Reductores OCR - Serie RP — Trinidad | Q² Machines",
-      "description": "Q² Machines es el agente autorizado de los reductores montados en eje OCR Serie RP: 8 tamaños, 0,6–155 kW, hasta 11.280 Nm. Suministro desde Trinidad.",
+      "title": "Reductores Montados en Eje – Reductores OCR - Serie RP — Trinidad | Q2 Machines",
+      "description": "Q2 Machines es el agente autorizado de los reductores montados en eje OCR Serie RP: 8 tamaños, 0,6–155 kW, hasta 11.280 Nm. Suministro desde Trinidad.",
       "h1Html": "Reductores Montados en Eje<br><span>Reductores OCR - Serie RP</span>",
       "lead": "Los reductores montados en eje de la Serie RP están pensados para transportadores, transportadores de tornillo, elevadores, mezcladoras y trituradoras, y los suministra y respalda nuestro equipo.",
       "facts": [
@@ -269,7 +269,7 @@ const NODES = [
         "Trituradoras",
         "Alimentadores, cribas y apiladores"
       ],
-      "supportH": "Respaldo de Q² Machines",
+      "supportH": "Respaldo de Q2 Machines",
       "supportHtml": "Suministramos la Serie RP con repuestos y planos (DXF, PDF, STEP) bajo pedido, y le ayudamos a elegir el tamaño adecuado para su servicio. La reparación, el rebobinado y el mantenimiento de reductores se describen en nuestra página de <a href=\"/services/pumps-and-drives.html\">Bombas, Motores y Reductores</a>.",
       "faqH": "Preguntas frecuentes",
       "faq": [
@@ -289,8 +289,8 @@ const NODES = [
     },
     "pt": {
       "label": "Produtos",
-      "title": "Redutores de Eixo Montado – Redutores OCR - Série RP — Trinidad | Q² Machines",
-      "description": "A Q² Machines é a agente autorizada dos redutores de eixo montado OCR Série RP: 8 tamanhos, 0,6–155 kW, até 11.280 Nm. Fornecimento a partir de Trinidad.",
+      "title": "Redutores de Eixo Montado – Redutores OCR - Série RP — Trinidad | Q2 Machines",
+      "description": "A Q2 Machines é a agente autorizada dos redutores de eixo montado OCR Série RP: 8 tamanhos, 0,6–155 kW, até 11.280 Nm. Fornecimento a partir de Trinidad.",
       "h1Html": "Redutores de Eixo Montado<br><span>Redutores OCR - Série RP</span>",
       "lead": "Os redutores de eixo montado da Série RP são projetados para transportadores, transportadores helicoidais, elevadores, misturadores e britadores, e são fornecidos e apoiados pela nossa equipe.",
       "facts": [
@@ -337,7 +337,7 @@ const NODES = [
         "Britadores",
         "Alimentadores, peneiras e stackers"
       ],
-      "supportH": "Suporte da Q² Machines",
+      "supportH": "Suporte da Q2 Machines",
       "supportHtml": "Fornecemos a Série RP com peças de reposição e desenhos (DXF, PDF, STEP) sob consulta, e ajudamos você a escolher o tamanho adequado para a sua aplicação. O reparo, o rebobinamento e a manutenção de redutores estão descritos na nossa página de <a href=\"/services/pumps-and-drives.html\">Bombas, Motores e Redutores</a>.",
       "faqH": "Perguntas frequentes",
       "faq": [
@@ -357,8 +357,8 @@ const NODES = [
     },
     "nl": {
       "label": "Producten",
-      "title": "Opsteekreductoren – OCR-reductoren - RP-serie — Trinidad | Q² Machines",
-      "description": "Q² Machines is de erkende agent voor OCR RP-serie opsteekreductoren: 8 maten, 0,6–155 kW, tot 11.280 Nm. Geleverd vanuit Trinidad.",
+      "title": "Opsteekreductoren – OCR-reductoren - RP-serie — Trinidad | Q2 Machines",
+      "description": "Q2 Machines is de erkende agent voor OCR RP-serie opsteekreductoren: 8 maten, 0,6–155 kW, tot 11.280 Nm. Geleverd vanuit Trinidad.",
       "h1Html": "Opsteekreductoren<br><span>OCR-reductoren - RP-serie</span>",
       "lead": "De opsteekreductoren van de RP-serie zijn gebouwd voor transporteurs, schroeftransporteurs, elevators, mengers en brekers en worden door ons team geleverd en ondersteund.",
       "facts": [
@@ -405,7 +405,7 @@ const NODES = [
         "Brekers",
         "Voeders, zeven en stackers"
       ],
-      "supportH": "Ondersteuning door Q² Machines",
+      "supportH": "Ondersteuning door Q2 Machines",
       "supportHtml": "Wij leveren de RP-serie met reserveonderdelen en tekeningen (DXF, PDF, STEP) op aanvraag en helpen u de juiste maat voor uw toepassing te kiezen. Reparatie, herwikkeling en onderhoud van reductoren vindt u op onze pagina <a href=\"/services/pumps-and-drives.html\">Pompen, Motoren &amp; Reductoren</a>.",
       "faqH": "Veelgestelde vragen",
       "faq": [
@@ -425,8 +425,8 @@ const NODES = [
     },
     "fr": {
       "label": "Produits",
-      "title": "Réducteurs Pendulaires – Réducteurs OCR - Série RP — Trinidad | Q² Machines",
-      "description": "Q² Machines est l'agent agréé des réducteurs pendulaires OCR Série RP : 8 tailles, 0,6–155 kW, jusqu'à 11 280 Nm. Fourniture depuis Trinidad.",
+      "title": "Réducteurs Pendulaires – Réducteurs OCR - Série RP — Trinidad | Q2 Machines",
+      "description": "Q2 Machines est l'agent agréé des réducteurs pendulaires OCR Série RP : 8 tailles, 0,6–155 kW, jusqu'à 11 280 Nm. Fourniture depuis Trinidad.",
       "h1Html": "Réducteurs Pendulaires<br><span>Réducteurs OCR - Série RP</span>",
       "lead": "Les réducteurs pendulaires de la Série RP sont conçus pour les convoyeurs, les convoyeurs à vis, les élévateurs, les malaxeurs et les concasseurs, et sont fournis et soutenus par notre équipe.",
       "facts": [
@@ -473,7 +473,7 @@ const NODES = [
         "Concasseurs",
         "Alimentateurs, cribles et stackers"
       ],
-      "supportH": "Le soutien de Q² Machines",
+      "supportH": "Le soutien de Q2 Machines",
       "supportHtml": "Nous fournissons la Série RP avec pièces de rechange et plans (DXF, PDF, STEP) sur demande, et nous vous aidons à choisir la taille adaptée à votre service. La réparation, le rebobinage et l'entretien des réducteurs sont décrits sur notre page <a href=\"/services/pumps-and-drives.html\">Pompes, Moteurs et Réducteurs</a>.",
       "faqH": "Questions fréquentes",
       "faq": [
@@ -503,10 +503,10 @@ const HUB = {
   "en": {
     "label": "Products",
     "cardsH": "Product lines",
-    "title": "Products — Equipment We Supply | Q² Machines",
-    "description": "Industrial equipment supplied by Q² Machines from manufacturers it represents, backed by repair, fabrication and commissioning in Trinidad.",
+    "title": "Products — Equipment We Supply | Q2 Machines",
+    "description": "Industrial equipment supplied by Q2 Machines from manufacturers it represents, backed by repair, fabrication and commissioning in Trinidad.",
     "h1Html": "Equipment We <span>Supply</span>",
-    "lead": "Q² Machines supplies industrial equipment from manufacturers it represents, backed by our own repair, rewinding, fabrication and commissioning capability in Trinidad.",
+    "lead": "Q2 Machines supplies industrial equipment from manufacturers it represents, backed by our own repair, rewinding, fabrication and commissioning capability in Trinidad.",
     "more": "View product →",
     "moreLine": "More product lines are being added.",
     "linksHtml": "See our <a href=\"/services/\">services</a> or the <a href=\"/depot.html\">Equipment Depot</a> for units in stock."
@@ -514,10 +514,10 @@ const HUB = {
   "es": {
     "label": "Productos",
     "cardsH": "Líneas de productos",
-    "title": "Productos — Equipos que Suministramos | Q² Machines",
-    "description": "Equipos industriales que suministra Q² Machines de fabricantes que representa, con reparación, fabricación y puesta en marcha en Trinidad.",
+    "title": "Productos — Equipos que Suministramos | Q2 Machines",
+    "description": "Equipos industriales que suministra Q2 Machines de fabricantes que representa, con reparación, fabricación y puesta en marcha en Trinidad.",
     "h1Html": "Equipos que <span>Suministramos</span>",
-    "lead": "Q² Machines suministra equipos industriales de fabricantes a los que representa, respaldados por nuestra propia capacidad de reparación, rebobinado, fabricación y puesta en marcha en Trinidad.",
+    "lead": "Q2 Machines suministra equipos industriales de fabricantes a los que representa, respaldados por nuestra propia capacidad de reparación, rebobinado, fabricación y puesta en marcha en Trinidad.",
     "more": "Ver producto →",
     "moreLine": "Estamos incorporando más líneas de productos.",
     "linksHtml": "Consulte nuestros <a href=\"/services/\">servicios</a> o el <a href=\"/depot.html\">Depósito de Equipos</a> para ver unidades en existencia."
@@ -525,10 +525,10 @@ const HUB = {
   "pt": {
     "label": "Produtos",
     "cardsH": "Linhas de produtos",
-    "title": "Produtos — Equipamentos que Fornecemos | Q² Machines",
-    "description": "Equipamentos industriais fornecidos pela Q² Machines de fabricantes que representa, com reparo, fabricação e comissionamento em Trinidad.",
+    "title": "Produtos — Equipamentos que Fornecemos | Q2 Machines",
+    "description": "Equipamentos industriais fornecidos pela Q2 Machines de fabricantes que representa, com reparo, fabricação e comissionamento em Trinidad.",
     "h1Html": "Equipamentos que <span>Fornecemos</span>",
-    "lead": "A Q² Machines fornece equipamentos industriais de fabricantes que representa, apoiados pela nossa própria capacidade de reparo, rebobinamento, fabricação e comissionamento em Trinidad.",
+    "lead": "A Q2 Machines fornece equipamentos industriais de fabricantes que representa, apoiados pela nossa própria capacidade de reparo, rebobinamento, fabricação e comissionamento em Trinidad.",
     "more": "Ver produto →",
     "moreLine": "Estamos adicionando mais linhas de produtos.",
     "linksHtml": "Veja nossos <a href=\"/services/\">serviços</a> ou o <a href=\"/depot.html\">Depósito de Equipamentos</a> para unidades em estoque."
@@ -536,10 +536,10 @@ const HUB = {
   "nl": {
     "label": "Producten",
     "cardsH": "Productlijnen",
-    "title": "Producten — Apparatuur die Wij Leveren | Q² Machines",
-    "description": "Industriële apparatuur die Q² Machines levert van fabrikanten die het vertegenwoordigt, met reparatie, fabricage en inbedrijfstelling in Trinidad.",
+    "title": "Producten — Apparatuur die Wij Leveren | Q2 Machines",
+    "description": "Industriële apparatuur die Q2 Machines levert van fabrikanten die het vertegenwoordigt, met reparatie, fabricage en inbedrijfstelling in Trinidad.",
     "h1Html": "Apparatuur die wij <span>leveren</span>",
-    "lead": "Q² Machines levert industriële apparatuur van fabrikanten die het vertegenwoordigt, ondersteund door onze eigen reparatie-, herwikkel-, fabricage- en inbedrijfstellingscapaciteit in Trinidad.",
+    "lead": "Q2 Machines levert industriële apparatuur van fabrikanten die het vertegenwoordigt, ondersteund door onze eigen reparatie-, herwikkel-, fabricage- en inbedrijfstellingscapaciteit in Trinidad.",
     "more": "Product bekijken →",
     "moreLine": "Er worden meer productlijnen toegevoegd.",
     "linksHtml": "Bekijk onze <a href=\"/services/\">diensten</a> of het <a href=\"/depot.html\">Apparatuurdepot</a> voor machines op voorraad."
@@ -547,10 +547,10 @@ const HUB = {
   "fr": {
     "label": "Produits",
     "cardsH": "Gammes de produits",
-    "title": "Produits — Équipements que Nous Fournissons | Q² Machines",
-    "description": "Équipements industriels fournis par Q² Machines pour des fabricants qu'elle représente, avec réparation, fabrication et mise en service à Trinidad.",
+    "title": "Produits — Équipements que Nous Fournissons | Q2 Machines",
+    "description": "Équipements industriels fournis par Q2 Machines pour des fabricants qu'elle représente, avec réparation, fabrication et mise en service à Trinidad.",
     "h1Html": "Équipements que nous <span>fournissons</span>",
-    "lead": "Q² Machines fournit des équipements industriels de fabricants qu'elle représente, avec l'appui de sa propre capacité de réparation, de rebobinage, de fabrication et de mise en service à Trinidad.",
+    "lead": "Q2 Machines fournit des équipements industriels de fabricants qu'elle représente, avec l'appui de sa propre capacité de réparation, de rebobinage, de fabrication et de mise en service à Trinidad.",
     "more": "Voir le produit →",
     "moreLine": "D'autres gammes de produits seront ajoutées.",
     "linksHtml": "Consultez nos <a href=\"/services/\">services</a> ou le <a href=\"/depot.html\">Dépôt d'Équipements</a> pour les unités en stock."

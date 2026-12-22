@@ -49,8 +49,8 @@ const LANGS = [
     dir:         'es',
     canonical:   'https://www.q2m.io/es/',
     ogLocale:    'es_419',
-    title:       'Q² Machines (Q2M) — Ingeniería Industrial | Caribe y Suramérica',
-    description: "Q² Machines (Q2M) es una empresa de ingeniería de Trinidad que diseña, fabrica y mantiene transportadores, plantas de concreto, bombas y motores.",
+    title:       'Q2 Machines (Q2M) — Ingeniería Industrial | Caribe y Suramérica',
+    description: "Q2 Machines (Q2M) es una empresa de ingeniería de Trinidad que diseña, fabrica y mantiene transportadores, plantas de concreto, bombas y motores.",
   },
   {
     code:        'pt',
@@ -58,8 +58,8 @@ const LANGS = [
     dir:         'pt',
     canonical:   'https://www.q2m.io/pt/',
     ogLocale:    'pt_BR',
-    title:       'Q² Machines (Q2M) — Engenharia Industrial | Caribe e América do Sul',
-    description: "A Q² Machines (Q2M) é uma empresa de engenharia de Trinidad que projeta, fabrica e mantém transportadores, usinas de concreto, bombas e motores.",
+    title:       'Q2 Machines (Q2M) — Engenharia Industrial | Caribe e América do Sul',
+    description: "A Q2 Machines (Q2M) é uma empresa de engenharia de Trinidad que projeta, fabrica e mantém transportadores, usinas de concreto, bombas e motores.",
   },
   {
     code:        'nl',
@@ -67,8 +67,8 @@ const LANGS = [
     dir:         'nl',
     canonical:   'https://www.q2m.io/nl/',
     ogLocale:    'nl_NL',
-    title:       'Q² Machines (Q2M) — Industriële Techniek, Trinidad en Caribisch Gebied',
-    description: "Q² Machines (Q2M) is een technisch bedrijf uit Trinidad dat transportbanden, betonplanten, pompen en motoren ontwerpt, fabriceert en onderhoudt.",
+    title:       'Q2 Machines (Q2M) — Industriële Techniek, Trinidad en Caribisch Gebied',
+    description: "Q2 Machines (Q2M) is een technisch bedrijf uit Trinidad dat transportbanden, betonplanten, pompen en motoren ontwerpt, fabriceert en onderhoudt.",
   },
   {
     code:        'fr',
@@ -76,8 +76,8 @@ const LANGS = [
     dir:         'fr',
     canonical:   'https://www.q2m.io/fr/',
     ogLocale:    'fr_FR',
-    title:       'Q² Machines (Q2M) — Ingénierie Industrielle, Trinidad et Caraïbes',
-    description: "Q² Machines (Q2M) est une entreprise d'ingénierie de Trinidad qui conçoit, fabrique et entretient convoyeurs, centrales à béton, pompes et moteurs.",
+    title:       'Q2 Machines (Q2M) — Ingénierie Industrielle, Trinidad et Caraïbes',
+    description: "Q2 Machines (Q2M) est une entreprise d'ingénierie de Trinidad qui conçoit, fabrique et entretient convoyeurs, centrales à béton, pompes et moteurs.",
   },
 ];
 

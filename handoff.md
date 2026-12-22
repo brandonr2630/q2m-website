@@ -64,6 +64,10 @@ npm run build-all    # build-lang-pages + build-depot-langs + build-projects-lan
 - [ ] **Re-pull the Search results export** in ~4 weeks (Performance + Pages) and compare with the baseline above. Most queries are anonymised in exports.
 - [x] **"Q2 Machining"** (16 impressions, the #1 query): owner confirmed 2026-10-12 it is an acceptable name if it helps searchers find the business. Added as `alternateName` on the `Organization`/`LocalBusiness`/`WebSite` nodes, to the first FAQ answer in all 5 languages (visible + `FAQPage` schema, kept identical) and to the `llms.txt`/`llms-full.txt` intro. It is **not** in titles or headings. Re-check the query in the next Search Console export.
 
+**Company name (2026-12-22):** written **Q2 Machines** everywhere (site, meta tags, schema, llms files, all 76 data sheets), not Q² Machines, by owner decision. The logo artwork keeps its raised 2. Older notes in this file and in `docs/` still say Q².
+
+- [ ] **Silo data sheets are behind their script:** `silo_datasheet_strings.py` and `build-silo-datasheets.py` were revised on 2026-12-08 (`ce20533`, page 2 design basis tables) but the PDFs were not rebuilt. The 2026-12-22 name change was built from the previous script version (`03b85ee`) so the design basis content is unchanged. Product notes moved from the footers to the Notes section on all sheets (owner request); with the revised page 2 the Portuguese and Spanish notes run close to the footer, so check them. To release the revision: `python3 scripts/build-silo-datasheets.py` (needs the Liberation Sans Narrow font).
+
 ### 2. Products catalogue (Sessions 23-26)
 
 The old section (PR #92) was removed 2026-10-14 and replaced by a clean-sheet catalogue (spec `docs/superpowers/specs/2026-10-14-products-catalogue-design.md`, plan `docs/superpowers/plans/2026-11-04-products-catalogue-stage-1-3.md`). Stages 1-3 are built; search (stage 2 of the spec's roadmap) is not.

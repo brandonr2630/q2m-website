@@ -4,7 +4,7 @@
 # Last reviewed: 2026-10-12
 
 ## Who we are
-Q2 Machines (written Q² Machines; also known as Q2M and Q2 Machining; trading as Quarryquip Ltd) is an engineering firm based in Trinidad and Tobago, operating since 2013. We design, manufacture and service industrial plant equipment. Our in-house design, engineering and manufacturing capability lets us tailor solutions to each customer's requirements, from concept through commissioning and ongoing after-sales support.
+Q2 Machines (written Q2 Machines; also known as Q2M and Q2 Machining; trading as Quarryquip Ltd) is an engineering firm based in Trinidad and Tobago, operating since 2013. We design, manufacture and service industrial plant equipment. Our in-house design, engineering and manufacturing capability lets us tailor solutions to each customer's requirements, from concept through commissioning and ongoing after-sales support.
 
 Core philosophy: Imagination, Ideas & Innovation.
 Company tagline: Safety, Service & Sustainability.
@@ -104,34 +104,34 @@ A: 71 Warren Road, Bejucal, Cunupia, Trinidad. Phone +1 (868) 230-9702. Open Mon
 # products:start
 ## Products
 Products: https://www.q2m.io/products/
-Industrial equipment supplied by Q² Machines from manufacturers it represents, backed by repair, fabrication and commissioning in Trinidad.
+Industrial equipment supplied by Q2 Machines from manufacturers it represents, backed by repair, fabrication and commissioning in Trinidad.
 
 Bulk Material Handling Systems: https://www.q2m.io/products/bulk-material-handling/
-Equipment for storing and moving bulk materials, designed, built and supported by Q² Machines in Trinidad.
+Equipment for storing and moving bulk materials, designed, built and supported by Q2 Machines in Trinidad.
 
 Silos: https://www.q2m.io/products/bulk-material-handling/silos/
-Welded steel silos for cement and other free-flowing powders, designed, built and supported by Q² Machines in Trinidad.
+Welded steel silos for cement and other free-flowing powders, designed, built and supported by Q2 Machines in Trinidad.
 
 Cement Silos: https://www.q2m.io/products/bulk-material-handling/silos/cement-silos/
-Q2M cement silos from 40 to 100 tonnes, with filter, valves, level sensors and safe roof access. Designed and built by Q² Machines in Trinidad.
+Q2M cement silos from 40 to 100 tonnes, with filter, valves, level sensors and safe roof access. Designed and built by Q2 Machines in Trinidad.
 
 Mechanical Power Transmission Equipment: https://www.q2m.io/products/power-transmission-equipment/
-Mechanical drive equipment for industrial machinery, supplied, repaired and serviced by Q² Machines from Trinidad.
+Mechanical drive equipment for industrial machinery, supplied, repaired and serviced by Q2 Machines from Trinidad.
 
 Gear Reducers: https://www.q2m.io/products/power-transmission-equipment/gear-reducers/
-Shaft-mounted gear reducers supplied by Q² Machines from Trinidad, backed by our repair and servicing capability.
+Shaft-mounted gear reducers supplied by Q2 Machines from Trinidad, backed by our repair and servicing capability.
 
 Shaft Mount Gear Reducers: https://www.q2m.io/products/power-transmission-equipment/gear-reducers/ocr-rp-series/
-Q² Machines is the authorised agent for OCR RP Series shaft-mounted gear reducers: 8 sizes, 0.6–155 kW, up to 11,280 Nm. Supplied from Trinidad.
+Q2 Machines is the authorised agent for OCR RP Series shaft-mounted gear reducers: 8 sizes, 0.6–155 kW, up to 11,280 Nm. Supplied from Trinidad.
 
 Shaft Bushings: https://www.q2m.io/products/power-transmission-equipment/shaft-bushings/
-Bushings that secure pulleys, sprockets and other hubs to a shaft, made by Q² Machines in Trinidad.
+Bushings that secure pulleys, sprockets and other hubs to a shaft, made by Q2 Machines in Trinidad.
 
 QD Bushings: https://www.q2m.io/products/power-transmission-equipment/shaft-bushings/qd-bushings/
 Q2M QD Type E bushings in 38 inch bores from 7/8 to 3-1/2 in, ductile iron or steel. Dimensions, keyways, weights and data sheet. Made in Trinidad.
 
 Geotechnical Testing Equipment: https://www.q2m.io/products/geotechnical-testing-equipment/
-Field and laboratory equipment for testing soils and pavement layers, supplied, calibrated and supported by Q² Machines from Trinidad.
+Field and laboratory equipment for testing soils and pavement layers, supplied, calibrated and supported by Q2 Machines from Trinidad.
 
 Dynamic Cone Penetrometer: https://www.q2m.io/products/geotechnical-testing-equipment/dynamic-cone-penetrometer/
 Dynamic cone penetrometers (DCP) for in-situ CBR estimates of subgrade and base layers. Supply, calibration, training and spares from Trinidad.
