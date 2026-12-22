@@ -746,7 +746,7 @@ def basis_table(c, x, y, width, title, wind, seismic, heading):
 def design_basis(c, y):
     """Core codes, then the wind and seismic inputs of each code family and the limitation on them."""
     y = sec_title(c, y, T('code_title'))
-    y = bullets(c, M, y, ['%s: %s' % (code, T(key)) for code, key in CODES], CW, 10, 5 * mm)
+    y = bullets(c, M, y, ['%s: %s' % (code, T(key)) for code, key in CODES], CW, 10, 4.7 * mm)
     y = sec_title(c, y - 2.2 * mm, T('dp_title'))
     gap = 4 * mm
     width = (CW - gap) / 2
@@ -821,9 +821,9 @@ def page2(c, s):
     top = header(c, s)
     y = H - top - 7 * mm
     y = sec_title(c, y, T('ft_title'))
-    y = bullets(c, M, y, [T('c%d' % i) for i in (1, 2, 4, 6)], CW, 10, 5 * mm)
+    y = bullets(c, M, y, [T('c%d' % i) for i in (1, 2, 4, 6)], CW, 10, 4.7 * mm)
     y = sec_title(c, y - 2.2 * mm, T('ap_title'))
-    y = bullets(c, M, y, [T('ap%d' % i) for i in range(1, 5)], CW, 10, 5 * mm)
+    y = bullets(c, M, y, [T('ap%d' % i) for i in range(1, 5)], CW, 10, 4.7 * mm)
     y = design_basis(c, y - 2.2 * mm)
     y = sec_title(c, y - 2.2 * mm, T('notes'))
     y = bullets(c, M, y, [T('note_dims'), T('n1'), T('n3'), T('n4')], CW, 8.8, 4.1 * mm)
