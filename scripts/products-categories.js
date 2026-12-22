@@ -2,7 +2,7 @@
 /**
  * Top-level Products categories that group the product lines the way the landing page service cards do.
  * Names must equal the landing page card names (index.html translations, `card` = c1, c7 ...) in every
- * language; verify-products.js checks this. A category with `ownName: true` is the owner's exception. es, pt, nl and fr descriptions and intros need native review.
+ * language; verify-products.js checks this. es, pt, nl and fr descriptions and intros need native review.
  */
 const SILO_TILE = { file: 'assets/products/silos/tile.webp', w: 600, h: 600, alt: { en: 'Q2M cement silo', es: 'Silo de cemento Q2M', pt: 'Silo de cimento Q2M', nl: 'Q2M-cementsilo', fr: 'Silo à ciment Q2M' } };
 const GEAR_TILE = { file: 'assets/products/ocr-rp/tile.webp', w: 600, h: 600, alt: { en: 'OCR RP Series shaft-mounted gear reducer', es: 'Reductor montado en eje OCR Serie RP', pt: 'Redutor de eixo montado OCR Série RP', nl: 'OCR RP-serie opsteekreductor', fr: 'Réducteur pendulaire OCR Série RP' } };
@@ -36,7 +36,7 @@ const CATEGORY_NODES = [
     parent: null,
     slug: 'power-transmission-equipment',
     order: 30,
-    ownName: true,   // owner's choice; the landing page card stays "Motors & Gear Reducers"
+    card: 'c3',
     name: { en: 'Power Transmission Equipment', es: 'Equipos de Transmisión de Potencia', pt: 'Equipamentos de Transmissão de Potência', nl: 'Aandrijftechniek', fr: 'Équipements de Transmission de Puissance' },
     description: {
       en: 'Mechanical drive equipment for industrial machinery, supplied, repaired and serviced by Q² Machines from Trinidad.',

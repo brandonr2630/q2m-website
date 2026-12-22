@@ -305,7 +305,7 @@ for (const rel of ['index.html', 'about.html', 'depot.html', 'projects.html', 'p
     if (rel === 'index.html') {
       // Top-level Products categories carry the landing page service card names
       for (const n of PN.filter((x) => x.parent == null)) {
-        check(n.ownName === true || !!n.card && n.name[lang] === t[lang][`${n.card}_name`], `${n.id}: name.${lang} "${n.name[lang]}" differs from the landing page card ${n.card} "${n.card && t[lang][`${n.card}_name`]}"`);
+        check(!!n.card && n.name[lang] === t[lang][`${n.card}_name`], `${n.id}: name.${lang} "${n.name[lang]}" differs from the landing page card ${n.card} "${n.card && t[lang][`${n.card}_name`]}"`);
       }
       const q = t[lang] && t[lang].quote_prefill;
       check(typeof q === 'string' && q.includes('{model}'), `${rel}: translations.${lang}.quote_prefill missing or without {model}`);
@@ -315,7 +315,7 @@ for (const rel of ['index.html', 'about.html', 'depot.html', 'projects.html', 'p
 }
 {
   const home = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf-8');
-  check(/reducers:\s*'Motors & Gear Reducers'/.test(home), 'index.html: ?service= map has no reducers entry');
+  check(/reducers:\s*'Power Transmission Equipment'/.test(home), 'index.html: ?service= map has no reducers entry');
   check(home.includes('^[A-Za-z0-9 ._/-]{1,60}$'), 'index.html: ?item= validation pattern missing');
 }
 // Fix round 2: the prefill must not move the scroll position away from #contact (setSelectionRange on
