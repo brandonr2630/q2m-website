@@ -67,7 +67,7 @@ npm run build-all    # build-lang-pages + build-depot-langs + build-projects-lan
 **Company name (2026-12-22):** written **Q2 Machines** everywhere (site, meta tags, schema, llms files, all 76 data sheets), not Q² Machines, by owner decision. The logo artwork keeps its raised 2. Older notes in this file and in `docs/` still say Q².
 
 - [x] Silo data sheets rebuilt from the current script on 2026-12-22 (page 2 wind and seismic blocks, Eurocode 8 leg selection sentence; no design values changed). Rebuild with `python3 scripts/build-silo-datasheets.py` (needs the Liberation Sans Narrow font).
-- [ ] Engineer to confirm the Eurocode 8 sentence on page 2 (choose legs by the site agR, on ground types A to D) before the download column on the silo page is switched on.
+- [x] Eurocode 8 sentence on page 2 approved by the owner (2026-12-22), with "Type 1 spectrum" added. The download column on the silo page is on again.
 
 ### 2. Products catalogue (Sessions 23-26)
 
@@ -116,14 +116,14 @@ The old section (PR #92) was removed 2026-10-14 and replaced by a clean-sheet ca
 
 **Shaft Bushings line (2026-12-22):** Mechanical Power Transmission Equipment > Shaft Bushings > QD Bushings, Type E only. The page follows the owner's data sheet, which is also its download (`assets/products/qd-bushings/datasheets/`, English only). Content in `scripts/products-bushings.js`, the 38 bores in `products-data/qd/e-bores.json`, images from the sheet's own artwork via `node build-qd-images.js`. Family options used: `compact` (small image beside the title), `drawing` (drawing beside the dimensions table, owner request: both must fit on one screen; specifications and download go above the drawing, the bore table directly below), `sheet` (download button), `geomFirst`, `copy.geomExtra`, `copy.specH`. The bore table has no quote column (`rowLinks: false`, owner request). Torque capacity is "on application", as on the sheet; `calc-qd-torque.js` is an unpublished estimate. The conveyor service page links here.
 
-- [ ] QD: the first FreeCAD files had twice the standard taper (`Pad002` -3.576 per side; correct is -1.79). The data sheet gives the correct taper; make sure every bore file does before manufacture.
+- [x] QD: the first FreeCAD files had twice the standard taper (`Pad002` -3.576 per side; correct is -1.79). The data sheet gives the correct taper; owner reports all drawings corrected (2026-12-22).
 - [ ] QD: add Type F when drawn, metric bores later, and translated data sheets if wanted. Native review of es, pt, nl and fr.
 
 **Geotechnical line (added 2026-12-22):** `/products/geotechnical-testing-equipment/` and `/products/geotechnical-testing-equipment/dynamic-cone-penetrometer/` in 5 languages. Content is in `scripts/products-geotech.js`, images from `node build-dcp-images.js` (own schematic, figures only, one image for all languages). The family uses the standard layout plus an optional `copy.geom` requirements table (`#geometry`) and `copy.heroCaption`; `quoteItem` prefills the enquiry. Since 2026-12-22 it uses the QD layout (`compact`, `drawing`): schematic beside the geometry table. The geotechnical service page links to it.
 
 - [ ] **DCP: replace the generic content with the Q2M unit** (owner is preparing drawings). All figures on the page are ASTM D6951/D6951M requirements, attributed to the standard; nothing claims our unit conforms. Needed: drawing or photo (tile + hero), overall dimensions, materials, assembled mass, kit contents, whether the 4.6 kg hammer, disposable cones and extraction jack are offered, and confirmation of conformity.
 - [ ] DCP and geotechnical category text: native review of es, pt, nl and fr.
-- [ ] Silo data sheets are **not** linked yet (owner decision). The PDFs and their build scripts are uncommitted in the main checkout (`assets/products/silos/datasheets/`, `scripts/build-silo-datasheets.py`, `scripts/silo_datasheet_strings.py`).
+- [x] Silo data sheets linked from the table since 2026-12-22 (one sheet per size, both leg versions, in the page language).
 - [ ] Before publishing data sheets: their "40 ft flat rack" wording does not match the shipping widths (2.76 to 3.88 m, over-width). The web page omits it.
 - [ ] Confirm the claim "compliant with US and European design and safety standards" (published); native review of silo es/pt/nl/fr text.
 - [ ] Search Console: resubmit `sitemap.xml` (85 URLs) and request indexing for the silo pages.
