@@ -66,7 +66,8 @@ npm run build-all    # build-lang-pages + build-depot-langs + build-projects-lan
 
 **Company name (2026-12-22):** written **Q2 Machines** everywhere (site, meta tags, schema, llms files, all 76 data sheets), not Q² Machines, by owner decision. The logo artwork keeps its raised 2. Older notes in this file and in `docs/` still say Q².
 
-- [ ] **Silo data sheets are behind their script:** `silo_datasheet_strings.py` and `build-silo-datasheets.py` were revised on 2026-12-08 (`ce20533`, page 2 design basis tables) but the PDFs were not rebuilt. The 2026-12-22 name change was built from the previous script version (`03b85ee`) so the design basis content is unchanged. Product notes moved from the footers to the Notes section on all sheets (owner request); with the revised page 2 the Portuguese and Spanish notes run close to the footer, so check them. To release the revision: `python3 scripts/build-silo-datasheets.py` (needs the Liberation Sans Narrow font).
+- [x] Silo data sheets rebuilt from the current script on 2026-12-22 (page 2 wind and seismic blocks, Eurocode 8 leg selection sentence; no design values changed). Rebuild with `python3 scripts/build-silo-datasheets.py` (needs the Liberation Sans Narrow font).
+- [ ] Engineer to confirm the Eurocode 8 sentence on page 2 (choose legs by the site agR, on ground types A to D) before the download column on the silo page is switched on.
 
 ### 2. Products catalogue (Sessions 23-26)
 
