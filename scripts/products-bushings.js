@@ -60,6 +60,11 @@ const TYPES = {
   },
 };
 
+// Smallest to largest, by the large end of the taper and then the length (owner request): the order of the tiles, the menu,
+// the bushing type filter and the FAQ. A new type in TYPES takes its place by itself.
+const BY_SIZE = Object.values(TYPES).sort((a, b) => a.dims.B[0] - b.dims.B[0] || a.dims.L[0] - b.dims.L[0]);
+const typeList = (and) => `${BY_SIZE.slice(0, -1).map((t) => t.k).join(', ')} ${and} ${BY_SIZE[BY_SIZE.length - 1].k}`;
+
 const tileAlt = l5('QD shaft bushing schematic', 'Esquema de buje QD', 'Esquema de bucha QD', 'Schema van QD-klembus', 'Schéma de moyeu amovible QD');
 
 // Page text and tables of one QD type (t: an entry of TYPES)
@@ -168,7 +173,7 @@ function content(t) {
       faqH: 'Frequently asked questions',
       faq: [
         ['Will these fit my existing QD hub?', `Yes, if the hub is bored for QD size ${t.k}. Ours is the standard type and is interchangeable with it.`],
-        ['Do you make other QD sizes?', 'Yes. Types E, F and SF are listed under Shaft Bushings. Contact us if you need another size.'],
+        ['Do you make other QD sizes?', `Yes. Types ${typeList('and')} are listed under Shaft Bushings. Contact us if you need another size.`],
         ['What torque can it carry?', `The bushing carries ${t.tq} lb·in (${t.nm} N·m) in its hub, before any drive service factor.${noKeyTq.en} Send us the shaft size, power and speed and we will check it.`],
         ['How do I order?', 'Send us the bore, key size and any options, such as the hub, or a photo and measurements of the old bushing.'],
       ],
@@ -201,7 +206,7 @@ function content(t) {
       faqH: 'Preguntas frecuentes',
       faq: [
         ['¿Encajan en mi cubo QD actual?', `Sí, si el cubo está mecanizado para QD tamaño ${t.k}. El nuestro es el tipo estándar y es intercambiable con él.`],
-        ['¿Fabrican otros tamaños QD?', 'Sí. Los tipos E, F y SF figuran en Bujes para Eje. Contáctenos si necesita otro tamaño.'],
+        ['¿Fabrican otros tamaños QD?', `Sí. Los tipos ${typeList('y')} figuran en Bujes para Eje. Contáctenos si necesita otro tamaño.`],
         ['¿Qué par soporta?', `El buje transmite ${t.tqi} lb·in (${t.nmi} N·m) en su cubo, antes de aplicar el factor de servicio.${noKeyTq.es} Envíenos el diámetro del eje, la potencia y la velocidad y lo verificamos.`],
         ['¿Cómo hago un pedido?', 'Envíenos el agujero, la chaveta y las opciones, como el cubo, o una foto y las medidas del buje anterior.'],
       ],
@@ -234,7 +239,7 @@ function content(t) {
       faqH: 'Perguntas frequentes',
       faq: [
         ['Servem no meu cubo QD atual?', `Sim, se o cubo for usinado para QD tamanho ${t.k}. A nossa é do tipo padrão e é intercambiável com ele.`],
-        ['Vocês fabricam outros tamanhos QD?', 'Sim. Os tipos E, F e SF estão em Buchas para Eixo. Fale conosco se precisar de outro tamanho.'],
+        ['Vocês fabricam outros tamanhos QD?', `Sim. Os tipos ${typeList('e')} estão em Buchas para Eixo. Fale conosco se precisar de outro tamanho.`],
         ['Que torque ela suporta?', `A bucha transmite ${t.tqi} lb·in (${t.nmi} N·m) no cubo, antes do fator de serviço.${noKeyTq.pt} Envie o diâmetro do eixo, a potência e a rotação e nós verificamos.`],
         ['Como faço o pedido?', 'Envie o furo, a chaveta e as opções, como o cubo, ou uma foto e as medidas da bucha antiga.'],
       ],
@@ -267,7 +272,7 @@ function content(t) {
       faqH: 'Veelgestelde vragen',
       faq: [
         ['Passen ze in mijn bestaande QD-naaf?', `Ja, als de naaf voor QD-maat ${t.k} is geboord. Onze bus is het standaardtype en is daarmee uitwisselbaar.`],
-        ['Maken jullie andere QD-maten?', 'Ja. Type E, F en SF staan onder Klembussen. Neem contact met ons op als u een andere maat nodig hebt.'],
+        ['Maken jullie andere QD-maten?', `Ja. Type ${typeList('en')} staan onder Klembussen. Neem contact met ons op als u een andere maat nodig hebt.`],
         ['Welk koppel kan de bus overbrengen?', `De bus brengt in de naaf ${t.tqi} lb·in (${t.nmi} N·m) over, vóór toepassing van een bedrijfsfactor.${noKeyTq.nl} Stuur ons de asmaat, het vermogen en het toerental, dan controleren wij het.`],
         ['Hoe bestel ik?', 'Stuur ons de boring, de spiemaat en eventuele opties, zoals de naaf, of een foto met de maten van de oude bus.'],
       ],
@@ -300,7 +305,7 @@ function content(t) {
       faqH: 'Questions fréquentes',
       faq: [
         ['Conviennent-elles à mon moyeu QD actuel ?', `Oui, si le moyeu est alésé pour la taille QD ${t.k}. La nôtre est du type standard et est interchangeable avec lui.`],
-        ['Fabriquez-vous d’autres tailles QD ?', 'Oui. Les types E, F et SF figurent dans Moyeux Amovibles pour Arbre. Contactez-nous si vous avez besoin d’une autre taille.'],
+        ['Fabriquez-vous d’autres tailles QD ?', `Oui. Les types ${typeList('et')} figurent dans Moyeux Amovibles pour Arbre. Contactez-nous si vous avez besoin d’une autre taille.`],
         ['Quel couple peut-elle transmettre ?', `La bague transmet ${t.tqi} lb·in (${t.nmi} N·m) dans son moyeu, avant tout facteur de service.${noKeyTq.fr} Envoyez-nous le diamètre d'arbre, la puissance et la vitesse et nous vérifierons.`],
         ['Comment commander ?', "Envoyez-nous l'alésage, la clavette et les options, comme le moyeu, ou une photo et les cotes de l'ancienne bague."],
       ],
@@ -311,14 +316,15 @@ function content(t) {
 }
 
 // Family node of one type; all use the same layout
-function family(t, { id, order }) {
+function family(t) {
+  const id = t.img.split('/').pop();   // the page slug is the image folder's name
   const { copy, description, renderAlt, drawingAlt, hubAlt } = content(t);
   const img = (name, [w, h], alt) => ({ file: `${t.img}/${name}.webp`, jpg: `${t.img}/${name}.jpg`, w, h, alt });
   return {
     id,
     parent: 'shaft-bushings',
     slug: id,
-    order,
+    order: 10 * (BY_SIZE.indexOf(t) + 1),
     live: true,
     serviceParam: 'reducers',
     quoteItem: `QD ${t.k} bushing`,
@@ -375,9 +381,7 @@ const BUSHING_NODES = [
       "Une bague de fixation bloque un moyeu sur un arbre : tambour de convoyeur, poulie, pignon ou accouplement. Elle serre uniformément, sans soudure ni emmanchement à la presse, et permet de changer de diamètre d'arbre en changeant la bague et non le moyeu. Q2 Machines les fabrique dans son propre atelier à Trinidad."),
     tileImage: { file: `${TYPES.E.img}/tile.webp`, w: 600, h: 600, alt: tileAlt },
   },
-  family(TYPES.E, { id: 'qd-bushings', order: 10 }),
-  family(TYPES.F, { id: 'qd-f-bushings', order: 15 }),
-  family(TYPES.SF, { id: 'qd-sf-bushings', order: 20 }),
+  ...BY_SIZE.map(family),
 ];
 
 module.exports = { BUSHING_NODES, QD_UI };

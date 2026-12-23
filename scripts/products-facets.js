@@ -69,7 +69,7 @@
     var links = D.types.map(function (t) {
       return el(t.rows ? 'a' : 'span', t.rows ? { class: 'facet-v', href: t.href, text: t.label } : { class: 'facet-v on', 'aria-current': 'page', text: t.label });
     });
-    if (links.length > 1) body.appendChild(facet('fc-type', S.type, [el('div', { class: 'facet-list' }, links)]));
+    if (links.length > 1) body.appendChild(facet('fc-type', S.type, [el('div', { class: 'facet-list facet-types' }, links)]));
     var lists = cols.map(function (c) {
       var more = el('button', { type: 'button', class: 'facet-more', text: '+ ' + S.more });
       var btns = c.options.map(function (o) {
