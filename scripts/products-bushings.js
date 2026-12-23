@@ -1,9 +1,8 @@
 'use strict';
 /**
  * Shaft bushings: the "shaft-bushings" category and the "qd-bushings" family (Type E, 38 inch bores).
- * Everything follows the owner's data sheet (Q2M-QD-Bushing-Type-E-data-sheet.pdf, 2026-12-22); bores and weights are in
- * products-data/qd/e-bores.json. The 60 ft-lb tightening torque was confirmed by the owner separately.
- * Torque capacity is "on application", as on the sheet. Metric bores and other sizes come later.
+ * Everything follows the owner's data sheet (Q2M-QD-Bushing-Type-E-data-sheet.pdf, 2026-12-23); bores and weights are in
+ * products-data/qd/e-bores.json. Torque capacity is the bushing's own; the page adds that the shaft or key can limit it. Metric bores and other sizes come later.
  * es, pt, nl and fr need native review.
  */
 const BORES = require('./products-data/qd/e-bores.json');
@@ -34,12 +33,20 @@ const DIMS = [
 ];
 const FEATURES = [
   [l5('Type', 'Tipo', 'Tipo', 'Type', 'Type'), l5('QD Type E, split taper with flange', 'QD tipo E, cono partido con brida', 'QD tipo E, cone bipartido com flange', 'QD type E, gespleten conus met flens', 'QD type E, cône fendu avec bride')],
-  [l5('Material', 'Material', 'Material', 'Materiaal', 'Matériau'), l5('Ductile iron or steel', 'Hierro dúctil o acero', 'Ferro dúctil ou aço', 'Nodulair gietijzer of staal', 'Fonte ductile ou acier')],
-  [l5('Taper', 'Conicidad', 'Conicidade', 'Coniciteit', 'Conicité'), l5('3/4 in per ft on diameter (1.79° per side)', '3/4 in por pie en el diámetro (1,79° por lado)', '3/4 in por pé no diâmetro (1,79° por lado)', '3/4 in per voet op de diameter (1,79° per zijde)', '3/4 in par pied sur le diamètre (1,79° par côté)')],
-  [l5('Pull-up bolts', 'Tornillos de apriete', 'Parafusos de aperto', 'Aantrekbouten', 'Vis de serrage'), l5('3 × 1/2-13 UNC × 2-3/4 in', '3 × 1/2-13 UNC × 2-3/4 in', '3 × 1/2-13 UNC × 2-3/4 in', '3 × 1/2-13 UNC × 2-3/4 in', '3 × 1/2-13 UNC × 2-3/4 in')],
-  [l5('Flange holes', 'Agujeros de la brida', 'Furos do flange', 'Flensgaten', 'Trous de la bride'), l5('3 clearance + 3 tapped (jacking off)', '3 pasantes + 3 roscados (extracción)', '3 passantes + 3 roscados (extração)', '3 doorlopend + 3 met draad (afdrukken)', '3 lisses + 3 taraudés (extraction)')],
-  [l5('Set screw', 'Prisionero', 'Parafuso de fixação', 'Stelschroef', 'Vis de pression'), l5('3/8-16 UNC, over the key', '3/8-16 UNC, sobre la chaveta', '3/8-16 UNC, sobre a chaveta', '3/8-16 UNC, boven de spie', '3/8-16 UNC, sur la clavette')],
-  [l5('Torque capacity', 'Capacidad de par', 'Capacidade de torque', 'Koppelcapaciteit', 'Capacité de couple'), l5('On application', 'A consultar', 'Sob consulta', 'Op aanvraag', 'Sur demande')],
+  [l5('Material', 'Material', 'Material', 'Materiaal', 'Matériau'), l5('Ductile iron, ASTM A536 65-45-12', 'Hierro dúctil, ASTM A536 65-45-12', 'Ferro dúctil, ASTM A536 65-45-12', 'Nodulair gietijzer, ASTM A536 65-45-12', 'Fonte ductile, ASTM A536 65-45-12')],
+  [l5('Finish', 'Acabado', 'Acabamento', 'Afwerking', 'Finition'), l5('Black oxide', 'Óxido negro', 'Óxido negro', 'Zwart geoxideerd', 'Oxyde noir')],
+  [l5('Torque capacity', 'Capacidad de par', 'Capacidade de torque', 'Koppelcapaciteit', 'Capacité de couple'), l5('20,000 lb·in (2,260 N·m), all bores ‡', '20 000 lb·in (2260 N·m), todos los agujeros ‡', '20 000 lb·in (2260 N·m), todos os furos ‡', '20 000 lb·in (2260 N·m), alle boringen ‡', '20 000 lb·in (2260 N·m), tous les alésages ‡')],
+  [l5('Taper', 'Conicidad', 'Conicidade', 'Coniciteit', 'Conicité'), l5('3/4 in per ft on diameter (1°47\'24" ±2\' per side)', '3/4 in por pie en el diámetro (1°47\'24" ±2\' por lado)', '3/4 in por pé no diâmetro (1°47\'24" ±2\' por lado)', '3/4 in per voet op de diameter (1°47\'24" ±2\' per zijde)', '3/4 in par pied sur le diamètre (1°47\'24" ±2\' par côté)')],
+  [l5('Taper contact', 'Contacto del cono', 'Contato do cone', 'Conuscontact', 'Portée du cône'), l5('80% minimum on ring gauge (ref. MPTA-B6i)', '80 % mínimo con calibre de anillo (ref. MPTA-B6i)', 'Mínimo de 80% com calibrador anel (ref. MPTA-B6i)', 'Minimaal 80% op ringkaliber (ref. MPTA-B6i)', '80 % minimum à la bague calibre (réf. MPTA-B6i)')],
+  [l5('Bore tolerance', 'Tolerancia del agujero', 'Tolerância do furo', 'Boringtolerantie', "Tolérance d'alésage"), l5(...Array(5).fill('+0.002 / -0.000 in (+0.05 / -0.00 mm)'))],
+  [l5('Keyway tolerance', 'Tolerancia del chavetero', 'Tolerância do rasgo', 'Spiebaantolerantie', 'Tolérance de la rainure'), l5('Width +0.002 in (+0.003 over 1/2 in), height +0.010 in', 'Ancho +0.002 in (+0.003 en más de 1/2 in), altura +0.010 in', 'Largura +0.002 in (+0.003 acima de 1/2 in), altura +0.010 in', 'Breedte +0.002 in (+0.003 boven 1/2 in), hoogte +0.010 in', 'Largeur +0.002 in (+0.003 au-delà de 1/2 in), hauteur +0.010 in')],
+  [l5('Flange holes', 'Agujeros de la brida', 'Furos do flange', 'Flensgaten', 'Trous de la bride'), l5('3 clearance + 3 tapped 1/2-13 UNC (jacking off)', '3 pasantes + 3 roscados 1/2-13 UNC (extracción)', '3 passantes + 3 roscados 1/2-13 UNC (extração)', '3 doorlopend + 3 met draad 1/2-13 UNC (afdrukken)', '3 lisses + 3 taraudés 1/2-13 UNC (extraction)')],
+  [l5('Hardware included', 'Tornillería incluida', 'Ferragens incluídas', 'Meegeleverd', 'Visserie fournie'), l5(
+    '3 cap screws 1/2-13 UNC × 2-3/4 in, Grade 5; set screw 3/8-16 UNC × 1 to 1-1/2 in, over the key; key for shallow keyways †',
+    '3 tornillos 1/2-13 UNC × 2-3/4 in, grado 5; prisionero 3/8-16 UNC × 1 a 1-1/2 in, sobre la chaveta; chaveta para chaveteros poco profundos †',
+    '3 parafusos 1/2-13 UNC × 2-3/4 in, grau 5; parafuso de fixação 3/8-16 UNC × 1 a 1-1/2 in, sobre a chaveta; chaveta para rasgos rasos †',
+    '3 bouten 1/2-13 UNC × 2-3/4 in, Grade 5; stelschroef 3/8-16 UNC × 1 tot 1-1/2 in, boven de spie; spie voor ondiepe spiebanen †',
+    '3 vis 1/2-13 UNC × 2-3/4 in, grade 5 ; vis de pression 3/8-16 UNC × 1 à 1-1/2 in, sur la clavette ; clavette pour rainures peu profondes †')],
 ];
 const dims = (l) => DIMS.map(([ref, name, inch, mm]) => [ref, name[l], inch, mm]);
 const features = (l) => FEATURES.map(([k, v]) => [k[l], v[l]]);
@@ -77,11 +84,11 @@ const drawingAlt = l5(
   'Plan du moyeu amovible QD type E : vue de la face de bride et coupe par les trous, avec les cotes A, B, D, E, F, L et BC');
 
 const description = l5(
-  'Q2M QD Type E bushings in 38 inch bores from 7/8 to 3-1/2 in, ductile iron or steel. Dimensions, keyways, weights and data sheet. Made in Trinidad.',
-  'Bujes QD tipo E de Q2M en 38 agujeros de 7/8 a 3-1/2 in, hierro dúctil o acero. Dimensiones, chaveteros, pesos y ficha. Hechos en Trinidad.',
-  'Buchas QD tipo E da Q2M em 38 furos de 7/8 a 3-1/2 in, ferro dúctil ou aço. Dimensões, rasgos, pesos e ficha técnica. Feitas em Trinidad.',
-  'Q2M QD-klembussen type E in 38 boringen van 7/8 tot 3-1/2 in, nodulair gietijzer of staal. Maten, spiebanen, gewichten en datasheet.',
-  'Moyeux amovibles QD type E Q2M en 38 alésages de 7/8 à 3-1/2 in, fonte ductile ou acier. Cotes, rainures, poids et fiche technique.');
+  'Q2M QD Type E bushings in 38 inch bores from 7/8 to 3-1/2 in, ductile iron, 20,000 lb·in. Dimensions, keyways, weights and data sheet. Made in Trinidad.',
+  'Bujes QD tipo E de Q2M en 38 agujeros de 7/8 a 3-1/2 in, hierro dúctil, 20 000 lb·in. Dimensiones, chaveteros, pesos y ficha. Hechos en Trinidad.',
+  'Buchas QD tipo E da Q2M em 38 furos de 7/8 a 3-1/2 in, ferro dúctil, 20 000 lb·in. Dimensões, rasgos, pesos e ficha técnica. Feitas em Trinidad.',
+  'Q2M QD-klembussen type E in 38 boringen van 7/8 tot 3-1/2 in, nodulair gietijzer, 20 000 lb·in. Maten, spiebanen, gewichten en datasheet.',
+  'Moyeux amovibles QD type E Q2M en 38 alésages de 7/8 à 3-1/2 in, fonte ductile, 20 000 lb·in. Cotes, rainures, poids et fiche technique.');
 
 const LINK = '/services/fabrication-and-machining.html';
 const copy = {
@@ -89,13 +96,13 @@ const copy = {
     title: "QD Bushings, Type E — Trinidad | Q2 Machines",
     description: description.en,
     h1Html: "QD Bushings<br><span>Type E</span>",
-    lead: 'Split taper bushings that lock a hub to a shaft and come off again without damage. Q2 Machines makes them in its own workshop, in ductile iron or steel, to the standard QD Type E size, for pulleys, sheaves, sprockets, couplings and any other hub bored for a QD bushing.',
-    facts: [["Type E", "standard QD size"], ["38 bores", "7/8 to 3-1/2 in"], ["2 materials", "ductile iron or steel"], ["3/4 in per ft", "taper on diameter"], ["3 bolts", "to fit or remove"]],
+    lead: 'Split taper bushings that lock a hub to a shaft and come off again without damage. Q2 Machines makes them in its own workshop, in ductile iron, to the standard QD Type E size, for pulleys, sheaves, sprockets, couplings and any other hub bored for a QD bushing.',
+    facts: [["Type E", "standard QD size"], ["38 bores", "7/8 to 3-1/2 in"], ["20,000 lb·in", "bushing torque capacity"], ["3/4 in per ft", "taper on diameter"], ["3 bolts", "to fit or remove"]],
     heroCaption: "Letters refer to the dimensions table.",
     specH: '38 bores, keyways and weights',
-    specNote: "Keyway is key width × keyseat depth. † Shallow keyway: needs a shallower than standard key. Weights are calculated for ductile iron. Other bores on application.",
+    specNote: "Keyway is key width × keyseat depth. † Shallow keyway: rectangular key supplied, for a standard depth shaft keyseat. Keys for standard keyways are not included. Weights are calculated for ductile iron, without hardware. Other bores on application.",
     geomH: "Dimensions",
-    geomNote: "Dimensions are for selection. Confirm the mating hub, shaft and key sizes before ordering.",
+    geomNote: "Dimensions are for selection. Confirm the mating hub, shaft and key sizes before ordering. ‡ Torque capacity is for the bushing in its hub, with a clean dry taper and bolts at 60 lb·ft, before any drive service factor. The shaft or key can set a lower limit, especially on small bores.",
     geomCols: ["Ref", "Dimension", "in", "mm"],
     geom: dims('en'),
     geomExtraCols: ["Feature", "Specification"],
@@ -104,7 +111,7 @@ const copy = {
     howH: 'How a QD bushing works',
     how: 'The bushing is split and has a tapered barrel that fits a matching taper in the hub. Three cap screws pull the two together, and the taper closes the bushing onto the shaft with an even grip. To remove it, the same screws go into the threaded holes and push the hub off the taper.',
     buildH: 'Fitting and removal',
-    build: ['Clean the shaft, bore and both tapers. Leave them dry: do not use oil or anti-seize', 'Fit the key and slide the bushing and hub into position', 'Tighten the screws evenly, a little at a time in turn, to 60 ft-lb (81 Nm)', 'Leave the gap between flange and hub open: a closed gap means the taper is not gripping', 'To remove, move the screws to the threaded holes and tighten them evenly'],
+    build: ['Clean the shaft, bore and both tapers. Leave them dry: do not use oil or anti-seize', 'Fit the key and slide the bushing and hub into position', 'Tighten the screws evenly, a little at a time in turn, to 60 lb·ft (81 N·m)', 'Leave the gap between flange and hub open: a closed gap means the taper is not gripping', 'To remove, move the screws to the threaded holes and tighten them evenly'],
     buildNote: 'Isolate and lock out the drive before fitting or removing a bushing.',
     appH: 'Applications',
     apps: ['Conveyor head, tail and bend pulleys', 'V-belt sheaves and timing pulleys', 'Roller chain sprockets', 'Couplings, fans and mixers', 'Any other hub bored for a QD E bushing'],
@@ -114,21 +121,21 @@ const copy = {
     faq: [
       ['Will these fit my existing QD hub?', 'Yes, if the hub is bored for QD size E. Ours is the standard type and is interchangeable with it.'],
       ['Do you make other QD sizes?', 'Size E is the one listed here. Contact us if you need another size.'],
-      ['What torque can it carry?', 'Torque capacity is given on application, because on smaller bores the shaft or key usually sets the limit. Send us the shaft size, power and speed and we will check it.'],
-      ['How do I order?', 'Send us the bore, key size, material and hub, or a photo and measurements of the old bushing.'],
+      ['What torque can it carry?', 'The bushing carries 20,000 lb·in (2,260 N·m) in its hub, before any drive service factor. On smaller bores the shaft or key usually sets a lower limit. Send us the shaft size, power and speed and we will check it.'],
+      ['How do I order?', 'Send us the bore, key size and any options, such as the hub, or a photo and measurements of the old bushing.'],
     ],
   },
   es: {
     title: "Bujes QD, Tipo E — Trinidad | Q2 Machines",
     description: description.es,
     h1Html: "Bujes QD<br><span>Tipo E</span>",
-    lead: 'Bujes cónicos partidos que fijan un cubo a un eje y se retiran sin dañarlo. Q2 Machines los fabrica en su propio taller, en hierro dúctil o acero, en el tamaño QD estándar tipo E, para poleas, piñones, acoples y cualquier otro cubo mecanizado para buje QD.',
-    facts: [["Tipo E", "tamaño QD estándar"], ["38 agujeros", "de 7/8 a 3-1/2 in"], ["2 materiales", "hierro dúctil o acero"], ["3/4 in por pie", "conicidad en el diámetro"], ["3 tornillos", "para montar o retirar"]],
+    lead: 'Bujes cónicos partidos que fijan un cubo a un eje y se retiran sin dañarlo. Q2 Machines los fabrica en su propio taller, en hierro dúctil, en el tamaño QD estándar tipo E, para poleas, piñones, acoples y cualquier otro cubo mecanizado para buje QD.',
+    facts: [["Tipo E", "tamaño QD estándar"], ["38 agujeros", "de 7/8 a 3-1/2 in"], ["20 000 lb·in", "par del buje"], ["3/4 in por pie", "conicidad en el diámetro"], ["3 tornillos", "para montar o retirar"]],
     heroCaption: "Las letras corresponden a la tabla de dimensiones.",
     specH: '38 agujeros, chaveteros y pesos',
-    specNote: "Chavetero: ancho de chaveta × profundidad. † Chavetero poco profundo: requiere una chaveta más baja que la estándar. Pesos calculados para hierro dúctil; decimales con punto. Otros agujeros a consultar.",
+    specNote: "Chavetero: ancho de chaveta × profundidad. † Chavetero poco profundo: se incluye chaveta rectangular, para un chavetero de profundidad estándar en el eje. Las chavetas para chaveteros estándar no están incluidas. Pesos calculados para hierro dúctil, sin tornillería; decimales con punto. Otros agujeros a consultar.",
     geomH: "Dimensiones",
-    geomNote: "Dimensiones para selección. Confirme las medidas del cubo, el eje y la chaveta antes de pedir. Decimales con punto.",
+    geomNote: "Dimensiones para selección. Confirme las medidas del cubo, el eje y la chaveta antes de pedir. Decimales con punto. ‡ La capacidad de par es la del buje en su cubo, con cono limpio y seco y tornillos a 60 lb·ft, antes de aplicar el factor de servicio. El eje o la chaveta pueden fijar un límite menor, sobre todo en agujeros pequeños.",
     geomCols: ["Ref.", "Dimensión", "in", "mm"],
     geom: dims('es'),
     geomExtraCols: ["Característica", "Especificación"],
@@ -137,7 +144,7 @@ const copy = {
     howH: 'Cómo funciona un buje QD',
     how: 'El buje está partido y tiene un cuerpo cónico que encaja en un cono igual en el cubo. Tres tornillos juntan ambas piezas y el cono cierra el buje sobre el eje con un agarre uniforme. Para retirarlo, los mismos tornillos se colocan en los agujeros roscados y empujan el cubo fuera del cono.',
     buildH: 'Montaje y desmontaje',
-    build: ['Limpie el eje, el agujero y ambos conos. Déjelos secos: no use aceite ni antiagarrotante', 'Coloque la chaveta y deslice el buje y el cubo a su posición', 'Apriete los tornillos por igual, poco a poco y por turnos, hasta 60 ft-lb (81 Nm)', 'Deje abierta la separación entre brida y cubo: si se cierra, el cono no está agarrando', 'Para retirar, pase los tornillos a los agujeros roscados y apriételos por igual'],
+    build: ['Limpie el eje, el agujero y ambos conos. Déjelos secos: no use aceite ni antiagarrotante', 'Coloque la chaveta y deslice el buje y el cubo a su posición', 'Apriete los tornillos por igual, poco a poco y por turnos, hasta 60 lb·ft (81 N·m)', 'Deje abierta la separación entre brida y cubo: si se cierra, el cono no está agarrando', 'Para retirar, pase los tornillos a los agujeros roscados y apriételos por igual'],
     buildNote: 'Aísle y bloquee el accionamiento antes de montar o retirar un buje.',
     appH: 'Aplicaciones',
     apps: ['Poleas motrices, de cola y de desvío de transportadores', 'Poleas para correas en V y dentadas', 'Piñones para cadena de rodillos', 'Acoples, ventiladores y mezcladores', 'Cualquier otro cubo mecanizado para buje QD E'],
@@ -147,21 +154,21 @@ const copy = {
     faq: [
       ['¿Encajan en mi cubo QD actual?', 'Sí, si el cubo está mecanizado para QD tamaño E. El nuestro es el tipo estándar y es intercambiable con él.'],
       ['¿Fabrican otros tamaños QD?', 'Aquí figura el tamaño E. Contáctenos si necesita otro tamaño.'],
-      ['¿Qué par soporta?', 'La capacidad de par se indica a consulta, porque en agujeros pequeños el límite suele ponerlo el eje o la chaveta. Envíenos el diámetro del eje, la potencia y la velocidad y lo verificamos.'],
-      ['¿Cómo hago un pedido?', 'Envíenos el agujero, la chaveta, el material y el cubo, o una foto y las medidas del buje anterior.'],
+      ['¿Qué par soporta?', 'El buje transmite 20 000 lb·in (2260 N·m) en su cubo, antes de aplicar el factor de servicio. En agujeros pequeños, el eje o la chaveta suelen fijar un límite menor. Envíenos el diámetro del eje, la potencia y la velocidad y lo verificamos.'],
+      ['¿Cómo hago un pedido?', 'Envíenos el agujero, la chaveta y las opciones, como el cubo, o una foto y las medidas del buje anterior.'],
     ],
   },
   pt: {
     title: "Buchas QD, Tipo E — Trinidad | Q2 Machines",
     description: description.pt,
     h1Html: "Buchas QD<br><span>Tipo E</span>",
-    lead: 'Buchas cônicas bipartidas que fixam um cubo a um eixo e podem ser retiradas sem danos. A Q2 Machines as fabrica na própria oficina, em ferro dúctil ou aço, no tamanho QD padrão tipo E, para polias, rodas dentadas, acoplamentos e qualquer outro cubo usinado para bucha QD.',
-    facts: [["Tipo E", "tamanho QD padrão"], ["38 furos", "de 7/8 a 3-1/2 in"], ["2 materiais", "ferro dúctil ou aço"], ["3/4 in por pé", "conicidade no diâmetro"], ["3 parafusos", "para montar ou retirar"]],
+    lead: 'Buchas cônicas bipartidas que fixam um cubo a um eixo e podem ser retiradas sem danos. A Q2 Machines as fabrica na própria oficina, em ferro dúctil, no tamanho QD padrão tipo E, para polias, rodas dentadas, acoplamentos e qualquer outro cubo usinado para bucha QD.',
+    facts: [["Tipo E", "tamanho QD padrão"], ["38 furos", "de 7/8 a 3-1/2 in"], ["20 000 lb·in", "torque da bucha"], ["3/4 in por pé", "conicidade no diâmetro"], ["3 parafusos", "para montar ou retirar"]],
     heroCaption: "As letras correspondem à tabela de dimensões.",
     specH: '38 furos, rasgos e pesos',
-    specNote: "Rasgo: largura da chaveta × profundidade. † Rasgo raso: exige chaveta mais baixa que a padrão. Pesos calculados para ferro dúctil; decimais com ponto. Outros furos sob consulta.",
+    specNote: "Rasgo: largura da chaveta × profundidade. † Rasgo raso: chaveta retangular incluída, para rasgo de profundidade padrão no eixo. Chavetas para rasgos padrão não estão incluídas. Pesos calculados para ferro dúctil, sem ferragens; decimais com ponto. Outros furos sob consulta.",
     geomH: "Dimensões",
-    geomNote: "Dimensões para seleção. Confirme as medidas do cubo, do eixo e da chaveta antes de pedir. Decimais com ponto.",
+    geomNote: "Dimensões para seleção. Confirme as medidas do cubo, do eixo e da chaveta antes de pedir. Decimais com ponto. ‡ A capacidade de torque é a da bucha no cubo, com cone limpo e seco e parafusos a 60 lb·ft, antes do fator de serviço. O eixo ou a chaveta podem impor um limite menor, sobretudo em furos pequenos.",
     geomCols: ["Ref.", "Dimensão", "in", "mm"],
     geom: dims('pt'),
     geomExtraCols: ["Característica", "Especificação"],
@@ -170,7 +177,7 @@ const copy = {
     howH: 'Como funciona uma bucha QD',
     how: 'A bucha é bipartida e tem um corpo cônico que se encaixa em um cone igual no cubo. Três parafusos aproximam as duas peças e o cone fecha a bucha sobre o eixo com aperto uniforme. Para retirá-la, os mesmos parafusos vão nos furos roscados e empurram o cubo para fora do cone.',
     buildH: 'Montagem e desmontagem',
-    build: ['Limpe o eixo, o furo e os dois cones. Deixe-os secos: não use óleo nem antiengripante', 'Coloque a chaveta e deslize a bucha e o cubo até a posição', 'Aperte os parafusos por igual, aos poucos e alternadamente, até 60 ft-lb (81 Nm)', 'Deixe aberta a folga entre flange e cubo: se fechar, o cone não está prendendo', 'Para retirar, passe os parafusos para os furos roscados e aperte-os por igual'],
+    build: ['Limpe o eixo, o furo e os dois cones. Deixe-os secos: não use óleo nem antiengripante', 'Coloque a chaveta e deslize a bucha e o cubo até a posição', 'Aperte os parafusos por igual, aos poucos e alternadamente, até 60 lb·ft (81 N·m)', 'Deixe aberta a folga entre flange e cubo: se fechar, o cone não está prendendo', 'Para retirar, passe os parafusos para os furos roscados e aperte-os por igual'],
     buildNote: 'Isole e bloqueie o acionamento antes de montar ou retirar uma bucha.',
     appH: 'Aplicações',
     apps: ['Tambores de acionamento, retorno e desvio de transportadores', 'Polias para correias em V e sincronizadas', 'Rodas dentadas para corrente de rolos', 'Acoplamentos, ventiladores e misturadores', 'Qualquer outro cubo usinado para bucha QD E'],
@@ -180,21 +187,21 @@ const copy = {
     faq: [
       ['Servem no meu cubo QD atual?', 'Sim, se o cubo for usinado para QD tamanho E. A nossa é do tipo padrão e é intercambiável com ele.'],
       ['Vocês fabricam outros tamanhos QD?', 'Aqui está listado o tamanho E. Fale conosco se precisar de outro tamanho.'],
-      ['Que torque ela suporta?', 'A capacidade de torque é informada sob consulta, porque em furos menores o limite costuma ser o eixo ou a chaveta. Envie o diâmetro do eixo, a potência e a rotação e nós verificamos.'],
-      ['Como faço o pedido?', 'Envie o furo, a chaveta, o material e o cubo, ou uma foto e as medidas da bucha antiga.'],
+      ['Que torque ela suporta?', 'A bucha transmite 20 000 lb·in (2260 N·m) no cubo, antes do fator de serviço. Em furos menores, o eixo ou a chaveta costuma impor um limite mais baixo. Envie o diâmetro do eixo, a potência e a rotação e nós verificamos.'],
+      ['Como faço o pedido?', 'Envie o furo, a chaveta e as opções, como o cubo, ou uma foto e as medidas da bucha antiga.'],
     ],
   },
   nl: {
     title: "QD-klembussen, type E — Trinidad | Q2 Machines",
     description: description.nl,
     h1Html: "QD-klembussen<br><span>Type E</span>",
-    lead: 'Gespleten conische klembussen die een naaf op een as vastzetten en zonder schade weer loskomen. Q2 Machines maakt ze in de eigen werkplaats van nodulair gietijzer of staal, in de standaard QD-maat type E, voor trommels, riemschijven, kettingwielen, koppelingen en elke andere naaf met QD-boring.',
-    facts: [["Type E", "standaard QD-maat"], ["38 boringen", "van 7/8 tot 3-1/2 in"], ["2 materialen", "nodulair gietijzer of staal"], ["3/4 in per voet", "coniciteit op de diameter"], ["3 bouten", "voor montage en demontage"]],
+    lead: 'Gespleten conische klembussen die een naaf op een as vastzetten en zonder schade weer loskomen. Q2 Machines maakt ze in de eigen werkplaats van nodulair gietijzer, in de standaard QD-maat type E, voor trommels, riemschijven, kettingwielen, koppelingen en elke andere naaf met QD-boring.',
+    facts: [["Type E", "standaard QD-maat"], ["38 boringen", "van 7/8 tot 3-1/2 in"], ["20 000 lb·in", "koppel van de bus"], ["3/4 in per voet", "coniciteit op de diameter"], ["3 bouten", "voor montage en demontage"]],
     heroCaption: "De letters verwijzen naar de maattabel.",
     specH: '38 boringen, spiebanen en gewichten',
-    specNote: "Spiebaan: spiebreedte × diepte. † Ondiepe spiebaan: vraagt een lagere spie dan standaard. Gewichten berekend voor nodulair gietijzer; decimalen met punt. Andere boringen op aanvraag.",
+    specNote: "Spiebaan: spiebreedte × diepte. † Ondiepe spiebaan: rechthoekige spie meegeleverd, voor een spiebaan van standaarddiepte in de as. Spieën voor standaard spiebanen zijn niet inbegrepen. Gewichten berekend voor nodulair gietijzer, zonder bevestigingsmateriaal; decimalen met punt. Andere boringen op aanvraag.",
     geomH: "Afmetingen",
-    geomNote: "Maten voor selectie. Controleer naaf, as en spie voordat u bestelt. Decimalen met punt.",
+    geomNote: "Maten voor selectie. Controleer naaf, as en spie voordat u bestelt. Decimalen met punt. ‡ De koppelcapaciteit geldt voor de bus in de naaf, met een schone, droge conus en bouten op 60 lb·ft, vóór toepassing van een bedrijfsfactor. De as of spie kan een lagere grens bepalen, vooral bij kleine boringen.",
     geomCols: ["Ref.", "Maat", "in", "mm"],
     geom: dims('nl'),
     geomExtraCols: ["Kenmerk", "Specificatie"],
@@ -203,7 +210,7 @@ const copy = {
     howH: 'Hoe een QD-klembus werkt',
     how: 'De bus is gespleten en heeft een conisch lichaam dat in een gelijke conus in de naaf past. Drie bouten trekken beide delen samen en de conus klemt de bus gelijkmatig op de as. Voor demontage gaan dezelfde bouten in de draadgaten en drukken ze de naaf van de conus.',
     buildH: 'Montage en demontage',
-    build: ['Maak de as, boring en beide conussen schoon. Houd ze droog: gebruik geen olie of montagepasta', 'Plaats de spie en schuif de bus en naaf op hun plaats', 'Draai de bouten gelijkmatig en om beurten aan tot 60 ft-lb (81 Nm)', 'Houd de spleet tussen flens en naaf open: is die dicht, dan klemt de conus niet', 'Zet voor demontage de bouten in de draadgaten en draai ze gelijkmatig aan'],
+    build: ['Maak de as, boring en beide conussen schoon. Houd ze droog: gebruik geen olie of montagepasta', 'Plaats de spie en schuif de bus en naaf op hun plaats', 'Draai de bouten gelijkmatig en om beurten aan tot 60 lb·ft (81 N·m)', 'Houd de spleet tussen flens en naaf open: is die dicht, dan klemt de conus niet', 'Zet voor demontage de bouten in de draadgaten en draai ze gelijkmatig aan'],
     buildNote: 'Schakel de aandrijving uit en vergrendel deze voordat u een bus monteert of verwijdert.',
     appH: 'Toepassingen',
     apps: ['Aandrijf-, keer- en ombuigtrommels van transportbanden', 'V-snaarschijven en tandriemschijven', 'Kettingwielen voor rollenketting', 'Koppelingen, ventilatoren en mengers', 'Elke andere naaf met een QD-boring E'],
@@ -213,21 +220,21 @@ const copy = {
     faq: [
       ['Passen ze in mijn bestaande QD-naaf?', 'Ja, als de naaf voor QD-maat E is geboord. Onze bus is het standaardtype en is daarmee uitwisselbaar.'],
       ['Maken jullie andere QD-maten?', 'Hier staat maat E. Neem contact met ons op als u een andere maat nodig hebt.'],
-      ['Welk koppel kan de bus overbrengen?', 'De koppelcapaciteit geven wij op aanvraag, omdat bij kleinere boringen meestal de as of spie de grens bepaalt. Stuur ons de asmaat, het vermogen en het toerental, dan controleren wij het.'],
-      ['Hoe bestel ik?', 'Stuur ons de boring, spiemaat, het materiaal en de naaf, of een foto met de maten van de oude bus.'],
+      ['Welk koppel kan de bus overbrengen?', 'De bus brengt in de naaf 20 000 lb·in (2260 N·m) over, vóór toepassing van een bedrijfsfactor. Bij kleinere boringen bepaalt de as of spie meestal een lagere grens. Stuur ons de asmaat, het vermogen en het toerental, dan controleren wij het.'],
+      ['Hoe bestel ik?', 'Stuur ons de boring, de spiemaat en eventuele opties, zoals de naaf, of een foto met de maten van de oude bus.'],
     ],
   },
   fr: {
     title: "Moyeux Amovibles QD, Type E — Trinidad | Q2 Machines",
     description: description.fr,
     h1Html: "Moyeux Amovibles QD<br><span>Type E</span>",
-    lead: "Des bagues coniques fendues qui bloquent un moyeu sur un arbre et se retirent sans dommage. Q2 Machines les fabrique dans son atelier, en fonte ductile ou en acier, à la taille QD standard type E, pour tambours, poulies, pignons, accouplements et tout autre moyeu alésé pour bague QD.",
-    facts: [["Type E", "taille QD standard"], ["38 alésages", "de 7/8 à 3-1/2 in"], ["2 matériaux", "fonte ductile ou acier"], ["3/4 in par pied", "conicité sur le diamètre"], ["3 vis", "pour monter ou retirer"]],
+    lead: "Des bagues coniques fendues qui bloquent un moyeu sur un arbre et se retirent sans dommage. Q2 Machines les fabrique dans son atelier, en fonte ductile, à la taille QD standard type E, pour tambours, poulies, pignons, accouplements et tout autre moyeu alésé pour bague QD.",
+    facts: [["Type E", "taille QD standard"], ["38 alésages", "de 7/8 à 3-1/2 in"], ["20 000 lb·in", "couple de la bague"], ["3/4 in par pied", "conicité sur le diamètre"], ["3 vis", "pour monter ou retirer"]],
     heroCaption: "Les lettres renvoient au tableau des cotes.",
     specH: '38 alésages, rainures et poids',
-    specNote: "Rainure : largeur de clavette × profondeur. † Rainure peu profonde : demande une clavette plus basse que la standard. Poids calculés pour la fonte ductile ; décimales avec point. Autres alésages sur demande.",
+    specNote: "Rainure : largeur de clavette × profondeur. † Rainure peu profonde : clavette rectangulaire fournie, pour une rainure d'arbre de profondeur standard. Les clavettes pour rainures standard ne sont pas fournies. Poids calculés pour la fonte ductile, sans visserie ; décimales avec point. Autres alésages sur demande.",
     geomH: "Cotes",
-    geomNote: "Cotes pour la sélection. Vérifiez le moyeu, l'arbre et la clavette avant de commander. Décimales avec point.",
+    geomNote: "Cotes pour la sélection. Vérifiez le moyeu, l'arbre et la clavette avant de commander. Décimales avec point. ‡ La capacité de couple est celle de la bague dans son moyeu, cône propre et sec, vis à 60 lb·ft, avant tout facteur de service. L'arbre ou la clavette peut imposer une limite plus basse, surtout pour les petits alésages.",
     geomCols: ["Réf.", "Cote", "in", "mm"],
     geom: dims('fr'),
     geomExtraCols: ["Caractéristique", "Spécification"],
@@ -236,7 +243,7 @@ const copy = {
     howH: 'Fonctionnement d’un moyeu QD',
     how: "La bague est fendue et son corps conique s'ajuste dans un cône identique du moyeu. Trois vis rapprochent les deux pièces et le cône referme la bague sur l'arbre avec un serrage uniforme. Pour la retirer, les mêmes vis se placent dans les trous taraudés et repoussent le moyeu hors du cône.",
     buildH: 'Montage et démontage',
-    build: ["Nettoyez l'arbre, l'alésage et les deux cônes. Laissez-les secs : ni huile ni antigrippant", 'Placez la clavette et glissez la bague et le moyeu en position', "Serrez les vis également, peu à peu et à tour de rôle, jusqu'à 60 ft-lb (81 Nm)", 'Laissez ouvert le jeu entre bride et moyeu : s’il se ferme, le cône ne serre pas', 'Pour démonter, placez les vis dans les trous taraudés et serrez-les également'],
+    build: ["Nettoyez l'arbre, l'alésage et les deux cônes. Laissez-les secs : ni huile ni antigrippant", 'Placez la clavette et glissez la bague et le moyeu en position', "Serrez les vis également, peu à peu et à tour de rôle, jusqu'à 60 lb·ft (81 N·m)", 'Laissez ouvert le jeu entre bride et moyeu : s’il se ferme, le cône ne serre pas', 'Pour démonter, placez les vis dans les trous taraudés et serrez-les également'],
     buildNote: "Isolez et consignez l'entraînement avant de monter ou de retirer une bague.",
     appH: 'Applications',
     apps: ['Tambours de tête, de pied et de contrainte de convoyeurs', 'Poulies pour courroies trapézoïdales et crantées', 'Pignons pour chaînes à rouleaux', 'Accouplements, ventilateurs et mélangeurs', 'Tout autre moyeu alésé pour bague QD E'],
@@ -246,8 +253,8 @@ const copy = {
     faq: [
       ['Conviennent-elles à mon moyeu QD actuel ?', 'Oui, si le moyeu est alésé pour la taille QD E. La nôtre est du type standard et est interchangeable avec lui.'],
       ['Fabriquez-vous d’autres tailles QD ?', 'La taille E est présentée ici. Contactez-nous si vous avez besoin d’une autre taille.'],
-      ['Quel couple peut-elle transmettre ?', "La capacité de couple est donnée sur demande, car pour les petits alésages c'est souvent l'arbre ou la clavette qui fixe la limite. Envoyez-nous le diamètre d'arbre, la puissance et la vitesse et nous vérifierons."],
-      ['Comment commander ?', "Envoyez-nous l'alésage, la clavette, le matériau et le moyeu, ou une photo et les cotes de l'ancienne bague."],
+      ['Quel couple peut-elle transmettre ?', "La bague transmet 20 000 lb·in (2260 N·m) dans son moyeu, avant tout facteur de service. Pour les petits alésages, l'arbre ou la clavette fixe souvent une limite plus basse. Envoyez-nous le diamètre d'arbre, la puissance et la vitesse et nous vérifierons."],
+      ['Comment commander ?', "Envoyez-nous l'alésage, la clavette et les options, comme le moyeu, ou une photo et les cotes de l'ancienne bague."],
     ],
   },
 };

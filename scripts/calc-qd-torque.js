@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Working estimate, NOT published: the data sheet and page say "on application" (2026-12-22).
+ * Working estimate behind no published figure: the page uses the owner's data sheet rating, 20,000 lb-in for Type E (2026-12-23).
  * Torque capacity of the QD bushings (inch-pound units), from the slip limit at the taper.
  *   screw preload      P = T / (K d)
  *   normal force       N = n P / (sin a + mu cos a)      a = taper half-angle
@@ -19,7 +19,7 @@ const SIZES = {
   E: { D: 3.834, engaged: 1.625, L: 2.625, n: 3, d: 0.5, As: 0.1419, wrench: 720, hubOD: 6.25 },
   F: { D: 4.437, engaged: 2.5, L: 3.625, n: 3, d: 0.5625, As: 0.182, wrench: 900, hubOD: 7.0 },
 };
-const RATING = { E: 20000, F: 28000 };   // in-lb, not published
+const RATING = { E: 20000, F: 28000 };   // in-lb; E matches the data sheet, F is not published
 
 function calc(s, mu = 0.15, K = 0.2) {
   const a = Math.atan(TAPER / 2);
