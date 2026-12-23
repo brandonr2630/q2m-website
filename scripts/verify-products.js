@@ -212,7 +212,8 @@ for (const fam of PN.filter((n) => n.specs && n.specs.rows && n.specs.rows.lengt
         check(defs.strings && defs.strings[k] === UI[ui][lang], `${file}: filter-defs string "${k}" is "${defs.strings && defs.strings[k]}", expected UI.${ui}.${lang}`);
       }
       for (const c of fcols.filter((x) => x.filter === 'select')) {
-        const want = [...new Set(rows.map((r) => String(r[c.key])))].sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
+        const want = [...new Set(rows.map((r) => String(r[c.key])))];
+        if (!c.rowOrder) want.sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
         const def = defs.columns.find((d) => d.key === c.key);
         check(!!def && JSON.stringify(def.options) === JSON.stringify(want), `${file}: ${c.key} options ${def && def.options} != ${want}`);
       }

@@ -312,11 +312,12 @@ function family(t, { id, order }) {
     hub: { drawing: img('hub-drawing', t.hubDrawing, hubAlt), sheet: `${t.img}/datasheets/Q2M-QD-Hub-Type-${t.k}-data-sheet.pdf` },
     geomFirst: true,   // dimensions table before the bore table
     specs: {
+      // Filters as on the gear reducer page; rowOrder keeps the options in table order (fractions do not sort as text)
       columns: [
         { key: 'model', type: 'text', sticky: true },
-        { key: 'bore', type: 'text', unit: 'in' },
-        { key: 'boremm', type: 'number', unit: 'mm' },
-        { key: 'keyway', type: 'text', unit: 'in' },
+        { key: 'bore', type: 'text', unit: 'in', filter: 'select', rowOrder: true },
+        { key: 'boremm', type: 'number', unit: 'mm', filter: 'range' },
+        { key: 'keyway', type: 'text', unit: 'in', filter: 'select', rowOrder: true },
         { key: 'lb', type: 'number', unit: 'lb' },
         { key: 'kg', type: 'number', unit: 'kg' },
       ],
