@@ -1,8 +1,8 @@
 'use strict';
 /**
- * Shaft bushings: the "shaft-bushings" category and one family page per QD type: "qd-bushings" (Type E, 38 inch bores)
- * and "qd-sf-bushings" (Type SF, 31 inch bores). TYPES holds the figures of each type; family() writes the page from them,
- * so the text of both pages stays the same. Everything follows the owner's data sheets of 2026-12-23 (bushing and hub);
+ * Shaft bushings: the "shaft-bushings" category and one family page per QD type: "qd-bushings" (Type E, 38 inch bores),
+ * "qd-f-bushings" (Type F, 43) and "qd-sf-bushings" (Type SF, 31). TYPES holds the figures of each type; family() writes the page from them,
+ * so the text of all pages stays the same. Everything follows the owner's data sheets of 2026-12-23 (bushing and hub; Type F has no hub sheet);
  * bores and weights are in products-data/qd/. Torque capacity is the bushing's own; no shaft or key limit note (owner decision).
  * Metric bores and other sizes come later. es, pt, nl and fr need native review.
  */
@@ -24,15 +24,16 @@ const QD_UI = {
 // Row ids use the decimal bore (QD-E-2.0625); an id can go in a ?item= quote link
 const decimal = (b) => b.split('-').reduce((sum, p) => sum + p.split('/').map(Number).reduce((a, n) => a / n), 0);
 const rowsOf = (k, bores) => bores.map(([bore, boremm, keyway, lb, kg]) => {
-  const [keywidth, keydepth] = keyway.split(' × ');   // a shallow keyway keeps its † on the depth
+  const [keywidth, keydepth = '—'] = keyway.split(' × ');   // a shallow keyway keeps its † on the depth
   return { id: `QD-${k}-${decimal(bore)}`, model: `QD ${k} ${bore}`, bore, boremm, keywidth, keydepth, lb, kg };
 });
 
 // Per type: torque in lb·in and N·m (tq, nm in English format; tqi, nmi in the other languages), cap screw, set screw,
-// tightening torque, and the bushing and hub dimensions as [in, mm]
+// tightening torque, and the bushing and hub dimensions as [in, mm]. Without hubDims the hub is on application (no hub
+// section). keyless: a bore without keyway, key or set screw; its keyway cells are '—' and its torque is on application.
 const TYPES = {
   E: {
-    k: 'E', img: 'assets/products/qd-bushings', rows: rowsOf('E', require('./products-data/qd/e-bores.json')), max: '3-1/2',
+    k: 'E', img: 'assets/products/qd-bushings', rows: rowsOf('E', require('./products-data/qd/e-bores.json')), min: '7/8', max: '3-1/2',
     tq: '20,000', tqi: '20 000', nm: '2,260', nmi: '2260', wrenchFt: '60 lb·ft', wrench: '60 lb·ft (81 N·m)',
     screw: '1/2-13 UNC', screwL: '2-3/4', set: '3/8-16 UNC', setMin: '1', setMax: '1-1/2',
     dims: { A: ['0.750', '19.0'], B: ['3.834', '97.4'], D: ['6.000', '152.4'], E: ['1.875', '47.6'], F: ['1.625', '41.3'], L: ['2.625', '66.7'], BC: ['5.000', '127.0'] },
@@ -40,8 +41,16 @@ const TYPES = {
     render: [598, 653], drawing: [1600, 1034], hubDrawing: [1600, 1000],
     view: l5('the flange face', 'la cara de la brida', 'da face do flange', 'de flens', 'la face de bride'),
   },
+  F: {
+    k: 'F', img: 'assets/products/qd-f-bushings', rows: rowsOf('F', require('./products-data/qd/f-bores.json')), min: '1', max: '4', keyless: '4',
+    tq: '30,000', tqi: '30 000', nm: '3,390', nmi: '3390', wrenchFt: '75 lb·ft', wrench: '75 lb·ft (102 N·m)',
+    screw: '9/16-12 UNC', screwL: '3-5/8', set: '1/2-13 UNC', setMin: '1', setMax: '1-3/4',
+    dims: { A: ['0.813', '20.6'], B: ['4.437', '112.7'], D: ['6.625', '168.3'], E: ['2.812', '71.4'], F: ['2.500', '63.5'], L: ['3.625', '92.1'], BC: ['5.625', '142.9'] },
+    render: [900, 906], drawing: [1600, 1002],
+    view: l5('the taper end', 'el extremo del cono', 'da extremidade do cone', 'de conuszijde', "l'extrémité du cône"),
+  },
   SF: {
-    k: 'SF', img: 'assets/products/qd-sf-bushings', rows: rowsOf('SF', require('./products-data/qd/sf-bores.json')), max: '2-3/4',
+    k: 'SF', img: 'assets/products/qd-sf-bushings', rows: rowsOf('SF', require('./products-data/qd/sf-bores.json')), min: '7/8', max: '2-3/4',
     tq: '11,000', tqi: '11 000', nm: '1,243', nmi: '1243', wrenchFt: '30 lb·ft', wrench: '30 lb·ft (41 N·m)',
     screw: '3/8-16 UNC', screwL: '2', set: '5/16-18 UNC', setMin: '3/4', setMax: '1-1/4',
     dims: { A: ['0.563', '14.3'], B: ['3.125', '79.4'], D: ['4.625', '117.5'], E: ['1.500', '38.1'], F: ['1.250', '31.8'], L: ['2.063', '52.4'], BC: ['3.875', '98.4'] },
@@ -55,6 +64,11 @@ const tileAlt = l5('QD shaft bushing schematic', 'Esquema de buje QD', 'Esquema 
 
 // Page text and tables of one QD type (t: an entry of TYPES)
 function content(t) {
+  const k0 = t.keyless;
+  // Keyless bore: note under the bore table, torque note, and the "all bores" wording
+  const noKey = k0 ? l5(` The ${k0} in bore has no keyway, key or set screw.`, ` El agujero de ${k0} in no lleva chavetero, chaveta ni prisionero.`, ` O furo de ${k0} in não tem rasgo, chaveta nem parafuso de fixação.`, ` De boring van ${k0} in heeft geen spiebaan, spie of stelschroef.`, ` L'alésage de ${k0} in n'a ni rainure, ni clavette, ni vis de pression.`) : l5('', '', '', '', '');
+  const noKeyTq = k0 ? l5(` The torque capacity of the ${k0} in bore, which has no key, is on application.`, ` La capacidad de par del agujero de ${k0} in, sin chaveta, es a consultar.`, ` A capacidade de torque do furo de ${k0} in, sem chaveta, é sob consulta.`, ` De koppelcapaciteit van de boring van ${k0} in, zonder spie, is op aanvraag.`, ` La capacité de couple de l'alésage de ${k0} in, sans clavette, est sur demande.`) : l5('', '', '', '', '');
+  const allBores = k0 ? l5('all keyed bores', 'todos los agujeros con chavetero', 'todos os furos com rasgo', 'alle boringen met spiebaan', 'tous les alésages rainurés') : l5('all bores', 'todos los agujeros', 'todos os furos', 'alle boringen', 'tous les alésages');
   // Data sheet dimensions: [ref, name per language]; the figures are in t.dims
   const DIMS = [
     ['A', l5('Flange thickness', 'Espesor de la brida', 'Espessura do flange', 'Flensdikte', 'Épaisseur de la bride')],
@@ -69,7 +83,7 @@ function content(t) {
     [l5('Type', 'Tipo', 'Tipo', 'Type', 'Type'), l5(`QD Type ${t.k}, split taper with flange`, `QD tipo ${t.k}, cono partido con brida`, `QD tipo ${t.k}, cone bipartido com flange`, `QD type ${t.k}, gespleten conus met flens`, `QD type ${t.k}, cône fendu avec bride`)],
     [l5('Material', 'Material', 'Material', 'Materiaal', 'Matériau'), l5('Ductile iron, ASTM A536 65-45-12', 'Hierro dúctil, ASTM A536 65-45-12', 'Ferro dúctil, ASTM A536 65-45-12', 'Nodulair gietijzer, ASTM A536 65-45-12', 'Fonte ductile, ASTM A536 65-45-12')],
     [l5('Finish', 'Acabado', 'Acabamento', 'Afwerking', 'Finition'), l5('Black oxide', 'Óxido negro', 'Óxido negro', 'Zwart geoxideerd', 'Oxyde noir')],
-    [l5('Torque capacity', 'Capacidad de par', 'Capacidade de torque', 'Koppelcapaciteit', 'Capacité de couple'), l5(`${t.tq} lb·in (${t.nm} N·m), all bores ‡`, `${t.tqi} lb·in (${t.nmi} N·m), todos los agujeros ‡`, `${t.tqi} lb·in (${t.nmi} N·m), todos os furos ‡`, `${t.tqi} lb·in (${t.nmi} N·m), alle boringen ‡`, `${t.tqi} lb·in (${t.nmi} N·m), tous les alésages ‡`)],
+    [l5('Torque capacity', 'Capacidad de par', 'Capacidade de torque', 'Koppelcapaciteit', 'Capacité de couple'), l5(`${t.tq} lb·in (${t.nm} N·m), ${allBores.en} ‡`, `${t.tqi} lb·in (${t.nmi} N·m), ${allBores.es} ‡`, `${t.tqi} lb·in (${t.nmi} N·m), ${allBores.pt} ‡`, `${t.tqi} lb·in (${t.nmi} N·m), ${allBores.nl} ‡`, `${t.tqi} lb·in (${t.nmi} N·m), ${allBores.fr} ‡`)],
     [l5('Taper', 'Conicidad', 'Conicidade', 'Coniciteit', 'Conicité'), l5('3/4 in per ft on diameter (1°47\'24" ±2\' per side)', '3/4 in por pie en el diámetro (1°47\'24" ±2\' por lado)', '3/4 in por pé no diâmetro (1°47\'24" ±2\' por lado)', '3/4 in per voet op de diameter (1°47\'24" ±2\' per zijde)', '3/4 in par pied sur le diamètre (1°47\'24" ±2\' par côté)')],
     [l5('Taper contact', 'Contacto del cono', 'Contato do cone', 'Conuscontact', 'Portée du cône'), l5('80% minimum on ring gauge (ref. MPTA-B6i)', '80 % mínimo con calibre de anillo (ref. MPTA-B6i)', 'Mínimo de 80% com calibrador anel (ref. MPTA-B6i)', 'Minimaal 80% op ringkaliber (ref. MPTA-B6i)', '80 % minimum à la bague calibre (réf. MPTA-B6i)')],
     [l5('Bore tolerance', 'Tolerancia del agujero', 'Tolerância do furo', 'Boringtolerantie', "Tolérance d'alésage"), l5(...Array(5).fill('+0.002 / -0.000 in (+0.05 / -0.00 mm)'))],
@@ -82,6 +96,7 @@ function content(t) {
       `3 bouten ${t.screw} × ${t.screwL} in, Grade 5; stelschroef ${t.set} × ${t.setMin} tot ${t.setMax} in, boven de spie; spie voor ondiepe spiebanen †`,
       `3 vis ${t.screw} × ${t.screwL} in, grade 5 ; vis de pression ${t.set} × ${t.setMin} à ${t.setMax} in, sur la clavette ; clavette pour rainures peu profondes †`)],
   ];
+  if (!t.hubDims) FEATURES.push([l5('Options', 'Opciones', 'Opções', 'Opties', 'Options'), l5(`Weld-on hub, Type ${t.k}, on application`, `Cubo soldable tipo ${t.k}, a consultar`, `Cubo soldável tipo ${t.k}, sob consulta`, `Lasnaaf type ${t.k}, op aanvraag`, `Moyeu à souder type ${t.k}, sur demande`)]);
   const dims = (l) => DIMS.map(([ref, name]) => [ref, name[l], ...t.dims[ref]]);
   const features = (l) => FEATURES.map(([k, v]) => [k[l], v[l]]);
 
@@ -95,7 +110,7 @@ function content(t) {
     ['L', DIMS[5][1]],
     ['BC', DIMS[6][1]],
   ];
-  const hubDims = (l) => HUB_DIMS.map(([ref, name]) => [ref, name[l], ...t.hubDims[ref]]);
+  const hubDims = (l) => t.hubDims && HUB_DIMS.map(([ref, name]) => [ref, name[l], ...t.hubDims[ref]]);
   const hubAlt = l5(
     `Drawing of the weld-on hub for QD Type ${t.k} bushings: view on the bushing side and section through a bolt hole, with dimension letters A, B, C, D, P, L and BC`,
     `Plano del cubo soldable para bujes QD tipo ${t.k}: vista del lado del buje y sección por un agujero, con las cotas A, B, C, D, P, L y BC`,
@@ -117,11 +132,11 @@ function content(t) {
     `Plan du moyeu amovible QD type ${t.k} : vue de ${t.view.fr} et coupe par les trous, avec les cotes A, B, D, E, F, L et BC`);
 
   const description = l5(
-    `Q2M QD Type ${t.k} bushings in ${t.rows.length} inch bores from 7/8 to ${t.max} in, ductile iron, ${t.tq} lb·in. Dimensions, keyways, weights and data sheet. Made in Trinidad.`,
-    `Bujes QD tipo ${t.k} de Q2M en ${t.rows.length} agujeros de 7/8 a ${t.max} in, hierro dúctil, ${t.tqi} lb·in. Dimensiones, chaveteros, pesos y ficha. Hechos en Trinidad.`,
-    `Buchas QD tipo ${t.k} da Q2M em ${t.rows.length} furos de 7/8 a ${t.max} in, ferro dúctil, ${t.tqi} lb·in. Dimensões, rasgos, pesos e ficha técnica. Feitas em Trinidad.`,
-    `Q2M QD-klembussen type ${t.k} in ${t.rows.length} boringen van 7/8 tot ${t.max} in, nodulair gietijzer, ${t.tqi} lb·in. Maten, spiebanen, gewichten en datasheet.`,
-    `Moyeux amovibles QD type ${t.k} Q2M en ${t.rows.length} alésages de 7/8 à ${t.max} in, fonte ductile, ${t.tqi} lb·in. Cotes, rainures, poids et fiche technique.`);
+    `Q2M QD Type ${t.k} bushings in ${t.rows.length} inch bores from ${t.min} to ${t.max} in, ductile iron, ${t.tq} lb·in. Dimensions, keyways, weights and data sheet. Made in Trinidad.`,
+    `Bujes QD tipo ${t.k} de Q2M en ${t.rows.length} agujeros de ${t.min} a ${t.max} in, hierro dúctil, ${t.tqi} lb·in. Dimensiones, chaveteros, pesos y ficha. Hechos en Trinidad.`,
+    `Buchas QD tipo ${t.k} da Q2M em ${t.rows.length} furos de ${t.min} a ${t.max} in, ferro dúctil, ${t.tqi} lb·in. Dimensões, rasgos, pesos e ficha técnica. Feitas em Trinidad.`,
+    `Q2M QD-klembussen type ${t.k} in ${t.rows.length} boringen van ${t.min} tot ${t.max} in, nodulair gietijzer, ${t.tqi} lb·in. Maten, spiebanen, gewichten en datasheet.`,
+    `Moyeux amovibles QD type ${t.k} Q2M en ${t.rows.length} alésages de ${t.min} à ${t.max} in, fonte ductile, ${t.tqi} lb·in. Cotes, rainures, poids et fiche technique.`);
 
   const LINK = '/services/fabrication-and-machining.html';
   const copy = {
@@ -130,17 +145,17 @@ function content(t) {
       description: description.en,
       h1Html: `QD Bushings<br><span>Type ${t.k}</span>`,
       lead: `Split taper bushings that lock a hub to a shaft and come off again without damage. Q2 Machines makes them in its own workshop, in ductile iron, to the standard QD Type ${t.k} size, for pulleys, sheaves, sprockets, couplings and any other hub bored for a QD bushing.`,
-      facts: [[`Type ${t.k}`, "standard QD size"], [`${t.rows.length} bores`, `7/8 to ${t.max} in`], [`${t.tq} lb·in`, "bushing torque capacity"], ["3/4 in per ft", "taper on diameter"], ["3 bolts", "to fit or remove"]],
+      facts: [[`Type ${t.k}`, "standard QD size"], [`${t.rows.length} bores`, `${t.min} to ${t.max} in`], [`${t.tq} lb·in`, "bushing torque capacity"], ["3/4 in per ft", "taper on diameter"], ["3 bolts", "to fit or remove"]],
       heroCaption: "Letters refer to the dimensions table.",
       specH: `${t.rows.length} bores, keyways and weights`,
-      specNote: "Keyway width is the key width; depth is the keyseat depth in the bushing. † Shallow keyway: rectangular key supplied, for a standard depth shaft keyseat. Keys for standard keyways are not included. Weights are calculated for ductile iron, without hardware. Other bores on application.",
+      specNote: "Keyway width is the key width; depth is the keyseat depth in the bushing. † Shallow keyway: rectangular key supplied, for a standard depth shaft keyseat. Keys for standard keyways are not included. Weights are calculated for ductile iron, without hardware. Other bores on application." + noKey.en,
       geomH: "Dimensions",
-      geomNote: `Dimensions are for selection. Confirm the mating hub, shaft and key sizes before ordering. ‡ Torque capacity is for the bushing in its hub, with a clean dry taper and bolts at ${t.wrenchFt}, before any drive service factor.`,
+      geomNote: `Dimensions are for selection. Confirm the mating hub, shaft and key sizes before ordering. ‡ Torque capacity is for the bushing in its hub, with a clean dry taper and bolts at ${t.wrenchFt}, before any drive service factor.${noKeyTq.en}`,
       geomCols: ["Ref", "Dimension", "in", "mm"],
       geom: dims('en'),
       geomExtraCols: ["Feature", "Specification"],
       geomExtra: features('en'),
-      hub: { h: "Matching weld-on hub", text: `A hub for Type ${t.k} bushings, made to order in ASTM A36 steel, for welding into conveyor pulleys and other fabricated parts. The body locates in the end disc, and the bushing fits from the flange side. Three ${t.screw} holes are tapped through for the bushing bolts, and the taper matches the bushing. Finish the taper after welding.`, caption: "Letters refer to the hub table.", button: "Hub data sheet", rows: hubDims('en') },
+      hub: t.hubDims && { h: "Matching weld-on hub", text: `A hub for Type ${t.k} bushings, made to order in ASTM A36 steel, for welding into conveyor pulleys and other fabricated parts. The body locates in the end disc, and the bushing fits from the flange side. Three ${t.screw} holes are tapped through for the bushing bolts, and the taper matches the bushing. Finish the taper after welding.`, caption: "Letters refer to the hub table.", button: "Hub data sheet", rows: hubDims('en') },
       howH: 'How a QD bushing works',
       how: 'The bushing is split and has a tapered barrel that fits a matching taper in the hub. Three cap screws pull the two together, and the taper closes the bushing onto the shaft with an even grip. To remove it, the same screws go into the threaded holes and push the hub off the taper.',
       buildH: 'Fitting and removal',
@@ -153,8 +168,8 @@ function content(t) {
       faqH: 'Frequently asked questions',
       faq: [
         ['Will these fit my existing QD hub?', `Yes, if the hub is bored for QD size ${t.k}. Ours is the standard type and is interchangeable with it.`],
-        ['Do you make other QD sizes?', 'Yes. Type E and Type SF are listed under Shaft Bushings. Contact us if you need another size.'],
-        ['What torque can it carry?', `The bushing carries ${t.tq} lb·in (${t.nm} N·m) in its hub, before any drive service factor. Send us the shaft size, power and speed and we will check it.`],
+        ['Do you make other QD sizes?', 'Yes. Types E, F and SF are listed under Shaft Bushings. Contact us if you need another size.'],
+        ['What torque can it carry?', `The bushing carries ${t.tq} lb·in (${t.nm} N·m) in its hub, before any drive service factor.${noKeyTq.en} Send us the shaft size, power and speed and we will check it.`],
         ['How do I order?', 'Send us the bore, key size and any options, such as the hub, or a photo and measurements of the old bushing.'],
       ],
     },
@@ -163,17 +178,17 @@ function content(t) {
       description: description.es,
       h1Html: `Bujes QD<br><span>Tipo ${t.k}</span>`,
       lead: `Bujes cónicos partidos que fijan un cubo a un eje y se retiran sin dañarlo. Q2 Machines los fabrica en su propio taller, en hierro dúctil, en el tamaño QD estándar tipo ${t.k}, para poleas, piñones, acoples y cualquier otro cubo mecanizado para buje QD.`,
-      facts: [[`Tipo ${t.k}`, "tamaño QD estándar"], [`${t.rows.length} agujeros`, `de 7/8 a ${t.max} in`], [`${t.tqi} lb·in`, "par del buje"], ["3/4 in por pie", "conicidad en el diámetro"], ["3 tornillos", "para montar o retirar"]],
+      facts: [[`Tipo ${t.k}`, "tamaño QD estándar"], [`${t.rows.length} agujeros`, `de ${t.min} a ${t.max} in`], [`${t.tqi} lb·in`, "par del buje"], ["3/4 in por pie", "conicidad en el diámetro"], ["3 tornillos", "para montar o retirar"]],
       heroCaption: "Las letras corresponden a la tabla de dimensiones.",
       specH: `${t.rows.length} agujeros, chaveteros y pesos`,
-      specNote: "Ancho del chavetero: ancho de la chaveta; profundidad: la del chavetero en el buje. † Chavetero poco profundo: se incluye chaveta rectangular, para un chavetero de profundidad estándar en el eje. Las chavetas para chaveteros estándar no están incluidas. Pesos calculados para hierro dúctil, sin tornillería; decimales con punto. Otros agujeros a consultar.",
+      specNote: "Ancho del chavetero: ancho de la chaveta; profundidad: la del chavetero en el buje. † Chavetero poco profundo: se incluye chaveta rectangular, para un chavetero de profundidad estándar en el eje. Las chavetas para chaveteros estándar no están incluidas. Pesos calculados para hierro dúctil, sin tornillería; decimales con punto. Otros agujeros a consultar." + noKey.es,
       geomH: "Dimensiones",
-      geomNote: `Dimensiones para selección. Confirme las medidas del cubo, el eje y la chaveta antes de pedir. Decimales con punto. ‡ La capacidad de par es la del buje en su cubo, con cono limpio y seco y tornillos a ${t.wrenchFt}, antes de aplicar el factor de servicio.`,
+      geomNote: `Dimensiones para selección. Confirme las medidas del cubo, el eje y la chaveta antes de pedir. Decimales con punto. ‡ La capacidad de par es la del buje en su cubo, con cono limpio y seco y tornillos a ${t.wrenchFt}, antes de aplicar el factor de servicio.${noKeyTq.es}`,
       geomCols: ["Ref.", "Dimensión", "in", "mm"],
       geom: dims('es'),
       geomExtraCols: ["Característica", "Especificación"],
       geomExtra: features('es'),
-      hub: { h: "Cubo soldable a juego", text: `Un cubo para bujes tipo ${t.k}, fabricado bajo pedido en acero ASTM A36, para soldar en poleas de transportadores y otras piezas fabricadas. El cuerpo se centra en el disco lateral y el buje entra por el lado de la brida. Tres agujeros ${t.screw} roscados pasantes reciben los tornillos del buje, y el cono coincide con el del buje. Termine el cono después de soldar.`, caption: "Las letras corresponden a la tabla del cubo.", button: "Ficha técnica del cubo", rows: hubDims('es') },
+      hub: t.hubDims && { h: "Cubo soldable a juego", text: `Un cubo para bujes tipo ${t.k}, fabricado bajo pedido en acero ASTM A36, para soldar en poleas de transportadores y otras piezas fabricadas. El cuerpo se centra en el disco lateral y el buje entra por el lado de la brida. Tres agujeros ${t.screw} roscados pasantes reciben los tornillos del buje, y el cono coincide con el del buje. Termine el cono después de soldar.`, caption: "Las letras corresponden a la tabla del cubo.", button: "Ficha técnica del cubo", rows: hubDims('es') },
       howH: 'Cómo funciona un buje QD',
       how: 'El buje está partido y tiene un cuerpo cónico que encaja en un cono igual en el cubo. Tres tornillos juntan ambas piezas y el cono cierra el buje sobre el eje con un agarre uniforme. Para retirarlo, los mismos tornillos se colocan en los agujeros roscados y empujan el cubo fuera del cono.',
       buildH: 'Montaje y desmontaje',
@@ -186,8 +201,8 @@ function content(t) {
       faqH: 'Preguntas frecuentes',
       faq: [
         ['¿Encajan en mi cubo QD actual?', `Sí, si el cubo está mecanizado para QD tamaño ${t.k}. El nuestro es el tipo estándar y es intercambiable con él.`],
-        ['¿Fabrican otros tamaños QD?', 'Sí. Los tipos E y SF figuran en Bujes para Eje. Contáctenos si necesita otro tamaño.'],
-        ['¿Qué par soporta?', `El buje transmite ${t.tqi} lb·in (${t.nmi} N·m) en su cubo, antes de aplicar el factor de servicio. Envíenos el diámetro del eje, la potencia y la velocidad y lo verificamos.`],
+        ['¿Fabrican otros tamaños QD?', 'Sí. Los tipos E, F y SF figuran en Bujes para Eje. Contáctenos si necesita otro tamaño.'],
+        ['¿Qué par soporta?', `El buje transmite ${t.tqi} lb·in (${t.nmi} N·m) en su cubo, antes de aplicar el factor de servicio.${noKeyTq.es} Envíenos el diámetro del eje, la potencia y la velocidad y lo verificamos.`],
         ['¿Cómo hago un pedido?', 'Envíenos el agujero, la chaveta y las opciones, como el cubo, o una foto y las medidas del buje anterior.'],
       ],
     },
@@ -196,17 +211,17 @@ function content(t) {
       description: description.pt,
       h1Html: `Buchas QD<br><span>Tipo ${t.k}</span>`,
       lead: `Buchas cônicas bipartidas que fixam um cubo a um eixo e podem ser retiradas sem danos. A Q2 Machines as fabrica na própria oficina, em ferro dúctil, no tamanho QD padrão tipo ${t.k}, para polias, rodas dentadas, acoplamentos e qualquer outro cubo usinado para bucha QD.`,
-      facts: [[`Tipo ${t.k}`, "tamanho QD padrão"], [`${t.rows.length} furos`, `de 7/8 a ${t.max} in`], [`${t.tqi} lb·in`, "torque da bucha"], ["3/4 in por pé", "conicidade no diâmetro"], ["3 parafusos", "para montar ou retirar"]],
+      facts: [[`Tipo ${t.k}`, "tamanho QD padrão"], [`${t.rows.length} furos`, `de ${t.min} a ${t.max} in`], [`${t.tqi} lb·in`, "torque da bucha"], ["3/4 in por pé", "conicidade no diâmetro"], ["3 parafusos", "para montar ou retirar"]],
       heroCaption: "As letras correspondem à tabela de dimensões.",
       specH: `${t.rows.length} furos, rasgos e pesos`,
-      specNote: "Largura do rasgo: largura da chaveta; profundidade: a do rasgo na bucha. † Rasgo raso: chaveta retangular incluída, para rasgo de profundidade padrão no eixo. Chavetas para rasgos padrão não estão incluídas. Pesos calculados para ferro dúctil, sem ferragens; decimais com ponto. Outros furos sob consulta.",
+      specNote: "Largura do rasgo: largura da chaveta; profundidade: a do rasgo na bucha. † Rasgo raso: chaveta retangular incluída, para rasgo de profundidade padrão no eixo. Chavetas para rasgos padrão não estão incluídas. Pesos calculados para ferro dúctil, sem ferragens; decimais com ponto. Outros furos sob consulta." + noKey.pt,
       geomH: "Dimensões",
-      geomNote: `Dimensões para seleção. Confirme as medidas do cubo, do eixo e da chaveta antes de pedir. Decimais com ponto. ‡ A capacidade de torque é a da bucha no cubo, com cone limpo e seco e parafusos a ${t.wrenchFt}, antes do fator de serviço.`,
+      geomNote: `Dimensões para seleção. Confirme as medidas do cubo, do eixo e da chaveta antes de pedir. Decimais com ponto. ‡ A capacidade de torque é a da bucha no cubo, com cone limpo e seco e parafusos a ${t.wrenchFt}, antes do fator de serviço.${noKeyTq.pt}`,
       geomCols: ["Ref.", "Dimensão", "in", "mm"],
       geom: dims('pt'),
       geomExtraCols: ["Característica", "Especificação"],
       geomExtra: features('pt'),
-      hub: { h: "Cubo soldável correspondente", text: `Um cubo para buchas tipo ${t.k}, fabricado sob encomenda em aço ASTM A36, para soldar em tambores de transportadores e outras peças fabricadas. O corpo se centra no disco lateral e a bucha entra pelo lado do flange. Três furos ${t.screw} roscados passantes recebem os parafusos da bucha, e o cone corresponde ao da bucha. Faça o acabamento do cone depois de soldar.`, caption: "As letras correspondem à tabela do cubo.", button: "Ficha técnica do cubo", rows: hubDims('pt') },
+      hub: t.hubDims && { h: "Cubo soldável correspondente", text: `Um cubo para buchas tipo ${t.k}, fabricado sob encomenda em aço ASTM A36, para soldar em tambores de transportadores e outras peças fabricadas. O corpo se centra no disco lateral e a bucha entra pelo lado do flange. Três furos ${t.screw} roscados passantes recebem os parafusos da bucha, e o cone corresponde ao da bucha. Faça o acabamento do cone depois de soldar.`, caption: "As letras correspondem à tabela do cubo.", button: "Ficha técnica do cubo", rows: hubDims('pt') },
       howH: 'Como funciona uma bucha QD',
       how: 'A bucha é bipartida e tem um corpo cônico que se encaixa em um cone igual no cubo. Três parafusos aproximam as duas peças e o cone fecha a bucha sobre o eixo com aperto uniforme. Para retirá-la, os mesmos parafusos vão nos furos roscados e empurram o cubo para fora do cone.',
       buildH: 'Montagem e desmontagem',
@@ -219,8 +234,8 @@ function content(t) {
       faqH: 'Perguntas frequentes',
       faq: [
         ['Servem no meu cubo QD atual?', `Sim, se o cubo for usinado para QD tamanho ${t.k}. A nossa é do tipo padrão e é intercambiável com ele.`],
-        ['Vocês fabricam outros tamanhos QD?', 'Sim. Os tipos E e SF estão em Buchas para Eixo. Fale conosco se precisar de outro tamanho.'],
-        ['Que torque ela suporta?', `A bucha transmite ${t.tqi} lb·in (${t.nmi} N·m) no cubo, antes do fator de serviço. Envie o diâmetro do eixo, a potência e a rotação e nós verificamos.`],
+        ['Vocês fabricam outros tamanhos QD?', 'Sim. Os tipos E, F e SF estão em Buchas para Eixo. Fale conosco se precisar de outro tamanho.'],
+        ['Que torque ela suporta?', `A bucha transmite ${t.tqi} lb·in (${t.nmi} N·m) no cubo, antes do fator de serviço.${noKeyTq.pt} Envie o diâmetro do eixo, a potência e a rotação e nós verificamos.`],
         ['Como faço o pedido?', 'Envie o furo, a chaveta e as opções, como o cubo, ou uma foto e as medidas da bucha antiga.'],
       ],
     },
@@ -229,17 +244,17 @@ function content(t) {
       description: description.nl,
       h1Html: `QD-klembussen<br><span>Type ${t.k}</span>`,
       lead: `Gespleten conische klembussen die een naaf op een as vastzetten en zonder schade weer loskomen. Q2 Machines maakt ze in de eigen werkplaats van nodulair gietijzer, in de standaard QD-maat type ${t.k}, voor trommels, riemschijven, kettingwielen, koppelingen en elke andere naaf met QD-boring.`,
-      facts: [[`Type ${t.k}`, "standaard QD-maat"], [`${t.rows.length} boringen`, `van 7/8 tot ${t.max} in`], [`${t.tqi} lb·in`, "koppel van de bus"], ["3/4 in per voet", "coniciteit op de diameter"], ["3 bouten", "voor montage en demontage"]],
+      facts: [[`Type ${t.k}`, "standaard QD-maat"], [`${t.rows.length} boringen`, `van ${t.min} tot ${t.max} in`], [`${t.tqi} lb·in`, "koppel van de bus"], ["3/4 in per voet", "coniciteit op de diameter"], ["3 bouten", "voor montage en demontage"]],
       heroCaption: "De letters verwijzen naar de maattabel.",
       specH: `${t.rows.length} boringen, spiebanen en gewichten`,
-      specNote: "Spiebaanbreedte: breedte van de spie; diepte: van de spiebaan in de bus. † Ondiepe spiebaan: rechthoekige spie meegeleverd, voor een spiebaan van standaarddiepte in de as. Spieën voor standaard spiebanen zijn niet inbegrepen. Gewichten berekend voor nodulair gietijzer, zonder bevestigingsmateriaal; decimalen met punt. Andere boringen op aanvraag.",
+      specNote: "Spiebaanbreedte: breedte van de spie; diepte: van de spiebaan in de bus. † Ondiepe spiebaan: rechthoekige spie meegeleverd, voor een spiebaan van standaarddiepte in de as. Spieën voor standaard spiebanen zijn niet inbegrepen. Gewichten berekend voor nodulair gietijzer, zonder bevestigingsmateriaal; decimalen met punt. Andere boringen op aanvraag." + noKey.nl,
       geomH: "Afmetingen",
-      geomNote: `Maten voor selectie. Controleer naaf, as en spie voordat u bestelt. Decimalen met punt. ‡ De koppelcapaciteit geldt voor de bus in de naaf, met een schone, droge conus en bouten op ${t.wrenchFt}, vóór toepassing van een bedrijfsfactor.`,
+      geomNote: `Maten voor selectie. Controleer naaf, as en spie voordat u bestelt. Decimalen met punt. ‡ De koppelcapaciteit geldt voor de bus in de naaf, met een schone, droge conus en bouten op ${t.wrenchFt}, vóór toepassing van een bedrijfsfactor.${noKeyTq.nl}`,
       geomCols: ["Ref.", "Maat", "in", "mm"],
       geom: dims('nl'),
       geomExtraCols: ["Kenmerk", "Specificatie"],
       geomExtra: features('nl'),
-      hub: { h: "Bijpassende lasnaaf", text: `Een naaf voor klembussen type ${t.k}, op bestelling gemaakt van staal ASTM A36, om in transportbandtrommels en andere constructies te lassen. Het lichaam centreert in de eindschijf en de bus gaat er vanaf de flenszijde in. Drie doorlopend getapte gaten ${t.screw} zijn voor de busbouten, en de conus past bij die van de bus. Werk de conus na het lassen af.`, caption: "De letters verwijzen naar de naaftabel.", button: "Datasheet naaf", rows: hubDims('nl') },
+      hub: t.hubDims && { h: "Bijpassende lasnaaf", text: `Een naaf voor klembussen type ${t.k}, op bestelling gemaakt van staal ASTM A36, om in transportbandtrommels en andere constructies te lassen. Het lichaam centreert in de eindschijf en de bus gaat er vanaf de flenszijde in. Drie doorlopend getapte gaten ${t.screw} zijn voor de busbouten, en de conus past bij die van de bus. Werk de conus na het lassen af.`, caption: "De letters verwijzen naar de naaftabel.", button: "Datasheet naaf", rows: hubDims('nl') },
       howH: 'Hoe een QD-klembus werkt',
       how: 'De bus is gespleten en heeft een conisch lichaam dat in een gelijke conus in de naaf past. Drie bouten trekken beide delen samen en de conus klemt de bus gelijkmatig op de as. Voor demontage gaan dezelfde bouten in de draadgaten en drukken ze de naaf van de conus.',
       buildH: 'Montage en demontage',
@@ -252,8 +267,8 @@ function content(t) {
       faqH: 'Veelgestelde vragen',
       faq: [
         ['Passen ze in mijn bestaande QD-naaf?', `Ja, als de naaf voor QD-maat ${t.k} is geboord. Onze bus is het standaardtype en is daarmee uitwisselbaar.`],
-        ['Maken jullie andere QD-maten?', 'Ja. Type E en type SF staan onder Klembussen. Neem contact met ons op als u een andere maat nodig hebt.'],
-        ['Welk koppel kan de bus overbrengen?', `De bus brengt in de naaf ${t.tqi} lb·in (${t.nmi} N·m) over, vóór toepassing van een bedrijfsfactor. Stuur ons de asmaat, het vermogen en het toerental, dan controleren wij het.`],
+        ['Maken jullie andere QD-maten?', 'Ja. Type E, F en SF staan onder Klembussen. Neem contact met ons op als u een andere maat nodig hebt.'],
+        ['Welk koppel kan de bus overbrengen?', `De bus brengt in de naaf ${t.tqi} lb·in (${t.nmi} N·m) over, vóór toepassing van een bedrijfsfactor.${noKeyTq.nl} Stuur ons de asmaat, het vermogen en het toerental, dan controleren wij het.`],
         ['Hoe bestel ik?', 'Stuur ons de boring, de spiemaat en eventuele opties, zoals de naaf, of een foto met de maten van de oude bus.'],
       ],
     },
@@ -262,17 +277,17 @@ function content(t) {
       description: description.fr,
       h1Html: `Moyeux Amovibles QD<br><span>Type ${t.k}</span>`,
       lead: `Des bagues coniques fendues qui bloquent un moyeu sur un arbre et se retirent sans dommage. Q2 Machines les fabrique dans son atelier, en fonte ductile, à la taille QD standard type ${t.k}, pour tambours, poulies, pignons, accouplements et tout autre moyeu alésé pour bague QD.`,
-      facts: [[`Type ${t.k}`, "taille QD standard"], [`${t.rows.length} alésages`, `de 7/8 à ${t.max} in`], [`${t.tqi} lb·in`, "couple de la bague"], ["3/4 in par pied", "conicité sur le diamètre"], ["3 vis", "pour monter ou retirer"]],
+      facts: [[`Type ${t.k}`, "taille QD standard"], [`${t.rows.length} alésages`, `de ${t.min} à ${t.max} in`], [`${t.tqi} lb·in`, "couple de la bague"], ["3/4 in par pied", "conicité sur le diamètre"], ["3 vis", "pour monter ou retirer"]],
       heroCaption: "Les lettres renvoient au tableau des cotes.",
       specH: `${t.rows.length} alésages, rainures et poids`,
-      specNote: "Largeur de rainure : largeur de la clavette ; profondeur : celle de la rainure dans la bague. † Rainure peu profonde : clavette rectangulaire fournie, pour une rainure d'arbre de profondeur standard. Les clavettes pour rainures standard ne sont pas fournies. Poids calculés pour la fonte ductile, sans visserie ; décimales avec point. Autres alésages sur demande.",
+      specNote: "Largeur de rainure : largeur de la clavette ; profondeur : celle de la rainure dans la bague. † Rainure peu profonde : clavette rectangulaire fournie, pour une rainure d'arbre de profondeur standard. Les clavettes pour rainures standard ne sont pas fournies. Poids calculés pour la fonte ductile, sans visserie ; décimales avec point. Autres alésages sur demande." + noKey.fr,
       geomH: "Cotes",
-      geomNote: `Cotes pour la sélection. Vérifiez le moyeu, l'arbre et la clavette avant de commander. Décimales avec point. ‡ La capacité de couple est celle de la bague dans son moyeu, cône propre et sec, vis à ${t.wrenchFt}, avant tout facteur de service.`,
+      geomNote: `Cotes pour la sélection. Vérifiez le moyeu, l'arbre et la clavette avant de commander. Décimales avec point. ‡ La capacité de couple est celle de la bague dans son moyeu, cône propre et sec, vis à ${t.wrenchFt}, avant tout facteur de service.${noKeyTq.fr}`,
       geomCols: ["Réf.", "Cote", "in", "mm"],
       geom: dims('fr'),
       geomExtraCols: ["Caractéristique", "Spécification"],
       geomExtra: features('fr'),
-      hub: { h: "Moyeu à souder assorti", text: `Un moyeu pour bagues type ${t.k}, fabriqué sur commande en acier ASTM A36, à souder dans les tambours de convoyeurs et autres pièces fabriquées. Le corps se centre dans le flasque et la bague s'introduit côté bride. Trois trous ${t.screw} taraudés débouchants reçoivent les vis de la bague, et le cône correspond à celui de la bague. Finissez le cône après soudage.`, caption: "Les lettres renvoient au tableau du moyeu.", button: "Fiche technique du moyeu", rows: hubDims('fr') },
+      hub: t.hubDims && { h: "Moyeu à souder assorti", text: `Un moyeu pour bagues type ${t.k}, fabriqué sur commande en acier ASTM A36, à souder dans les tambours de convoyeurs et autres pièces fabriquées. Le corps se centre dans le flasque et la bague s'introduit côté bride. Trois trous ${t.screw} taraudés débouchants reçoivent les vis de la bague, et le cône correspond à celui de la bague. Finissez le cône après soudage.`, caption: "Les lettres renvoient au tableau du moyeu.", button: "Fiche technique du moyeu", rows: hubDims('fr') },
       howH: 'Fonctionnement d’un moyeu QD',
       how: "La bague est fendue et son corps conique s'ajuste dans un cône identique du moyeu. Trois vis rapprochent les deux pièces et le cône referme la bague sur l'arbre avec un serrage uniforme. Pour la retirer, les mêmes vis se placent dans les trous taraudés et repoussent le moyeu hors du cône.",
       buildH: 'Montage et démontage',
@@ -285,8 +300,8 @@ function content(t) {
       faqH: 'Questions fréquentes',
       faq: [
         ['Conviennent-elles à mon moyeu QD actuel ?', `Oui, si le moyeu est alésé pour la taille QD ${t.k}. La nôtre est du type standard et est interchangeable avec lui.`],
-        ['Fabriquez-vous d’autres tailles QD ?', 'Oui. Les types E et SF figurent dans Moyeux Amovibles pour Arbre. Contactez-nous si vous avez besoin d’une autre taille.'],
-        ['Quel couple peut-elle transmettre ?', `La bague transmet ${t.tqi} lb·in (${t.nmi} N·m) dans son moyeu, avant tout facteur de service. Envoyez-nous le diamètre d'arbre, la puissance et la vitesse et nous vérifierons.`],
+        ['Fabriquez-vous d’autres tailles QD ?', 'Oui. Les types E, F et SF figurent dans Moyeux Amovibles pour Arbre. Contactez-nous si vous avez besoin d’une autre taille.'],
+        ['Quel couple peut-elle transmettre ?', `La bague transmet ${t.tqi} lb·in (${t.nmi} N·m) dans son moyeu, avant tout facteur de service.${noKeyTq.fr} Envoyez-nous le diamètre d'arbre, la puissance et la vitesse et nous vérifierons.`],
         ['Comment commander ?', "Envoyez-nous l'alésage, la clavette et les options, comme le moyeu, ou une photo et les cotes de l'ancienne bague."],
       ],
     },
@@ -295,7 +310,7 @@ function content(t) {
   return { copy, description, renderAlt, drawingAlt, hubAlt };
 }
 
-// Family node of one type; both use the same layout
+// Family node of one type; all use the same layout
 function family(t, { id, order }) {
   const { copy, description, renderAlt, drawingAlt, hubAlt } = content(t);
   const img = (name, [w, h], alt) => ({ file: `${t.img}/${name}.webp`, jpg: `${t.img}/${name}.jpg`, w, h, alt });
@@ -317,7 +332,7 @@ function family(t, { id, order }) {
     sheet: `${t.img}/datasheets/Q2M-QD-Bushing-Type-${t.k}-data-sheet.pdf`,   // English only
     rowLinks: false,   // no quote column (owner request); the quote button stays at the foot of the page
     // Matching weld-on hub section (copy.hub)
-    hub: { drawing: img('hub-drawing', t.hubDrawing, hubAlt), sheet: `${t.img}/datasheets/Q2M-QD-Hub-Type-${t.k}-data-sheet.pdf` },
+    hub: t.hubDims && { drawing: img('hub-drawing', t.hubDrawing, hubAlt), sheet: `${t.img}/datasheets/Q2M-QD-Hub-Type-${t.k}-data-sheet.pdf` },
     geomFirst: true,   // dimensions table before the bore table
     specs: {
       // List filters (products-facets.js); typeLabel names this family in the bushing type list.
@@ -361,6 +376,7 @@ const BUSHING_NODES = [
     tileImage: { file: `${TYPES.E.img}/tile.webp`, w: 600, h: 600, alt: tileAlt },
   },
   family(TYPES.E, { id: 'qd-bushings', order: 10 }),
+  family(TYPES.F, { id: 'qd-f-bushings', order: 15 }),
   family(TYPES.SF, { id: 'qd-sf-bushings', order: 20 }),
 ];
 

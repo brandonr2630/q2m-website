@@ -31,6 +31,7 @@ const PAGES = ['products/index.html', 'products/power-transmission-equipment/ind
   'products/power-transmission-equipment/gear-reducers/ocr-rp-series/index.html', 'products/bulk-material-handling/index.html',
   'products/bulk-material-handling/silos/index.html', 'products/bulk-material-handling/silos/cement-silos/index.html',
   'products/power-transmission-equipment/shaft-bushings/index.html', 'products/power-transmission-equipment/shaft-bushings/qd-bushings/index.html',
+  'products/power-transmission-equipment/shaft-bushings/qd-f-bushings/index.html',
   'products/power-transmission-equipment/shaft-bushings/qd-sf-bushings/index.html',
   'products/geotechnical-testing-equipment/index.html', 'products/geotechnical-testing-equipment/dynamic-cone-penetrometer/index.html'];
 
@@ -75,8 +76,8 @@ for (const lang of LANGS) {
         check(img.attr('alt') === '', `${file}: tile image next to a visible name must have alt="" (got "${img.attr('alt')}")`);
       }
     });
-    if (rel.includes('ocr-rp-series') || rel.includes('cement-silos') || rel.includes('dynamic-cone') || /qd-(sf-)?bushings/.test(rel)) {
-      const wantOrder = rel.includes('cement-silos') ? SILO_ORDER : rel.includes('dynamic-cone') ? DCP_ORDER : /qd-(sf-)?bushings/.test(rel) ? QD_ORDER : FAMILY_ORDER;
+    if (rel.includes('ocr-rp-series') || rel.includes('cement-silos') || rel.includes('dynamic-cone') || /qd-(s?f-)?bushings/.test(rel)) {
+      const wantOrder = rel.includes('cement-silos') ? SILO_ORDER : rel.includes('dynamic-cone') ? DCP_ORDER : /qd-(s?f-)?bushings/.test(rel) ? (rel.includes('qd-f-') ? QD_ORDER.replace(' #hub', '') : QD_ORDER) : FAMILY_ORDER;
       const order = $('.prod-main').children().map((_, el) => {
         const id = $(el).attr('id');
         if (id) return `#${id}`;
@@ -222,7 +223,7 @@ for (const fam of PN.filter((n) => n.specs && n.specs.rows && n.specs.rows.lengt
         check(defs.strings && defs.strings[k] === UI[ui][lang], `${file}: filter-defs string "${k}" is "${defs.strings && defs.strings[k]}", expected UI.${ui}.${lang}`);
       }
       for (const c of fcols.filter((x) => x.filter !== 'range')) {
-        const want = [...new Set(rows.map((r) => String(r[c.key])))];
+        const want = [...new Set(rows.map((r) => String(r[c.key])))].filter((v) => v !== '—');
         if (!c.rowOrder) want.sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
         const def = defs.columns.find((d) => d.key === c.key);
         check(!!def && JSON.stringify(def.options) === JSON.stringify(want), `${file}: ${c.key} options ${def && def.options} != ${want}`);
