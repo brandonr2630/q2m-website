@@ -294,7 +294,7 @@ const BUSHING_NODES = [
     tileImage: { file: `${IMG}/tile.webp`, w: 600, h: 600, alt: tileAlt },
     compact: true,   // render beside the title; the drawing sits beside the dimensions table
     images: [{ file: `${IMG}/render.webp`, jpg: `${IMG}/render.jpg`, w: 598, h: 653, alt: renderAlt }],
-    drawing: { file: `${IMG}/drawing.webp`, jpg: `${IMG}/drawing.jpg`, w: 1600, h: 1034, alt: drawingAlt },
+    drawing: { file: `${IMG}/bushing-drawing.webp`, jpg: `${IMG}/bushing-drawing.jpg`, w: 1600, h: 1034, alt: drawingAlt },
     sheet: `${IMG}/datasheets/Q2M-QD-Bushing-Type-E-data-sheet.pdf`,   // English only
     rowLinks: false,   // no quote column (owner request); the quote button stays at the foot of the page
     // Matching weld-on hub section (copy.hub)
