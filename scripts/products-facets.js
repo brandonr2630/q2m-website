@@ -83,8 +83,8 @@
         var next = btns.filter(function (b) { return !b.hidden && b.getAttribute('aria-pressed') === 'false'; })[0];
         if (next) next.focus();
       });
-      body.appendChild(facet('fc-' + c.key, c.label + (c.unit ? ' (' + c.unit + ')' : ''), [el('div', { class: 'facet-list' }, btns), more]));
-      return { btns: btns, more: more };
+      var group = body.appendChild(facet('fc-' + c.key, c.label + (c.unit ? ' (' + c.unit + ')' : ''), [el('div', { class: 'facet-list' }, btns), more]));
+      return { btns: btns, more: more, group: group };
     });
     // Results button, pinned to the foot of the panel: goes to the table, hidden while the table is on screen
     var scroller = table.parentNode, go = el('button', { type: 'button', class: 'facet-go' });
@@ -117,6 +117,7 @@
           if (fold && can.indexOf(o) >= 0) spare = true;
         });
         lists[i].more.hidden = !spare;
+        lists[i].group.hidden = !can.length;
       });
       D.types.forEach(function (t, i) {
         if (!t.rows) return;

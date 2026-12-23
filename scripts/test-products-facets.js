@@ -6,7 +6,7 @@ const { NODES } = require('./products-data');
 
 const load = (id) => {
   const n = NODES.find((x) => x.id === id);
-  const cols = n.specs.columns.filter((c) => c.filter === 'list').map((c) => ({ key: c.key, options: [...new Set(n.specs.rows.map((r) => r[c.key]))] }));
+  const cols = n.specs.columns.filter((c) => c.filter === 'list').map((c) => ({ key: c.key, options: [...new Set(n.specs.rows.map((r) => r[c.key]))].filter((v) => v !== '—') }));
   return { cols, rows: n.specs.rows.map((r) => cols.map((c) => r[c.key])) };
 };
 const { cols, rows } = load('qd-sf-bushings');
@@ -37,4 +37,10 @@ assert.deepStrictEqual(F.parseQuery('?bore=9&x=1&keywidth=%E0%A4%A', cols), {});
 assert.strictEqual(n({ bore: ['3-1/2'] }, E), 1);
 assert.strictEqual(n({ bore: ['3-1/2'] }), 0);
 assert.strictEqual(n({ bore: ['2'] }, E), 1);
+// Type F: the keyless 4 in bore shows under its shaft diameter and never under a keyway
+const FF = load('qd-f-bushings');
+assert.strictEqual(n({}, FF), 43);
+assert.strictEqual(n({ bore: ['4'] }, FF), 1);
+assert.deepStrictEqual(F.available(FF.cols[1], 1, FF.rows, { bore: ['4'] }, FF.cols), []);
+assert.strictEqual(n({ keywidth: ['7/8'] }, FF), 7);
 console.log('products-facets: all tests passed');

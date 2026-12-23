@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /**
- * QD bushing page images, Types E and SF, from the data sheet artwork in products-data/qd/ (the drawings' English
- * captions are removed so one image serves all languages). SF artwork comes from import-qd-sheets.py.
+ * QD bushing page images, Types E, F and SF, from the data sheet artwork in products-data/qd/ (the drawings' English
+ * captions are removed so one image serves all languages). F and SF artwork comes from import-qd-sheets.py;
+ * a type without a hub sheet has no hub drawing.
  * Run by hand:  cd scripts && node build-qd-images.js
  */
 'use strict';
@@ -12,6 +13,7 @@ const SRC = path.join(__dirname, 'products-data', 'qd');
 const ASSETS = path.resolve(__dirname, '..', 'assets', 'products');
 const TYPES = [
   { out: 'qd-bushings', render: 'e-render.png', drawing: 'e-drawing.png', hub: 'hub-drawing.png' },
+  { out: 'qd-f-bushings', render: 'f-render.png', drawing: 'f-drawing.png' },
   { out: 'qd-sf-bushings', render: 'sf-render.png', drawing: 'sf-drawing.png', hub: 'sf-hub-drawing.png' },
 ];
 const WHITE = { r: 255, g: 255, b: 255 };
@@ -26,7 +28,7 @@ async function main() {
     const render = path.join(SRC, t.render);
     await save(sharp(render), dir, 'render');
     await save(sharp(path.join(SRC, t.drawing)).resize({ width: 1600 }), dir, 'bushing-drawing');
-    await save(sharp(path.join(SRC, t.hub)).resize({ width: 1600 }), dir, 'hub-drawing');
+    if (t.hub) await save(sharp(path.join(SRC, t.hub)).resize({ width: 1600 }), dir, 'hub-drawing');
     await sharp(render).resize({ width: 600, height: 600, fit: 'contain', background: WHITE }).webp({ quality: 86 }).toFile(path.join(dir, 'tile.webp'));
   }
 }

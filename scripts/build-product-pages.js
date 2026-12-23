@@ -344,7 +344,7 @@ function filterDefs(lang, n) {
   const columns = n.specs.columns.filter((c) => c.filter).map((c) => {
     const d = { key: c.key, type: c.filter === 'range' ? 'range' : 'enum', label: c.filterLabel ? UI[c.filterLabel][code] : colLabel(c, code), unit: c.unit || null };
     if (d.type === 'enum') {
-      d.options = [...new Set(rows.map((r) => String(r[c.key])))];
+      d.options = [...new Set(rows.map((r) => String(r[c.key])))].filter((v) => v !== '—');   // '—': not applicable, no filter value
       if (!c.rowOrder) d.options.sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
     } else {
       const v = rows.map((r) => Number(r[c.key]));
