@@ -1,8 +1,8 @@
 'use strict';
 /**
  * Shaft bushings: the "shaft-bushings" category and one family page per QD type: "qd-bushings" (Type E, 38 inch bores),
- * "qd-f-bushings" (Type F, 43) and "qd-sf-bushings" (Type SF, 31). TYPES holds the figures of each type; family() writes the page from them,
- * so the text of all pages stays the same. Everything follows the owner's data sheets of 2026-12-23 (bushing and hub; Type F has no hub sheet);
+ * "qd-f-bushings" (Type F, 43), "qd-sf-bushings" (Type SF, 31) and "qd-sk-bushings" (Type SK, 29). TYPES holds the figures of each type; family() writes the page from them,
+ * so the text of all pages stays the same. Everything follows the owner's data sheets of 2026-12-23 (bushing and hub; Types F and SK have no hub sheet);
  * bores and weights are in products-data/qd/. Torque capacity is the bushing's own; no shaft or key limit note (owner decision).
  * Metric bores and other sizes come later. es, pt, nl and fr need native review.
  */
@@ -47,6 +47,14 @@ const TYPES = {
     screw: '9/16-12 UNC', screwL: '3-5/8', set: '1/2-13 UNC', setMin: '1', setMax: '1-3/4',
     dims: { A: ['0.813', '20.6'], B: ['4.437', '112.7'], D: ['6.625', '168.3'], E: ['2.812', '71.4'], F: ['2.500', '63.5'], L: ['3.625', '92.1'], BC: ['5.625', '142.9'] },
     render: [900, 906], drawing: [1600, 1002],
+    view: l5('the taper end', 'el extremo del cono', 'da extremidade do cone', 'de conuszijde', "l'extrémité du cône"),
+  },
+  SK: {
+    k: 'SK', img: 'assets/products/qd-sk-bushings', rows: rowsOf('SK', require('./products-data/qd/sk-bores.json')), min: '1/2', max: '2-7/16',
+    tq: '7,000', tqi: '7000', nm: '791', nmi: '791', wrenchFt: '15 lb·ft', wrench: '15 lb·ft (20 N·m)',
+    screw: '5/16-18 UNC', screwL: '2', set: '5/16-18 UNC', setMin: '5/8', setMax: '1-1/4',
+    dims: { A: ['0.563', '14.3'], B: ['2.812', '71.4'], D: ['3.875', '98.4'], E: ['1.375', '34.9'], F: ['1.250', '31.8'], L: ['1.938', '49.2'], BC: ['3.313', '84.1'] },
+    render: [900, 928], drawing: [1600, 1035],
     view: l5('the taper end', 'el extremo del cono', 'da extremidade do cone', 'de conuszijde', "l'extrémité du cône"),
   },
   SF: {

@@ -1,11 +1,11 @@
-"""Import the owner's QD bushing and hub data sheets (reportlab PDFs), Types SF and F, for the website.
+"""Import the owner's QD bushing and hub data sheets (reportlab PDFs), Types SK, SF and F, for the website.
 
 Run:  python scripts/import-qd-sheets.py SF <bushing-sheet.pdf> <hub-sheet.pdf>   (needs pymupdf)
-      python scripts/import-qd-sheets.py F <bushing-sheet.pdf>                    (no hub sheet: hub on application)
+      python scripts/import-qd-sheets.py F|SK <bushing-sheet.pdf>                 (no hub sheet: hub on application)
 then: cd scripts && node build-qd-images.js
 
 Writes the site copy of each PDF with the two standing edits (see handoff.md): "Q²" becomes "Q2" in the subtitle,
-and dimension F sits above E on the bushing drawing. Also writes the page artwork (sf-*.png, f-*.png, without the English
+and dimension F sits above E on the bushing drawing. Also writes the page artwork (<type>-*.png, without the English
 captions, so one image serves all languages). Every edit must match the expected number of times, or the script stops.
 """
 import os, re, sys
@@ -14,7 +14,7 @@ import pymupdf
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ART = os.path.join(R, 'scripts', 'products-data', 'qd')
 K = sys.argv[1]
-assert K in ('SF', 'F')
+assert K in ('SK', 'SF', 'F')
 OUT = os.path.join(R, 'assets', 'products', f'qd-{K.lower()}-bushings', 'datasheets')
 os.makedirs(OUT, exist_ok=True)
 
@@ -39,15 +39,20 @@ def f_above_e_sf(s):
     return s[:a] + re.sub(rb'\d+\.\d+', lambda m: rows.get(m[0], m[0]), s[a:z]) + s[z:]
 
 
-def f_above_e_f(s):
-    # Extension lines of F (317.26) and E (322.55) swap lengths, then the two rows swap heights
-    s = once(s, b'317.2642 560.89 l', b'317.2642 #EXT l')
-    s = once(s, b'322.5472 572.39 l', b'322.5472 560.89 l')
-    s = once(s, b'#EXT', b'572.39')
-    a, z = s.index(b'n 275 575.39 m 292.7736'), s.index(b'n 275 552.39 m')
-    rows = {b'575.39': b'563.89', b'573.89': b'562.39', b'576.89': b'565.39', b'572.19': b'560.69'}
-    rows.update({v: k for k, v in list(rows.items())})
-    return s[:a] + re.sub(rb'\d+\.\d+', lambda m: rows.get(m[0], m[0]), s[a:z]) + s[z:]
+def f_above_e(x0, xf, xe, ye, yf, yl):
+    # Sheets of Types F and SK. Extension lines of F and E swap lengths, then the two rows swap heights.
+    # x0: left end of the rows; xf, xe: right ends of F and E; ye, yf, yl: row heights of E, F and L
+    n = lambda v: f'{v:.4f}'.rstrip('0').rstrip('.').encode()
+
+    def edit(s):
+        s = once(s, n(xf) + b' ' + n(yf - 3) + b' l', n(xf) + b' #EXT l')
+        s = once(s, n(xe) + b' ' + n(ye - 3) + b' l', n(xe) + b' ' + n(yf - 3) + b' l')
+        s = once(s, b'#EXT', n(ye - 3))
+        a, z = s.index(b'n ' + n(x0) + b' ' + n(ye) + b' m'), s.index(b'n ' + n(x0) + b' ' + n(yl) + b' m')
+        rows = {n(ye + d): n(yf + d) for d in (0, -1.5, 1.5, -3.2)}
+        rows.update({v: k for k, v in list(rows.items())})
+        return s[:a] + re.sub(rb'\d+\.\d+', lambda m: rows.get(m[0], m[0]), s[a:z]) + s[z:]
+    return edit
 
 
 def sheet(src, out, art, clip, captions, edit=lambda s: s):
@@ -66,7 +71,8 @@ def sheet(src, out, art, clip, captions, edit=lambda s: s):
 
 
 k = K.lower()
-clip, edit, width = {'SF': ((100, 140, 362, 312), f_above_e_sf, 612), 'F': ((100, 132, 362, 296), f_above_e_f, 900)}[K]
+clip, edit, width = {'SF': ((100, 140, 362, 312), f_above_e_sf, 612), 'F': ((100, 132, 362, 296), f_above_e(275, 317.2642, 322.5472, 575.39, 563.89, 552.39), 900),
+                     'SK': ((100, 138, 366, 310), f_above_e(279, 317.0645, 320.871, 563.89, 551.39, 538.89), 900)}[K]
 d, p = sheet(sys.argv[2], f'Q2M-QD-Bushing-Type-{K}-data-sheet.pdf', f'{k}-drawing.png', clip,
              [b'View on taper end', b'Section through bolt holes'], edit)
 render, = [x for x in p.get_images(full=True) if x[2] == width]
