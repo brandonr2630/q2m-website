@@ -11,14 +11,21 @@ const l5 = (en, es, pt, nl, fr) => ({ en, es, pt, nl, fr });
 const QD_UI = {
   col_bore: l5('Bore', 'Agujero', 'Furo', 'Boring', 'Alésage'),
   col_boremm: l5('Bore', 'Agujero', 'Furo', 'Boring', 'Alésage'),
-  col_keyway: l5('Keyway', 'Chavetero', 'Rasgo de chaveta', 'Spiebaan', 'Rainure'),
+  col_keywidth: l5('Keyway width', 'Ancho del chavetero', 'Largura do rasgo', 'Spiebaanbreedte', 'Largeur de rainure'),
+  col_keydepth: l5('Keyway depth', 'Profundidad del chavetero', 'Profundidade do rasgo', 'Spiebaandiepte', 'Profondeur de rainure'),
+  facet_bore: l5('Shaft diameter', 'Diámetro del eje', 'Diâmetro do eixo', 'Asdiameter', "Diamètre d'arbre"),
+  facet_type: l5('Bushing type', 'Tipo de buje', 'Tipo de bucha', 'Type klembus', 'Type de bague'),
+  facet_more: l5('Select more', 'Seleccionar más', 'Selecionar mais', 'Meer selecteren', 'Sélectionner plus'),
   col_lb: l5('Weight', 'Peso', 'Peso', 'Gewicht', 'Poids'),
   col_kg: l5('Weight', 'Peso', 'Peso', 'Gewicht', 'Poids'),
 };
 
 // Row ids use the decimal bore (QD-E-2.0625); an id can go in a ?item= quote link
 const decimal = (b) => b.split('-').reduce((sum, p) => sum + p.split('/').map(Number).reduce((a, n) => a / n), 0);
-const rowsOf = (k, bores) => bores.map(([bore, boremm, keyway, lb, kg]) => ({ id: `QD-${k}-${decimal(bore)}`, model: `QD ${k} ${bore}`, bore, boremm, keyway, lb, kg }));
+const rowsOf = (k, bores) => bores.map(([bore, boremm, keyway, lb, kg]) => {
+  const [keywidth, keydepth] = keyway.split(' × ');   // a shallow keyway keeps its † on the depth
+  return { id: `QD-${k}-${decimal(bore)}`, model: `QD ${k} ${bore}`, bore, boremm, keywidth, keydepth, lb, kg };
+});
 
 // Per type: torque in lb·in and N·m (tq, nm in English format; tqi, nmi in the other languages), cap screw, set screw,
 // tightening torque, and the bushing and hub dimensions as [in, mm]
@@ -125,7 +132,7 @@ function content(t) {
       facts: [[`Type ${t.k}`, "standard QD size"], [`${t.rows.length} bores`, `7/8 to ${t.max} in`], [`${t.tq} lb·in`, "bushing torque capacity"], ["3/4 in per ft", "taper on diameter"], ["3 bolts", "to fit or remove"]],
       heroCaption: "Letters refer to the dimensions table.",
       specH: `${t.rows.length} bores, keyways and weights`,
-      specNote: "Keyway is key width × keyseat depth. † Shallow keyway: rectangular key supplied, for a standard depth shaft keyseat. Keys for standard keyways are not included. Weights are calculated for ductile iron, without hardware. Other bores on application.",
+      specNote: "Keyway width is the key width; depth is the keyseat depth in the bushing. † Shallow keyway: rectangular key supplied, for a standard depth shaft keyseat. Keys for standard keyways are not included. Weights are calculated for ductile iron, without hardware. Other bores on application.",
       geomH: "Dimensions",
       geomNote: `Dimensions are for selection. Confirm the mating hub, shaft and key sizes before ordering. ‡ Torque capacity is for the bushing in its hub, with a clean dry taper and bolts at ${t.wrenchFt}, before any drive service factor.`,
       geomCols: ["Ref", "Dimension", "in", "mm"],
@@ -158,7 +165,7 @@ function content(t) {
       facts: [[`Tipo ${t.k}`, "tamaño QD estándar"], [`${t.rows.length} agujeros`, `de 7/8 a ${t.max} in`], [`${t.tqi} lb·in`, "par del buje"], ["3/4 in por pie", "conicidad en el diámetro"], ["3 tornillos", "para montar o retirar"]],
       heroCaption: "Las letras corresponden a la tabla de dimensiones.",
       specH: `${t.rows.length} agujeros, chaveteros y pesos`,
-      specNote: "Chavetero: ancho de chaveta × profundidad. † Chavetero poco profundo: se incluye chaveta rectangular, para un chavetero de profundidad estándar en el eje. Las chavetas para chaveteros estándar no están incluidas. Pesos calculados para hierro dúctil, sin tornillería; decimales con punto. Otros agujeros a consultar.",
+      specNote: "Ancho del chavetero: ancho de la chaveta; profundidad: la del chavetero en el buje. † Chavetero poco profundo: se incluye chaveta rectangular, para un chavetero de profundidad estándar en el eje. Las chavetas para chaveteros estándar no están incluidas. Pesos calculados para hierro dúctil, sin tornillería; decimales con punto. Otros agujeros a consultar.",
       geomH: "Dimensiones",
       geomNote: `Dimensiones para selección. Confirme las medidas del cubo, el eje y la chaveta antes de pedir. Decimales con punto. ‡ La capacidad de par es la del buje en su cubo, con cono limpio y seco y tornillos a ${t.wrenchFt}, antes de aplicar el factor de servicio.`,
       geomCols: ["Ref.", "Dimensión", "in", "mm"],
@@ -191,7 +198,7 @@ function content(t) {
       facts: [[`Tipo ${t.k}`, "tamanho QD padrão"], [`${t.rows.length} furos`, `de 7/8 a ${t.max} in`], [`${t.tqi} lb·in`, "torque da bucha"], ["3/4 in por pé", "conicidade no diâmetro"], ["3 parafusos", "para montar ou retirar"]],
       heroCaption: "As letras correspondem à tabela de dimensões.",
       specH: `${t.rows.length} furos, rasgos e pesos`,
-      specNote: "Rasgo: largura da chaveta × profundidade. † Rasgo raso: chaveta retangular incluída, para rasgo de profundidade padrão no eixo. Chavetas para rasgos padrão não estão incluídas. Pesos calculados para ferro dúctil, sem ferragens; decimais com ponto. Outros furos sob consulta.",
+      specNote: "Largura do rasgo: largura da chaveta; profundidade: a do rasgo na bucha. † Rasgo raso: chaveta retangular incluída, para rasgo de profundidade padrão no eixo. Chavetas para rasgos padrão não estão incluídas. Pesos calculados para ferro dúctil, sem ferragens; decimais com ponto. Outros furos sob consulta.",
       geomH: "Dimensões",
       geomNote: `Dimensões para seleção. Confirme as medidas do cubo, do eixo e da chaveta antes de pedir. Decimais com ponto. ‡ A capacidade de torque é a da bucha no cubo, com cone limpo e seco e parafusos a ${t.wrenchFt}, antes do fator de serviço.`,
       geomCols: ["Ref.", "Dimensão", "in", "mm"],
@@ -224,7 +231,7 @@ function content(t) {
       facts: [[`Type ${t.k}`, "standaard QD-maat"], [`${t.rows.length} boringen`, `van 7/8 tot ${t.max} in`], [`${t.tqi} lb·in`, "koppel van de bus"], ["3/4 in per voet", "coniciteit op de diameter"], ["3 bouten", "voor montage en demontage"]],
       heroCaption: "De letters verwijzen naar de maattabel.",
       specH: `${t.rows.length} boringen, spiebanen en gewichten`,
-      specNote: "Spiebaan: spiebreedte × diepte. † Ondiepe spiebaan: rechthoekige spie meegeleverd, voor een spiebaan van standaarddiepte in de as. Spieën voor standaard spiebanen zijn niet inbegrepen. Gewichten berekend voor nodulair gietijzer, zonder bevestigingsmateriaal; decimalen met punt. Andere boringen op aanvraag.",
+      specNote: "Spiebaanbreedte: breedte van de spie; diepte: van de spiebaan in de bus. † Ondiepe spiebaan: rechthoekige spie meegeleverd, voor een spiebaan van standaarddiepte in de as. Spieën voor standaard spiebanen zijn niet inbegrepen. Gewichten berekend voor nodulair gietijzer, zonder bevestigingsmateriaal; decimalen met punt. Andere boringen op aanvraag.",
       geomH: "Afmetingen",
       geomNote: `Maten voor selectie. Controleer naaf, as en spie voordat u bestelt. Decimalen met punt. ‡ De koppelcapaciteit geldt voor de bus in de naaf, met een schone, droge conus en bouten op ${t.wrenchFt}, vóór toepassing van een bedrijfsfactor.`,
       geomCols: ["Ref.", "Maat", "in", "mm"],
@@ -257,7 +264,7 @@ function content(t) {
       facts: [[`Type ${t.k}`, "taille QD standard"], [`${t.rows.length} alésages`, `de 7/8 à ${t.max} in`], [`${t.tqi} lb·in`, "couple de la bague"], ["3/4 in par pied", "conicité sur le diamètre"], ["3 vis", "pour monter ou retirer"]],
       heroCaption: "Les lettres renvoient au tableau des cotes.",
       specH: `${t.rows.length} alésages, rainures et poids`,
-      specNote: "Rainure : largeur de clavette × profondeur. † Rainure peu profonde : clavette rectangulaire fournie, pour une rainure d'arbre de profondeur standard. Les clavettes pour rainures standard ne sont pas fournies. Poids calculés pour la fonte ductile, sans visserie ; décimales avec point. Autres alésages sur demande.",
+      specNote: "Largeur de rainure : largeur de la clavette ; profondeur : celle de la rainure dans la bague. † Rainure peu profonde : clavette rectangulaire fournie, pour une rainure d'arbre de profondeur standard. Les clavettes pour rainures standard ne sont pas fournies. Poids calculés pour la fonte ductile, sans visserie ; décimales avec point. Autres alésages sur demande.",
       geomH: "Cotes",
       geomNote: `Cotes pour la sélection. Vérifiez le moyeu, l'arbre et la clavette avant de commander. Décimales avec point. ‡ La capacité de couple est celle de la bague dans son moyeu, cône propre et sec, vis à ${t.wrenchFt}, avant tout facteur de service.`,
       geomCols: ["Réf.", "Cote", "in", "mm"],
@@ -312,12 +319,15 @@ function family(t, { id, order }) {
     hub: { drawing: img('hub-drawing', t.hubDrawing, hubAlt), sheet: `${t.img}/datasheets/Q2M-QD-Hub-Type-${t.k}-data-sheet.pdf` },
     geomFirst: true,   // dimensions table before the bore table
     specs: {
-      // Filters as on the gear reducer page; rowOrder keeps the options in table order (fractions do not sort as text)
+      // List filters (products-facets.js); typeLabel names this family in the bushing type list.
+      // rowOrder keeps the options in table order (fractions do not sort as text)
+      facets: { typeLabel: t.k },
       columns: [
         { key: 'model', type: 'text', sticky: true },
-        { key: 'bore', type: 'text', unit: 'in', filter: 'select', rowOrder: true },
-        { key: 'boremm', type: 'number', unit: 'mm', filter: 'range' },
-        { key: 'keyway', type: 'text', unit: 'in', filter: 'select', rowOrder: true },
+        { key: 'bore', type: 'text', unit: 'in', filter: 'list', rowOrder: true, filterLabel: 'facet_bore' },
+        { key: 'boremm', type: 'number', unit: 'mm' },
+        { key: 'keywidth', type: 'text', unit: 'in', filter: 'list', rowOrder: true },
+        { key: 'keydepth', type: 'text', unit: 'in', filter: 'list', rowOrder: true },
         { key: 'lb', type: 'number', unit: 'lb' },
         { key: 'kg', type: 'number', unit: 'kg' },
       ],

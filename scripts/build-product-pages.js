@@ -342,7 +342,7 @@ function filterDefs(lang, n) {
   const code = lang.code;
   const rows = n.specs.rows;
   const columns = n.specs.columns.filter((c) => c.filter).map((c) => {
-    const d = { key: c.key, type: c.filter === 'select' ? 'enum' : 'range', label: colLabel(c, code), unit: c.unit || null };
+    const d = { key: c.key, type: c.filter === 'range' ? 'range' : 'enum', label: c.filterLabel ? UI[c.filterLabel][code] : colLabel(c, code), unit: c.unit || null };
     if (d.type === 'enum') {
       d.options = [...new Set(rows.map((r) => String(r[c.key])))];
       if (!c.rowOrder) d.options.sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
@@ -358,7 +358,14 @@ function filterDefs(lang, n) {
     models: UI.filter_models[code], all: UI.filter_all[code], clear: UI.filter_clear[code], count: UI.filter_count[code],
     none: UI.filter_none[code], min: UI.filter_min[code], max: UI.filter_max[code], active: UI.filter_active[code],
   };
-  return JSON.stringify({ columns, strings }).replace(/</g, '\\u003c');
+  if (!n.specs.facets) return JSON.stringify({ columns, strings }).replace(/</g, '\\u003c');
+  // List filters: the sibling types come with their rows, so a type shows only while it has a match
+  strings.type = UI.facet_type[code];
+  strings.more = UI.facet_more[code];
+  const types = kids(n.parent).filter((s) => s.specs && s.specs.facets).map((s) => (s.id === n.id
+    ? { label: s.specs.facets.typeLabel }
+    : { label: s.specs.facets.typeLabel, href: T.nodeUrl(PNODES, s.id, code), rows: s.specs.rows.map((r) => columns.map((c) => r[c.key])) }));
+  return JSON.stringify({ columns, strings, types }).replace(/</g, '\\u003c');
 }
 
 const { GEARBOX } = require('./products-gear-intro');
@@ -368,6 +375,9 @@ const CUTAWAY_JS = fs.readFileSync(path.join(__dirname, 'products-silo-cutaway.j
 if (/<\/script/i.test(CUTAWAY_JS)) throw new Error('products-silo-cutaway.js must not contain "</script"');
 const FILTERS_JS = fs.readFileSync(path.join(__dirname, 'products-filters.js'), 'utf-8').replace(/\r\n/g, '\n').trim();
 if (/<\/script/i.test(FILTERS_JS)) throw new Error('products-filters.js must not contain "</script"');
+
+const FACETS_JS = fs.readFileSync(path.join(__dirname, 'products-facets.js'), 'utf-8').replace(/\r\n/g, '\n').trim();
+if (/<\/script/i.test(FACETS_JS)) throw new Error('products-facets.js must not contain "</script"');
 
 const UNITS_JS = fs.readFileSync(path.join(__dirname, 'products-units.js'), 'utf-8').replace(/\r\n/g, '\n').trim();
 if (/<\/script/i.test(UNITS_JS)) throw new Error('products-units.js must not contain "</script"');
@@ -735,6 +745,22 @@ const PRODUCTS_CSS = `
 .products-page .filters-clear:hover:not(:disabled){background:var(--gold-dim);}
 .products-page .filters-clear:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
 .products-page .filters-clear:disabled{border-color:var(--border);color:var(--text-2);cursor:default;}
+.products-page .facet-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;}
+.products-page .facet-clear,.products-page .facet-v,.products-page .facet-more{appearance:none;background:none;border:0;margin:0;padding:3px 0;min-height:28px;font:inherit;font-size:15px;line-height:1.4;text-align:left;text-decoration:none;color:var(--text-2);cursor:pointer;}
+.products-page .facet-clear,.products-page .facet-more{color:var(--gold);white-space:nowrap;}
+.products-page .facet-clear:disabled{visibility:hidden;}
+.products-page .facet{border-top:1px solid var(--border);padding:10px 0;}
+.products-page .facet .facet-h{margin:0 0 4px;font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;letter-spacing:.5px;line-height:1.3;color:var(--text);}
+.products-page .facet-list{columns:2;column-gap:12px;}
+.products-page .facet-v{display:block;box-sizing:border-box;width:100%;padding-left:18px;position:relative;break-inside:avoid;font-variant-numeric:tabular-nums;}
+.products-page .facet-more{padding-left:4px;}
+.products-page .facet-v[hidden],.products-page .facet-more[hidden]{display:none;}
+.products-page .facet-v.on{color:var(--text);font-weight:600;}
+.products-page span.facet-v{cursor:default;}
+.products-page .facet-v.on::before{content:'\\2713';position:absolute;left:0;color:var(--gold);}
+.products-page a.facet-v:hover,.products-page button.facet-v:hover,.products-page .facet-more:hover,.products-page .facet-clear:hover{color:var(--gold);text-decoration:underline;}
+.products-page .facets a:focus-visible,.products-page .facets button:focus-visible{outline:2px solid var(--gold);outline-offset:1px;}
+@media(max-width:899px){.products-page .facet-clear,.products-page .facet-v,.products-page .facet-more{min-height:44px;padding-top:10px;padding-bottom:10px;}.products-page .facet-list{columns:3;}}
 .products-page .spec-scroll{position:relative;overflow:auto;max-height:75vh;border:1px solid var(--border);background:var(--ink);}
 .products-page .spec-scroll:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
 .products-page .spec-table{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;font-variant-numeric:tabular-nums;}
@@ -958,7 +984,7 @@ function build(page, lang) {
   if (withTable) {
     $('body').append(`<script type="application/json" id="filter-defs">${filterDefs(lang, page.node)}</script>
 <script>
-${FILTERS_JS}
+${page.node.specs.facets ? FACETS_JS : FILTERS_JS}
 </script>
 `);
   }

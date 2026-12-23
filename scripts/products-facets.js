@@ -1,0 +1,135 @@
+/* List filters (catalogue style) for spec tables, inlined by build-product-pages.js on families with specs.facets; reads script#filter-defs.
+   Every value is a toggle button: values in one list add up, lists narrow each other, and values that no longer apply are hidden.
+   Links to the sibling types carry the selection and show only while that type has a matching row.
+   Pure helpers are exported for Node tests (test-products-facets.js). */
+(function () {
+  'use strict';
+  function dec(s) { try { return decodeURIComponent(s.replace(/\+/g, ' ')); } catch (e) { return ''; } }
+  function pairs(search) { return String(search || '').replace(/^\?/, '').split('&').filter(Boolean); }
+  // Query -> state { bore: ['2', '2-1/16'] }; unknown keys and values dropped.
+  function parseQuery(search, cols) {
+    var st = {};
+    pairs(search).forEach(function (p) {
+      var i = p.indexOf('='), k = dec(i < 0 ? p : p.slice(0, i)), v = dec(i < 0 ? '' : p.slice(i + 1)).split(',');
+      cols.forEach(function (c) {
+        if (c.key !== k) return;
+        var on = c.options.filter(function (o) { return v.indexOf(o) >= 0; });
+        if (on.length) st[k] = on;
+      });
+    });
+    return st;
+  }
+  // search with its filter params replaced by the state; others (utm_* etc.) kept in order.
+  function withState(search, st, cols) {
+    var out = pairs(search).filter(function (p) { return !cols.some(function (c) { return c.key === dec(p.split('=')[0]); }); });
+    cols.forEach(function (c) { if (st[c.key]) out.push(c.key + '=' + st[c.key].map(encodeURIComponent).join(',')); });
+    return out.length ? '?' + out.join('&') : '';
+  }
+  // row: values in column order; skip: a key left out of the test
+  function matches(row, st, cols, skip) {
+    return cols.every(function (c, i) { return c.key === skip || !st[c.key] || st[c.key].indexOf(row[i]) >= 0; });
+  }
+  // Values of one list that still have a row under the other lists; selected values always stay
+  function available(col, i, rows, st, cols) {
+    return col.options.filter(function (o) {
+      return (st[col.key] || []).indexOf(o) >= 0 || rows.some(function (r) { return r[i] === o && matches(r, st, cols, col.key); });
+    });
+  }
+  function toggle(st, col, v) {
+    var on = st[col.key] || [], out = {};
+    for (var k in st) out[k] = st[k];
+    out[col.key] = col.options.filter(function (o) { return (on.indexOf(o) >= 0) !== (o === v); });
+    if (!out[col.key].length) delete out[col.key];
+    return out;
+  }
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = { parseQuery: parseQuery, withState: withState, matches: matches, available: available, toggle: toggle };
+    return;
+  }
+
+  function init() {
+    var table = document.querySelector('.spec-table'), defsEl = document.getElementById('filter-defs');
+    if (!table || !defsEl) return;
+    var D = JSON.parse(defsEl.textContent), S = D.strings, cols = D.columns, st, open = {};
+    var trs = [].slice.call(table.tBodies[0].rows);
+    var rows = trs.map(function (r) { return cols.map(function (c) { return r.getAttribute('data-' + c.key); }); });
+    function el(tag, props, kids) {
+      var e = document.createElement(tag);
+      for (var k in props) if (k === 'text') e.textContent = props[k]; else e.setAttribute(k, props[k]);
+      (kids || []).forEach(function (c) { e.appendChild(c); });
+      return e;
+    }
+    function facet(id, title, kids) {
+      return el('div', { class: 'facet', role: 'group', 'aria-labelledby': id }, [el('p', { class: 'facet-h', id: id, text: title })].concat(kids));
+    }
+    var count = el('p', { class: 'filters-count', role: 'status', 'aria-live': 'polite' });
+    var clear = el('button', { type: 'button', class: 'facet-clear', text: S.clear });
+    var badge = el('span', { class: 'filters-n' });
+    var body = el('div', { class: 'filters-body' }, [el('div', { class: 'facet-top' }, [count, clear])]);
+    var links = D.types.map(function (t) {
+      return el(t.rows ? 'a' : 'span', t.rows ? { class: 'facet-v', href: t.href, text: t.label } : { class: 'facet-v on', 'aria-current': 'page', text: t.label });
+    });
+    if (links.length > 1) body.appendChild(facet('fc-type', S.type, [el('div', { class: 'facet-list' }, links)]));
+    var lists = cols.map(function (c) {
+      var more = el('button', { type: 'button', class: 'facet-more', text: '+ ' + S.more });
+      var btns = c.options.map(function (o) {
+        var b = el('button', { type: 'button', class: 'facet-v', 'aria-pressed': 'false', text: o });
+        b.addEventListener('click', function () { apply(toggle(st, c, o)); });
+        return b;
+      });
+      more.addEventListener('click', function () {
+        open[c.key] = true;
+        apply(st);
+        var next = btns.filter(function (b) { return !b.hidden && b.getAttribute('aria-pressed') === 'false'; })[0];
+        if (next) next.focus();
+      });
+      body.appendChild(facet('fc-' + c.key, c.label + (c.unit ? ' (' + c.unit + ')' : ''), [el('div', { class: 'facet-list' }, btns), more]));
+      return { btns: btns, more: more };
+    });
+    var box = el('details', { class: 'filters facets' }, [el('summary', {}, [document.createTextNode(S.models + ' '), badge]), body]);
+    var clear2 = el('button', { type: 'button', class: 'filters-clear', text: S.clear });
+    var none = el('tr', { class: 'spec-none', hidden: '' }, [el('td', { colspan: String(table.tHead.rows[0].cells.length) }, [el('span', { text: S.none + ' ' }), clear2])]);
+    table.appendChild(el('tbody', { class: 'spec-none-body' }, [none]));
+
+    function apply(next) {
+      var n = 0, a = Object.keys(next).length;
+      st = next;
+      trs.forEach(function (r, i) { var ok = matches(rows[i], st, cols); r.hidden = !ok; if (ok) n++; });
+      cols.forEach(function (c, i) {
+        var on = st[c.key] || [], can = available(c, i, rows, st, cols), spare = false;
+        if (!on.length) open[c.key] = false;
+        c.options.forEach(function (o, j) {
+          var b = lists[i].btns[j], sel = on.indexOf(o) >= 0, fold = on.length && !open[c.key] && !sel;
+          b.setAttribute('aria-pressed', String(sel));
+          b.setAttribute('class', 'facet-v' + (sel ? ' on' : ''));
+          b.hidden = fold || can.indexOf(o) < 0;
+          if (fold && can.indexOf(o) >= 0) spare = true;
+        });
+        lists[i].more.hidden = !spare;
+      });
+      D.types.forEach(function (t, i) {
+        if (!t.rows) return;
+        links[i].hidden = !t.rows.some(function (r) { return matches(r, st, cols); });
+        links[i].setAttribute('href', t.href + withState('', st, cols));
+      });
+      none.hidden = n > 0;
+      clear.disabled = !a;
+      badge.textContent = a ? S.active.replace('{n}', a) : '';
+      count.textContent = S.count.replace('{n}', n).replace('{total}', rows.length);
+      var q = withState(location.search, st, cols);
+      if (q !== withState(location.search, parseQuery(location.search, cols), cols)) history.replaceState(history.state, '', location.pathname + q + location.hash);
+    }
+    function reset() { apply({}); box.open = true; lists[0].btns[0].focus(); }
+    clear.addEventListener('click', reset); clear2.addEventListener('click', reset);
+
+    // Desktop (>= 900 px): open, in the rail. Phones: closed disclosure above the table.
+    var rail = document.querySelector('.prod-rail'), slot = document.querySelector('.spec-filter-slot');
+    var mq = window.matchMedia('(min-width: 900px)');
+    function place() { (mq.matches && rail ? rail : slot).appendChild(box); if (mq.matches) box.open = true; }
+    if (mq.addEventListener) mq.addEventListener('change', place); else mq.addListener(place);
+    apply(parseQuery(location.search, cols));
+    if (Object.keys(st).length) box.open = true;
+    place();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();

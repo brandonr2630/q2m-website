@@ -99,6 +99,7 @@ SECTION = 'table';
 const { UI, NODES, HUB } = require(DATA_FILE);
 const T = require('./products-tree');
 const FILTER_SRC = fs.readFileSync(path.join(__dirname, 'products-filters.js'), 'utf-8').replace(/\r\n/g, '\n').trim();
+const FACET_SRC = fs.readFileSync(path.join(__dirname, 'products-facets.js'), 'utf-8').replace(/\r\n/g, '\n').trim();
 const PUBSET = T.published(NODES);
 const PN = NODES.filter((n) => PUBSET.has(n.id));
 for (const fam of PN.filter((n) => n.specs && n.specs.rows && n.specs.rows.length)) {
@@ -207,11 +208,20 @@ for (const fam of PN.filter((n) => n.specs && n.specs.rows && n.specs.rows.lengt
     if (defs) {
       const fcols = cols.filter((c) => c.filter);
       check(JSON.stringify(defs.columns.map((c) => c.key)) === JSON.stringify(fcols.map((c) => c.key)), `${file}: filter-defs columns ${defs.columns.map((c) => c.key)} != ${fcols.map((c) => c.key)}`);
-      defs.columns.forEach((d) => check(d.label === UI[`col_${d.key}`][lang], `${file}: filter label for ${d.key} is "${d.label}", expected "${UI[`col_${d.key}`][lang]}"`));
+      defs.columns.forEach((d, i) => {
+        const label = UI[fcols[i].filterLabel || `col_${d.key}`][lang];
+        check(d.label === label, `${file}: filter label for ${d.key} is "${d.label}", expected "${label}"`);
+      });
+      if (fam.specs.facets) {
+        check(defs.strings.type === UI.facet_type[lang] && defs.strings.more === UI.facet_more[lang], `${file}: list filter strings not translated`);
+        const sib = PN.filter((x) => x.parent === fam.parent && x.specs && x.specs.facets);
+        check(defs.types.length === sib.length && sib.every((s) => defs.types.some((t) => t.label === s.specs.facets.typeLabel
+          && (s.id === fam.id ? !t.rows : t.href === T.nodeUrl(PN, s.id, lang) && t.rows.length === s.specs.rows.length))), `${file}: list filter types do not match the sibling families`);
+      }
       for (const [k, ui] of [['models', 'filter_models'], ['all', 'filter_all'], ['clear', 'filter_clear'], ['count', 'filter_count'], ['none', 'filter_none'], ['min', 'filter_min'], ['max', 'filter_max'], ['active', 'filter_active']]) {
         check(defs.strings && defs.strings[k] === UI[ui][lang], `${file}: filter-defs string "${k}" is "${defs.strings && defs.strings[k]}", expected UI.${ui}.${lang}`);
       }
-      for (const c of fcols.filter((x) => x.filter === 'select')) {
+      for (const c of fcols.filter((x) => x.filter !== 'range')) {
         const want = [...new Set(rows.map((r) => String(r[c.key])))];
         if (!c.rowOrder) want.sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
         const def = defs.columns.find((d) => d.key === c.key);
@@ -219,9 +229,9 @@ for (const fam of PN.filter((n) => n.specs && n.specs.rows && n.specs.rows.lengt
       }
     }
     check($('.filters').length === 0, `${file}: .filters markup in the static HTML (must be built by JS)`);
-    const inl = $('script:not([type])').filter((_, el) => ($(el).html() || '').replace(/\r\n/g, '\n').trim() === FILTER_SRC);
-    check(inl.length === 1, `${file}: products-filters.js inlined ${inl.length} times (expected 1)`);
-    check(!/localStorage|document\.cookie|fetch\(|XMLHttpRequest/.test(FILTER_SRC), `${file}: filter script uses storage or network`);
+    const inl = $('script:not([type])').filter((_, el) => ($(el).html() || '').replace(/\r\n/g, '\n').trim() === (fam.specs.facets ? FACET_SRC : FILTER_SRC));
+    check(inl.length === 1, `${file}: filter script inlined ${inl.length} times (expected 1)`);
+    check(!/localStorage|document\.cookie|fetch\(|XMLHttpRequest/.test(FILTER_SRC + FACET_SRC), `${file}: filter script uses storage or network`);
     check($('.prod-rail').children().length === 0, `${file}: rail must be empty in static HTML on a family with rows (JS puts the filters there)`);
     check($('.cat-tree').length === 0, `${file}: no Categories tree on a family with spec filters`);
     check($('#specs .spec-filter-slot').length === 1, `${file}: #specs needs one .spec-filter-slot for the phone filters`);
