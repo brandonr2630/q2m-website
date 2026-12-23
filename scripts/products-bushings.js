@@ -15,6 +15,7 @@ const QD_UI = {
   col_keydepth: l5('Keyway depth', 'Profundidad del chavetero', 'Profundidade do rasgo', 'Spiebaandiepte', 'Profondeur de rainure'),
   facet_bore: l5('Shaft diameter', 'Diámetro del eje', 'Diâmetro do eixo', 'Asdiameter', "Diamètre d'arbre"),
   facet_type: l5('Bushing type', 'Tipo de buje', 'Tipo de bucha', 'Type klembus', 'Type de bague'),
+  facet_results: l5('Show results ({n})', 'Ver resultados ({n})', 'Ver resultados ({n})', 'Resultaten tonen ({n})', 'Voir les résultats ({n})'),
   facet_more: l5('Select more', 'Seleccionar más', 'Selecionar mais', 'Meer selecteren', 'Sélectionner plus'),
   col_lb: l5('Weight', 'Peso', 'Peso', 'Gewicht', 'Poids'),
   col_kg: l5('Weight', 'Peso', 'Peso', 'Gewicht', 'Poids'),

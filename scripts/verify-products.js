@@ -213,7 +213,7 @@ for (const fam of PN.filter((n) => n.specs && n.specs.rows && n.specs.rows.lengt
         check(d.label === label, `${file}: filter label for ${d.key} is "${d.label}", expected "${label}"`);
       });
       if (fam.specs.facets) {
-        check(defs.strings.type === UI.facet_type[lang] && defs.strings.more === UI.facet_more[lang], `${file}: list filter strings not translated`);
+        check(defs.strings.type === UI.facet_type[lang] && defs.strings.more === UI.facet_more[lang] && defs.strings.results === UI.facet_results[lang], `${file}: list filter strings not translated`);
         const sib = PN.filter((x) => x.parent === fam.parent && x.specs && x.specs.facets);
         check(defs.types.length === sib.length && sib.every((s) => defs.types.some((t) => t.label === s.specs.facets.typeLabel
           && (s.id === fam.id ? !t.rows : t.href === T.nodeUrl(PN, s.id, lang) && t.rows.length === s.specs.rows.length))), `${file}: list filter types do not match the sibling families`);

@@ -86,6 +86,17 @@
       body.appendChild(facet('fc-' + c.key, c.label + (c.unit ? ' (' + c.unit + ')' : ''), [el('div', { class: 'facet-list' }, btns), more]));
       return { btns: btns, more: more };
     });
+    // Results button, pinned to the foot of the panel: goes to the table, hidden while the table is on screen
+    var scroller = table.parentNode, go = el('button', { type: 'button', class: 'facet-go' });
+    body.appendChild(go);
+    go.addEventListener('click', function () {
+      scroller.scrollTop = 0;
+      scroller.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+      scroller.focus({ preventScroll: true });
+    });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (e) { go.hidden = e[e.length - 1].isIntersecting; }, { rootMargin: '-130px 0px -200px' }).observe(scroller);
+    }
     var box = el('details', { class: 'filters facets' }, [el('summary', {}, [document.createTextNode(S.models + ' '), badge]), body]);
     var clear2 = el('button', { type: 'button', class: 'filters-clear', text: S.clear });
     var none = el('tr', { class: 'spec-none', hidden: '' }, [el('td', { colspan: String(table.tHead.rows[0].cells.length) }, [el('span', { text: S.none + ' ' }), clear2])]);
@@ -115,6 +126,8 @@
       none.hidden = n > 0;
       clear.disabled = !a;
       badge.textContent = a ? S.active.replace('{n}', a) : '';
+      go.textContent = S.results.replace('{n}', n) + ' \u2193';
+      go.setAttribute('class', 'facet-go' + (a ? ' on' : ''));
       count.textContent = S.count.replace('{n}', n).replace('{total}', rows.length);
       var q = withState(location.search, st, cols);
       if (q !== withState(location.search, parseQuery(location.search, cols), cols)) history.replaceState(history.state, '', location.pathname + q + location.hash);
