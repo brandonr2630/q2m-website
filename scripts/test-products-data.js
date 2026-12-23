@@ -34,6 +34,12 @@ assert.ok(silo.sizes.every((s) => s.ac.mass_kg < s.mass_kg && s.ac.foot < s.foot
 assert.ok(silo.specs.rows.every((r) => r.legs === 4 && r.pcd > r.diameter));
 assert.strictEqual(silo.serviceParam, 'concrete');
 
+// QD types run from the smallest taper to the largest
+const qdKids = T.childrenOf(NODES, 'shaft-bushings');
+const taper = (n) => Number(n.copy.en.geom.find((r) => r[0] === 'B')[2]);
+assert.strictEqual(qdKids.length, 3);
+qdKids.forEach((n, i, all) => assert.ok(!i || taper(n) >= taper(all[i - 1]), `${n.id}: out of size order`));
+
 // QD Types E, F and SF: bores in order, inch and millimetre agree, and the data sheet files exist
 for (const [id, k, count] of [['qd-bushings', 'E', 38], ['qd-f-bushings', 'F', 43], ['qd-sf-bushings', 'SF', 31]]) {
   const qd = NODES.find((n) => n.id === id);
