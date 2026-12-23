@@ -33,6 +33,7 @@ const PAGES = ['products/index.html', 'products/power-transmission-equipment/ind
   'products/power-transmission-equipment/shaft-bushings/index.html', 'products/power-transmission-equipment/shaft-bushings/qd-bushings/index.html',
   'products/power-transmission-equipment/shaft-bushings/qd-f-bushings/index.html',
   'products/power-transmission-equipment/shaft-bushings/qd-sf-bushings/index.html',
+  'products/power-transmission-equipment/shaft-bushings/qd-sk-bushings/index.html',
   'products/geotechnical-testing-equipment/index.html', 'products/geotechnical-testing-equipment/dynamic-cone-penetrometer/index.html'];
 
 // Spec §7: facts strip directly after the one-line description, above the hero.
@@ -76,8 +77,8 @@ for (const lang of LANGS) {
         check(img.attr('alt') === '', `${file}: tile image next to a visible name must have alt="" (got "${img.attr('alt')}")`);
       }
     });
-    if (rel.includes('ocr-rp-series') || rel.includes('cement-silos') || rel.includes('dynamic-cone') || /qd-(s?f-)?bushings/.test(rel)) {
-      const wantOrder = rel.includes('cement-silos') ? SILO_ORDER : rel.includes('dynamic-cone') ? DCP_ORDER : /qd-(s?f-)?bushings/.test(rel) ? (rel.includes('qd-f-') ? QD_ORDER.replace(' #hub', '') : QD_ORDER) : FAMILY_ORDER;
+    if (rel.includes('ocr-rp-series') || rel.includes('cement-silos') || rel.includes('dynamic-cone') || /qd-(\w+-)?bushings/.test(rel)) {
+      const wantOrder = rel.includes('cement-silos') ? SILO_ORDER : rel.includes('dynamic-cone') ? DCP_ORDER : /qd-(\w+-)?bushings/.test(rel) ? (/qd-(f|sk)-/.test(rel) ? QD_ORDER.replace(' #hub', '') : QD_ORDER) : FAMILY_ORDER;
       const order = $('.prod-main').children().map((_, el) => {
         const id = $(el).attr('id');
         if (id) return `#${id}`;

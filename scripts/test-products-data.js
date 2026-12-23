@@ -16,7 +16,7 @@ assert.doesNotThrow(() => T.validate(NODES));
 
 // published set
 assert.deepStrictEqual([...T.published(NODES)].sort(), ['bulk-material-handling', 'cement-silos', 'dynamic-cone-penetrometer', 'gear-reducers',
-  'geotechnical-testing-equipment', 'ocr-rp-series', 'power-transmission-equipment', 'qd-bushings', 'qd-f-bushings', 'qd-sf-bushings', 'shaft-bushings', 'silos']);
+  'geotechnical-testing-equipment', 'ocr-rp-series', 'power-transmission-equipment', 'qd-bushings', 'qd-f-bushings', 'qd-sf-bushings', 'qd-sk-bushings', 'shaft-bushings', 'silos']);
 
 // DCP: same requirement rows in every language, and the quote link reaches the geotechnical form option
 const dcp = NODES.find((n) => n.id === 'dynamic-cone-penetrometer');
@@ -37,11 +37,11 @@ assert.strictEqual(silo.serviceParam, 'concrete');
 // QD types run from the smallest taper to the largest
 const qdKids = T.childrenOf(NODES, 'shaft-bushings');
 const taper = (n) => Number(n.copy.en.geom.find((r) => r[0] === 'B')[2]);
-assert.strictEqual(qdKids.length, 3);
+assert.strictEqual(qdKids.length, 4);
 qdKids.forEach((n, i, all) => assert.ok(!i || taper(n) >= taper(all[i - 1]), `${n.id}: out of size order`));
 
-// QD Types E, F and SF: bores in order, inch and millimetre agree, and the data sheet files exist
-for (const [id, k, count] of [['qd-bushings', 'E', 38], ['qd-f-bushings', 'F', 43], ['qd-sf-bushings', 'SF', 31]]) {
+// QD Types: bores in order, inch and millimetre agree, and the data sheet files exist
+for (const [id, k, count] of [['qd-bushings', 'E', 38], ['qd-f-bushings', 'F', 43], ['qd-sf-bushings', 'SF', 31], ['qd-sk-bushings', 'SK', 29]]) {
   const qd = NODES.find((n) => n.id === id);
   assert.strictEqual(qd.specs.rows.length, count);
   qd.specs.rows.forEach((r, i, all) => {
@@ -51,7 +51,7 @@ for (const [id, k, count] of [['qd-bushings', 'E', 38], ['qd-f-bushings', 'F', 4
     if (i) assert.ok(inch > Number(all[i - 1].id.replace(`QD-${k}-`, '')) && Number(r.lb) <= Number(all[i - 1].lb));
   });
   assert.ok(fs.existsSync(path.join(ROOT, qd.sheet)));
-  assert.strictEqual(!qd.hub, k === 'F');   // the Type F hub is on application
+  assert.strictEqual(!qd.hub, ['F', 'SK'].includes(k));   // these hubs are on application
   if (qd.hub) assert.ok(fs.existsSync(path.join(ROOT, qd.hub.sheet)));
   for (const l of ['en', 'es', 'pt', 'nl', 'fr']) for (const [ref, , inch, mm] of qd.copy[l].geom) assert.ok(Math.abs(inch * 25.4 - mm) < 0.06, `${k} ${ref}`);
   for (const l of ['en', 'es', 'pt', 'nl', 'fr']) for (const [ref, , inch, mm] of qd.hub ? qd.copy[l].hub.rows : []) assert.ok(Math.abs(inch * 25.4 - mm) < 0.06, `${k} hub ${ref}`);
