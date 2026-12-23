@@ -2,7 +2,7 @@
 /**
  * Shaft bushings: the "shaft-bushings" category and the "qd-bushings" family (Type E, 38 inch bores).
  * Everything follows the owner's data sheet (Q2M-QD-Bushing-Type-E-data-sheet.pdf, 2026-12-23); bores and weights are in
- * products-data/qd/e-bores.json. Torque capacity is the bushing's own; the page adds that the shaft or key can limit it. Metric bores and other sizes come later.
+ * products-data/qd/e-bores.json. Torque capacity is the bushing's own; no shaft or key limit note (owner decision). Metric bores and other sizes come later.
  * es, pt, nl and fr need native review.
  */
 const BORES = require('./products-data/qd/e-bores.json');
@@ -102,7 +102,7 @@ const copy = {
     specH: '38 bores, keyways and weights',
     specNote: "Keyway is key width × keyseat depth. † Shallow keyway: rectangular key supplied, for a standard depth shaft keyseat. Keys for standard keyways are not included. Weights are calculated for ductile iron, without hardware. Other bores on application.",
     geomH: "Dimensions",
-    geomNote: "Dimensions are for selection. Confirm the mating hub, shaft and key sizes before ordering. ‡ Torque capacity is for the bushing in its hub, with a clean dry taper and bolts at 60 lb·ft, before any drive service factor. The shaft or key can set a lower limit, especially on small bores.",
+    geomNote: "Dimensions are for selection. Confirm the mating hub, shaft and key sizes before ordering. ‡ Torque capacity is for the bushing in its hub, with a clean dry taper and bolts at 60 lb·ft, before any drive service factor.",
     geomCols: ["Ref", "Dimension", "in", "mm"],
     geom: dims('en'),
     geomExtraCols: ["Feature", "Specification"],
@@ -121,7 +121,7 @@ const copy = {
     faq: [
       ['Will these fit my existing QD hub?', 'Yes, if the hub is bored for QD size E. Ours is the standard type and is interchangeable with it.'],
       ['Do you make other QD sizes?', 'Size E is the one listed here. Contact us if you need another size.'],
-      ['What torque can it carry?', 'The bushing carries 20,000 lb·in (2,260 N·m) in its hub, before any drive service factor. On smaller bores the shaft or key usually sets a lower limit. Send us the shaft size, power and speed and we will check it.'],
+      ['What torque can it carry?', 'The bushing carries 20,000 lb·in (2,260 N·m) in its hub, before any drive service factor. Send us the shaft size, power and speed and we will check it.'],
       ['How do I order?', 'Send us the bore, key size and any options, such as the hub, or a photo and measurements of the old bushing.'],
     ],
   },
@@ -135,7 +135,7 @@ const copy = {
     specH: '38 agujeros, chaveteros y pesos',
     specNote: "Chavetero: ancho de chaveta × profundidad. † Chavetero poco profundo: se incluye chaveta rectangular, para un chavetero de profundidad estándar en el eje. Las chavetas para chaveteros estándar no están incluidas. Pesos calculados para hierro dúctil, sin tornillería; decimales con punto. Otros agujeros a consultar.",
     geomH: "Dimensiones",
-    geomNote: "Dimensiones para selección. Confirme las medidas del cubo, el eje y la chaveta antes de pedir. Decimales con punto. ‡ La capacidad de par es la del buje en su cubo, con cono limpio y seco y tornillos a 60 lb·ft, antes de aplicar el factor de servicio. El eje o la chaveta pueden fijar un límite menor, sobre todo en agujeros pequeños.",
+    geomNote: "Dimensiones para selección. Confirme las medidas del cubo, el eje y la chaveta antes de pedir. Decimales con punto. ‡ La capacidad de par es la del buje en su cubo, con cono limpio y seco y tornillos a 60 lb·ft, antes de aplicar el factor de servicio.",
     geomCols: ["Ref.", "Dimensión", "in", "mm"],
     geom: dims('es'),
     geomExtraCols: ["Característica", "Especificación"],
@@ -154,7 +154,7 @@ const copy = {
     faq: [
       ['¿Encajan en mi cubo QD actual?', 'Sí, si el cubo está mecanizado para QD tamaño E. El nuestro es el tipo estándar y es intercambiable con él.'],
       ['¿Fabrican otros tamaños QD?', 'Aquí figura el tamaño E. Contáctenos si necesita otro tamaño.'],
-      ['¿Qué par soporta?', 'El buje transmite 20 000 lb·in (2260 N·m) en su cubo, antes de aplicar el factor de servicio. En agujeros pequeños, el eje o la chaveta suelen fijar un límite menor. Envíenos el diámetro del eje, la potencia y la velocidad y lo verificamos.'],
+      ['¿Qué par soporta?', 'El buje transmite 20 000 lb·in (2260 N·m) en su cubo, antes de aplicar el factor de servicio. Envíenos el diámetro del eje, la potencia y la velocidad y lo verificamos.'],
       ['¿Cómo hago un pedido?', 'Envíenos el agujero, la chaveta y las opciones, como el cubo, o una foto y las medidas del buje anterior.'],
     ],
   },
@@ -168,7 +168,7 @@ const copy = {
     specH: '38 furos, rasgos e pesos',
     specNote: "Rasgo: largura da chaveta × profundidade. † Rasgo raso: chaveta retangular incluída, para rasgo de profundidade padrão no eixo. Chavetas para rasgos padrão não estão incluídas. Pesos calculados para ferro dúctil, sem ferragens; decimais com ponto. Outros furos sob consulta.",
     geomH: "Dimensões",
-    geomNote: "Dimensões para seleção. Confirme as medidas do cubo, do eixo e da chaveta antes de pedir. Decimais com ponto. ‡ A capacidade de torque é a da bucha no cubo, com cone limpo e seco e parafusos a 60 lb·ft, antes do fator de serviço. O eixo ou a chaveta podem impor um limite menor, sobretudo em furos pequenos.",
+    geomNote: "Dimensões para seleção. Confirme as medidas do cubo, do eixo e da chaveta antes de pedir. Decimais com ponto. ‡ A capacidade de torque é a da bucha no cubo, com cone limpo e seco e parafusos a 60 lb·ft, antes do fator de serviço.",
     geomCols: ["Ref.", "Dimensão", "in", "mm"],
     geom: dims('pt'),
     geomExtraCols: ["Característica", "Especificação"],
@@ -187,7 +187,7 @@ const copy = {
     faq: [
       ['Servem no meu cubo QD atual?', 'Sim, se o cubo for usinado para QD tamanho E. A nossa é do tipo padrão e é intercambiável com ele.'],
       ['Vocês fabricam outros tamanhos QD?', 'Aqui está listado o tamanho E. Fale conosco se precisar de outro tamanho.'],
-      ['Que torque ela suporta?', 'A bucha transmite 20 000 lb·in (2260 N·m) no cubo, antes do fator de serviço. Em furos menores, o eixo ou a chaveta costuma impor um limite mais baixo. Envie o diâmetro do eixo, a potência e a rotação e nós verificamos.'],
+      ['Que torque ela suporta?', 'A bucha transmite 20 000 lb·in (2260 N·m) no cubo, antes do fator de serviço. Envie o diâmetro do eixo, a potência e a rotação e nós verificamos.'],
       ['Como faço o pedido?', 'Envie o furo, a chaveta e as opções, como o cubo, ou uma foto e as medidas da bucha antiga.'],
     ],
   },
@@ -201,7 +201,7 @@ const copy = {
     specH: '38 boringen, spiebanen en gewichten',
     specNote: "Spiebaan: spiebreedte × diepte. † Ondiepe spiebaan: rechthoekige spie meegeleverd, voor een spiebaan van standaarddiepte in de as. Spieën voor standaard spiebanen zijn niet inbegrepen. Gewichten berekend voor nodulair gietijzer, zonder bevestigingsmateriaal; decimalen met punt. Andere boringen op aanvraag.",
     geomH: "Afmetingen",
-    geomNote: "Maten voor selectie. Controleer naaf, as en spie voordat u bestelt. Decimalen met punt. ‡ De koppelcapaciteit geldt voor de bus in de naaf, met een schone, droge conus en bouten op 60 lb·ft, vóór toepassing van een bedrijfsfactor. De as of spie kan een lagere grens bepalen, vooral bij kleine boringen.",
+    geomNote: "Maten voor selectie. Controleer naaf, as en spie voordat u bestelt. Decimalen met punt. ‡ De koppelcapaciteit geldt voor de bus in de naaf, met een schone, droge conus en bouten op 60 lb·ft, vóór toepassing van een bedrijfsfactor.",
     geomCols: ["Ref.", "Maat", "in", "mm"],
     geom: dims('nl'),
     geomExtraCols: ["Kenmerk", "Specificatie"],
@@ -220,7 +220,7 @@ const copy = {
     faq: [
       ['Passen ze in mijn bestaande QD-naaf?', 'Ja, als de naaf voor QD-maat E is geboord. Onze bus is het standaardtype en is daarmee uitwisselbaar.'],
       ['Maken jullie andere QD-maten?', 'Hier staat maat E. Neem contact met ons op als u een andere maat nodig hebt.'],
-      ['Welk koppel kan de bus overbrengen?', 'De bus brengt in de naaf 20 000 lb·in (2260 N·m) over, vóór toepassing van een bedrijfsfactor. Bij kleinere boringen bepaalt de as of spie meestal een lagere grens. Stuur ons de asmaat, het vermogen en het toerental, dan controleren wij het.'],
+      ['Welk koppel kan de bus overbrengen?', 'De bus brengt in de naaf 20 000 lb·in (2260 N·m) over, vóór toepassing van een bedrijfsfactor. Stuur ons de asmaat, het vermogen en het toerental, dan controleren wij het.'],
       ['Hoe bestel ik?', 'Stuur ons de boring, de spiemaat en eventuele opties, zoals de naaf, of een foto met de maten van de oude bus.'],
     ],
   },
@@ -234,7 +234,7 @@ const copy = {
     specH: '38 alésages, rainures et poids',
     specNote: "Rainure : largeur de clavette × profondeur. † Rainure peu profonde : clavette rectangulaire fournie, pour une rainure d'arbre de profondeur standard. Les clavettes pour rainures standard ne sont pas fournies. Poids calculés pour la fonte ductile, sans visserie ; décimales avec point. Autres alésages sur demande.",
     geomH: "Cotes",
-    geomNote: "Cotes pour la sélection. Vérifiez le moyeu, l'arbre et la clavette avant de commander. Décimales avec point. ‡ La capacité de couple est celle de la bague dans son moyeu, cône propre et sec, vis à 60 lb·ft, avant tout facteur de service. L'arbre ou la clavette peut imposer une limite plus basse, surtout pour les petits alésages.",
+    geomNote: "Cotes pour la sélection. Vérifiez le moyeu, l'arbre et la clavette avant de commander. Décimales avec point. ‡ La capacité de couple est celle de la bague dans son moyeu, cône propre et sec, vis à 60 lb·ft, avant tout facteur de service.",
     geomCols: ["Réf.", "Cote", "in", "mm"],
     geom: dims('fr'),
     geomExtraCols: ["Caractéristique", "Spécification"],
@@ -253,7 +253,7 @@ const copy = {
     faq: [
       ['Conviennent-elles à mon moyeu QD actuel ?', 'Oui, si le moyeu est alésé pour la taille QD E. La nôtre est du type standard et est interchangeable avec lui.'],
       ['Fabriquez-vous d’autres tailles QD ?', 'La taille E est présentée ici. Contactez-nous si vous avez besoin d’une autre taille.'],
-      ['Quel couple peut-elle transmettre ?', "La bague transmet 20 000 lb·in (2260 N·m) dans son moyeu, avant tout facteur de service. Pour les petits alésages, l'arbre ou la clavette fixe souvent une limite plus basse. Envoyez-nous le diamètre d'arbre, la puissance et la vitesse et nous vérifierons."],
+      ['Quel couple peut-elle transmettre ?', "La bague transmet 20 000 lb·in (2260 N·m) dans son moyeu, avant tout facteur de service. Envoyez-nous le diamètre d'arbre, la puissance et la vitesse et nous vérifierons."],
       ['Comment commander ?', "Envoyez-nous l'alésage, la clavette et les options, comme le moyeu, ou une photo et les cotes de l'ancienne bague."],
     ],
   },
