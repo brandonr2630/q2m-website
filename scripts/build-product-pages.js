@@ -343,8 +343,10 @@ function filterDefs(lang, n) {
   const rows = n.specs.rows;
   const columns = n.specs.columns.filter((c) => c.filter).map((c) => {
     const d = { key: c.key, type: c.filter === 'select' ? 'enum' : 'range', label: colLabel(c, code), unit: c.unit || null };
-    if (d.type === 'enum') d.options = [...new Set(rows.map((r) => String(r[c.key])))].sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
-    else {
+    if (d.type === 'enum') {
+      d.options = [...new Set(rows.map((r) => String(r[c.key])))];
+      if (!c.rowOrder) d.options.sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
+    } else {
       const v = rows.map((r) => Number(r[c.key]));
       if (v.some((x) => !Number.isFinite(x))) throw new Error(`${n.id}: column ${c.key} has a non-numeric value`);
       d.min = Math.min(...v);
