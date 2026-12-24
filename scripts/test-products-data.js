@@ -51,10 +51,9 @@ for (const [id, k, count] of [['qd-bushings', 'E', 38], ['qd-f-bushings', 'F', 4
     if (i) assert.ok(inch > Number(all[i - 1].id.replace(`QD-${k}-`, '')) && Number(r.lb) <= Number(all[i - 1].lb));
   });
   assert.ok(fs.existsSync(path.join(ROOT, qd.sheet)));
-  assert.strictEqual(!qd.hub, ['F', 'SK'].includes(k));   // these hubs are on application
-  if (qd.hub) assert.ok(fs.existsSync(path.join(ROOT, qd.hub.sheet)));
+  assert.ok(fs.existsSync(path.join(ROOT, qd.hub.sheet)));
   for (const l of ['en', 'es', 'pt', 'nl', 'fr']) for (const [ref, , inch, mm] of qd.copy[l].geom) assert.ok(Math.abs(inch * 25.4 - mm) < 0.06, `${k} ${ref}`);
-  for (const l of ['en', 'es', 'pt', 'nl', 'fr']) for (const [ref, , inch, mm] of qd.hub ? qd.copy[l].hub.rows : []) assert.ok(Math.abs(inch * 25.4 - mm) < 0.06, `${k} hub ${ref}`);
+  for (const l of ['en', 'es', 'pt', 'nl', 'fr']) for (const [ref, , inch, mm] of qd.copy[l].hub.rows) assert.ok(Math.abs(inch * 25.4 - mm) < 0.06, `${k} hub ${ref}`);
 }
 
 const family = NODES.find((n) => n.id === 'ocr-rp-series');

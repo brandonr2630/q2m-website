@@ -2,7 +2,7 @@
 /**
  * Shaft bushings: the "shaft-bushings" category and one family page per QD type: "qd-bushings" (Type E, 38 inch bores),
  * "qd-f-bushings" (Type F, 43), "qd-sf-bushings" (Type SF, 31) and "qd-sk-bushings" (Type SK, 29). TYPES holds the figures of each type; family() writes the page from them,
- * so the text of all pages stays the same. Everything follows the owner's data sheets of 2026-12-23 (bushing and hub; Types F and SK have no hub sheet);
+ * so the text of all pages stays the same. Everything follows the owner's data sheets of 2026-12-23 (bushing and hub);
  * bores and weights are in products-data/qd/. Torque capacity is the bushing's own; no shaft or key limit note (owner decision).
  * Metric bores and other sizes come later. es, pt, nl and fr need native review.
  */
@@ -30,7 +30,8 @@ const rowsOf = (k, bores) => bores.map(([bore, boremm, keyway, lb, kg]) => {
 
 // Per type: torque in lb·in and N·m (tq, nm in English format; tqi, nmi in the other languages), cap screw, set screw,
 // tightening torque, and the bushing and hub dimensions as [in, mm]. Without hubDims the hub is on application (no hub
-// section). keyless: a bore without keyway, key or set screw; its keyway cells are '—' and its torque is on application.
+// section). gauge: on sheets that give B as the taper diameter at a distance from the flange, that distance in inches.
+// keyless: a bore without keyway, key or set screw; its keyway cells are '—' and its torque is on application.
 const TYPES = {
   E: {
     k: 'E', img: 'assets/products/qd-bushings', rows: rowsOf('E', require('./products-data/qd/e-bores.json')), min: '7/8', max: '3-1/2',
@@ -45,16 +46,18 @@ const TYPES = {
     k: 'F', img: 'assets/products/qd-f-bushings', rows: rowsOf('F', require('./products-data/qd/f-bores.json')), min: '1', max: '4', keyless: '4',
     tq: '30,000', tqi: '30 000', nm: '3,390', nmi: '3390', wrenchFt: '75 lb·ft', wrench: '75 lb·ft (102 N·m)',
     screw: '9/16-12 UNC', screwL: '3-5/8', set: '1/2-13 UNC', setMin: '1', setMax: '1-3/4',
-    dims: { A: ['0.813', '20.6'], B: ['4.437', '112.7'], D: ['6.625', '168.3'], E: ['2.812', '71.4'], F: ['2.500', '63.5'], L: ['3.625', '92.1'], BC: ['5.625', '142.9'] },
-    render: [900, 906], drawing: [1600, 1002],
+    dims: { A: ['0.813', '20.6'], B: ['4.437', '112.7'], D: ['6.625', '168.3'], E: ['2.812', '71.4'], F: ['2.500', '63.5'], L: ['3.625', '92.1'], BC: ['5.625', '142.9'] }, gauge: '0.423',
+    hubDims: { A: ['0.500', '12.7'], B: ['4.4375', '112.7'], C: ['4.281', '108.7'], D: ['7.000', '177.8'], P: ['6.750', '171.5'], L: ['2.500', '63.5'], BC: ['5.625', '142.9'] },
+    render: [900, 906], drawing: [1600, 1002], hubDrawing: [1600, 910],
     view: l5('the taper end', 'el extremo del cono', 'da extremidade do cone', 'de conuszijde', "l'extrémité du cône"),
   },
   SK: {
     k: 'SK', img: 'assets/products/qd-sk-bushings', rows: rowsOf('SK', require('./products-data/qd/sk-bores.json')), min: '1/2', max: '2-7/16',
     tq: '7,000', tqi: '7000', nm: '791', nmi: '791', wrenchFt: '15 lb·ft', wrench: '15 lb·ft (20 N·m)',
     screw: '5/16-18 UNC', screwL: '2', set: '5/16-18 UNC', setMin: '5/8', setMax: '1-1/4',
-    dims: { A: ['0.563', '14.3'], B: ['2.812', '71.4'], D: ['3.875', '98.4'], E: ['1.375', '34.9'], F: ['1.250', '31.8'], L: ['1.938', '49.2'], BC: ['3.313', '84.1'] },
-    render: [900, 928], drawing: [1600, 1035],
+    dims: { A: ['0.563', '14.3'], B: ['2.812', '71.4'], D: ['3.875', '98.4'], E: ['1.375', '34.9'], F: ['1.250', '31.8'], L: ['1.938', '49.2'], BC: ['3.313', '84.1'] }, gauge: '0.317',
+    hubDims: { A: ['0.250', '6.4'], B: ['2.8105', '71.4'], C: ['2.732', '69.4'], D: ['4.375', '111.1'], P: ['4.125', '104.8'], L: ['1.250', '31.8'], BC: ['3.3125', '84.1'] },
+    render: [900, 928], drawing: [1600, 1035], hubDrawing: [1600, 910],
     view: l5('the taper end', 'el extremo del cono', 'da extremidade do cone', 'de conuszijde', "l'extrémité du cône"),
   },
   SF: {
@@ -85,7 +88,8 @@ function content(t) {
   // Data sheet dimensions: [ref, name per language]; the figures are in t.dims
   const DIMS = [
     ['A', l5('Flange thickness', 'Espesor de la brida', 'Espessura do flange', 'Flensdikte', 'Épaisseur de la bride')],
-    ['B', l5('Large end of taper', 'Extremo mayor del cono', 'Extremidade maior do cone', 'Grootste conusdiameter', 'Grand diamètre du cône')],
+    ['B', t.gauge ? l5(`Taper diameter, ${t.gauge} in from flange`, `Diámetro del cono, a ${t.gauge} in de la brida`, `Diâmetro do cone, a ${t.gauge} in do flange`, `Conusdiameter, op ${t.gauge} in van de flens`, `Diamètre du cône, à ${t.gauge} in de la bride`)
+      : l5('Large end of taper', 'Extremo mayor del cono', 'Extremidade maior do cone', 'Grootste conusdiameter', 'Grand diamètre du cône')],
     ['D', l5('Flange diameter', 'Diámetro de la brida', 'Diâmetro do flange', 'Flensdiameter', 'Diamètre de la bride')],
     ['E', l5('Length behind flange', 'Longitud detrás de la brida', 'Comprimento atrás do flange', 'Lengte achter de flens', 'Longueur derrière la bride')],
     ['F', l5('Taper length', 'Longitud del cono', 'Comprimento do cone', 'Conuslengte', 'Longueur du cône')],
@@ -109,6 +113,7 @@ function content(t) {
       `3 bouten ${t.screw} × ${t.screwL} in, Grade 5; stelschroef ${t.set} × ${t.setMin} tot ${t.setMax} in, boven de spie; spie voor ondiepe spiebanen †`,
       `3 vis ${t.screw} × ${t.screwL} in, grade 5 ; vis de pression ${t.set} × ${t.setMin} à ${t.setMax} in, sur la clavette ; clavette pour rainures peu profondes †`)],
   ];
+  if (t.gauge) FEATURES.splice(6, 0, [l5('Taper size', 'Tamaño del cono', 'Tamanho do cone', 'Conusmaat', 'Taille du cône'), l5(`To MPTA-B6i, for any maker's QD ${t.k} hub`, `Según MPTA-B6i, para cubos QD ${t.k} de cualquier fabricante`, `Conforme MPTA-B6i, para cubos QD ${t.k} de qualquer fabricante`, `Volgens MPTA-B6i, voor QD ${t.k}-naven van elk merk`, `Selon MPTA-B6i, pour moyeux QD ${t.k} de tout fabricant`)]);
   if (!t.hubDims) FEATURES.push([l5('Options', 'Opciones', 'Opções', 'Opties', 'Options'), l5(`Weld-on hub, Type ${t.k}, on application`, `Cubo soldable tipo ${t.k}, a consultar`, `Cubo soldável tipo ${t.k}, sob consulta`, `Lasnaaf type ${t.k}, op aanvraag`, `Moyeu à souder type ${t.k}, sur demande`)]);
   const dims = (l) => DIMS.map(([ref, name]) => [ref, name[l], ...t.dims[ref]]);
   const features = (l) => FEATURES.map(([k, v]) => [k[l], v[l]]);
