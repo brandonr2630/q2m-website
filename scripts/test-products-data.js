@@ -41,7 +41,7 @@ assert.strictEqual(qdKids.length, 4);
 qdKids.forEach((n, i, all) => assert.ok(!i || taper(n) >= taper(all[i - 1]), `${n.id}: out of size order`));
 
 // QD Types: bores in order, inch and millimetre agree, and the data sheet files exist
-for (const [id, k, count] of [['qd-bushings', 'E', 38], ['qd-f-bushings', 'F', 43], ['qd-sf-bushings', 'SF', 31], ['qd-sk-bushings', 'SK', 29]]) {
+for (const [id, k, count] of [['qd-bushings', 'E', 39], ['qd-f-bushings', 'F', 43], ['qd-sf-bushings', 'SF', 31], ['qd-sk-bushings', 'SK', 29]]) {
   const qd = NODES.find((n) => n.id === id);
   assert.strictEqual(qd.specs.rows.length, count);
   qd.specs.rows.forEach((r, i, all) => {

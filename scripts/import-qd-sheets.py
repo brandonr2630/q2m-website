@@ -1,20 +1,21 @@
-"""Import the owner's QD bushing and hub data sheets (reportlab PDFs), Types SK, SF and F, for the website.
+"""Import the owner's QD bushing and hub data sheets (reportlab PDFs), Types SK, SF, E and F, for the website.
 
 Run:  python scripts/import-qd-sheets.py SF|F|SK <bushing-sheet.pdf> <hub-sheet.pdf>   (needs pymupdf)
+      python scripts/import-qd-sheets.py E <bushing-sheet.pdf>   (bushing only; the E hub sheet is imported separately)
 then: cd scripts && node build-qd-images.js
 
 Writes the site copy of each PDF with the two standing edits (see handoff.md): "Q²" becomes "Q2" in the subtitle,
 and dimension F sits above E on the bushing drawing. Also writes the page artwork (<type>-*.png, without the English
-captions, so one image serves all languages). Every edit must match the expected number of times, or the script stops.
+captions, so one image serves all languages). The Type E sheet (R1) needs neither edit and is copied as it is. Every edit must match the expected number of times, or the script stops.
 """
-import os, re, sys
+import os, re, shutil, sys
 import pymupdf
 
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ART = os.path.join(R, 'scripts', 'products-data', 'qd')
 K = sys.argv[1]
-assert K in ('SK', 'SF', 'F')
-OUT = os.path.join(R, 'assets', 'products', f'qd-{K.lower()}-bushings', 'datasheets')
+assert K in ('SK', 'SF', 'E', 'F')
+OUT = os.path.join(R, 'assets', 'products', 'qd-bushings' if K == 'E' else f'qd-{K.lower()}-bushings', 'datasheets')
 os.makedirs(OUT, exist_ok=True)
 
 
@@ -58,9 +59,13 @@ def sheet(src, out, art, clip, captions, edit=lambda s: s):
     d = pymupdf.open(src)
     p = d[0]
     xref, = p.get_contents()
-    s = edit(once(d.xref_stream(xref), b'by Q\\001 Machines', b'by Q2 Machines'))
-    d.update_stream(xref, s)
-    d.save(os.path.join(OUT, out), garbage=3, deflate=True)
+    s = d.xref_stream(xref)
+    if K == 'E':
+        shutil.copyfile(src, os.path.join(OUT, out))
+    else:
+        s = edit(once(s, b'by Q\\001 Machines', b'by Q2 Machines'))
+        d.update_stream(xref, s)
+        d.save(os.path.join(OUT, out), garbage=3, deflate=True)
     for cap in captions:
         s = once(s, b'(' + cap + b') Tj', b'() Tj')
     d.update_stream(xref, s)
@@ -70,7 +75,7 @@ def sheet(src, out, art, clip, captions, edit=lambda s: s):
 
 
 k = K.lower()
-clip, edit, width = {'SF': ((100, 140, 362, 312), f_above_e_sf, 612), 'F': ((100, 132, 362, 296), f_above_e(275, 317.2642, 322.5472, 575.39, 563.89, 552.39), 900),
+clip, edit, width = {'SF': ((100, 140, 362, 312), f_above_e_sf, 612), 'E': ((100, 132, 362, 304), None, 799), 'F': ((100, 132, 362, 296), f_above_e(275, 317.2642, 322.5472, 575.39, 563.89, 552.39), 900),
                      'SK': ((100, 138, 366, 310), f_above_e(279, 317.0645, 320.871, 563.89, 551.39, 538.89), 900)}[K]
 d, p = sheet(sys.argv[2], f'Q2M-QD-Bushing-Type-{K}-data-sheet.pdf', f'{k}-drawing.png', clip,
              [b'View on taper end', b'Section through bolt holes'], edit)
@@ -83,5 +88,6 @@ if render[1]:                                     # soft mask: flatten on white
     bg = Image.new('RGBA', im.size, 'white'); bg.alpha_composite(im); bg.convert('RGB').save(os.path.join(ART, f'{k}-render.png'))
 else:
     pix.save(os.path.join(ART, f'{k}-render.png'))
-sheet(sys.argv[3], f'Q2M-QD-Hub-Type-{K}-data-sheet.pdf', f'{k}-hub-drawing.png', (85, 134, 402 if K == 'SF' else 412, 320),
-      [b'View on bushing side', b'Section through bolt hole'])
+if K != 'E':
+    sheet(sys.argv[3], f'Q2M-QD-Hub-Type-{K}-data-sheet.pdf', f'{k}-hub-drawing.png', (85, 134, 402 if K == 'SF' else 412, 320),
+          [b'View on bushing side', b'Section through bolt hole'])
