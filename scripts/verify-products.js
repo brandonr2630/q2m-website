@@ -78,7 +78,7 @@ for (const lang of LANGS) {
       }
     });
     if (rel.includes('ocr-rp-series') || rel.includes('cement-silos') || rel.includes('dynamic-cone') || /qd-(\w+-)?bushings/.test(rel)) {
-      const wantOrder = rel.includes('cement-silos') ? SILO_ORDER : rel.includes('dynamic-cone') ? DCP_ORDER : /qd-(\w+-)?bushings/.test(rel) ? (/qd-(f|sk)-/.test(rel) ? QD_ORDER.replace(' #hub', '') : QD_ORDER) : FAMILY_ORDER;
+      const wantOrder = rel.includes('cement-silos') ? SILO_ORDER : rel.includes('dynamic-cone') ? DCP_ORDER : /qd-(\w+-)?bushings/.test(rel) ? QD_ORDER : FAMILY_ORDER;
       const order = $('.prod-main').children().map((_, el) => {
         const id = $(el).attr('id');
         if (id) return `#${id}`;

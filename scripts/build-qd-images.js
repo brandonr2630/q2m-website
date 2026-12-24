@@ -1,8 +1,7 @@
 #!/usr/bin/env node
 /**
  * QD bushing page images, Types SK, SF, E and F, from the data sheet artwork in products-data/qd/ (the drawings' English
- * captions are removed so one image serves all languages). SK, SF and F artwork comes from import-qd-sheets.py;
- * a type without a hub sheet has no hub drawing.
+ * captions are removed so one image serves all languages). SK, SF and F artwork comes from import-qd-sheets.py.
  * Run by hand:  cd scripts && node build-qd-images.js
  */
 'use strict';
@@ -13,8 +12,8 @@ const SRC = path.join(__dirname, 'products-data', 'qd');
 const ASSETS = path.resolve(__dirname, '..', 'assets', 'products');
 const TYPES = [
   { out: 'qd-bushings', render: 'e-render.png', drawing: 'e-drawing.png', hub: 'hub-drawing.png' },
-  { out: 'qd-f-bushings', render: 'f-render.png', drawing: 'f-drawing.png' },
-  { out: 'qd-sk-bushings', render: 'sk-render.png', drawing: 'sk-drawing.png' },
+  { out: 'qd-f-bushings', render: 'f-render.png', drawing: 'f-drawing.png', hub: 'f-hub-drawing.png' },
+  { out: 'qd-sk-bushings', render: 'sk-render.png', drawing: 'sk-drawing.png', hub: 'sk-hub-drawing.png' },
   { out: 'qd-sf-bushings', render: 'sf-render.png', drawing: 'sf-drawing.png', hub: 'sf-hub-drawing.png' },
 ];
 const WHITE = { r: 255, g: 255, b: 255 };

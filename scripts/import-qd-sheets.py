@@ -1,7 +1,6 @@
 """Import the owner's QD bushing and hub data sheets (reportlab PDFs), Types SK, SF and F, for the website.
 
-Run:  python scripts/import-qd-sheets.py SF <bushing-sheet.pdf> <hub-sheet.pdf>   (needs pymupdf)
-      python scripts/import-qd-sheets.py F|SK <bushing-sheet.pdf>                 (no hub sheet: hub on application)
+Run:  python scripts/import-qd-sheets.py SF|F|SK <bushing-sheet.pdf> <hub-sheet.pdf>   (needs pymupdf)
 then: cd scripts && node build-qd-images.js
 
 Writes the site copy of each PDF with the two standing edits (see handoff.md): "Q²" becomes "Q2" in the subtitle,
@@ -84,6 +83,5 @@ if render[1]:                                     # soft mask: flatten on white
     bg = Image.new('RGBA', im.size, 'white'); bg.alpha_composite(im); bg.convert('RGB').save(os.path.join(ART, f'{k}-render.png'))
 else:
     pix.save(os.path.join(ART, f'{k}-render.png'))
-if K == 'SF':
-    sheet(sys.argv[3], 'Q2M-QD-Hub-Type-SF-data-sheet.pdf', 'sf-hub-drawing.png', (85, 134, 402, 320),
-          [b'View on bushing side', b'Section through bolt hole'])
+sheet(sys.argv[3], f'Q2M-QD-Hub-Type-{K}-data-sheet.pdf', f'{k}-hub-drawing.png', (85, 134, 402 if K == 'SF' else 412, 320),
+      [b'View on bushing side', b'Section through bolt hole'])
