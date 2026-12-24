@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * QD bushing page images, Types SK, SF, E and F, from the data sheet artwork in products-data/qd/ (the drawings' English
- * captions are removed so one image serves all languages). SK, SF and F artwork comes from import-qd-sheets.py.
+ * captions are removed so one image serves all languages). The artwork comes from import-qd-sheets.py.
  * Run by hand:  cd scripts && node build-qd-images.js
  */
 'use strict';

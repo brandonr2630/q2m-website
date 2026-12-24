@@ -1,8 +1,8 @@
 'use strict';
 /**
- * Shaft bushings: the "shaft-bushings" category and one family page per QD type: "qd-bushings" (Type E, 38 inch bores),
+ * Shaft bushings: the "shaft-bushings" category and one family page per QD type: "qd-bushings" (Type E, 39 inch bores),
  * "qd-f-bushings" (Type F, 43), "qd-sf-bushings" (Type SF, 31) and "qd-sk-bushings" (Type SK, 29). TYPES holds the figures of each type; family() writes the page from them,
- * so the text of all pages stays the same. Everything follows the owner's data sheets of 2026-12-23 (bushing and hub);
+ * so the text of all pages stays the same. Everything follows the owner's data sheets of 2026-12-23 (bushing and hub; Type E bushing R1, 2026-12-24);
  * bores and weights are in products-data/qd/. Torque capacity is the bushing's own; no shaft or key limit note (owner decision).
  * Metric bores and other sizes come later. es, pt, nl and fr need native review.
  */
@@ -31,16 +31,21 @@ const rowsOf = (k, bores) => bores.map(([bore, boremm, keyway, lb, kg]) => {
 // Per type: torque in lb·in and N·m (tq, nm in English format; tqi, nmi in the other languages), cap screw, set screw,
 // tightening torque, and the bushing and hub dimensions as [in, mm]. Without hubDims the hub is on application (no hub
 // section). gauge: on sheets that give B as the taper diameter at a distance from the flange, that distance in inches.
+// typeName, boreTol, keyTol, mpta: wording of the Type E sheet R1; the other sheets still have the common values below.
 // keyless: a bore without keyway, key or set screw; its keyway cells are '—' and its torque is on application.
 const TYPES = {
   E: {
     k: 'E', img: 'assets/products/qd-bushings', rows: rowsOf('E', require('./products-data/qd/e-bores.json')), min: '7/8', max: '3-1/2',
     tq: '20,000', tqi: '20 000', nm: '2,260', nmi: '2260', wrenchFt: '60 lb·ft', wrench: '60 lb·ft (81 N·m)',
     screw: '1/2-13 UNC', screwL: '2-3/4', set: '3/8-16 UNC', setMin: '1', setMax: '1-1/2',
-    dims: { A: ['0.750', '19.0'], B: ['3.834', '97.4'], D: ['6.000', '152.4'], E: ['1.875', '47.6'], F: ['1.625', '41.3'], L: ['2.625', '66.7'], BC: ['5.000', '127.0'] },
+    dims: { A: ['0.750', '19.0'], B: ['3.834', '97.4'], D: ['6.000', '152.4'], E: ['1.875', '47.6'], F: ['1.563', '39.7'], L: ['2.625', '66.7'], BC: ['5.000', '127.0'] }, gauge: '0.313',
+    mpta: 'MPTA-B6c-2020',
+    typeName: l5('QD Type 1, E size', 'QD Tipo 1, tamaño E', 'QD Tipo 1, tamanho E', 'QD Type 1, maat E', 'QD Type 1, taille E'),
+    boreTol: l5('+0.0020 to +0.0034 in (+0.05 to +0.09 mm) by size, minus 0, to MPTA-B1c-2010', '+0.0020 a +0.0034 in (+0.05 a +0.09 mm) según el tamaño, menos 0, según MPTA-B1c-2010', '+0.0020 a +0.0034 in (+0.05 a +0.09 mm) conforme o tamanho, menos 0, conforme MPTA-B1c-2010', '+0.0020 tot +0.0034 in (+0.05 tot +0.09 mm) naar maat, min 0, volgens MPTA-B1c-2010', '+0.0020 à +0.0034 in (+0.05 à +0.09 mm) selon la taille, moins 0, selon MPTA-B1c-2010'),
+    keyTol: l5('Width +0.0020 to +0.0030 in by size, height +0.016 in, minus 0, to MPTA-B1c-2010', 'Ancho +0.0020 a +0.0030 in según el tamaño, altura +0.016 in, menos 0, según MPTA-B1c-2010', 'Largura +0.0020 a +0.0030 in conforme o tamanho, altura +0.016 in, menos 0, conforme MPTA-B1c-2010', 'Breedte +0.0020 tot +0.0030 in naar maat, hoogte +0.016 in, min 0, volgens MPTA-B1c-2010', 'Largeur +0.0020 à +0.0030 in selon la taille, hauteur +0.016 in, moins 0, selon MPTA-B1c-2010'),
     hubDims: { A: ['0.325', '8.3'], B: ['3.830', '97.3'], C: ['3.728', '94.7'], D: ['6.250', '158.8'], P: ['6.000', '152.4'], L: ['1.625', '41.3'], BC: ['5.000', '127.0'] },
-    render: [598, 653], drawing: [1600, 1034], hubDrawing: [1600, 1000],
-    view: l5('the flange face', 'la cara de la brida', 'da face do flange', 'de flens', 'la face de bride'),
+    render: [799, 874], drawing: [1600, 1050], hubDrawing: [1600, 1000],
+    view: l5('the taper end', 'el extremo del cono', 'da extremidade do cone', 'de conuszijde', "l'extrémité du cône"),
   },
   F: {
     k: 'F', img: 'assets/products/qd-f-bushings', rows: rowsOf('F', require('./products-data/qd/f-bores.json')), min: '1', max: '4', keyless: '4',
@@ -80,7 +85,8 @@ const tileAlt = l5('QD shaft bushing schematic', 'Esquema de buje QD', 'Esquema 
 
 // Page text and tables of one QD type (t: an entry of TYPES)
 function content(t) {
-  const k0 = t.keyless;
+  const k0 = t.keyless, std = t.mpta || 'MPTA-B6i';
+  const typeName = t.typeName || l5(`QD Type ${t.k}`, ...['tipo', 'tipo', 'type', 'type'].map((w) => `QD ${w} ${t.k}`));
   // Keyless bore: note under the bore table, torque note, and the "all bores" wording
   const noKey = k0 ? l5(` The ${k0} in bore has no keyway, key or set screw.`, ` El agujero de ${k0} in no lleva chavetero, chaveta ni prisionero.`, ` O furo de ${k0} in não tem rasgo, chaveta nem parafuso de fixação.`, ` De boring van ${k0} in heeft geen spiebaan, spie of stelschroef.`, ` L'alésage de ${k0} in n'a ni rainure, ni clavette, ni vis de pression.`) : l5('', '', '', '', '');
   const noKeyTq = k0 ? l5(` The torque capacity of the ${k0} in bore, which has no key, is on application.`, ` La capacidad de par del agujero de ${k0} in, sin chaveta, es a consultar.`, ` A capacidade de torque do furo de ${k0} in, sem chaveta, é sob consulta.`, ` De koppelcapaciteit van de boring van ${k0} in, zonder spie, is op aanvraag.`, ` La capacité de couple de l'alésage de ${k0} in, sans clavette, est sur demande.`) : l5('', '', '', '', '');
@@ -97,14 +103,14 @@ function content(t) {
     ['BC', l5('Bolt circle', 'Círculo de pernos', 'Círculo de furos', 'Steekcirkel', 'Cercle de perçage')],
   ];
   const FEATURES = [
-    [l5('Type', 'Tipo', 'Tipo', 'Type', 'Type'), l5(`QD Type ${t.k}, split taper with flange`, `QD tipo ${t.k}, cono partido con brida`, `QD tipo ${t.k}, cone bipartido com flange`, `QD type ${t.k}, gespleten conus met flens`, `QD type ${t.k}, cône fendu avec bride`)],
+    [l5('Type', 'Tipo', 'Tipo', 'Type', 'Type'), l5(`${typeName.en}, split taper with flange`, `${typeName.es}, cono partido con brida`, `${typeName.pt}, cone bipartido com flange`, `${typeName.nl}, gespleten conus met flens`, `${typeName.fr}, cône fendu avec bride`)],
     [l5('Material', 'Material', 'Material', 'Materiaal', 'Matériau'), l5('Ductile iron, ASTM A536 65-45-12', 'Hierro dúctil, ASTM A536 65-45-12', 'Ferro dúctil, ASTM A536 65-45-12', 'Nodulair gietijzer, ASTM A536 65-45-12', 'Fonte ductile, ASTM A536 65-45-12')],
     [l5('Finish', 'Acabado', 'Acabamento', 'Afwerking', 'Finition'), l5('Black oxide', 'Óxido negro', 'Óxido negro', 'Zwart geoxideerd', 'Oxyde noir')],
     [l5('Torque capacity', 'Capacidad de par', 'Capacidade de torque', 'Koppelcapaciteit', 'Capacité de couple'), l5(`${t.tq} lb·in (${t.nm} N·m), ${allBores.en} ‡`, `${t.tqi} lb·in (${t.nmi} N·m), ${allBores.es} ‡`, `${t.tqi} lb·in (${t.nmi} N·m), ${allBores.pt} ‡`, `${t.tqi} lb·in (${t.nmi} N·m), ${allBores.nl} ‡`, `${t.tqi} lb·in (${t.nmi} N·m), ${allBores.fr} ‡`)],
     [l5('Taper', 'Conicidad', 'Conicidade', 'Coniciteit', 'Conicité'), l5('3/4 in per ft on diameter (1°47\'24" ±2\' per side)', '3/4 in por pie en el diámetro (1°47\'24" ±2\' por lado)', '3/4 in por pé no diâmetro (1°47\'24" ±2\' por lado)', '3/4 in per voet op de diameter (1°47\'24" ±2\' per zijde)', '3/4 in par pied sur le diamètre (1°47\'24" ±2\' par côté)')],
-    [l5('Taper contact', 'Contacto del cono', 'Contato do cone', 'Conuscontact', 'Portée du cône'), l5('80% minimum on ring gauge (ref. MPTA-B6i)', '80 % mínimo con calibre de anillo (ref. MPTA-B6i)', 'Mínimo de 80% com calibrador anel (ref. MPTA-B6i)', 'Minimaal 80% op ringkaliber (ref. MPTA-B6i)', '80 % minimum à la bague calibre (réf. MPTA-B6i)')],
-    [l5('Bore tolerance', 'Tolerancia del agujero', 'Tolerância do furo', 'Boringtolerantie', "Tolérance d'alésage"), l5(...Array(5).fill('+0.002 / -0.000 in (+0.05 / -0.00 mm)'))],
-    [l5('Keyway tolerance', 'Tolerancia del chavetero', 'Tolerância do rasgo', 'Spiebaantolerantie', 'Tolérance de la rainure'), l5('Width +0.002 in (+0.003 over 1/2 in), height +0.010 in', 'Ancho +0.002 in (+0.003 en más de 1/2 in), altura +0.010 in', 'Largura +0.002 in (+0.003 acima de 1/2 in), altura +0.010 in', 'Breedte +0.002 in (+0.003 boven 1/2 in), hoogte +0.010 in', 'Largeur +0.002 in (+0.003 au-delà de 1/2 in), hauteur +0.010 in')],
+    [l5('Taper contact', 'Contacto del cono', 'Contato do cone', 'Conuscontact', 'Portée du cône'), l5(`80% minimum on ring gauge (ref. ${std})`, `80 % mínimo con calibre de anillo (ref. ${std})`, `Mínimo de 80% com calibrador anel (ref. ${std})`, `Minimaal 80% op ringkaliber (ref. ${std})`, `80 % minimum à la bague calibre (réf. ${std})`)],
+    [l5('Bore tolerance', 'Tolerancia del agujero', 'Tolerância do furo', 'Boringtolerantie', "Tolérance d'alésage"), t.boreTol || l5(...Array(5).fill('+0.002 / -0.000 in (+0.05 / -0.00 mm)'))],
+    [l5('Keyway tolerance', 'Tolerancia del chavetero', 'Tolerância do rasgo', 'Spiebaantolerantie', 'Tolérance de la rainure'), t.keyTol || l5('Width +0.002 in (+0.003 over 1/2 in), height +0.010 in', 'Ancho +0.002 in (+0.003 en más de 1/2 in), altura +0.010 in', 'Largura +0.002 in (+0.003 acima de 1/2 in), altura +0.010 in', 'Breedte +0.002 in (+0.003 boven 1/2 in), hoogte +0.010 in', 'Largeur +0.002 in (+0.003 au-delà de 1/2 in), hauteur +0.010 in')],
     [l5('Flange holes', 'Agujeros de la brida', 'Furos do flange', 'Flensgaten', 'Trous de la bride'), l5(`3 clearance + 3 tapped ${t.screw} (jacking off)`, `3 pasantes + 3 roscados ${t.screw} (extracción)`, `3 passantes + 3 roscados ${t.screw} (extração)`, `3 doorlopend + 3 met draad ${t.screw} (afdrukken)`, `3 lisses + 3 taraudés ${t.screw} (extraction)`)],
     [l5('Hardware included', 'Tornillería incluida', 'Ferragens incluídas', 'Meegeleverd', 'Visserie fournie'), l5(
       `3 cap screws ${t.screw} × ${t.screwL} in, Grade 5; set screw ${t.set} × ${t.setMin} to ${t.setMax} in, over the key; key for shallow keyways †`,
@@ -113,7 +119,7 @@ function content(t) {
       `3 bouten ${t.screw} × ${t.screwL} in, Grade 5; stelschroef ${t.set} × ${t.setMin} tot ${t.setMax} in, boven de spie; spie voor ondiepe spiebanen †`,
       `3 vis ${t.screw} × ${t.screwL} in, grade 5 ; vis de pression ${t.set} × ${t.setMin} à ${t.setMax} in, sur la clavette ; clavette pour rainures peu profondes †`)],
   ];
-  if (t.gauge) FEATURES.splice(6, 0, [l5('Taper size', 'Tamaño del cono', 'Tamanho do cone', 'Conusmaat', 'Taille du cône'), l5(`To MPTA-B6i, for any maker's QD ${t.k} hub`, `Según MPTA-B6i, para cubos QD ${t.k} de cualquier fabricante`, `Conforme MPTA-B6i, para cubos QD ${t.k} de qualquer fabricante`, `Volgens MPTA-B6i, voor QD ${t.k}-naven van elk merk`, `Selon MPTA-B6i, pour moyeux QD ${t.k} de tout fabricant`)]);
+  if (t.gauge) FEATURES.splice(6, 0, [l5('Taper size', 'Tamaño del cono', 'Tamanho do cone', 'Conusmaat', 'Taille du cône'), l5(`To ${std}, for any maker's QD ${t.k} hub`, `Según ${std}, para cubos QD ${t.k} de cualquier fabricante`, `Conforme ${std}, para cubos QD ${t.k} de qualquer fabricante`, `Volgens ${std}, voor QD ${t.k}-naven van elk merk`, `Selon ${std}, pour moyeux QD ${t.k} de tout fabricant`)]);
   if (!t.hubDims) FEATURES.push([l5('Options', 'Opciones', 'Opções', 'Opties', 'Options'), l5(`Weld-on hub, Type ${t.k}, on application`, `Cubo soldable tipo ${t.k}, a consultar`, `Cubo soldável tipo ${t.k}, sob consulta`, `Lasnaaf type ${t.k}, op aanvraag`, `Moyeu à souder type ${t.k}, sur demande`)]);
   const dims = (l) => DIMS.map(([ref, name]) => [ref, name[l], ...t.dims[ref]]);
   const features = (l) => FEATURES.map(([k, v]) => [k[l], v[l]]);
