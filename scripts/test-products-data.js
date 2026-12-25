@@ -56,9 +56,9 @@ for (const [id, k, count] of [['qd-bushings', 'E', 39], ['qd-f-bushings', 'F', 4
   for (const l of ['en', 'es', 'pt', 'nl', 'fr']) for (const [ref, , inch, mm] of qd.copy[l].hub.rows) assert.ok(Math.abs(inch * 25.4 - mm) < 0.06, `${k} hub ${ref}`);
 }
 
-// Type E metric series: 11 bores in order, weights agree, and its data sheet exists
-{
-  const e = NODES.find((n) => n.id === 'qd-bushings');
+// Metric series, Types E and SF: 11 bores in order, weights agree, and the data sheets exist
+for (const id of ['qd-bushings', 'qd-sf-bushings']) {
+  const e = NODES.find((n) => n.id === id);
   for (const d of e.sheets) assert.ok(fs.existsSync(path.join(ROOT, d.file)), d.file);
   for (const l of ['en', 'es', 'pt', 'nl', 'fr']) {
     const m = e.copy[l].metric;
