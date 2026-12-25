@@ -209,6 +209,20 @@ for (const fam of PN.filter((n) => n.specs && n.specs.rows && n.specs.rows.lengt
     check(!!defs, `${file}: script#filter-defs missing or not valid JSON`);
     if (defs) {
       const fcols = cols.filter((c) => c.filter);
+      if (fam.specs.facets) {
+        // Units and the metric lists are added by the generator; the inch lists are checked below with the table columns
+        const mb = (fam.metric && fam.metric.bores) || [], units = defs.columns.shift(), extra = mb.length ? defs.columns.splice(-2) : [];
+        check(units.key === 'units' && units.label === UI.facet_units[lang] && units.options.join() === (mb.length ? 'inch,metric' : 'inch')
+          && units.names.inch === UI.facet_inch[lang] && units.names.metric === UI.facet_metric[lang], `${file}: units filter wrong`);
+        check(mb.length > 0 || units.links.length > 0, `${file}: no way to the metric bushings in the units filter`);
+        for (const l of units.links) check(PN.some((s) => s.metric && l.href === `${T.nodeUrl(PN, s.id, lang)}?units=metric`), `${file}: metric link ${l.href}`);
+        const mtr = $('#metric tr[data-units="metric"]');
+        check(mtr.length === mb.length && mb.every((r, i) => mtr.eq(i).attr('data-mbore') === r[0] && mtr.eq(i).attr('data-mkey') === r[1]
+          && mtr.eq(i).children().eq(0).text() === r[0] && mtr.eq(i).children().eq(1).text() === r[1]), `${file}: metric rows do not match the data`);
+        extra.forEach((d, i) => check(d.key === ['mbore', 'mkey'][i] && d.label === UI[['facet_bore', 'facet_key'][i]][lang]
+          && JSON.stringify(d.options) === JSON.stringify([...new Set(mb.map((r) => r[i]))]), `${file}: metric list ${d.key}`));
+        check($('#specs tr[data-units="inch"]').length === rows.length, `${file}: inch rows without data-units`);
+      }
       check(JSON.stringify(defs.columns.map((c) => c.key)) === JSON.stringify(fcols.map((c) => c.key)), `${file}: filter-defs columns ${defs.columns.map((c) => c.key)} != ${fcols.map((c) => c.key)}`);
       defs.columns.forEach((d, i) => {
         const label = UI[fcols[i].filterLabel || `col_${d.key}`][lang];
@@ -218,7 +232,7 @@ for (const fam of PN.filter((n) => n.specs && n.specs.rows && n.specs.rows.lengt
         check(defs.strings.type === UI.facet_type[lang] && defs.strings.more === UI.facet_more[lang] && defs.strings.results === UI.facet_results[lang], `${file}: list filter strings not translated`);
         const sib = PN.filter((x) => x.parent === fam.parent && x.specs && x.specs.facets);
         check(defs.types.length === sib.length && sib.every((s) => defs.types.some((t) => t.label === s.specs.facets.typeLabel
-          && (s.id === fam.id ? !t.rows : t.href === T.nodeUrl(PN, s.id, lang) && t.rows.length === s.specs.rows.length))), `${file}: list filter types do not match the sibling families`);
+          && (s.id === fam.id ? !t.rows : t.href === T.nodeUrl(PN, s.id, lang) && t.rows.length === s.specs.rows.length + ((s.metric && s.metric.bores) || []).length))), `${file}: list filter types do not match the sibling families`);
       }
       for (const [k, ui] of [['models', 'filter_models'], ['all', 'filter_all'], ['clear', 'filter_clear'], ['count', 'filter_count'], ['none', 'filter_none'], ['min', 'filter_min'], ['max', 'filter_max'], ['active', 'filter_active']]) {
         check(defs.strings && defs.strings[k] === UI[ui][lang], `${file}: filter-defs string "${k}" is "${defs.strings && defs.strings[k]}", expected UI.${ui}.${lang}`);

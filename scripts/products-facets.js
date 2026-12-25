@@ -1,6 +1,7 @@
 /* List filters (catalogue style) for spec tables, inlined by build-product-pages.js on families with specs.facets; reads script#filter-defs.
    Every value is a toggle button: values in one list add up, lists narrow each other, and values that no longer apply are hidden.
    Links to the sibling types carry the selection and show only while that type has a matching row.
+   Units (inch / metric) is a single choice: it drops the selections of the other unit's lists, and a section with no matching row is hidden.
    Pure helpers are exported for Node tests (test-products-facets.js). */
 (function () {
   'use strict';
@@ -35,6 +36,13 @@
       return (st[col.key] || []).indexOf(o) >= 0 || rows.some(function (r) { return r[i] === o && matches(r, st, cols, col.key); });
     });
   }
+  // Single choice (units): v on its own, or off again; selections in lists of another unit are dropped
+  function choose(st, col, v, cols) {
+    var out = {}, off = (st[col.key] || []).join() === v;
+    cols.forEach(function (c) { if (c.key !== col.key && st[c.key] && (off || !c.set || c.set === v)) out[c.key] = st[c.key]; });
+    if (!off) out[col.key] = [v];
+    return out;
+  }
   function toggle(st, col, v) {
     var on = st[col.key] || [], out = {};
     for (var k in st) out[k] = st[k];
@@ -43,7 +51,7 @@
     return out;
   }
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { parseQuery: parseQuery, withState: withState, matches: matches, available: available, toggle: toggle };
+    module.exports = { parseQuery: parseQuery, withState: withState, matches: matches, available: available, toggle: toggle, choose: choose };
     return;
   }
 
@@ -51,7 +59,11 @@
     var table = document.querySelector('.spec-table'), defsEl = document.getElementById('filter-defs');
     if (!table || !defsEl) return;
     var D = JSON.parse(defsEl.textContent), S = D.strings, cols = D.columns, st, open = {};
-    var trs = [].slice.call(table.tBodies[0].rows);
+    // Row groups: the inch table and, where there is one, the metric table in its own section
+    var mrows = [].slice.call(document.querySelectorAll('#metric tr[data-units]'));
+    var trs = [].slice.call(table.tBodies[0].rows).concat(mrows);
+    var tables = [table].concat(mrows.length ? [mrows[0].parentNode.parentNode] : []);
+    var sections = tables.map(function (t) { return t.parentNode.parentNode; });
     var rows = trs.map(function (r) { return cols.map(function (c) { return r.getAttribute('data-' + c.key); }); });
     function el(tag, props, kids) {
       var e = document.createElement(tag);
@@ -73,8 +85,8 @@
     var lists = cols.map(function (c) {
       var more = el('button', { type: 'button', class: 'facet-more', text: '+ ' + S.more });
       var btns = c.options.map(function (o) {
-        var b = el('button', { type: 'button', class: 'facet-v', 'aria-pressed': 'false', text: o });
-        b.addEventListener('click', function () { apply(toggle(st, c, o)); });
+        var b = el('button', { type: 'button', class: 'facet-v', 'aria-pressed': 'false', text: c.names ? c.names[o] : o });
+        b.addEventListener('click', function () { apply(c.single ? choose(st, c, o, cols) : toggle(st, c, o)); });
         return b;
       });
       more.addEventListener('click', function () {
@@ -83,19 +95,27 @@
         var next = btns.filter(function (b) { return !b.hidden && b.getAttribute('aria-pressed') === 'false'; })[0];
         if (next) next.focus();
       });
-      var group = body.appendChild(facet('fc-' + c.key, c.label + (c.unit ? ' (' + c.unit + ')' : ''), [el('div', { class: 'facet-list' }, btns), more]));
+      var group = body.appendChild(facet('fc-' + c.key, c.label + (c.unit ? ' (' + c.unit + ')' : ''), [el('div', { class: 'facet-list' }, btns.concat((c.links || []).map(function (l) {
+        return el('a', { class: 'facet-v', href: l.href, text: l.label });
+      }))), more]));
       return { btns: btns, more: more, group: group };
     });
     // Results button, pinned to the foot of the panel: goes to the table, hidden while the table is on screen
-    var scroller = table.parentNode, go = el('button', { type: 'button', class: 'facet-go' });
+    var scrollers = tables.map(function (t) { t.parentNode.style.scrollMarginTop = '140px'; return t.parentNode; }), seen = [];
+    var go = el('button', { type: 'button', class: 'facet-go' });
     body.appendChild(go);
     go.addEventListener('click', function () {
+      var scroller = scrollers[sections[0].hidden ? 1 : 0];
       scroller.scrollTop = 0;
       scroller.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
       scroller.focus({ preventScroll: true });
     });
     if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (e) { go.hidden = e[e.length - 1].isIntersecting; }, { rootMargin: '-130px 0px -200px' }).observe(scroller);
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { seen[scrollers.indexOf(e.target)] = e.isIntersecting; });
+        go.hidden = seen.some(Boolean);
+      }, { rootMargin: '-130px 0px -200px' });
+      scrollers.forEach(function (s) { io.observe(s); });
     }
     var box = el('details', { class: 'filters facets' }, [el('summary', {}, [document.createTextNode(S.models + ' '), badge]), body]);
     var clear2 = el('button', { type: 'button', class: 'filters-clear', text: S.clear });
@@ -103,14 +123,15 @@
     table.appendChild(el('tbody', { class: 'spec-none-body' }, [none]));
 
     function apply(next) {
-      var n = 0, a = Object.keys(next).length;
+      var n = 0, inch = 0, a = Object.keys(next).length;
       st = next;
-      trs.forEach(function (r, i) { var ok = matches(rows[i], st, cols); r.hidden = !ok; if (ok) n++; });
+      trs.forEach(function (r, i) { var ok = matches(rows[i], st, cols); r.hidden = !ok; if (ok) { n++; if (mrows.indexOf(r) < 0) inch++; } });
+      if (sections[1]) { sections[0].hidden = n > 0 && !inch; sections[1].hidden = n === inch; }
       cols.forEach(function (c, i) {
-        var on = st[c.key] || [], can = available(c, i, rows, st, cols), spare = false;
+        var on = st[c.key] || [], can = c.single ? c.options : available(c, i, rows, st, cols), spare = false;
         if (!on.length) open[c.key] = false;
         c.options.forEach(function (o, j) {
-          var b = lists[i].btns[j], sel = on.indexOf(o) >= 0, fold = on.length && !open[c.key] && !sel;
+          var b = lists[i].btns[j], sel = on.indexOf(o) >= 0, fold = on.length && !c.single && !open[c.key] && !sel;
           b.setAttribute('aria-pressed', String(sel));
           b.setAttribute('class', 'facet-v' + (sel ? ' on' : ''));
           b.hidden = fold || can.indexOf(o) < 0;
@@ -139,6 +160,7 @@
     // Desktop (>= 900 px): open, in the rail. Phones: closed disclosure above the table.
     var rail = document.querySelector('.prod-rail'), slot = document.querySelector('.spec-filter-slot');
     var mq = window.matchMedia('(min-width: 900px)');
+    if (sections[1]) sections[0].parentNode.insertBefore(slot, sections[0]);   // stays in view when the inch section is hidden
     function place() { (mq.matches && rail ? rail : slot).appendChild(box); if (mq.matches) box.open = true; }
     if (mq.addEventListener) mq.addEventListener('change', place); else mq.addListener(place);
     apply(parseQuery(location.search, cols));

@@ -14,6 +14,10 @@ const QD_UI = {
   col_keywidth: l5('Keyway width', 'Ancho del chavetero', 'Largura do rasgo', 'Spiebaanbreedte', 'Largeur de rainure'),
   col_keydepth: l5('Keyway depth', 'Profundidad del chavetero', 'Profundidade do rasgo', 'Spiebaandiepte', 'Profondeur de rainure'),
   facet_bore: l5('Shaft diameter', 'Diámetro del eje', 'Diâmetro do eixo', 'Asdiameter', "Diamètre d'arbre"),
+  facet_units: l5('Units', 'Unidades', 'Unidades', 'Eenheden', 'Unités'),
+  facet_inch: l5('Inch', 'Pulgadas', 'Polegadas', 'Inch', 'Pouces'),
+  facet_metric: l5('Metric', 'Métrico', 'Métrico', 'Metrisch', 'Métrique'),
+  facet_key: l5('Key', 'Chaveta', 'Chaveta', 'Spie', 'Clavette'),
   facet_type: l5('Bushing type', 'Tipo de buje', 'Tipo de bucha', 'Type klembus', 'Type de bague'),
   facet_results: l5('Show results ({n})', 'Ver resultados ({n})', 'Ver resultados ({n})', 'Resultaten tonen ({n})', 'Voir les résultats ({n})'),
   facet_more: l5('Select more', 'Seleccionar más', 'Selecionar mais', 'Meer selecteren', 'Sélectionner plus'),
@@ -449,7 +453,7 @@ function family(t) {
     sheet: t.sheet1 ? sheetFile('inch') : `${t.img}/datasheets/Q2M-QD-Bushing-Type-${t.k}-data-sheet.pdf`,   // English only
     // Two series: one button each, and the metric section (copy.metric)
     sheets: t.metric && ['inch', 'metric'].map((u) => ({ file: sheetFile(u), label: SHEET_LABELS[u] })),
-    metric: t.metric && { sheet: sheetFile('metric') },
+    metric: t.metric && { sheet: sheetFile('metric'), bores: t.metric.bores },
     rowLinks: false,   // no quote column (owner request); the quote button stays at the foot of the page
     // Matching weld-on hub section (copy.hub)
     hub: t.hubDims && { drawing: img('hub-drawing', t.hubDrawing, hubAlt), sheet: `${t.img}/datasheets/Q2M-QD-Hub-Type-${t.k}-data-sheet.pdf` },

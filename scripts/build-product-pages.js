@@ -314,7 +314,7 @@ function specsHtml(lang, page, opts = {}) {
     return `<th scope="col" class="${cls}"><span class="col-name">${name}</span>${unit}</th>`;
   }).join('');
   const body = n.specs.rows.map((r) => {
-    const data = cols.filter((c) => c.key !== 'model').map((c) => ` data-${c.key}="${attr(r[c.key])}"`).join('');
+    const data = (n.specs.facets ? ' data-units="inch"' : '') + cols.filter((c) => c.key !== 'model').map((c) => ` data-${c.key}="${attr(r[c.key])}"`).join('');
     const cells = cols.map((c) => (c.key === 'model'
       ? `<th scope="row">${esc(r.model)}</th>`
       : `<td class="num"${n.capUnits && c.key === 'cap' ? ` data-t="${attr(r.cap)}" data-bare` : ''}>${esc(r[c.key])}${c.impUnit ? `<span class="imp">${esc(imperial(c.impUnit, r[c.key]))}</span>` : ''}</td>`)).join('');
@@ -364,9 +364,27 @@ function filterDefs(lang, n) {
   strings.type = UI.facet_type[code];
   strings.more = UI.facet_more[code];
   strings.results = UI.facet_results[code];
-  const types = kids(n.parent).filter((s) => s.specs && s.specs.facets).map((s) => (s.id === n.id
+  // Units: inch rows and, where the size has them, metric rows with their own lists (set: the unit a list belongs to).
+  // A size without metric bores links Metric to the sibling that has them.
+  const siblings = kids(n.parent).filter((s) => s.specs && s.specs.facets);
+  const metric = (s) => (s.metric && s.metric.bores) || [];
+  const mm = metric(n);
+  const uniq = (i) => [...new Set(mm.map((r) => r[i]))];
+  columns.forEach((c) => { c.set = 'inch'; });
+  columns.unshift({
+    key: 'units', type: 'enum', label: UI.facet_units[code], unit: null, single: true,
+    options: mm.length ? ['inch', 'metric'] : ['inch'], names: { inch: UI.facet_inch[code], metric: UI.facet_metric[code] },
+    links: mm.length ? [] : siblings.filter((s) => metric(s).length).map((s) => ({ label: `${UI.facet_metric[code]} (${s.specs.facets.typeLabel})`, href: `${T.nodeUrl(PNODES, s.id, code)}?units=metric` })),
+  });
+  if (mm.length) {
+    columns.push({ key: 'mbore', type: 'enum', label: UI.facet_bore[code], unit: 'mm', set: 'metric', options: uniq(0) },
+      { key: 'mkey', type: 'enum', label: UI.facet_key[code], unit: 'mm', set: 'metric', options: uniq(1) });
+  }
+  const tuples = (s) => [...s.specs.rows.map((r) => ({ ...r, units: 'inch' })), ...metric(s).map((r) => ({ units: 'metric', mbore: r[0], mkey: r[1] }))]
+    .map((r) => columns.map((c) => (r[c.key] === undefined ? null : r[c.key])));
+  const types = siblings.map((s) => (s.id === n.id
     ? { label: s.specs.facets.typeLabel }
-    : { label: s.specs.facets.typeLabel, href: T.nodeUrl(PNODES, s.id, code), rows: s.specs.rows.map((r) => columns.map((c) => r[c.key])) }));
+    : { label: s.specs.facets.typeLabel, href: T.nodeUrl(PNODES, s.id, code), rows: tuples(s) }));
   return JSON.stringify({ columns, strings, types }).replace(/</g, '\\u003c');
 }
 
@@ -473,12 +491,13 @@ ${c.equip.map(([h, items]) => `        <div>\n        <h3>${esc(h)}</h3>\n${list
       <p class="fam-cta">${cta}</p>`].join('');
 }
 
-const plainTable = (label, cols, data) => `
+// rowAttrs: optional function, extra attributes of a body row
+const plainTable = (label, cols, data, rowAttrs = () => '') => `
         <div class="geom-scroll" tabindex="0" role="region" aria-label="${attr(label)}">
           <table class="geom-table">
             <thead><tr>${cols.map((h) => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead>
             <tbody>
-${data.map(([k, ...rest]) => `            <tr><th scope="row">${esc(k)}</th>${rest.map((v) => `<td>${esc(v)}</td>`).join('')}</tr>`).join('\n')}
+${data.map((r) => `            <tr${rowAttrs(r)}><th scope="row">${esc(r[0])}</th>${r.slice(1).map((v) => `<td>${esc(v)}</td>`).join('')}</tr>`).join('\n')}
             </tbody>
           </table>
         </div>`;
@@ -501,7 +520,7 @@ function geometryHtml(c, n, code) {
 const metricHtml = (c, n, code) => { const m = c.metric; return sec('metric', m.h, `        <p>${esc(m.text)}</p>
         <p><strong>${esc(m.warning)}</strong></p>${plainTable(m.h, c.geomExtraCols, m.features)}
         <h3>${esc(m.dimsH)}</h3>${plainTable(m.dimsH, [c.geomCols[0], c.geomCols[1], 'mm'], m.dims)}
-        <h3>${esc(m.boresH)}</h3>${plainTable(m.boresH, m.boreCols, m.bores)}
+        <h3>${esc(m.boresH)}</h3>${plainTable(m.boresH, m.boreCols, m.bores, (r) => ` data-units="metric" data-mbore="${attr(r[0])}" data-mkey="${attr(r[1])}"`)}
         <p style="margin-top:16px">${esc(m.note)}</p>
         <p class="hub-sheet"><a class="cta-btn cta-btn-primary" href="${attr(asset(n.metric.sheet))}" style="color:var(--ink);text-decoration:none" download>${esc(m.button)} (PDF${code === 'en' ? '' : ', EN'})</a></p>`); };
 

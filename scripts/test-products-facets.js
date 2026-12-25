@@ -43,4 +43,16 @@ assert.strictEqual(n({}, FF), 43);
 assert.strictEqual(n({ bore: ['4'] }, FF), 1);
 assert.deepStrictEqual(F.available(FF.cols[1], 1, FF.rows, { bore: ['4'] }, FF.cols), []);
 assert.strictEqual(n({ keywidth: ['7/8'] }, FF), 7);
+// Units: single choice that drops the other unit's selections; inch and metric rows never mix
+{
+  const u = { key: 'units', options: ['inch', 'metric'] }, b = { key: 'bore', set: 'inch', options: ['2'] }, m = { key: 'mbore', set: 'metric', options: ['50', '55'] };
+  const cs = [u, b, m], rs = [['inch', '2', null], ['metric', null, '50'], ['metric', null, '55']];
+  assert.deepStrictEqual(F.choose({ bore: ['2'] }, u, 'metric', cs), { units: ['metric'] });
+  assert.deepStrictEqual(F.choose({ mbore: ['50'] }, u, 'metric', cs), { mbore: ['50'], units: ['metric'] });
+  assert.deepStrictEqual(F.choose({ units: ['metric'], mbore: ['50'] }, u, 'metric', cs), { mbore: ['50'] });
+  assert.strictEqual(rs.filter((r) => F.matches(r, { units: ['metric'] }, cs)).length, 2);
+  assert.deepStrictEqual(F.available(b, 1, rs, { units: ['metric'] }, cs), []);
+  assert.deepStrictEqual(F.available(m, 2, rs, { bore: ['2'] }, cs), []);
+  assert.deepStrictEqual(F.parseQuery('?units=metric&mbore=50', cs), { units: ['metric'], mbore: ['50'] });
+}
 console.log('products-facets: all tests passed');
