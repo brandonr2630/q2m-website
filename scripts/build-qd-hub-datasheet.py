@@ -1,5 +1,7 @@
 """Build the Q2M QD Type E weld-on hub data sheet (English).
 
+SUPERSEDED 2026-12-24: the site now has the owner's own Type E hub sheet (see import-qd-sheets.py); running this overwrites it.
+
 Run:  python3 scripts/build-qd-hub-datasheet.py   (needs reportlab and the Liberation Sans Narrow font)
 Artwork in products-data/qd/ (hub-drawing.png, hub-render.png) comes from the owner's FreeCAD model QD-E_HUB.
 """

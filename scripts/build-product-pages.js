@@ -70,6 +70,7 @@ function checkImages() {
   for (const n of PNODES) {
     if (n.tileImage) need(n.tileImage.file, `${n.id}.tileImage.file`);
     if (n.hub) { need(n.hub.drawing.file, `${n.id}.hub.drawing.file`); need(n.hub.drawing.jpg, `${n.id}.hub.drawing.jpg`); need(n.hub.sheet, `${n.id}.hub.sheet`); }
+    (n.sheets || (n.sheet ? [{ file: n.sheet }] : [])).forEach((d) => need(d.file, `${n.id}.sheet`));
     if (n.drawing) { need(n.drawing.file, `${n.id}.drawing.file`); need(n.drawing.jpg, `${n.id}.drawing.jpg`); }
     (n.images || []).forEach((im, i) => { need(im.file, `${n.id}.images[${i}].file`); if (im.jpg) need(im.jpg, `${n.id}.images[${i}].jpg`); });
   }
@@ -496,6 +497,14 @@ function geometryHtml(c, n, code) {
         </div>` : table(c.geomCols, c.geom)}`);
 }
 
+// Second series of the same product in other units (optional node.metric + copy.metric), after the main table
+const metricHtml = (c, n, code) => { const m = c.metric; return sec('metric', m.h, `        <p>${esc(m.text)}</p>
+        <p><strong>${esc(m.warning)}</strong></p>${plainTable(m.h, c.geomExtraCols, m.features)}
+        <h3>${esc(m.dimsH)}</h3>${plainTable(m.dimsH, [c.geomCols[0], c.geomCols[1], 'mm'], m.dims)}
+        <h3>${esc(m.boresH)}</h3>${plainTable(m.boresH, m.boreCols, m.bores)}
+        <p style="margin-top:16px">${esc(m.note)}</p>
+        <p class="hub-sheet"><a class="cta-btn cta-btn-primary" href="${attr(asset(n.metric.sheet))}" style="color:var(--ink);text-decoration:none" download>${esc(m.button)} (PDF${code === 'en' ? '' : ', EN'})</a></p>`); };
+
 // Matching part (optional node.hub + copy.hub): text, drawing beside its size table, data sheet button (English PDF)
 const hubHtml = (c, n, code) => sec('hub', c.hub.h, `        <p>${esc(c.hub.text)}</p>
         <div class="geom-side">
@@ -533,12 +542,13 @@ ${c.facts.map(([v, l]) => `        <div class="fact"><strong>${esc(v)}</strong><
   }
   if (!n.compact) parts.push(heroHtml(lang, n));
   const sheet = !n.sheet ? '' : `
-      <p class="fam-sheet"><a class="cta-btn cta-btn-primary" href="${attr(asset(n.sheet))}" download>${esc(UI.datasheet_download[code])} (PDF${code === 'en' ? '' : ', EN'})</a></p>`;
+      <p class="fam-sheet">${(n.sheets || [{ file: n.sheet, label: UI.datasheet_download }]).map((d) => `<a class="cta-btn cta-btn-primary" href="${attr(asset(d.file))}"${n.sheets ? ' style="margin:0 10px 10px 0"' : ''} download>${esc(d.label[code])} (PDF${code === 'en' ? '' : ', EN'})</a>`).join(' ')}</p>`;
   const specs = hasRows(n) ? specsHtml(lang, page, { heading: c && c.specH, note: c && c.specNote }) : '';
   const geom = c && c.geom ? geometryHtml(c, n, code) : '';
   // Specifications and the data sheet come before the drawing, so the size table follows it directly (owner request)
   if (c && c.geomExtra) parts.push(featuresHtml(c, code));
   parts.push(sheet, ...(n.geomFirst ? [geom, specs] : [specs, geom]));
+  if (n.metric && c && c.metric) parts.push(metricHtml(c, n, code));
   if (n.hub && c && c.hub) parts.push(hubHtml(c, n, code));
   if (c) {
     parts.push(sec('how', c.howH, `        <p>${esc(c.how)}</p>`));
