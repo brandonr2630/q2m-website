@@ -56,6 +56,21 @@ for (const [id, k, count] of [['qd-bushings', 'E', 39], ['qd-f-bushings', 'F', 4
   for (const l of ['en', 'es', 'pt', 'nl', 'fr']) for (const [ref, , inch, mm] of qd.copy[l].hub.rows) assert.ok(Math.abs(inch * 25.4 - mm) < 0.06, `${k} hub ${ref}`);
 }
 
+// Type E metric series: 11 bores in order, weights agree, and its data sheet exists
+{
+  const e = NODES.find((n) => n.id === 'qd-bushings');
+  for (const d of e.sheets) assert.ok(fs.existsSync(path.join(ROOT, d.file)), d.file);
+  for (const l of ['en', 'es', 'pt', 'nl', 'fr']) {
+    const m = e.copy[l].metric;
+    assert.strictEqual(m.bores.length, 11);
+    m.bores.forEach(([bore, , , kg, lb], i, all) => {
+      assert.ok(Math.abs(lb * 0.4536 - kg) < 0.08, `metric ${bore}: weight`);
+      if (i) assert.ok(Number(bore) > Number(all[i - 1][0]) && Number(kg) <= Number(all[i - 1][3]));
+    });
+    for (const [ref, , mm] of m.dims) assert.ok(Math.abs(mm - e.copy[l].geom.find((g) => g[0] === ref)[2] * 25.4) < 0.06, `metric ${ref}`);
+  }
+}
+
 const family = NODES.find((n) => n.id === 'ocr-rp-series');
 const category = NODES.find((n) => n.id === 'gear-reducers');
 assert.ok(family && category);

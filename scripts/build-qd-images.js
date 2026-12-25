@@ -11,7 +11,7 @@ const sharp = require('sharp');
 const SRC = path.join(__dirname, 'products-data', 'qd');
 const ASSETS = path.resolve(__dirname, '..', 'assets', 'products');
 const TYPES = [
-  { out: 'qd-bushings', render: 'e-render.png', drawing: 'e-drawing.png', hub: 'hub-drawing.png' },
+  { out: 'qd-bushings', render: 'e-render.png', drawing: 'e-drawing.png', hub: 'e-hub-drawing.png' },
   { out: 'qd-f-bushings', render: 'f-render.png', drawing: 'f-drawing.png', hub: 'f-hub-drawing.png' },
   { out: 'qd-sk-bushings', render: 'sk-render.png', drawing: 'sk-drawing.png', hub: 'sk-hub-drawing.png' },
   { out: 'qd-sf-bushings', render: 'sf-render.png', drawing: 'sf-drawing.png', hub: 'sf-hub-drawing.png' },

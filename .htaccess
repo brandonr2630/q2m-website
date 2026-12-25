@@ -4,6 +4,8 @@ RewriteEngine On
 RewriteRule ^((?:(?:es|pt|nl|fr)/)?)products/silos(?:/(.*))?$ https://www.q2m.io/$1products/bulk-material-handling/silos/$2 [R=301,L]
 RewriteRule ^((?:(?:es|pt|nl|fr)/)?)products/gear-reducers(?:/(.*))?$ https://www.q2m.io/$1products/power-transmission-equipment/gear-reducers/$2 [R=301,L]
 RewriteRule ^((?:(?:es|pt|nl|fr)/)?)products/motors-gear-reducers(?:/(.*))?$ https://www.q2m.io/$1products/power-transmission-equipment/$2 [R=301,L]
+# Data sheets replaced 2026-12-25 (new file names)
+RewriteRule ^assets/products/qd-(sf-)?bushings/datasheets/Q2M-QD-Bushing-Type-(E|SF)-data-sheet\.pdf$ https://www.q2m.io/assets/products/qd-$1bushings/datasheets/Q2M-QD-Bushing-Type-1-$2-size-inch-data-sheet.pdf [R=301,L]
 
 # Redirect non-www to www
 RewriteCond %{HTTP_HOST} ^q2m\.io [NC]

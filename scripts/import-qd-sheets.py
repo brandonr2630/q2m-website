@@ -1,12 +1,13 @@
 """Import the owner's QD bushing and hub data sheets (reportlab PDFs), Types SK, SF, E and F, for the website.
 
-Run:  python scripts/import-qd-sheets.py SF|F|SK <bushing-sheet.pdf> <hub-sheet.pdf>   (needs pymupdf)
-      python scripts/import-qd-sheets.py E <bushing-sheet.pdf>   (bushing only; the E hub sheet is imported separately)
+NOTE (2026-12-25): Types E and SF now use the "QD Type 1" sheets, see import-qd-type1-sheets.py. Do not run this for E or SF.
+
+Run:  python scripts/import-qd-sheets.py SF|E|F|SK <bushing-sheet.pdf> <hub-sheet.pdf>   (needs pymupdf)
 then: cd scripts && node build-qd-images.js
 
 Writes the site copy of each PDF with the two standing edits (see handoff.md): "Q²" becomes "Q2" in the subtitle,
 and dimension F sits above E on the bushing drawing. Also writes the page artwork (<type>-*.png, without the English
-captions, so one image serves all languages). The Type E sheet (R1) needs neither edit and is copied as it is. Every edit must match the expected number of times, or the script stops.
+captions, so one image serves all languages). The Type E bushing sheet (R1) needs neither edit and is copied as it is. Every edit must match the expected number of times, or the script stops.
 """
 import os, re, shutil, sys
 import pymupdf
@@ -55,12 +56,12 @@ def f_above_e(x0, xf, xe, ye, yf, yl):
     return edit
 
 
-def sheet(src, out, art, clip, captions, edit=lambda s: s):
+def sheet(src, out, art, clip, captions, edit=lambda s: s, as_is=False):
     d = pymupdf.open(src)
     p = d[0]
     xref, = p.get_contents()
     s = d.xref_stream(xref)
-    if K == 'E':
+    if as_is:
         shutil.copyfile(src, os.path.join(OUT, out))
     else:
         s = edit(once(s, b'by Q\\001 Machines', b'by Q2 Machines'))
@@ -78,7 +79,7 @@ k = K.lower()
 clip, edit, width = {'SF': ((100, 140, 362, 312), f_above_e_sf, 612), 'E': ((100, 132, 362, 304), None, 799), 'F': ((100, 132, 362, 296), f_above_e(275, 317.2642, 322.5472, 575.39, 563.89, 552.39), 900),
                      'SK': ((100, 138, 366, 310), f_above_e(279, 317.0645, 320.871, 563.89, 551.39, 538.89), 900)}[K]
 d, p = sheet(sys.argv[2], f'Q2M-QD-Bushing-Type-{K}-data-sheet.pdf', f'{k}-drawing.png', clip,
-             [b'View on taper end', b'Section through bolt holes'], edit)
+             [b'View on taper end', b'Section through bolt holes'], edit, as_is=K == 'E')
 render, = [x for x in p.get_images(full=True) if x[2] == width]
 pix = pymupdf.Pixmap(d, render[0])
 if render[1]:                                     # soft mask: flatten on white
@@ -88,6 +89,5 @@ if render[1]:                                     # soft mask: flatten on white
     bg = Image.new('RGBA', im.size, 'white'); bg.alpha_composite(im); bg.convert('RGB').save(os.path.join(ART, f'{k}-render.png'))
 else:
     pix.save(os.path.join(ART, f'{k}-render.png'))
-if K != 'E':
-    sheet(sys.argv[3], f'Q2M-QD-Hub-Type-{K}-data-sheet.pdf', f'{k}-hub-drawing.png', (85, 134, 402 if K == 'SF' else 412, 320),
-          [b'View on bushing side', b'Section through bolt hole'])
+sheet(sys.argv[3], f'Q2M-QD-Hub-Type-{K}-data-sheet.pdf', f'{k}-hub-drawing.png', (85, 134, 402 if K == 'SF' else 412, 320),
+      [b'View on bushing side', b'Section through bolt hole'])
