@@ -2,9 +2,9 @@
 /**
  * Shaft bushings: the "shaft-bushings" category and one family page per QD type: "qd-bushings" (Type E, 39 inch bores),
  * "qd-f-bushings" (Type F, 43), "qd-sf-bushings" (Type SF, 31) and "qd-sk-bushings" (Type SK, 29). TYPES holds the figures of each type; family() writes the page from them,
- * so the text of all pages stays the same. Everything follows the owner's data sheets of 2026-12-23 (bushing and hub), Types E (inch and metric) and SF bushings of 2026-12-25;
+ * so the text of all pages stays the same. Everything follows the owner's data sheets of 2026-12-23 (bushing and hub), Types E and SF bushings (inch and metric) of 2026-12-25;
  * bores and weights are in products-data/qd/. Torque capacity is the bushing's own; no shaft or key limit note (owner decision).
- * Type E also has a metric series (TYPES.E.metric, section #metric). Other sizes come later. es, pt, nl and fr need native review.
+ * Types E and SF also have a metric series (TYPES.x.metric, section #metric). Other sizes come later. es, pt, nl and fr need native review.
  */
 const l5 = (en, es, pt, nl, fr) => ({ en, es, pt, nl, fr });
 
@@ -77,6 +77,10 @@ const TYPES = {
     screw: '3/8-16 UNC', screwL: '2', set: '5/16-18 UNC', setMin: '3/4', setMax: '1-1/4',
     dims: { A: ['0.500', '12.7'], B: ['3.125', '79.4'], D: ['4.625', '117.5'], E: ['1.438', '36.5'], F: ['1.125', '28.6'], L: ['1.938', '49.2'], BC: ['3.875', '98.4'] }, gauge: '0.313',
     sheet1: 'MPTA-B6c-2020', hubLb: '3.7 lb (1.7 kg)',
+    metric: {
+      bores: require('./products-data/qd/sf-metric-bores.json'), min: '28', max: '60', gauge: '7.94', thread: 'M10 × 1.5', screwL: '50', set: 'M8 × 1.25', setL: ['20', '30'], wrench: '41 N·m', wrenchBoth: '41 N·m (30 lb·ft)', inchScrew: '3/8 in',
+      dims: { A: '12.7', B: '79.38', D: '117.5', E: '36.51', F: '28.57', L: '49.21', BC: '98.43' },
+    },
     hubDims: { A: ['0.250', '6.4'], B: ['3.121', '79.3'], C: ['3.043', '77.3'], D: ['5.000', '127.0'], P: ['4.750', '120.7'], L: ['1.250', '31.8'], BC: ['3.875', '98.4'] },
     render: [612, 664], drawing: [1600, 1073], hubDrawing: [1600, 939],
     view: l5('the taper end', 'el extremo del cono', 'da extremidade do cone', 'de conuszijde', "l'extrémité du cône"),
@@ -127,11 +131,11 @@ function metricCopy(t, l, F, dimNames) {
       `De klembus type ${t.k} is er ook in ${m.bores.length} metrische boringen, met metrische spiebanen en bouten. De letters zijn die van de tekening hierboven.`,
       `La bague type ${t.k} existe aussi en ${m.bores.length} alésages métriques, avec rainures et vis métriques. Les lettres sont celles du plan ci-dessus.`),
     warning: pick(
-      `The threaded holes are M12. Do not fit ${m.inchScrew} screws in them.`,
-      `Los agujeros roscados son M12. No coloque en ellos tornillos de ${m.inchScrew}.`,
-      `Os furos roscados são M12. Não coloque neles parafusos de ${m.inchScrew}.`,
-      `De draadgaten zijn M12. Draai er geen bouten van ${m.inchScrew} in.`,
-      `Les trous taraudés sont en M12. N'y montez pas de vis de ${m.inchScrew}.`),
+      `The threaded holes are ${m.thread.split(' ')[0]}. Do not fit ${m.inchScrew} screws in them.`,
+      `Los agujeros roscados son ${m.thread.split(' ')[0]}. No coloque en ellos tornillos de ${m.inchScrew}.`,
+      `Os furos roscados são ${m.thread.split(' ')[0]}. Não coloque neles parafusos de ${m.inchScrew}.`,
+      `De draadgaten zijn ${m.thread.split(' ')[0]}. Draai er geen bouten van ${m.inchScrew} in.`,
+      `Les trous taraudés sont en ${m.thread.split(' ')[0]}. N'y montez pas de vis de ${m.inchScrew}.`),
     features: [
       [F[0][0][l], pick(`QD Type 1, ${t.k} size metric, split taper with flange`, `QD Tipo 1, tamaño ${t.k} métrico, cono partido con brida`, `QD Tipo 1, tamanho ${t.k} métrico, cone bipartido com flange`, `QD Type 1, maat ${t.k} metrisch, gespleten conus met flens`, `QD Type 1, taille ${t.k} métrique, cône fendu avec bride`)],
       [F[1][0][l], F[1][1][l]], [F[2][0][l], F[2][1][l]],
@@ -140,11 +144,11 @@ function metricCopy(t, l, F, dimNames) {
       [INTER[l], pick(`Any QD ${t.k} metric bushing or hub to ${t.sheet1}`, `Cualquier buje o cubo QD ${t.k} métrico según ${t.sheet1}`, `Qualquer bucha ou cubo QD ${t.k} métrico conforme ${t.sheet1}`, `Elke metrische QD ${t.k}-bus of -naaf volgens ${t.sheet1}`, `Toute bague ou tout moyeu QD ${t.k} métrique selon ${t.sheet1}`)],
       [F[6][0][l], pick(`3 clearance + 3 tapped ${m.thread} (jacking off)`, `3 pasantes + 3 roscados ${m.thread} (extracción)`, `3 passantes + 3 roscados ${m.thread} (extração)`, `3 doorlopend + 3 met draad ${m.thread} (afdrukken)`, `3 lisses + 3 taraudés ${m.thread} (extraction)`)],
       [F[7][0][l], pick(
-        `3 cap screws ${m.thread} × ${m.screwL} mm, Class 8.8, fully threaded; 3 helical spring lock washers M12; set screw ${m.set} × ${m.setL[0]} to ${m.setL[1]} mm, over the key`,
-        `3 tornillos ${m.thread} × ${m.screwL} mm, clase 8.8, rosca completa; 3 arandelas de presión helicoidales M12; prisionero ${m.set} × ${m.setL[0]} a ${m.setL[1]} mm, sobre la chaveta`,
-        `3 parafusos ${m.thread} × ${m.screwL} mm, classe 8.8, rosca total; 3 arruelas de pressão helicoidais M12; parafuso de fixação ${m.set} × ${m.setL[0]} a ${m.setL[1]} mm, sobre a chaveta`,
-        `3 bouten ${m.thread} × ${m.screwL} mm, klasse 8.8, volledig van draad voorzien; 3 veerringen M12; stelschroef ${m.set} × ${m.setL[0]} tot ${m.setL[1]} mm, boven de spie`,
-        `3 vis ${m.thread} × ${m.screwL} mm, classe 8.8, entièrement filetées ; 3 rondelles ressort hélicoïdales M12 ; vis de pression ${m.set} × ${m.setL[0]} à ${m.setL[1]} mm, sur la clavette`)],
+        `3 cap screws ${m.thread} × ${m.screwL} mm, Class 8.8, fully threaded; 3 helical spring lock washers ${m.thread.split(' ')[0]}; set screw ${m.set} × ${m.setL[0]} to ${m.setL[1]} mm, over the key`,
+        `3 tornillos ${m.thread} × ${m.screwL} mm, clase 8.8, rosca completa; 3 arandelas de presión helicoidales ${m.thread.split(' ')[0]}; prisionero ${m.set} × ${m.setL[0]} a ${m.setL[1]} mm, sobre la chaveta`,
+        `3 parafusos ${m.thread} × ${m.screwL} mm, classe 8.8, rosca total; 3 arruelas de pressão helicoidais ${m.thread.split(' ')[0]}; parafuso de fixação ${m.set} × ${m.setL[0]} a ${m.setL[1]} mm, sobre a chaveta`,
+        `3 bouten ${m.thread} × ${m.screwL} mm, klasse 8.8, volledig van draad voorzien; 3 veerringen ${m.thread.split(' ')[0]}; stelschroef ${m.set} × ${m.setL[0]} tot ${m.setL[1]} mm, boven de spie`,
+        `3 vis ${m.thread} × ${m.screwL} mm, classe 8.8, entièrement filetées ; 3 rondelles ressort hélicoïdales ${m.thread.split(' ')[0]} ; vis de pression ${m.set} × ${m.setL[0]} à ${m.setL[1]} mm, sur la clavette`)],
       [HUB_ROW[l], pick(`Weld-on, ASTM A36, for standard or reverse mounting, tapped ${m.thread}`, `Soldables, ASTM A36, para montaje estándar o invertido, con rosca ${m.thread}`, `Soldáveis, ASTM A36, para montagem padrão ou invertida, com rosca ${m.thread}`, `Lasnaven, ASTM A36, voor standaard of omgekeerde montage, met draad ${m.thread}`, `À souder, ASTM A36, pour montage standard ou inversé, taraudés ${m.thread}`)],
     ],
     dimsH: pick('Metric dimensions', 'Dimensiones métricas', 'Dimensões métricas', 'Metrische afmetingen', 'Cotes métriques'),
