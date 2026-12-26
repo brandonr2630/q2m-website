@@ -4,9 +4,12 @@ const assert = require('node:assert');
 const F = require('./products-facets');
 const { NODES } = require('./products-data');
 
+// The pages filter by shaft diameter only; the key columns are used here to test lists that narrow each other
 const load = (id) => {
   const n = NODES.find((x) => x.id === id);
-  const cols = n.specs.columns.filter((c) => c.filter === 'list').map((c) => ({ key: c.key, options: [...new Set(n.specs.rows.map((r) => r[c.key]))].filter((v) => v !== '—') }));
+  const [bore, ...keys] = n.specs.facets.units === 'inch' ? ['bore', 'keywidth', 'keydepth'] : ['mbore', 'mkey'];
+  assert.deepStrictEqual(n.specs.columns.filter((c) => c.filter).map((c) => c.key), [bore]);
+  const cols = [bore, ...keys].map((key) => ({ key })).map((c) => ({ key: c.key, options: [...new Set(n.specs.rows.map((r) => r[c.key]))].filter((v) => v !== '—') }));
   return { cols, rows: n.specs.rows.map((r) => cols.map((c) => r[c.key])) };
 };
 const { cols, rows } = load('qd-sf-bushings');

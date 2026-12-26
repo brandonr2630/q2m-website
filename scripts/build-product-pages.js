@@ -370,17 +370,15 @@ function filterDefs(lang, n) {
   const siblings = kids(n.parent).filter((s) => s.specs && s.specs.facets);
   const metric = (s) => (s.metric && s.metric.bores) || [];
   const mm = metric(n);
-  const uniq = (i) => [...new Set(mm.map((r) => r[i]))];
   columns.forEach((c) => { c.set = n.specs.facets.units; });
   columns.unshift({
     key: 'units', type: 'enum', label: UI.facet_units[code], unit: null, single: true,
     options: ['inch', 'metric'], names: { inch: UI.facet_inch[code], metric: UI.facet_metric[code] },
   });
   if (mm.length) {
-    columns.push({ key: 'mbore', type: 'enum', label: UI.facet_bore[code], unit: 'mm', set: 'metric', options: uniq(0) },
-      { key: 'mkey', type: 'enum', label: UI.facet_key[code], unit: 'mm', set: 'metric', options: uniq(1) });
+    columns.push({ key: 'mbore', type: 'enum', label: UI.facet_bore[code], unit: 'mm', set: 'metric', options: [...new Set(mm.map((r) => r[0]))] });
   }
-  const tuples = (s) => [...s.specs.rows.map((r) => ({ ...r, units: s.specs.facets.units })), ...metric(s).map((r) => ({ units: 'metric', mbore: r[0], mkey: r[1] }))]
+  const tuples = (s) => [...s.specs.rows.map((r) => ({ ...r, units: s.specs.facets.units })), ...metric(s).map((r) => ({ units: 'metric', mbore: r[0] }))]
     .map((r) => columns.map((c) => (r[c.key] === undefined ? null : r[c.key])));
   const types = siblings.map((s) => (s.id === n.id
     ? { label: s.specs.facets.typeLabel }
@@ -520,7 +518,7 @@ function geometryHtml(c, n, code) {
 const metricHtml = (c, n, code) => { const m = c.metric; return sec('metric', m.h, `        <p>${esc(m.text)}</p>
         <p><strong>${esc(m.warning)}</strong></p>${plainTable(m.h, c.geomExtraCols, m.features)}
         <h3>${esc(m.dimsH)}</h3>${plainTable(m.dimsH, [c.geomCols[0], c.geomCols[1], 'mm'], m.dims)}
-        <h3>${esc(m.boresH)}</h3>${plainTable(m.boresH, m.boreCols, m.bores, (r) => ` data-units="metric" data-mbore="${attr(r[0])}" data-mkey="${attr(r[1])}"`)}
+        <h3>${esc(m.boresH)}</h3>${plainTable(m.boresH, m.boreCols, m.bores, (r) => ` data-units="metric" data-mbore="${attr(r[0])}"`)}
         <p style="margin-top:16px">${esc(m.note)}</p>
         <p class="hub-sheet"><a class="cta-btn cta-btn-primary" href="${attr(asset(n.metric.sheet))}" style="color:var(--ink);text-decoration:none" download>${esc(m.button)} (PDF${code === 'en' ? '' : ', EN'})</a></p>`); };
 

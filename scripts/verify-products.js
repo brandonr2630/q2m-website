@@ -212,15 +212,15 @@ for (const fam of PN.filter((n) => n.specs && n.specs.rows && n.specs.rows.lengt
       const fcols = cols.filter((c) => c.filter);
       if (fam.specs.facets) {
         // Units and the metric lists are added by the generator; the inch lists are checked below with the table columns
-        const mb = (fam.metric && fam.metric.bores) || [], units = defs.columns.shift(), extra = mb.length ? defs.columns.splice(-2) : [];
+        const mb = (fam.metric && fam.metric.bores) || [], units = defs.columns.shift(), extra = mb.length ? defs.columns.splice(-1) : [];
         const own = fam.specs.facets.units;
         check(units.key === 'units' && units.label === UI.facet_units[lang] && units.options.join() === 'inch,metric' && !units.links
           && units.names.inch === UI.facet_inch[lang] && units.names.metric === UI.facet_metric[lang], `${file}: units filter wrong`);
         const mtr = $('#metric tr[data-units="metric"]');
-        check(mtr.length === mb.length && mb.every((r, i) => mtr.eq(i).attr('data-mbore') === r[0] && mtr.eq(i).attr('data-mkey') === r[1]
+        check(mtr.length === mb.length && mb.every((r, i) => mtr.eq(i).attr('data-mbore') === r[0]
           && mtr.eq(i).children().eq(0).text() === r[0] && mtr.eq(i).children().eq(1).text() === r[1]), `${file}: metric rows do not match the data`);
-        extra.forEach((d, i) => check(d.key === ['mbore', 'mkey'][i] && d.label === UI[['facet_bore', 'facet_key'][i]][lang]
-          && JSON.stringify(d.options) === JSON.stringify([...new Set(mb.map((r) => r[i]))]), `${file}: metric list ${d.key}`));
+        extra.forEach((d, i) => check(d.key === 'mbore' && d.label === UI.facet_bore[lang]
+          && JSON.stringify(d.options) === JSON.stringify([...new Set(mb.map((r) => r[0]))]), `${file}: metric list ${d.key}`));
         check($(`#specs tr[data-units="${own}"]`).length === rows.length, `${file}: rows without data-units`);
       }
       check(JSON.stringify(defs.columns.map((c) => c.key)) === JSON.stringify(fcols.map((c) => c.key)), `${file}: filter-defs columns ${defs.columns.map((c) => c.key)} != ${fcols.map((c) => c.key)}`);
