@@ -231,7 +231,7 @@ function tilesHtml(lang, parent) {
   const code = lang.code;
   const items = kids(parent).map((n, i) => {
     const href = attr(T.nodeUrl(PNODES, n.id, code));
-    const name = `<span class="tile-name">${esc(n.name[code])}</span>`;
+    const name = `<span class="tile-name">${esc(n.tileLabel || n.name[code])}</span>`;
     if (!n.tileImage) return `        <li><a class="tile tile-text" href="${href}">${name}</a></li>`;
     const im = n.tileImage;
     const lazy = i >= FIRST_ROW ? ' loading="lazy"' : '';

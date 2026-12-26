@@ -73,6 +73,11 @@ for (const lang of LANGS) {
     const linkInSummary = $('summary a').length;
     check(linkInSummary === 0, `${file}: ${linkInSummary} link(s) inside <summary> (nested-interactive)`);
     $('a.tile').each((_, el) => {
+      const qd = /\/qd-(?:([a-z]+)-)?bushings\/$/.exec($(el).attr('href'));   // the page without a size in its address is E
+      if (qd) {
+        const label = `QD-TYP1-${(qd[1] || 'e').toUpperCase()} SIZE`;
+        check($(el).find('.tile-name').text() === label, `${file}: bushing tile reads "${$(el).find('.tile-name').text()}", expected "${label}"`);
+      }
       const img = $(el).find('img');
       if (img.length && $(el).find('.tile-name').text().trim()) {
         check(img.attr('alt') === '', `${file}: tile image next to a visible name must have alt="" (got "${img.attr('alt')}")`);
