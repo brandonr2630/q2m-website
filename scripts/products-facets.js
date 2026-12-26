@@ -95,9 +95,7 @@
         var next = btns.filter(function (b) { return !b.hidden && b.getAttribute('aria-pressed') === 'false'; })[0];
         if (next) next.focus();
       });
-      var group = body.appendChild(facet('fc-' + c.key, c.label + (c.unit ? ' (' + c.unit + ')' : ''), [el('div', { class: 'facet-list' }, btns.concat((c.links || []).map(function (l) {
-        return el('a', { class: 'facet-v', href: l.href, text: l.label });
-      }))), more]));
+      var group = body.appendChild(facet('fc-' + c.key, c.label + (c.unit ? ' (' + c.unit + ')' : ''), [el('div', { class: 'facet-list' }, btns), more]));
       return { btns: btns, more: more, group: group };
     });
     // Results button, pinned to the foot of the panel: goes to the table, hidden while the table is on screen

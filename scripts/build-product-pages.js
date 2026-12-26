@@ -365,20 +365,16 @@ function filterDefs(lang, n) {
   strings.more = UI.facet_more[code];
   strings.results = UI.facet_results[code];
   // Units: rows of the main table and, where the size has both series, of the #metric section, each unit with its own lists
-  // (set: the unit a list belongs to). A unit the size does not have links to the nearest sizes that have it, at most two.
+  // (set: the unit a list belongs to). Every size offers both units (owner request): one it does not have
+  // shows no rows here, and the bushing type list then shows the sizes that have it.
   const siblings = kids(n.parent).filter((s) => s.specs && s.specs.facets);
   const metric = (s) => (s.metric && s.metric.bores) || [];
-  const has = (s, unit) => s.specs.facets.units === unit || (unit === 'metric' && metric(s).length > 0);
   const mm = metric(n);
   const uniq = (i) => [...new Set(mm.map((r) => r[i]))];
-  const at = siblings.indexOf(n);
-  const nearest = (unit) => siblings.filter((s) => has(s, unit)).sort((a, b) => Math.abs(siblings.indexOf(a) - at) - Math.abs(siblings.indexOf(b) - at))
-    .slice(0, 2).sort((a, b) => siblings.indexOf(a) - siblings.indexOf(b));
   columns.forEach((c) => { c.set = n.specs.facets.units; });
   columns.unshift({
     key: 'units', type: 'enum', label: UI.facet_units[code], unit: null, single: true,
-    options: ['inch', 'metric'].filter((u) => has(n, u)), names: { inch: UI.facet_inch[code], metric: UI.facet_metric[code] },
-    links: ['inch', 'metric'].filter((u) => !has(n, u)).flatMap((u) => nearest(u).map((s) => ({ label: `${UI[`facet_${u}`][code]} (${s.specs.facets.typeLabel})`, href: `${T.nodeUrl(PNODES, s.id, code)}?units=${u}` }))),
+    options: ['inch', 'metric'], names: { inch: UI.facet_inch[code], metric: UI.facet_metric[code] },
   });
   if (mm.length) {
     columns.push({ key: 'mbore', type: 'enum', label: UI.facet_bore[code], unit: 'mm', set: 'metric', options: uniq(0) },
