@@ -19,7 +19,7 @@ const QD_UI = {
   facet_inch: l5('Inch', 'Pulgadas', 'Polegadas', 'Inch', 'Pouces'),
   facet_metric: l5('Metric', 'Métrico', 'Métrico', 'Metrisch', 'Métrique'),
   facet_key: l5('Key', 'Chaveta', 'Chaveta', 'Spie', 'Clavette'),
-  facet_type: l5('Bushing type', 'Tipo de buje', 'Tipo de bucha', 'Type klembus', 'Type de bague'),
+  facet_type: l5('Bushing Size Class', 'Clase de tamaño del buje', 'Classe de tamanho da bucha', 'Maatklasse klembus', 'Classe de taille de la bague'),
   facet_results: l5('Show results ({n})', 'Ver resultados ({n})', 'Ver resultados ({n})', 'Resultaten tonen ({n})', 'Voir les résultats ({n})'),
   facet_more: l5('Select more', 'Seleccionar más', 'Selecionar mais', 'Meer selecteren', 'Sélectionner plus'),
   col_mbore: l5('Bore', 'Agujero', 'Furo', 'Boring', 'Alésage'),
