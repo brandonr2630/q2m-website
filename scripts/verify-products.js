@@ -75,7 +75,9 @@ for (const lang of LANGS) {
     $('a.tile').each((_, el) => {
       const qd = /\/qd-(?:([a-z]+)-)?bushings\/$/.exec($(el).attr('href'));   // the page without a size in its address is E
       if (qd) {
-        const label = `QD-TYP1-${(qd[1] || 'e').toUpperCase()} SIZE`;
+        const size = { es: 'TAMAÑO', pt: 'TAMANHO', nl: 'MAAT', fr: 'TAILLE' }[$('html').attr('lang').slice(0, 2)] || 'SIZE';
+        const label = `QD-TYP1-${(qd[1] || 'e').toUpperCase()} ${size}`;
+        check($(el).find('.tile-size').text() === (qd[1] || 'e').toUpperCase(), `${file}: ${label} has the wrong size letter on its picture`);
         check($(el).find('.tile-name').text() === label, `${file}: bushing tile reads "${$(el).find('.tile-name').text()}", expected "${label}"`);
       }
       const img = $(el).find('img');
