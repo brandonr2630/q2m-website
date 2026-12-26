@@ -14,11 +14,14 @@ const QD_UI = {
   col_boremm: l5('Bore', 'Agujero', 'Furo', 'Boring', 'Alésage'),
   col_keywidth: l5('Keyway width', 'Ancho del chavetero', 'Largura do rasgo', 'Spiebaanbreedte', 'Largeur de rainure'),
   col_keydepth: l5('Keyway depth', 'Profundidad del chavetero', 'Profundidade do rasgo', 'Spiebaandiepte', 'Profondeur de rainure'),
-  facet_bore: l5('Shaft diameter', 'Diámetro del eje', 'Diâmetro do eixo', 'Asdiameter', "Diamètre d'arbre"),
+  facet_bore: l5('Shaft Diameter', 'Diámetro del eje', 'Diâmetro do eixo', 'Asdiameter', "Diamètre d'arbre"),
   facet_units: l5('Units', 'Unidades', 'Unidades', 'Eenheden', 'Unités'),
   facet_inch: l5('Inch', 'Pulgadas', 'Polegadas', 'Inch', 'Pouces'),
   facet_metric: l5('Metric', 'Métrico', 'Métrico', 'Metrisch', 'Métrique'),
-  facet_type: l5('Bushing Size Class', 'Clase de tamaño del buje', 'Classe de tamanho da bucha', 'Maatklasse klembus', 'Classe de taille de la bague'),
+  facet_bushing: l5('Bushing', 'Buje', 'Bucha', 'Klembus', 'Bague'),
+  facet_taper: l5('Taper', 'Cónico', 'Cônica', 'Conisch', 'Conique'),
+  facet_type: l5('Type', 'Tipo', 'Tipo', 'Type', 'Type'),
+  facet_class: l5('Size Class', 'Clase de tamaño', 'Classe de tamanho', 'Maatklasse', 'Classe de taille'),
   facet_results: l5('Show results ({n})', 'Ver resultados ({n})', 'Ver resultados ({n})', 'Resultaten tonen ({n})', 'Voir les résultats ({n})'),
   facet_more: l5('Select more', 'Seleccionar más', 'Selecionar mais', 'Meer selecteren', 'Sélectionner plus'),
   col_mbore: l5('Bore', 'Agujero', 'Furo', 'Boring', 'Alésage'),
@@ -130,6 +133,8 @@ const TYPES = {
   },
 };
 const MPTA = 'MPTA-B6c-2020';   // standard of the metric series
+// Size classes of each QD type, from that standard, smallest to largest. The filter shows them all; those without a page are not clickable.
+const QD_CLASSES = { 1: ['JA', 'SH', 'SDS', 'SD', 'SK', 'SF', 'E', 'F', 'J'], 2: ['M', 'N', 'P', 'W'], 3: ['S'] };
 
 // Smallest to largest, by the large end of the taper and then the length (owner request): the order of the tiles, the menu,
 // the bushing type filter and the FAQ. A new type in TYPES takes its place by itself.
@@ -544,7 +549,7 @@ function family(t) {
       // List filters (products-facets.js), by shaft diameter only: no key or keyway lists (owner request); typeLabel names this family in the bushing type list.
       // rowOrder keeps the options in table order (fractions do not sort as text)
       // units: the unit of the main table
-      facets: { typeLabel: t.k, units: t.rows ? 'inch' : 'metric' },
+      facets: { typeLabel: t.k, units: t.rows ? 'inch' : 'metric', classes: QD_CLASSES },
       columns: t.rows ? [
         { key: 'model', type: 'text', sticky: true },
         { key: 'bore', type: 'text', unit: 'in', filter: 'list', rowOrder: true, filterLabel: 'facet_bore' },
