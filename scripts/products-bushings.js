@@ -18,7 +18,6 @@ const QD_UI = {
   facet_units: l5('Units', 'Unidades', 'Unidades', 'Eenheden', 'Unités'),
   facet_inch: l5('Inch', 'Pulgadas', 'Polegadas', 'Inch', 'Pouces'),
   facet_metric: l5('Metric', 'Métrico', 'Métrico', 'Metrisch', 'Métrique'),
-  facet_key: l5('Key', 'Chaveta', 'Chaveta', 'Spie', 'Clavette'),
   facet_type: l5('Bushing Size Class', 'Clase de tamaño del buje', 'Classe de tamanho da bucha', 'Maatklasse klembus', 'Classe de taille de la bague'),
   facet_results: l5('Show results ({n})', 'Ver resultados ({n})', 'Ver resultados ({n})', 'Resultaten tonen ({n})', 'Voir les résultats ({n})'),
   facet_more: l5('Select more', 'Seleccionar más', 'Selecionar mais', 'Meer selecteren', 'Sélectionner plus'),
@@ -542,7 +541,7 @@ function family(t) {
     hub: t.hubDims && { drawing: img('hub-drawing', t.hubDrawing, hubAlt), sheet: `${t.img}/datasheets/Q2M-QD-Hub-Type-${t.k}-data-sheet.pdf` },
     geomFirst: true,   // dimensions table before the bore table
     specs: {
-      // List filters (products-facets.js); typeLabel names this family in the bushing type list.
+      // List filters (products-facets.js), by shaft diameter only: no key or keyway lists (owner request); typeLabel names this family in the bushing type list.
       // rowOrder keeps the options in table order (fractions do not sort as text)
       // units: the unit of the main table
       facets: { typeLabel: t.k, units: t.rows ? 'inch' : 'metric' },
@@ -550,14 +549,14 @@ function family(t) {
         { key: 'model', type: 'text', sticky: true },
         { key: 'bore', type: 'text', unit: 'in', filter: 'list', rowOrder: true, filterLabel: 'facet_bore' },
         { key: 'boremm', type: 'number', unit: 'mm' },
-        { key: 'keywidth', type: 'text', unit: 'in', filter: 'list', rowOrder: true },
-        { key: 'keydepth', type: 'text', unit: 'in', filter: 'list', rowOrder: true },
+        { key: 'keywidth', type: 'text', unit: 'in' },
+        { key: 'keydepth', type: 'text', unit: 'in' },
         { key: 'lb', type: 'number', unit: 'lb' },
         { key: 'kg', type: 'number', unit: 'kg' },
       ] : [
         { key: 'model', type: 'text', sticky: true },
         { key: 'mbore', type: 'number', unit: 'mm', filter: 'list', rowOrder: true, filterLabel: 'facet_bore' },
-        { key: 'mkey', type: 'text', unit: 'mm', filter: 'list', rowOrder: true, filterLabel: 'facet_key' },
+        { key: 'mkey', type: 'text', unit: 'mm' },
         { key: 'mkeyway', type: 'text', unit: 'mm' },
         { key: 'kg', type: 'number', unit: 'kg' },
         { key: 'lb', type: 'number', unit: 'lb' },
