@@ -454,12 +454,14 @@ footer{background:#F4F3EF;border-top:2px solid var(--gold);padding:16px 60px;pos
 .products-page .facet-v[hidden],.products-page .facet-more[hidden]{display:none;}
 .products-page .facet-v.on{color:var(--text);font-weight:600;}
 .products-page span.facet-v{cursor:default;}
+.products-page .facet-v.off,.products-page a.facet-v.off:hover{opacity:.45;cursor:default;color:inherit;text-decoration:none;}
 .products-page .facet-v.on::before{content:'\2713';position:absolute;left:0;color:var(--gold);}
 .products-page a.facet-v:hover,.products-page button.facet-v:hover,.products-page .facet-more:hover,.products-page .facet-clear:hover{color:var(--gold);text-decoration:underline;}
 .products-page .facet-go{position:sticky;bottom:0;z-index:1;display:block;width:100%;min-height:46px;margin:6px 0 0;padding:8px 12px;border:1px solid var(--gold);border-radius:2px;background:var(--ink);color:var(--gold);font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;letter-spacing:1px;cursor:pointer;}
 .products-page .facet-go.on,.products-page .facet-go:hover{background:var(--gold);color:var(--ink);}
 .products-page .facet-go[hidden]{display:none;}
-.products-page .facet-types{columns:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));}
+.products-page .facet-types{columns:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));}
+.products-page .facet-wide{grid-template-columns:repeat(auto-fill,minmax(80px,1fr));}
 .products-page #specs .spec-scroll{scroll-margin-top:140px;}
 @media(min-width:900px){.products-page .prod-rail:has(.facets){max-height:calc(100vh - 220px);}}
 .products-page .facets a:focus-visible,.products-page .facets button:focus-visible{outline:2px solid var(--gold);outline-offset:1px;}
@@ -805,11 +807,12 @@ document.getElementById('footer-year').textContent = new Date().getFullYear();
 </script>
 
 
-<script type="application/json" id="filter-defs">{"columns":[{"key":"units","type":"enum","label":"Unidades","unit":null,"single":true,"options":["inch","metric"],"names":{"inch":"Pulgadas","metric":"Métrico"}},{"key":"mbore","type":"enum","label":"Diámetro del eje","unit":"mm","options":["24","25","28","30","32","35","38","40","42"],"set":"metric"}],"strings":{"models":"Filtrar modelos","all":"Todos","clear":"Borrar filtros","count":"Mostrando {n} de {total} modelos","none":"Ningún modelo coincide con estos filtros.","min":"Mín.","max":"Máx.","active":"activos: {n}","type":"Clase de tamaño del buje","more":"Seleccionar más","results":"Ver resultados ({n})"},"types":[{"label":"JA","href":"/es/products/power-transmission-equipment/shaft-bushings/qd-ja-bushings/","rows":[["metric","15"],["metric","16"],["metric","19"],["metric","20"],["metric","22"]]},{"label":"SH","href":"/es/products/power-transmission-equipment/shaft-bushings/qd-sh-bushings/","rows":[["metric","24"],["metric","25"],["metric","28"],["metric","30"],["metric","32"],["metric","35"]]},{"label":"SDS"},{"label":"SD","href":"/es/products/power-transmission-equipment/shaft-bushings/qd-sd-bushings/","rows":[["metric","24"],["metric","25"],["metric","28"],["metric","30"],["metric","32"],["metric","35"],["metric","38"],["metric","40"],["metric","42"]]},{"label":"SK","href":"/es/products/power-transmission-equipment/shaft-bushings/qd-sk-bushings/","rows":[["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["metric","24"],["metric","25"],["metric","28"],["metric","30"],["metric","32"],["metric","35"],["metric","38"],["metric","40"],["metric","42"],["metric","48"],["metric","50"],["metric","55"]]},{"label":"SF","href":"/es/products/power-transmission-equipment/shaft-bushings/qd-sf-bushings/","rows":[["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["metric","28"],["metric","30"],["metric","32"],["metric","35"],["metric","38"],["metric","40"],["metric","42"],["metric","48"],["metric","50"],["metric","55"],["metric","60"]]},{"label":"E","href":"/es/products/power-transmission-equipment/shaft-bushings/qd-bushings/","rows":[["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["metric","35"],["metric","38"],["metric","40"],["metric","42"],["metric","48"],["metric","50"],["metric","55"],["metric","60"],["metric","65"],["metric","70"],["metric","75"]]},{"label":"F","href":"/es/products/power-transmission-equipment/shaft-bushings/qd-f-bushings/","rows":[["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null]]}]}</script>
+<script type="application/json" id="filter-defs">{"columns":[{"key":"units","type":"enum","label":"Unidades","unit":null,"single":true,"options":["inch","metric"],"names":{"inch":"Pulgadas","metric":"Métrico"}},{"key":"mbore","type":"enum","label":"Diámetro del eje","unit":"mm","options":["24","25","28","30","32","35","38","40","42"],"set":"metric"}],"strings":{"models":"Filtrar modelos","all":"Todos","clear":"Borrar filtros","count":"Mostrando {n} de {total} modelos","none":"Ningún modelo coincide con estos filtros.","min":"Mín.","max":"Máx.","active":"activos: {n}","bushing":"Buje","type":"Tipo","size":"Clase de tamaño","more":"Seleccionar más","results":"Ver resultados ({n})"},"groups":{"bushing":[{"label":"QD","on":true},{"label":"Cónico"}],"type":[{"label":"Tipo 1","on":true},{"label":"Tipo 2"},{"label":"Tipo 3"}]},"types":[{"label":"JA","href":"/es/products/power-transmission-equipment/shaft-bushings/qd-ja-bushings/","rows":[["metric","15"],["metric","16"],["metric","19"],["metric","20"],["metric","22"]]},{"label":"SH","href":"/es/products/power-transmission-equipment/shaft-bushings/qd-sh-bushings/","rows":[["metric","24"],["metric","25"],["metric","28"],["metric","30"],["metric","32"],["metric","35"]]},{"label":"SDS","on":true},{"label":"SD","href":"/es/products/power-transmission-equipment/shaft-bushings/qd-sd-bushings/","rows":[["metric","24"],["metric","25"],["metric","28"],["metric","30"],["metric","32"],["metric","35"],["metric","38"],["metric","40"],["metric","42"]]},{"label":"SK","href":"/es/products/power-transmission-equipment/shaft-bushings/qd-sk-bushings/","rows":[["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["metric","24"],["metric","25"],["metric","28"],["metric","30"],["metric","32"],["metric","35"],["metric","38"],["metric","40"],["metric","42"],["metric","48"],["metric","50"],["metric","55"]]},{"label":"SF","href":"/es/products/power-transmission-equipment/shaft-bushings/qd-sf-bushings/","rows":[["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["metric","28"],["metric","30"],["metric","32"],["metric","35"],["metric","38"],["metric","40"],["metric","42"],["metric","48"],["metric","50"],["metric","55"],["metric","60"]]},{"label":"E","href":"/es/products/power-transmission-equipment/shaft-bushings/qd-bushings/","rows":[["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["metric","35"],["metric","38"],["metric","40"],["metric","42"],["metric","48"],["metric","50"],["metric","55"],["metric","60"],["metric","65"],["metric","70"],["metric","75"]]},{"label":"F","href":"/es/products/power-transmission-equipment/shaft-bushings/qd-f-bushings/","rows":[["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null],["inch",null]]},{"label":"J"},{"label":"M"},{"label":"N"},{"label":"P"},{"label":"W"},{"label":"S"}]}</script>
 <script>
 /* List filters (catalogue style) for spec tables, inlined by build-product-pages.js on families with specs.facets; reads script#filter-defs.
    Every value is a toggle button: values in one list add up, lists narrow each other, and values that no longer apply are hidden.
-   Links to the sibling types carry the selection and show only while that type has a matching row.
+   Order (owner request): bushing, units, type, size class, shaft diameter. Links to the sibling sizes carry the selection;
+   a size without a matching row or without a page stays in view but is not clickable.
    Units (inch / metric) is a single choice: it drops the selections of the other unit's lists, and a section with no matching row is hidden.
    Pure helpers are exported for Node tests (test-products-facets.js). */
 (function () {
@@ -888,11 +891,15 @@ document.getElementById('footer-year').textContent = new Date().getFullYear();
     var badge = el('span', { class: 'filters-n' });
     var body = el('div', { class: 'filters-body' }, [el('div', { class: 'facet-top' }, [count, clear])]);
     var links = D.types.map(function (t) {
-      return el(t.rows ? 'a' : 'span', t.rows ? { class: 'facet-v', href: t.href, text: t.label } : { class: 'facet-v on', 'aria-current': 'page', text: t.label });
+      return t.rows ? el('a', { class: 'facet-v', href: t.href, text: t.label }) : fixed(t, 'page');
     });
-    // Order: units, sibling types, the other lists
-    var typeBox = links.length > 1 && body.appendChild(facet('fc-type', S.type, [el('div', { class: 'facet-list facet-types' }, links)]));
-    var lists = cols.map(function (c) {
+    // A value that is not a choice: the one of this page, or one with nothing to show yet
+    function fixed(t, current) {
+      return el('span', t.on ? { class: 'facet-v on', 'aria-current': current, text: t.label } : { class: 'facet-v off', role: 'link', 'aria-disabled': 'true', text: t.label });
+    }
+    function group(id, title, items) { return facet(id, title, [el('div', { class: 'facet-list facet-types facet-wide' }, items.map(function (t) { return fixed(t, 'true'); }))]); }
+    body.appendChild(group('fc-bushing', S.bushing, D.groups.bushing));
+    var lists = cols.map(function (c, i) {
       var more = el('button', { type: 'button', class: 'facet-more', text: '+ ' + S.more });
       var btns = c.options.map(function (o) {
         var b = el('button', { type: 'button', class: 'facet-v', 'aria-pressed': 'false', text: c.names ? c.names[o] : o });
@@ -905,10 +912,13 @@ document.getElementById('footer-year').textContent = new Date().getFullYear();
         var next = btns.filter(function (b) { return !b.hidden && b.getAttribute('aria-pressed') === 'false'; })[0];
         if (next) next.focus();
       });
-      var group = body.appendChild(facet('fc-' + c.key, c.label + (c.unit ? ' (' + c.unit + ')' : ''), [el('div', { class: 'facet-list' }, btns), more]));
-      return { btns: btns, more: more, group: group };
+      var box = body.appendChild(facet('fc-' + c.key, c.label + (c.unit ? ' (' + c.unit + ')' : ''), [el('div', { class: 'facet-list' }, btns), more]));
+      if (!i) {   // after the units
+        body.appendChild(group('fc-type', S.type, D.groups.type));
+        body.appendChild(facet('fc-size', S.size, [el('div', { class: 'facet-list facet-types' }, links)]));
+      }
+      return { btns: btns, more: more, group: box };
     });
-    if (typeBox && cols[0].single) body.insertBefore(lists[0].group, typeBox);
     // Results button, pinned to the foot of the panel: goes to the table, hidden while the table is on screen
     var scrollers = tables.map(function (t) { t.parentNode.style.scrollMarginTop = '140px'; return t.parentNode; }), seen = [];
     var go = el('button', { type: 'button', class: 'facet-go' });
@@ -951,8 +961,10 @@ document.getElementById('footer-year').textContent = new Date().getFullYear();
       });
       D.types.forEach(function (t, i) {
         if (!t.rows) return;
-        links[i].hidden = !t.rows.some(function (r) { return matches(r, st, cols); });
-        links[i].setAttribute('href', t.href + withState('', st, cols));
+        var ok = t.rows.some(function (r) { return matches(r, st, cols); }), a = links[i];
+        a.setAttribute('class', 'facet-v' + (ok ? '' : ' off'));
+        if (ok) { a.setAttribute('href', t.href + withState('', st, cols)); a.removeAttribute('role'); a.removeAttribute('aria-disabled'); }
+        else { a.removeAttribute('href'); a.setAttribute('role', 'link'); a.setAttribute('aria-disabled', 'true'); }
       });
       none.hidden = n > 0;
       clear.disabled = !a;

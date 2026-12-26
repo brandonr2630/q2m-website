@@ -1,6 +1,7 @@
 /* List filters (catalogue style) for spec tables, inlined by build-product-pages.js on families with specs.facets; reads script#filter-defs.
    Every value is a toggle button: values in one list add up, lists narrow each other, and values that no longer apply are hidden.
-   Links to the sibling types carry the selection and show only while that type has a matching row.
+   Order (owner request): bushing, units, type, size class, shaft diameter. Links to the sibling sizes carry the selection;
+   a size without a matching row or without a page stays in view but is not clickable.
    Units (inch / metric) is a single choice: it drops the selections of the other unit's lists, and a section with no matching row is hidden.
    Pure helpers are exported for Node tests (test-products-facets.js). */
 (function () {
@@ -79,11 +80,15 @@
     var badge = el('span', { class: 'filters-n' });
     var body = el('div', { class: 'filters-body' }, [el('div', { class: 'facet-top' }, [count, clear])]);
     var links = D.types.map(function (t) {
-      return el(t.rows ? 'a' : 'span', t.rows ? { class: 'facet-v', href: t.href, text: t.label } : { class: 'facet-v on', 'aria-current': 'page', text: t.label });
+      return t.rows ? el('a', { class: 'facet-v', href: t.href, text: t.label }) : fixed(t, 'page');
     });
-    // Order: units, sibling types, the other lists
-    var typeBox = links.length > 1 && body.appendChild(facet('fc-type', S.type, [el('div', { class: 'facet-list facet-types' }, links)]));
-    var lists = cols.map(function (c) {
+    // A value that is not a choice: the one of this page, or one with nothing to show yet
+    function fixed(t, current) {
+      return el('span', t.on ? { class: 'facet-v on', 'aria-current': current, text: t.label } : { class: 'facet-v off', role: 'link', 'aria-disabled': 'true', text: t.label });
+    }
+    function group(id, title, items) { return facet(id, title, [el('div', { class: 'facet-list facet-types facet-wide' }, items.map(function (t) { return fixed(t, 'true'); }))]); }
+    body.appendChild(group('fc-bushing', S.bushing, D.groups.bushing));
+    var lists = cols.map(function (c, i) {
       var more = el('button', { type: 'button', class: 'facet-more', text: '+ ' + S.more });
       var btns = c.options.map(function (o) {
         var b = el('button', { type: 'button', class: 'facet-v', 'aria-pressed': 'false', text: c.names ? c.names[o] : o });
@@ -96,10 +101,13 @@
         var next = btns.filter(function (b) { return !b.hidden && b.getAttribute('aria-pressed') === 'false'; })[0];
         if (next) next.focus();
       });
-      var group = body.appendChild(facet('fc-' + c.key, c.label + (c.unit ? ' (' + c.unit + ')' : ''), [el('div', { class: 'facet-list' }, btns), more]));
-      return { btns: btns, more: more, group: group };
+      var box = body.appendChild(facet('fc-' + c.key, c.label + (c.unit ? ' (' + c.unit + ')' : ''), [el('div', { class: 'facet-list' }, btns), more]));
+      if (!i) {   // after the units
+        body.appendChild(group('fc-type', S.type, D.groups.type));
+        body.appendChild(facet('fc-size', S.size, [el('div', { class: 'facet-list facet-types' }, links)]));
+      }
+      return { btns: btns, more: more, group: box };
     });
-    if (typeBox && cols[0].single) body.insertBefore(lists[0].group, typeBox);
     // Results button, pinned to the foot of the panel: goes to the table, hidden while the table is on screen
     var scrollers = tables.map(function (t) { t.parentNode.style.scrollMarginTop = '140px'; return t.parentNode; }), seen = [];
     var go = el('button', { type: 'button', class: 'facet-go' });
@@ -142,8 +150,10 @@
       });
       D.types.forEach(function (t, i) {
         if (!t.rows) return;
-        links[i].hidden = !t.rows.some(function (r) { return matches(r, st, cols); });
-        links[i].setAttribute('href', t.href + withState('', st, cols));
+        var ok = t.rows.some(function (r) { return matches(r, st, cols); }), a = links[i];
+        a.setAttribute('class', 'facet-v' + (ok ? '' : ' off'));
+        if (ok) { a.setAttribute('href', t.href + withState('', st, cols)); a.removeAttribute('role'); a.removeAttribute('aria-disabled'); }
+        else { a.removeAttribute('href'); a.setAttribute('role', 'link'); a.setAttribute('aria-disabled', 'true'); }
       });
       none.hidden = n > 0;
       clear.disabled = !a;

@@ -361,7 +361,7 @@ function filterDefs(lang, n) {
   };
   if (!n.specs.facets) return JSON.stringify({ columns, strings }).replace(/</g, '\\u003c');
   // List filters: the sibling types come with their rows, so a type shows only while it has a match
-  strings.type = UI.facet_type[code];
+  Object.assign(strings, { bushing: UI.facet_bushing[code], type: UI.facet_type[code], size: UI.facet_class[code] });
   strings.more = UI.facet_more[code];
   strings.results = UI.facet_results[code];
   // Units: rows of the main table and, where the size has both series, of the #metric section, each unit with its own lists
@@ -380,10 +380,20 @@ function filterDefs(lang, n) {
   }
   const tuples = (s) => [...s.specs.rows.map((r) => ({ ...r, units: s.specs.facets.units })), ...metric(s).map((r) => ({ units: 'metric', mbore: r[0] }))]
     .map((r) => columns.map((c) => (r[c.key] === undefined ? null : r[c.key])));
-  const types = siblings.map((s) => (s.id === n.id
-    ? { label: s.specs.facets.typeLabel }
-    : { label: s.specs.facets.typeLabel, href: T.nodeUrl(PNODES, s.id, code), rows: tuples(s) }));
-  return JSON.stringify({ columns, strings, types }).replace(/</g, '\\u003c');
+  // Fixed groups in the owner's order (bushing, units, type, size class): on = this page, neither on nor rows = nothing to show yet
+  const { classes, typeLabel } = n.specs.facets;
+  const groups = {
+    bushing: [{ label: 'QD', on: true }, { label: UI.facet_taper[code] }],
+    type: Object.keys(classes).map((k) => ({ label: `${UI.facet_type[code]} ${k}`, ...(classes[k].includes(typeLabel) && { on: true }) })),
+  };
+  const link = (s) => (s.id === n.id
+    ? { label: typeLabel, on: true }
+    : { label: s.specs.facets.typeLabel, href: T.nodeUrl(PNODES, s.id, code), rows: tuples(s) });
+  const all = Object.values(classes).flat();
+  const lost = siblings.filter((s) => !all.includes(s.specs.facets.typeLabel));
+  if (lost.length) throw new Error(`${lost.map((s) => s.id)}: size class missing from the filter`);
+  const types = all.map((label) => { const s = siblings.find((x) => x.specs.facets.typeLabel === label); return s ? link(s) : { label }; });
+  return JSON.stringify({ columns, strings, groups, types }).replace(/</g, '\\u003c');
 }
 
 const { GEARBOX } = require('./products-gear-intro');
@@ -785,12 +795,14 @@ const PRODUCTS_CSS = `
 .products-page .facet-v[hidden],.products-page .facet-more[hidden]{display:none;}
 .products-page .facet-v.on{color:var(--text);font-weight:600;}
 .products-page span.facet-v{cursor:default;}
+.products-page .facet-v.off,.products-page a.facet-v.off:hover{opacity:.45;cursor:default;color:inherit;text-decoration:none;}
 .products-page .facet-v.on::before{content:'\\2713';position:absolute;left:0;color:var(--gold);}
 .products-page a.facet-v:hover,.products-page button.facet-v:hover,.products-page .facet-more:hover,.products-page .facet-clear:hover{color:var(--gold);text-decoration:underline;}
 .products-page .facet-go{position:sticky;bottom:0;z-index:1;display:block;width:100%;min-height:46px;margin:6px 0 0;padding:8px 12px;border:1px solid var(--gold);border-radius:2px;background:var(--ink);color:var(--gold);font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;letter-spacing:1px;cursor:pointer;}
 .products-page .facet-go.on,.products-page .facet-go:hover{background:var(--gold);color:var(--ink);}
 .products-page .facet-go[hidden]{display:none;}
-.products-page .facet-types{columns:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));}
+.products-page .facet-types{columns:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));}
+.products-page .facet-wide{grid-template-columns:repeat(auto-fill,minmax(80px,1fr));}
 .products-page #specs .spec-scroll{scroll-margin-top:140px;}
 @media(min-width:900px){.products-page .prod-rail:has(.facets){max-height:calc(100vh - 220px);}}
 .products-page .facets a:focus-visible,.products-page .facets button:focus-visible{outline:2px solid var(--gold);outline-offset:1px;}

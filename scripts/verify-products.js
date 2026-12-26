@@ -229,10 +229,11 @@ for (const fam of PN.filter((n) => n.specs && n.specs.rows && n.specs.rows.lengt
         check(d.label === label, `${file}: filter label for ${d.key} is "${d.label}", expected "${label}"`);
       });
       if (fam.specs.facets) {
-        check(defs.strings.type === UI.facet_type[lang] && defs.strings.more === UI.facet_more[lang] && defs.strings.results === UI.facet_results[lang], `${file}: list filter strings not translated`);
+        check(defs.strings.bushing === UI.facet_bushing[lang] && defs.strings.type === UI.facet_type[lang] && defs.strings.size === UI.facet_class[lang] && defs.strings.more === UI.facet_more[lang] && defs.strings.results === UI.facet_results[lang], `${file}: list filter strings not translated`);
         const sib = PN.filter((x) => x.parent === fam.parent && x.specs && x.specs.facets);
-        check(defs.types.length === sib.length && sib.every((s) => defs.types.some((t) => t.label === s.specs.facets.typeLabel
-          && (s.id === fam.id ? !t.rows : t.href === T.nodeUrl(PN, s.id, lang) && t.rows.length === s.specs.rows.length + ((s.metric && s.metric.bores) || []).length))), `${file}: list filter types do not match the sibling families`);
+        check(JSON.stringify(defs.groups) === JSON.stringify({ bushing: [{ label: 'QD', on: true }, { label: UI.facet_taper[lang] }], type: [1, 2, 3].map((k) => ({ label: `${UI.facet_type[lang]} ${k}`, ...(k === 1 && { on: true }) })) }), `${file}: filter groups wrong`);
+        check(defs.types.map((t) => t.label).join() === 'JA,SH,SDS,SD,SK,SF,E,F,J,M,N,P,W,S' && defs.types.filter((t) => t.rows || t.on).length === sib.length && sib.every((s) => defs.types.some((t) => t.label === s.specs.facets.typeLabel
+          && (s.id === fam.id ? t.on && !t.rows : t.href === T.nodeUrl(PN, s.id, lang) && t.rows.length === s.specs.rows.length + ((s.metric && s.metric.bores) || []).length))), `${file}: list filter types do not match the sibling families`);
       }
       for (const [k, ui] of [['models', 'filter_models'], ['all', 'filter_all'], ['clear', 'filter_clear'], ['count', 'filter_count'], ['none', 'filter_none'], ['min', 'filter_min'], ['max', 'filter_max'], ['active', 'filter_active']]) {
         check(defs.strings && defs.strings[k] === UI[ui][lang], `${file}: filter-defs string "${k}" is "${defs.strings && defs.strings[k]}", expected UI.${ui}.${lang}`);
