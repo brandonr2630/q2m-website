@@ -213,12 +213,9 @@ for (const fam of PN.filter((n) => n.specs && n.specs.rows && n.specs.rows.lengt
       if (fam.specs.facets) {
         // Units and the metric lists are added by the generator; the inch lists are checked below with the table columns
         const mb = (fam.metric && fam.metric.bores) || [], units = defs.columns.shift(), extra = mb.length ? defs.columns.splice(-2) : [];
-        const own = fam.specs.facets.units, opts = own === 'metric' ? 'metric' : mb.length ? 'inch,metric' : 'inch';
-        check(units.key === 'units' && units.label === UI.facet_units[lang] && units.options.join() === opts
+        const own = fam.specs.facets.units;
+        check(units.key === 'units' && units.label === UI.facet_units[lang] && units.options.join() === 'inch,metric' && !units.links
           && units.names.inch === UI.facet_inch[lang] && units.names.metric === UI.facet_metric[lang], `${file}: units filter wrong`);
-        check(opts.includes(',') ? units.links.length === 0 : units.links.length === 2, `${file}: ${units.links.length} links to the other unit in the units filter`);
-        for (const l of units.links) check(PN.some((s) => s.specs && s.specs.facets && (own === 'metric' ? s.specs.facets.units === 'inch' && l.href === `${T.nodeUrl(PN, s.id, lang)}?units=inch`
-          : (s.metric || s.specs.facets.units === 'metric') && l.href === `${T.nodeUrl(PN, s.id, lang)}?units=metric`)), `${file}: units link ${l.href}`);
         const mtr = $('#metric tr[data-units="metric"]');
         check(mtr.length === mb.length && mb.every((r, i) => mtr.eq(i).attr('data-mbore') === r[0] && mtr.eq(i).attr('data-mkey') === r[1]
           && mtr.eq(i).children().eq(0).text() === r[0] && mtr.eq(i).children().eq(1).text() === r[1]), `${file}: metric rows do not match the data`);
