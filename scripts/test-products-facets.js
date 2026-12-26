@@ -43,6 +43,12 @@ assert.strictEqual(n({}, FF), 43);
 assert.strictEqual(n({ bore: ['4'] }, FF), 1);
 assert.deepStrictEqual(F.available(FF.cols[1], 1, FF.rows, { bore: ['4'] }, FF.cols), []);
 assert.strictEqual(n({ keywidth: ['7/8'] }, FF), 7);
+// Metric only sizes: 24 mm is in SH, SDS and SD, not in JA
+for (const [id, has] of [['qd-ja-bushings', 0], ['qd-sh-bushings', 1], ['qd-sds-bushings', 1], ['qd-sd-bushings', 1]]) {
+  const m = load(id);
+  assert.deepStrictEqual(m.cols.map((c) => c.key), ['mbore', 'mkey']);
+  assert.strictEqual(n({ mbore: ['24'] }, m), has);
+}
 // Units: single choice that drops the other unit's selections; inch and metric rows never mix
 {
   const u = { key: 'units', options: ['inch', 'metric'] }, b = { key: 'bore', set: 'inch', options: ['2'] }, m = { key: 'mbore', set: 'metric', options: ['50', '55'] };

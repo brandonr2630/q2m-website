@@ -130,13 +130,16 @@ The old section (PR #92) was removed 2026-10-14 and replaced by a clean-sheet ca
 
 **"QD Type 1" sheets, Types E (inch and metric) and SF (2026-12-25):** current sheets, under the owner's file names; the old PDF URLs redirect (`.htaccess`). Import: `python scripts/import-qd-type1-sheets.py <folder>`, then `node build-qd-images.js`; bores and dimensions by hand. This replaces what is said above on the E R1 and SF sheets. SF body changed (A 0.500, E 1.438, F 1.125, L 1.938 in) and all 31 weights. These sheets give no bore, keyway or taper contact tolerance, so those rows are gone from both pages; they add lock washers, fully threaded screws, and hubs for standard or reverse mounting (`sheet1` in `TYPES`). All PDFs are as issued (the owner put F above E in the SF sheets on 2026-12-25). **Metric series:** `TYPES.E.metric` and `TYPES.SF.metric` (11 bores each, `e-` and `sf-metric-bores.json`) give section `#metric` on the page with its own specifications, dimensions, bores and download.
 
+**Metric sheets SK, SDS, SD, SH, JA (2026-12-26):** SK has a metric section (12 bores) on its page; its inch sheet is still the archived issue of 2026-12-23. JA, SH, SDS and SD are new pages with only the metric series: an entry in `TYPES` without `rows`, so the metric table is the main table (`specs.facets.units: 'metric'`), there is no `#hub`, and Inch in the units filter links to the two nearest sizes. When their inch sheets come, add `rows`, `dims` and the rest as for SF. The owner also revised the SF metric sheet: A 14.3 (was 12.7), L 50.80 (was 49.21) mm and the weights. A and L now differ from the SF inch sheet, and E, F and L of SK metric differ from the SK inch sheet; the pages say so. The importer takes the captions out by redaction, as the new sheets encode text differently.
+
+- [ ] QD: owner to confirm the SF flange: 12.7 mm (0.500 in) on the inch sheet, 14.3 mm on the metric sheet.
 - [x] Deploy skipped renamed files (a metric E sheet went missing live, 2026-12-25). Fixed in the shared workflow with `--no-renames` (brandonr2630/projects#5).
 - [ ] Hub sheets: on 2026-12-25 the owner moved all four to `HUBS/Archive`, with a reissue in the "QD Type 1" format (MPTA-B6c-2020; SF bores B 3.123, C 3.045). No current issue yet: import the new ones when they come, and add the standard mounting hub.
 
 **Types F and SK, second issue (2026-12-23, drawings Rev-02):** weights revised, dimension B is now the taper diameter at a set distance from the flange (`gauge`), new "Taper size" row (MPTA-B6i), and both hubs are no longer on application: hub sections and hub data sheets added, from the owner's `HARDWARE/HUBS` folder.
 
 - [x] QD: the first FreeCAD files had twice the standard taper (`Pad002` -3.576 per side; correct is -1.79). The data sheet gives the correct taper; owner reports all drawings corrected (2026-12-22).
-- [ ] QD: add Type F when drawn, metric bores for the other types later (Type E done 2026-12-25), and translated data sheets if wanted. Native review of es, pt, nl and fr.
+- [ ] QD: add Type F when drawn, metric bores for Type F later (all other types done 2026-12-26), and translated data sheets if wanted. Native review of es, pt, nl and fr.
 
 **Weld-on hub (2026-12-22):** section `#hub` on the QD page (`hub` / `copy.hub`), made to order, ASTM A36. Data sheet from `python3 scripts/build-qd-hub-datasheet.py`; drawing from the owner's FreeCAD model `QD-E_HUB` (corrected taper 1.79 per side, 6.25 / 6.00 in, holes tapped through).
 

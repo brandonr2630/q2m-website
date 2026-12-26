@@ -16,7 +16,7 @@ assert.doesNotThrow(() => T.validate(NODES));
 
 // published set
 assert.deepStrictEqual([...T.published(NODES)].sort(), ['bulk-material-handling', 'cement-silos', 'dynamic-cone-penetrometer', 'gear-reducers',
-  'geotechnical-testing-equipment', 'ocr-rp-series', 'power-transmission-equipment', 'qd-bushings', 'qd-f-bushings', 'qd-sf-bushings', 'qd-sk-bushings', 'shaft-bushings', 'silos']);
+  'geotechnical-testing-equipment', 'ocr-rp-series', 'power-transmission-equipment', 'qd-bushings', 'qd-f-bushings', 'qd-ja-bushings', 'qd-sd-bushings', 'qd-sds-bushings', 'qd-sf-bushings', 'qd-sh-bushings', 'qd-sk-bushings', 'shaft-bushings', 'silos']);
 
 // DCP: same requirement rows in every language, and the quote link reaches the geotechnical form option
 const dcp = NODES.find((n) => n.id === 'dynamic-cone-penetrometer');
@@ -36,8 +36,9 @@ assert.strictEqual(silo.serviceParam, 'concrete');
 
 // QD types run from the smallest taper to the largest
 const qdKids = T.childrenOf(NODES, 'shaft-bushings');
-const taper = (n) => Number(n.copy.en.geom.find((r) => r[0] === 'B')[2]);
-assert.strictEqual(qdKids.length, 4);
+// millimetres: the last column of the dimensions table
+const taper = (n) => Number(n.copy.en.geom.find((r) => r[0] === 'B').slice(-1)[0]);
+assert.deepStrictEqual(qdKids.map((n) => n.specs.facets.typeLabel), ['JA', 'SH', 'SDS', 'SD', 'SK', 'SF', 'E', 'F']);
 qdKids.forEach((n, i, all) => assert.ok(!i || taper(n) >= taper(all[i - 1]), `${n.id}: out of size order`));
 
 // QD Types: bores in order, inch and millimetre agree, and the data sheet files exist
@@ -56,18 +57,36 @@ for (const [id, k, count] of [['qd-bushings', 'E', 39], ['qd-f-bushings', 'F', 4
   for (const l of ['en', 'es', 'pt', 'nl', 'fr']) for (const [ref, , inch, mm] of qd.copy[l].hub.rows) assert.ok(Math.abs(inch * 25.4 - mm) < 0.06, `${k} hub ${ref}`);
 }
 
-// Metric series, Types E and SF: 11 bores in order, weights agree, and the data sheets exist
-for (const id of ['qd-bushings', 'qd-sf-bushings']) {
+// Metric series: bores in order, weights agree, E + A = L, the data sheets exist, and only the known dimensions differ from the inch series.
+// JA, SH, SDS and SD have only this series: it is their main table.
+const metricBores = (bores, id) => bores.forEach(([bore, , , kg, lb], i, all) => {
+  assert.ok(Math.abs(lb * 0.4536 - kg) < 0.08, `${id} metric ${bore}: weight`);
+  if (i) assert.ok(Number(bore) > Number(all[i - 1][0]) && Number(kg) <= Number(all[i - 1][3]));
+});
+const lengths = (dims, id) => {
+  const d = Object.fromEntries(dims.map((g) => [g[0], Number(g[2])]));
+  assert.ok(Math.abs(d.E + d.A - d.L) < 0.06 && d.F < d.E && d.B < d.BC && d.BC < d.D, `${id}: metric dimensions`);
+};
+for (const [id, count, diff] of [['qd-bushings', 11, ''], ['qd-sf-bushings', 11, 'A,L'], ['qd-sk-bushings', 12, 'E,F,L']]) {
   const e = NODES.find((n) => n.id === id);
   for (const d of e.sheets) assert.ok(fs.existsSync(path.join(ROOT, d.file)), d.file);
   for (const l of ['en', 'es', 'pt', 'nl', 'fr']) {
     const m = e.copy[l].metric;
-    assert.strictEqual(m.bores.length, 11);
-    m.bores.forEach(([bore, , , kg, lb], i, all) => {
-      assert.ok(Math.abs(lb * 0.4536 - kg) < 0.08, `metric ${bore}: weight`);
-      if (i) assert.ok(Number(bore) > Number(all[i - 1][0]) && Number(kg) <= Number(all[i - 1][3]));
-    });
-    for (const [ref, , mm] of m.dims) assert.ok(Math.abs(mm - e.copy[l].geom.find((g) => g[0] === ref)[2] * 25.4) < 0.06, `metric ${ref}`);
+    assert.strictEqual(m.bores.length, count);
+    metricBores(m.bores, id);
+    lengths(m.dims, id);
+    assert.strictEqual(m.dims.filter(([ref, , mm]) => Math.abs(mm - e.copy[l].geom.find((g) => g[0] === ref)[2] * 25.4) > 0.15).map((g) => g[0]).join(), diff, `${id}: dimensions that differ`);
+    assert.ok(!/\||undefined/.test(JSON.stringify(m)), `${id} ${l}: metric text`);
+  }
+}
+for (const [id, k, count] of [['qd-ja-bushings', 'JA', 5], ['qd-sh-bushings', 'SH', 6], ['qd-sds-bushings', 'SDS', 9], ['qd-sd-bushings', 'SD', 9]]) {
+  const e = NODES.find((n) => n.id === id);
+  assert.ok(e.sheet.endsWith(`-1-${k}-size-metric-data-sheet.pdf`) && fs.existsSync(path.join(ROOT, e.sheet)) && !e.metric && !e.hub);
+  assert.strictEqual(e.specs.rows.length, count);
+  metricBores(e.specs.rows.map((r) => [r.mbore, r.mkey, r.mkeyway, r.kg, r.lb]), id);
+  for (const l of ['en', 'es', 'pt', 'nl', 'fr']) {
+    lengths(e.copy[l].geom, id);
+    assert.ok(!/\||undefined|‡|†/.test(JSON.stringify([{ ...e.copy[l], title: '' }, e.description[l]])), `${id} ${l}: text`);
   }
 }
 
