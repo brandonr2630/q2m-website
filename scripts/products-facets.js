@@ -81,7 +81,8 @@
     var links = D.types.map(function (t) {
       return el(t.rows ? 'a' : 'span', t.rows ? { class: 'facet-v', href: t.href, text: t.label } : { class: 'facet-v on', 'aria-current': 'page', text: t.label });
     });
-    if (links.length > 1) body.appendChild(facet('fc-type', S.type, [el('div', { class: 'facet-list facet-types' }, links)]));
+    // Order: units, sibling types, the other lists
+    var typeBox = links.length > 1 && body.appendChild(facet('fc-type', S.type, [el('div', { class: 'facet-list facet-types' }, links)]));
     var lists = cols.map(function (c) {
       var more = el('button', { type: 'button', class: 'facet-more', text: '+ ' + S.more });
       var btns = c.options.map(function (o) {
@@ -98,6 +99,7 @@
       var group = body.appendChild(facet('fc-' + c.key, c.label + (c.unit ? ' (' + c.unit + ')' : ''), [el('div', { class: 'facet-list' }, btns), more]));
       return { btns: btns, more: more, group: group };
     });
+    if (typeBox && cols[0].single) body.insertBefore(lists[0].group, typeBox);
     // Results button, pinned to the foot of the panel: goes to the table, hidden while the table is on screen
     var scrollers = tables.map(function (t) { t.parentNode.style.scrollMarginTop = '140px'; return t.parentNode; }), seen = [];
     var go = el('button', { type: 'button', class: 'facet-go' });
