@@ -139,8 +139,8 @@ const QD_CLASSES = { 1: ['JA', 'SH', 'SDS', 'SD', 'SK', 'SF', 'E', 'F', 'J'], 2:
 // Smallest to largest, by the large end of the taper and then the length (owner request): the order of the tiles, the menu,
 // the bushing type filter and the FAQ. A new type in TYPES takes its place by itself.
 const mm = (t, ref) => Number(t.dims ? t.dims[ref][1] : t.metric.dims[ref]);
-// Grid label, same in every language (owner nomenclature): QD-TYP<type>-<size> SIZE
-const tileLabel = (k) => `QD-TYP${Object.keys(QD_CLASSES).find((n) => QD_CLASSES[n].includes(k))}-${k} SIZE`;
+// Grid label (owner nomenclature): QD-TYP<type>-<size> SIZE; only the word SIZE is translated
+const tileLabel = (k) => l5(...['SIZE', 'TAMAÑO', 'TAMANHO', 'MAAT', 'TAILLE'].map((w) => `QD-TYP${Object.keys(QD_CLASSES).find((n) => QD_CLASSES[n].includes(k))}-${k} ${w}`));
 const BY_SIZE = Object.values(TYPES).sort((a, b) => mm(a, 'B') - mm(b, 'B') || mm(a, 'L') - mm(b, 'L'));
 const typeList = (and) => `${BY_SIZE.slice(0, -1).map((t) => t.k).join(', ')} ${and} ${BY_SIZE[BY_SIZE.length - 1].k}`;
 

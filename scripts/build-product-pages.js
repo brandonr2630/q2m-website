@@ -231,12 +231,13 @@ function tilesHtml(lang, parent) {
   const code = lang.code;
   const items = kids(parent).map((n, i) => {
     const href = attr(T.nodeUrl(PNODES, n.id, code));
-    const name = `<span class="tile-name">${esc(n.tileLabel || n.name[code])}</span>`;
+    const name = `<span class="tile-name${n.tileLabel ? ' tile-code' : ''}">${esc((n.tileLabel || n.name)[code])}</span>`;
     if (!n.tileImage) return `        <li><a class="tile tile-text" href="${href}">${name}</a></li>`;
     const im = n.tileImage;
     const lazy = i >= FIRST_ROW ? ' loading="lazy"' : '';
+    const size = n.tileLabel ? `<span class="tile-size" aria-hidden="true">${esc(n.specs.facets.typeLabel)}</span>` : '';   // the label already says it
     // Decorative: the visible name is the link text, so the image takes alt="" (data alt kept for other uses)
-    return `        <li><a class="tile" href="${href}"><span class="tile-img"><img src="${attr(asset(im.file))}" width="${im.w}" height="${im.h}" alt=""${lazy} decoding="async"></span>${name}</a></li>`;
+    return `        <li><a class="tile" href="${href}"><span class="tile-img${n.tileLabel ? ' tile-img-sm' : ''}"><img src="${attr(asset(im.file))}" width="${im.w}" height="${im.h}" alt=""${lazy} decoding="async">${size}</span>${name}</a></li>`;
   });
   return `
       <ul class="tiles" aria-label="${attr(parent == null ? UI.all_categories[code] : nodeById.get(parent).name[code])}">
@@ -666,6 +667,10 @@ const PRODUCTS_CSS = `
 .products-page .tile-img{display:block;aspect-ratio:1/1;background:#fff;overflow:hidden;}
 .products-page .tile-img img{display:block;width:100%;height:100%;object-fit:contain;}
 .products-page .tile-name{display:block;padding:10px 12px 12px;font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;letter-spacing:.3px;line-height:1.25;color:var(--text);overflow-wrap:break-word;}
+.products-page .tile-img-sm{position:relative;display:grid;place-items:center;}
+.products-page .tile-size{position:absolute;top:0;left:0;min-width:34px;padding:4px 8px;background:var(--ink-3);color:var(--text-2);font-family:'Oswald',sans-serif;font-size:18px;font-weight:700;line-height:1.3;text-align:center;}
+.products-page .tile-img-sm img{width:85%;height:85%;}
+.products-page .tile-code{padding:11px 6px;text-align:center;}
 .products-page .tile:hover .tile-name,.products-page .tile:focus-visible .tile-name{color:var(--gold);}
 .products-page .tile-text{justify-content:center;min-height:120px;}
 .products-page .cat-narr{margin:0 0 18px;}
