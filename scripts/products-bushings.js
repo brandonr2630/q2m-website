@@ -1,10 +1,11 @@
 'use strict';
 /**
  * Shaft bushings: the "shaft-bushings" category and one family page per QD type: "qd-bushings" (Type E, 39 inch bores),
- * "qd-f-bushings" (Type F, 43), "qd-sf-bushings" (Type SF, 31) and "qd-sk-bushings" (Type SK, 29). TYPES holds the figures of each type; family() writes the page from them,
- * so the text of all pages stays the same. Everything follows the owner's data sheets of 2026-12-23 (bushing and hub), Types E and SF bushings (inch and metric) of 2026-12-25;
+ * "qd-f-bushings" (Type F, 43), "qd-sf-bushings" (Type SF, 31), "qd-sk-bushings" (Type SK, 29), and the metric only sizes JA, SH, SDS and SD. TYPES holds the figures of each type; family() writes the page from them,
+ * so the text of all pages stays the same. Everything follows the owner's data sheets of 2026-12-23 (bushing and hub), Types E and SF bushings (inch and metric) and the metric sheets of the other sizes of 2026-12-25/26;
  * bores and weights are in products-data/qd/. Torque capacity is the bushing's own; no shaft or key limit note (owner decision).
- * Types E and SF also have a metric series (TYPES.x.metric, section #metric). Other sizes come later. es, pt, nl and fr need native review.
+ * Types E, SF and SK also have a metric series (TYPES.x.metric, section #metric). JA, SH, SDS and SD have only that series (no rows): it fills the
+ * main sections of their pages instead. es, pt, nl and fr need native review.
  */
 const l5 = (en, es, pt, nl, fr) => ({ en, es, pt, nl, fr });
 
@@ -21,6 +22,9 @@ const QD_UI = {
   facet_type: l5('Bushing type', 'Tipo de buje', 'Tipo de bucha', 'Type klembus', 'Type de bague'),
   facet_results: l5('Show results ({n})', 'Ver resultados ({n})', 'Ver resultados ({n})', 'Resultaten tonen ({n})', 'Voir les résultats ({n})'),
   facet_more: l5('Select more', 'Seleccionar más', 'Selecionar mais', 'Meer selecteren', 'Sélectionner plus'),
+  col_mbore: l5('Bore', 'Agujero', 'Furo', 'Boring', 'Alésage'),
+  col_mkey: l5('Key', 'Chaveta', 'Chaveta', 'Spie', 'Clavette'),
+  col_mkeyway: l5('Keyway', 'Chavetero', 'Rasgo', 'Spiebaan', 'Rainure'),
   col_lb: l5('Weight', 'Peso', 'Peso', 'Gewicht', 'Poids'),
   col_kg: l5('Weight', 'Peso', 'Peso', 'Gewicht', 'Poids'),
 };
@@ -36,7 +40,7 @@ const rowsOf = (k, bores) => bores.map(([bore, boremm, keyway, lb, kg]) => {
 // tightening torque, and the bushing and hub dimensions as [in, mm]. Without hubDims the hub is on application (no hub
 // section). gauge: on sheets that give B as the taper diameter at a distance from the flange, that distance in inches.
 // sheet1: the "QD Type 1" sheet format (2026-12-25) and its MPTA standard: no tolerance or taper contact rows, lock washers, two hubs.
-// metric: metric series of the same body, with its own bores, threads and data sheet (section #metric).
+// metric: metric series, with its own bores, threads, dimensions and data sheet (section #metric, or the whole page of a size without rows).
 // keyless: a bore without keyway, key or set screw; its keyway cells are '—' and its torque is on application.
 const TYPES = {
   E: {
@@ -67,6 +71,10 @@ const TYPES = {
     tq: '7,000', tqi: '7000', nm: '791', nmi: '791', wrenchFt: '15 lb·ft', wrench: '15 lb·ft (20 N·m)',
     screw: '5/16-18 UNC', screwL: '2', set: '5/16-18 UNC', setMin: '5/8', setMax: '1-1/4',
     dims: { A: ['0.563', '14.3'], B: ['2.812', '71.4'], D: ['3.875', '98.4'], E: ['1.375', '34.9'], F: ['1.250', '31.8'], L: ['1.938', '49.2'], BC: ['3.313', '84.1'] }, gauge: '0.317',
+    metric: {
+      bores: require('./products-data/qd/sk-metric-bores.json'), min: '24', max: '55', gauge: '7.94', thread: 'M8 × 1.25', screwL: '50', set: 'M8 × 1.25', setL: ['16', '25'], wrench: '20 N·m', wrenchBoth: '20 N·m (15 lb·ft)', inchScrew: '5/16 in',
+      dims: { A: '14.3', B: '71.44', D: '98.4', E: '31.75', F: '23.81', L: '46.04', BC: '84.14' },
+    },
     hubDims: { A: ['0.250', '6.4'], B: ['2.8105', '71.4'], C: ['2.732', '69.4'], D: ['4.375', '111.1'], P: ['4.125', '104.8'], L: ['1.250', '31.8'], BC: ['3.3125', '84.1'] },
     render: [900, 928], drawing: [1600, 1035], hubDrawing: [1600, 910],
     view: l5('the taper end', 'el extremo del cono', 'da extremidade do cone', 'de conuszijde', "l'extrémité du cône"),
@@ -79,17 +87,55 @@ const TYPES = {
     sheet1: 'MPTA-B6c-2020', hubLb: '3.7 lb (1.7 kg)',
     metric: {
       bores: require('./products-data/qd/sf-metric-bores.json'), min: '28', max: '60', gauge: '7.94', thread: 'M10 × 1.5', screwL: '50', set: 'M8 × 1.25', setL: ['20', '30'], wrench: '41 N·m', wrenchBoth: '41 N·m (30 lb·ft)', inchScrew: '3/8 in',
-      dims: { A: '12.7', B: '79.38', D: '117.5', E: '36.51', F: '28.57', L: '49.21', BC: '98.43' },
+      dims: { A: '14.3', B: '79.38', D: '117.5', E: '36.51', F: '28.57', L: '50.80', BC: '98.43' },
     },
     hubDims: { A: ['0.250', '6.4'], B: ['3.121', '79.3'], C: ['3.043', '77.3'], D: ['5.000', '127.0'], P: ['4.750', '120.7'], L: ['1.250', '31.8'], BC: ['3.875', '98.4'] },
     render: [612, 664], drawing: [1600, 1073], hubDrawing: [1600, 939],
     view: l5('the taper end', 'el extremo del cono', 'da extremidade do cone', 'de conuszijde', "l'extrémité du cône"),
   },
+  JA: {
+    k: 'JA', img: 'assets/products/qd-ja-bushings', tq: '1,000', tqi: '1000', nm: '113', nmi: '113', wrenchFt: '7 N·m (5 lb·ft)', wrench: '7 N·m (5 lb·ft)',
+    metric: {
+      bores: require('./products-data/qd/ja-metric-bores.json'), min: '15', max: '22', gauge: '5.33', thread: 'M5 × 0.8', screwL: '25', set: 'M5 × 0.8', setL: ['10', '12'], wrench: '7 N·m', wrenchBoth: '7 N·m (5 lb·ft)', inchScrew: l5('No. 10', 'N.° 10', 'n.º 10', 'nr. 10', 'n° 10'),
+      dims: { A: '9.5', B: '34.93', D: '50.80', E: '14.29', F: '8.96', L: '23.82', BC: '42.06' },
+    },
+    render: [848, 928], drawing: [1600, 1073],
+    view: l5('the taper end', 'el extremo del cono', 'da extremidade do cone', 'de conuszijde', "l'extrémité du cône"),
+  },
+  SH: {
+    k: 'SH', img: 'assets/products/qd-sh-bushings', tq: '3,500', tqi: '3500', nm: '395', nmi: '395', wrenchFt: '12 N·m (9 lb·ft)', wrench: '12 N·m (9 lb·ft)',
+    metric: {
+      bores: require('./products-data/qd/sh-metric-bores.json'), min: '24', max: '35', gauge: '6.35', thread: 'M6 × 1', screwL: '35', set: 'M6 × 1', setL: ['12', '16'], wrench: '12 N·m', wrenchBoth: '12 N·m (9 lb·ft)', inchScrew: '1/4 in',
+      dims: { A: '11.1', B: '47.52', D: '68.26', E: '20.64', F: '14.29', L: '31.75', BC: '57.15' },
+    },
+    render: [848, 928], drawing: [1600, 1073],
+    view: l5('the taper end', 'el extremo del cono', 'da extremidade do cone', 'de conuszijde', "l'extrémité du cône"),
+  },
+  SDS: {
+    k: 'SDS', img: 'assets/products/qd-sds-bushings', tq: '5,000', tqi: '5000', nm: '565', nmi: '565', wrenchFt: '12 N·m (9 lb·ft)', wrench: '12 N·m (9 lb·ft)',
+    metric: {
+      bores: require('./products-data/qd/sds-metric-bores.json'), min: '24', max: '42', gauge: '6.35', thread: 'M6 × 1', screwL: '35', set: 'M6 × 1', setL: ['12', '20'], wrench: '12 N·m', wrenchBoth: '12 N·m (9 lb·ft)', inchScrew: '1/4 in',
+      dims: { A: '12.7', B: '55.56', D: '80.96', E: '22.23', F: '15.88', L: '34.93', BC: '68.26' },
+    },
+    render: [848, 928], drawing: [1600, 1073],
+    view: l5('the taper end', 'el extremo del cono', 'da extremidade do cone', 'de conuszijde', "l'extrémité du cône"),
+  },
+  SD: {
+    k: 'SD', img: 'assets/products/qd-sd-bushings', tq: '5,000', tqi: '5000', nm: '565', nmi: '565', wrenchFt: '12 N·m (9 lb·ft)', wrench: '12 N·m (9 lb·ft)',
+    metric: {
+      bores: require('./products-data/qd/sd-metric-bores.json'), min: '24', max: '42', gauge: '6.35', thread: 'M6 × 1', screwL: '50', set: 'M6 × 1', setL: ['12', '20'], wrench: '12 N·m', wrenchBoth: '12 N·m (9 lb·ft)', inchScrew: '1/4 in',
+      dims: { A: '12.7', B: '55.56', D: '80.96', E: '34.93', F: '28.58', L: '47.63', BC: '68.26' },
+    },
+    render: [848, 928], drawing: [1600, 1073],
+    view: l5('the taper end', 'el extremo del cono', 'da extremidade do cone', 'de conuszijde', "l'extrémité du cône"),
+  },
 };
+const MPTA = 'MPTA-B6c-2020';   // standard of the metric series
 
 // Smallest to largest, by the large end of the taper and then the length (owner request): the order of the tiles, the menu,
 // the bushing type filter and the FAQ. A new type in TYPES takes its place by itself.
-const BY_SIZE = Object.values(TYPES).sort((a, b) => a.dims.B[0] - b.dims.B[0] || a.dims.L[0] - b.dims.L[0]);
+const mm = (t, ref) => Number(t.dims ? t.dims[ref][1] : t.metric.dims[ref]);
+const BY_SIZE = Object.values(TYPES).sort((a, b) => mm(a, 'B') - mm(b, 'B') || mm(a, 'L') - mm(b, 'L'));
 const typeList = (and) => `${BY_SIZE.slice(0, -1).map((t) => t.k).join(', ')} ${and} ${BY_SIZE[BY_SIZE.length - 1].k}`;
 
 const tileAlt = l5('QD shaft bushing schematic', 'Esquema de buje QD', 'Esquema de bucha QD', 'Schema van QD-klembus', 'Schéma de moyeu amovible QD');
@@ -118,32 +164,45 @@ function sheet1Features(t, F, typeName) {
   ];
 }
 
-// Text and tables of the metric series, one language (section #metric). F: the feature rows of the inch series; dimNames: [ref, name]
+// Text and tables of the metric series, one language (section #metric). F: the feature rows common to all types; dimNames: [ref, name]
 function metricCopy(t, l, F, dimNames) {
-  const m = t.metric, tq = l === 'en' ? `${t.nm} N·m (${t.tq} lb·in)` : `${t.nmi} N·m (${t.tqi} lb·in)`;
+  const m = t.metric, inchScrew = m.inchScrew[l] || m.inchScrew, tq = l === 'en' ? `${t.nm} N·m (${t.tq} lb·in)` : `${t.nmi} N·m (${t.tqi} lb·in)`;
   const pick = (...a) => l5(...a)[l];
+  // Dimensions that differ from the inch series by more than rounding
+  const diff = t.dims ? dimNames.map(([ref]) => ref).filter((ref) => Math.abs(m.dims[ref] - t.dims[ref][1]) > 0.15) : [];
+  const refs = (and) => `${diff.slice(0, -1).join(', ')} ${and} ${diff[diff.length - 1]}`;
+  const differ = diff.length > 1 ? pick(
+    ` Dimensions ${refs('and')} differ from the inch series.`, ` Las dimensiones ${refs('y')} difieren de la serie en pulgadas.`, ` As dimensões ${refs('e')} diferem da série em polegadas.`,
+    ` De maten ${refs('en')} wijken af van de inch-serie.`, ` Les cotes ${refs('et')} diffèrent de la série en pouces.`) : '';
+  // The middle part (torque) is left out where the dimensions note above already gives it
+  const note = pick(
+    `Key is width × height; keyway is width × depth from the bore. Keys are not included. Weights are calculated for ductile iron, without hardware.| Torque capacity is for the bushing in its hub, with a clean dry taper and bolts at ${m.wrenchBoth}, before any drive service factor.| Other bores on application.`,
+    `Chaveta: ancho × altura; chavetero: ancho × profundidad desde el agujero. Las chavetas no están incluidas. Pesos calculados para hierro dúctil, sin tornillería; decimales con punto.| La capacidad de par es la del buje en su cubo, con cono limpio y seco y tornillos a ${m.wrenchBoth}, antes de aplicar el factor de servicio.| Otros agujeros a consultar.`,
+    `Chaveta: largura × altura; rasgo: largura × profundidade a partir do furo. As chavetas não estão incluídas. Pesos calculados para ferro dúctil, sem ferragens; decimais com ponto.| A capacidade de torque é a da bucha no cubo, com cone limpo e seco e parafusos a ${m.wrenchBoth}, antes do fator de serviço.| Outros furos sob consulta.`,
+    `Spie: breedte × hoogte; spiebaan: breedte × diepte vanaf de boring. Spieën zijn niet inbegrepen. Gewichten berekend voor nodulair gietijzer, zonder bevestigingsmateriaal; decimalen met punt.| De koppelcapaciteit geldt voor de bus in de naaf, met een schone, droge conus en bouten op ${m.wrenchBoth}, vóór toepassing van een bedrijfsfactor.| Andere boringen op aanvraag.`,
+    `Clavette : largeur × hauteur ; rainure : largeur × profondeur depuis l'alésage. Les clavettes ne sont pas incluses. Poids calculés pour la fonte ductile, sans visserie ; décimales avec un point.| La capacité de couple est celle de la bague dans son moyeu, cône propre et sec et vis à ${m.wrenchBoth}, avant tout facteur de service.| Autres alésages sur demande.`);
   return {
     h: pick(`Metric series, ${m.min} to ${m.max} mm bore`, `Serie métrica, agujeros de ${m.min} a ${m.max} mm`, `Série métrica, furos de ${m.min} a ${m.max} mm`, `Metrische serie, boring ${m.min} tot ${m.max} mm`, `Série métrique, alésages de ${m.min} à ${m.max} mm`),
     text: pick(
-      `The Type ${t.k} bushing is also made in ${m.bores.length} metric bores, with metric keyways and screws. The letters are those of the drawing above.`,
-      `El buje tipo ${t.k} se fabrica también en ${m.bores.length} agujeros métricos, con chaveteros y tornillos métricos. Las letras son las del plano anterior.`,
-      `A bucha tipo ${t.k} também é fabricada em ${m.bores.length} furos métricos, com rasgos e parafusos métricos. As letras são as do desenho acima.`,
-      `De klembus type ${t.k} is er ook in ${m.bores.length} metrische boringen, met metrische spiebanen en bouten. De letters zijn die van de tekening hierboven.`,
-      `La bague type ${t.k} existe aussi en ${m.bores.length} alésages métriques, avec rainures et vis métriques. Les lettres sont celles du plan ci-dessus.`),
+      `The Type ${t.k} bushing is also made in ${m.bores.length} metric bores, with metric keyways and screws. The letters are those of the drawing above.${differ}`,
+      `El buje tipo ${t.k} se fabrica también en ${m.bores.length} agujeros métricos, con chaveteros y tornillos métricos. Las letras son las del plano anterior.${differ}`,
+      `A bucha tipo ${t.k} também é fabricada em ${m.bores.length} furos métricos, com rasgos e parafusos métricos. As letras são as do desenho acima.${differ}`,
+      `De klembus type ${t.k} is er ook in ${m.bores.length} metrische boringen, met metrische spiebanen en bouten. De letters zijn die van de tekening hierboven.${differ}`,
+      `La bague type ${t.k} existe aussi en ${m.bores.length} alésages métriques, avec rainures et vis métriques. Les lettres sont celles du plan ci-dessus.${differ}`),
     warning: pick(
-      `The threaded holes are ${m.thread.split(' ')[0]}. Do not fit ${m.inchScrew} screws in them.`,
-      `Los agujeros roscados son ${m.thread.split(' ')[0]}. No coloque en ellos tornillos de ${m.inchScrew}.`,
-      `Os furos roscados são ${m.thread.split(' ')[0]}. Não coloque neles parafusos de ${m.inchScrew}.`,
-      `De draadgaten zijn ${m.thread.split(' ')[0]}. Draai er geen bouten van ${m.inchScrew} in.`,
-      `Les trous taraudés sont en ${m.thread.split(' ')[0]}. N'y montez pas de vis de ${m.inchScrew}.`),
+      `The threaded holes are ${m.thread.split(' ')[0]}. Do not fit ${inchScrew} screws in them.`,
+      `Los agujeros roscados son ${m.thread.split(' ')[0]}. No coloque en ellos tornillos de ${inchScrew}.`,
+      `Os furos roscados são ${m.thread.split(' ')[0]}. Não coloque neles parafusos de ${inchScrew}.`,
+      `De draadgaten zijn ${m.thread.split(' ')[0]}. Draai er geen bouten van ${inchScrew} in.`,
+      `Les trous taraudés sont en ${m.thread.split(' ')[0]}. N'y montez pas de vis de ${inchScrew}.`),
     features: [
       [F[0][0][l], pick(`QD Type 1, ${t.k} size metric, split taper with flange`, `QD Tipo 1, tamaño ${t.k} métrico, cono partido con brida`, `QD Tipo 1, tamanho ${t.k} métrico, cone bipartido com flange`, `QD Type 1, maat ${t.k} metrisch, gespleten conus met flens`, `QD Type 1, taille ${t.k} métrique, cône fendu avec bride`)],
       [F[1][0][l], F[1][1][l]], [F[2][0][l], F[2][1][l]],
       [F[3][0][l], pick(`${tq}, all bores`, `${tq}, todos los agujeros`, `${tq}, todos os furos`, `${tq}, alle boringen`, `${tq}, tous les alésages`)],
       [F[4][0][l], pick('1:16 on diameter (1°47\'24" ±2\' per side)', '1:16 en el diámetro (1°47\'24" ±2\' por lado)', '1:16 no diâmetro (1°47\'24" ±2\' por lado)', '1:16 op de diameter (1°47\'24" ±2\' per zijde)', '1:16 sur le diamètre (1°47\'24" ±2\' par côté)')],
-      [INTER[l], pick(`Any QD ${t.k} metric bushing or hub to ${t.sheet1}`, `Cualquier buje o cubo QD ${t.k} métrico según ${t.sheet1}`, `Qualquer bucha ou cubo QD ${t.k} métrico conforme ${t.sheet1}`, `Elke metrische QD ${t.k}-bus of -naaf volgens ${t.sheet1}`, `Toute bague ou tout moyeu QD ${t.k} métrique selon ${t.sheet1}`)],
-      [F[6][0][l], pick(`3 clearance + 3 tapped ${m.thread} (jacking off)`, `3 pasantes + 3 roscados ${m.thread} (extracción)`, `3 passantes + 3 roscados ${m.thread} (extração)`, `3 doorlopend + 3 met draad ${m.thread} (afdrukken)`, `3 lisses + 3 taraudés ${m.thread} (extraction)`)],
-      [F[7][0][l], pick(
+      [INTER[l], pick(`Any QD ${t.k} metric bushing or hub to ${MPTA}`, `Cualquier buje o cubo QD ${t.k} métrico según ${MPTA}`, `Qualquer bucha ou cubo QD ${t.k} métrico conforme ${MPTA}`, `Elke metrische QD ${t.k}-bus of -naaf volgens ${MPTA}`, `Toute bague ou tout moyeu QD ${t.k} métrique selon ${MPTA}`)],
+      [F[8][0][l], pick(`3 clearance + 3 tapped ${m.thread} (jacking off)`, `3 pasantes + 3 roscados ${m.thread} (extracción)`, `3 passantes + 3 roscados ${m.thread} (extração)`, `3 doorlopend + 3 met draad ${m.thread} (afdrukken)`, `3 lisses + 3 taraudés ${m.thread} (extraction)`)],
+      [F[9][0][l], pick(
         `3 cap screws ${m.thread} × ${m.screwL} mm, Class 8.8, fully threaded; 3 helical spring lock washers ${m.thread.split(' ')[0]}; set screw ${m.set} × ${m.setL[0]} to ${m.setL[1]} mm, over the key`,
         `3 tornillos ${m.thread} × ${m.screwL} mm, clase 8.8, rosca completa; 3 arandelas de presión helicoidales ${m.thread.split(' ')[0]}; prisionero ${m.set} × ${m.setL[0]} a ${m.setL[1]} mm, sobre la chaveta`,
         `3 parafusos ${m.thread} × ${m.screwL} mm, classe 8.8, rosca total; 3 arruelas de pressão helicoidais ${m.thread.split(' ')[0]}; parafuso de fixação ${m.set} × ${m.setL[0]} a ${m.setL[1]} mm, sobre a chaveta`,
@@ -156,12 +215,8 @@ function metricCopy(t, l, F, dimNames) {
     boresH: pick(`${m.bores.length} metric bores, keys and weights`, `${m.bores.length} agujeros métricos, chavetas y pesos`, `${m.bores.length} furos métricos, chavetas e pesos`, `${m.bores.length} metrische boringen, spieën en gewichten`, `${m.bores.length} alésages métriques, clavettes et poids`),
     boreCols: [`${QD_UI.col_bore[l]} (mm)`, pick('Key (mm)', 'Chaveta (mm)', 'Chaveta (mm)', 'Spie (mm)', 'Clavette (mm)'), pick('Keyway (mm)', 'Chavetero (mm)', 'Rasgo (mm)', 'Spiebaan (mm)', 'Rainure (mm)'), `${QD_UI.col_kg[l]} (kg)`, `${QD_UI.col_lb[l]} (lb)`],
     bores: m.bores,
-    note: pick(
-      `Key is width × height; keyway is width × depth from the bore. Keys are not included. Weights are calculated for ductile iron, without hardware. Torque capacity is for the bushing in its hub, with a clean dry taper and bolts at ${m.wrenchBoth}, before any drive service factor. Other bores on application.`,
-      `Chaveta: ancho × altura; chavetero: ancho × profundidad desde el agujero. Las chavetas no están incluidas. Pesos calculados para hierro dúctil, sin tornillería; decimales con punto. La capacidad de par es la del buje en su cubo, con cono limpio y seco y tornillos a ${m.wrenchBoth}, antes de aplicar el factor de servicio. Otros agujeros a consultar.`,
-      `Chaveta: largura × altura; rasgo: largura × profundidade a partir do furo. As chavetas não estão incluídas. Pesos calculados para ferro dúctil, sem ferragens; decimais com ponto. A capacidade de torque é a da bucha no cubo, com cone limpo e seco e parafusos a ${m.wrenchBoth}, antes do fator de serviço. Outros furos sob consulta.`,
-      `Spie: breedte × hoogte; spiebaan: breedte × diepte vanaf de boring. Spieën zijn niet inbegrepen. Gewichten berekend voor nodulair gietijzer, zonder bevestigingsmateriaal; decimalen met punt. De koppelcapaciteit geldt voor de bus in de naaf, met een schone, droge conus en bouten op ${m.wrenchBoth}, vóór toepassing van een bedrijfsfactor. Andere boringen op aanvraag.`,
-      `Clavette : largeur × hauteur ; rainure : largeur × profondeur depuis l'alésage. Les clavettes ne sont pas incluses. Poids calculés pour la fonte ductile, sans visserie ; décimales avec un point. La capacité de couple est celle de la bague dans son moyeu, cône propre et sec et vis à ${m.wrenchBoth}, avant tout facteur de service. Autres alésages sur demande.`),
+    note: note.replace(/\|/g, ''),
+    specNote: note.split('|').filter((_, i) => i !== 1).join(''),
     button: SHEET_LABELS.metric[l],
   };
 }
@@ -173,6 +228,8 @@ const SHEET_LABELS = {
 // Page text and tables of one QD type (t: an entry of TYPES)
 function content(t) {
   const k0 = t.keyless;
+  // Bore count and range of the main series
+  const N = t.rows ? { n: t.rows.length, min: t.min, max: t.max, u: 'in' } : { n: t.metric.bores.length, min: t.metric.min, max: t.metric.max, u: 'mm' };
   const typeName = t.sheet1 ? l5(`QD Type 1, ${t.k} size`, `QD Tipo 1, tamaño ${t.k}`, `QD Tipo 1, tamanho ${t.k}`, `QD Type 1, maat ${t.k}`, `QD Type 1, taille ${t.k}`) : l5(`QD Type ${t.k}`, ...['tipo', 'tipo', 'type', 'type'].map((w) => `QD ${w} ${t.k}`));
   // Keyless bore: note under the bore table, torque note, and the "all bores" wording
   const noKey = k0 ? l5(` The ${k0} in bore has no keyway, key or set screw.`, ` El agujero de ${k0} in no lleva chavetero, chaveta ni prisionero.`, ` O furo de ${k0} in não tem rasgo, chaveta nem parafuso de fixação.`, ` De boring van ${k0} in heeft geen spiebaan, spie of stelschroef.`, ` L'alésage de ${k0} in n'a ni rainure, ni clavette, ni vis de pression.`) : l5('', '', '', '', '');
@@ -206,10 +263,11 @@ function content(t) {
       `3 bouten ${t.screw} × ${t.screwL} in, Grade 5; stelschroef ${t.set} × ${t.setMin} tot ${t.setMax} in, boven de spie; spie voor ondiepe spiebanen †`,
       `3 vis ${t.screw} × ${t.screwL} in, grade 5 ; vis de pression ${t.set} × ${t.setMin} à ${t.setMax} in, sur la clavette ; clavette pour rainures peu profondes †`)],
   ];
+  const COMMON = FEATURES.slice();
   if (t.sheet1) FEATURES.splice(0, FEATURES.length, ...sheet1Features(t, FEATURES, typeName));
   else if (t.gauge) FEATURES.splice(6, 0, [l5('Taper size', 'Tamaño del cono', 'Tamanho do cone', 'Conusmaat', 'Taille du cône'), l5(`To MPTA-B6i, for any maker's QD ${t.k} hub`, `Según MPTA-B6i, para cubos QD ${t.k} de cualquier fabricante`, `Conforme MPTA-B6i, para cubos QD ${t.k} de qualquer fabricante`, `Volgens MPTA-B6i, voor QD ${t.k}-naven van elk merk`, `Selon MPTA-B6i, pour moyeux QD ${t.k} de tout fabricant`)]);
   if (!t.hubDims) FEATURES.push([l5('Options', 'Opciones', 'Opções', 'Opties', 'Options'), l5(`Weld-on hub, Type ${t.k}, on application`, `Cubo soldable tipo ${t.k}, a consultar`, `Cubo soldável tipo ${t.k}, sob consulta`, `Lasnaaf type ${t.k}, op aanvraag`, `Moyeu à souder type ${t.k}, sur demande`)]);
-  const dims = (l) => DIMS.map(([ref, name]) => [ref, name[l], ...t.dims[ref]]);
+  const dims = (l) => t.dims && DIMS.map(([ref, name]) => [ref, name[l], ...t.dims[ref]]);
   const features = (l) => FEATURES.map(([k, v]) => [k[l], v[l]]);
 
   // Matching weld-on hub (data sheets Q2M-QD-Hub-Type-*; owner's FreeCAD models QD-*_HUB, ASTM A36): [ref, name]
@@ -243,21 +301,26 @@ function content(t) {
     `Tekening van de QD-klembus type ${t.k}: aanzicht op ${t.view.nl} en doorsnede door de boutgaten, met maatletters A, B, D, E, F, L en BC`,
     `Plan du moyeu amovible QD type ${t.k} : vue de ${t.view.fr} et coupe par les trous, avec les cotes A, B, D, E, F, L et BC`);
 
-  const description = l5(
+  const mt = t.metric, both = mt && t.rows;
+  const description = !t.rows ? l5(
+    `Q2M QD Type ${t.k} bushings in ${N.n} metric bores from ${N.min} to ${N.max} mm, ductile iron, ${t.nm} N·m. Dimensions, keyways, weights and data sheet. Made in Trinidad.`,
+    `Bujes QD tipo ${t.k} de Q2M en ${N.n} agujeros métricos de ${N.min} a ${N.max} mm, hierro dúctil, ${t.nmi} N·m. Dimensiones, chaveteros, pesos y ficha. Hechos en Trinidad.`,
+    `Buchas QD tipo ${t.k} da Q2M em ${N.n} furos métricos de ${N.min} a ${N.max} mm, ferro dúctil, ${t.nmi} N·m. Dimensões, rasgos, pesos e ficha técnica. Feitas em Trinidad.`,
+    `Q2M QD-klembussen type ${t.k} in ${N.n} metrische boringen van ${N.min} tot ${N.max} mm, nodulair gietijzer, ${t.nmi} N·m. Maten, spiebanen, gewichten en datasheet.`,
+    `Moyeux amovibles QD type ${t.k} Q2M en ${N.n} alésages métriques de ${N.min} à ${N.max} mm, fonte ductile, ${t.nmi} N·m. Cotes, rainures, poids et fiche technique.`) : l5(
     `Q2M QD Type ${t.k} bushings in ${t.rows.length} inch bores from ${t.min} to ${t.max} in, ductile iron, ${t.tq} lb·in. Dimensions, keyways, weights and data sheet. Made in Trinidad.`,
     `Bujes QD tipo ${t.k} de Q2M en ${t.rows.length} agujeros de ${t.min} a ${t.max} in, hierro dúctil, ${t.tqi} lb·in. Dimensiones, chaveteros, pesos y ficha. Hechos en Trinidad.`,
     `Buchas QD tipo ${t.k} da Q2M em ${t.rows.length} furos de ${t.min} a ${t.max} in, ferro dúctil, ${t.tqi} lb·in. Dimensões, rasgos, pesos e ficha técnica. Feitas em Trinidad.`,
     `Q2M QD-klembussen type ${t.k} in ${t.rows.length} boringen van ${t.min} tot ${t.max} in, nodulair gietijzer, ${t.tqi} lb·in. Maten, spiebanen, gewichten en datasheet.`,
     `Moyeux amovibles QD type ${t.k} Q2M en ${t.rows.length} alésages de ${t.min} à ${t.max} in, fonte ductile, ${t.tqi} lb·in. Cotes, rainures, poids et fiche technique.`);
 
-  const mt = t.metric;
-  if (mt) Object.assign(description, l5(
+  if (both) Object.assign(description, l5(
     `Q2M QD Type ${t.k} bushings in ${t.rows.length} inch bores from ${t.min} to ${t.max} in and ${mt.bores.length} metric bores from ${mt.min} to ${mt.max} mm, ductile iron, ${t.tq} lb·in. Made in Trinidad.`,
     `Bujes QD tipo ${t.k} de Q2M: ${t.rows.length} agujeros de ${t.min} a ${t.max} in y ${mt.bores.length} métricos de ${mt.min} a ${mt.max} mm, hierro dúctil, ${t.tqi} lb·in. Hechos en Trinidad.`,
     `Buchas QD tipo ${t.k} da Q2M: ${t.rows.length} furos de ${t.min} a ${t.max} in e ${mt.bores.length} métricos de ${mt.min} a ${mt.max} mm, ferro dúctil, ${t.tqi} lb·in. Feitas em Trinidad.`,
     `Q2M QD-klembussen type ${t.k}: ${t.rows.length} boringen van ${t.min} tot ${t.max} in en ${mt.bores.length} metrische van ${mt.min} tot ${mt.max} mm, nodulair gietijzer, ${t.tqi} lb·in.`,
     `Moyeux amovibles QD type ${t.k} Q2M : ${t.rows.length} alésages de ${t.min} à ${t.max} in et ${mt.bores.length} métriques de ${mt.min} à ${mt.max} mm, fonte ductile, ${t.tqi} lb·in.`));
-  const more = (l) => (mt ? l5(` and ${mt.bores.length} metric`, ` y ${mt.bores.length} métricos`, ` e ${mt.bores.length} métricos`, ` en ${mt.bores.length} metrisch`, ` et ${mt.bores.length} métriques`)[l] : '');
+  const more = (l) => (both ? l5(` and ${mt.bores.length} metric`, ` y ${mt.bores.length} métricos`, ` e ${mt.bores.length} métricos`, ` en ${mt.bores.length} metrisch`, ` et ${mt.bores.length} métriques`)[l] : '');
 
   const LINK = '/services/fabrication-and-machining.html';
   const copy = {
@@ -266,9 +329,9 @@ function content(t) {
       description: description.en,
       h1Html: `QD Bushings<br><span>Type ${t.k}</span>`,
       lead: `Split taper bushings that lock a hub to a shaft and come off again without damage. Q2 Machines makes them in its own workshop, in ductile iron, to the standard QD Type ${t.k} size, for pulleys, sheaves, sprockets, couplings and any other hub bored for a QD bushing.`,
-      facts: [[`Type ${t.k}`, "standard QD size"], [`${t.rows.length} bores`, `${t.min} to ${t.max} in${more('en')}`], [`${t.tq} lb·in`, "bushing torque capacity"], ["3/4 in per ft", "taper on diameter"], ["3 bolts", "to fit or remove"]],
+      facts: [[`Type ${t.k}`, "standard QD size"], [`${N.n} bores`, `${N.min} to ${N.max} ${N.u}${more('en')}`], [`${t.tq} lb·in`, "bushing torque capacity"], ["3/4 in per ft", "taper on diameter"], ["3 bolts", "to fit or remove"]],
       heroCaption: "Letters refer to the dimensions table.",
-      specH: `${t.rows.length} bores, keyways and weights`,
+      specH: `${N.n} bores, keyways and weights`,
       specNote: "Keyway width is the key width; depth is the keyseat depth in the bushing. † Shallow keyway: rectangular key supplied, for a standard depth shaft keyseat. Keys for standard keyways are not included. Weights are calculated for ductile iron, without hardware. Other bores on application." + noKey.en,
       geomH: "Dimensions",
       geomNote: `Dimensions are for selection. Confirm the mating hub, shaft and key sizes before ordering. ‡ Torque capacity is for the bushing in its hub, with a clean dry taper and bolts at ${t.wrenchFt}, before any drive service factor.${noKeyTq.en}`,
@@ -299,9 +362,9 @@ function content(t) {
       description: description.es,
       h1Html: `Bujes QD<br><span>Tipo ${t.k}</span>`,
       lead: `Bujes cónicos partidos que fijan un cubo a un eje y se retiran sin dañarlo. Q2 Machines los fabrica en su propio taller, en hierro dúctil, en el tamaño QD estándar tipo ${t.k}, para poleas, piñones, acoples y cualquier otro cubo mecanizado para buje QD.`,
-      facts: [[`Tipo ${t.k}`, "tamaño QD estándar"], [`${t.rows.length} agujeros`, `de ${t.min} a ${t.max} in${more('es')}`], [`${t.tqi} lb·in`, "par del buje"], ["3/4 in por pie", "conicidad en el diámetro"], ["3 tornillos", "para montar o retirar"]],
+      facts: [[`Tipo ${t.k}`, "tamaño QD estándar"], [`${N.n} agujeros`, `de ${N.min} a ${N.max} ${N.u}${more('es')}`], [`${t.tqi} lb·in`, "par del buje"], ["3/4 in por pie", "conicidad en el diámetro"], ["3 tornillos", "para montar o retirar"]],
       heroCaption: "Las letras corresponden a la tabla de dimensiones.",
-      specH: `${t.rows.length} agujeros, chaveteros y pesos`,
+      specH: `${N.n} agujeros, chaveteros y pesos`,
       specNote: "Ancho del chavetero: ancho de la chaveta; profundidad: la del chavetero en el buje. † Chavetero poco profundo: se incluye chaveta rectangular, para un chavetero de profundidad estándar en el eje. Las chavetas para chaveteros estándar no están incluidas. Pesos calculados para hierro dúctil, sin tornillería; decimales con punto. Otros agujeros a consultar." + noKey.es,
       geomH: "Dimensiones",
       geomNote: `Dimensiones para selección. Confirme las medidas del cubo, el eje y la chaveta antes de pedir. Decimales con punto. ‡ La capacidad de par es la del buje en su cubo, con cono limpio y seco y tornillos a ${t.wrenchFt}, antes de aplicar el factor de servicio.${noKeyTq.es}`,
@@ -332,9 +395,9 @@ function content(t) {
       description: description.pt,
       h1Html: `Buchas QD<br><span>Tipo ${t.k}</span>`,
       lead: `Buchas cônicas bipartidas que fixam um cubo a um eixo e podem ser retiradas sem danos. A Q2 Machines as fabrica na própria oficina, em ferro dúctil, no tamanho QD padrão tipo ${t.k}, para polias, rodas dentadas, acoplamentos e qualquer outro cubo usinado para bucha QD.`,
-      facts: [[`Tipo ${t.k}`, "tamanho QD padrão"], [`${t.rows.length} furos`, `de ${t.min} a ${t.max} in${more('pt')}`], [`${t.tqi} lb·in`, "torque da bucha"], ["3/4 in por pé", "conicidade no diâmetro"], ["3 parafusos", "para montar ou retirar"]],
+      facts: [[`Tipo ${t.k}`, "tamanho QD padrão"], [`${N.n} furos`, `de ${N.min} a ${N.max} ${N.u}${more('pt')}`], [`${t.tqi} lb·in`, "torque da bucha"], ["3/4 in por pé", "conicidade no diâmetro"], ["3 parafusos", "para montar ou retirar"]],
       heroCaption: "As letras correspondem à tabela de dimensões.",
-      specH: `${t.rows.length} furos, rasgos e pesos`,
+      specH: `${N.n} furos, rasgos e pesos`,
       specNote: "Largura do rasgo: largura da chaveta; profundidade: a do rasgo na bucha. † Rasgo raso: chaveta retangular incluída, para rasgo de profundidade padrão no eixo. Chavetas para rasgos padrão não estão incluídas. Pesos calculados para ferro dúctil, sem ferragens; decimais com ponto. Outros furos sob consulta." + noKey.pt,
       geomH: "Dimensões",
       geomNote: `Dimensões para seleção. Confirme as medidas do cubo, do eixo e da chaveta antes de pedir. Decimais com ponto. ‡ A capacidade de torque é a da bucha no cubo, com cone limpo e seco e parafusos a ${t.wrenchFt}, antes do fator de serviço.${noKeyTq.pt}`,
@@ -365,9 +428,9 @@ function content(t) {
       description: description.nl,
       h1Html: `QD-klembussen<br><span>Type ${t.k}</span>`,
       lead: `Gespleten conische klembussen die een naaf op een as vastzetten en zonder schade weer loskomen. Q2 Machines maakt ze in de eigen werkplaats van nodulair gietijzer, in de standaard QD-maat type ${t.k}, voor trommels, riemschijven, kettingwielen, koppelingen en elke andere naaf met QD-boring.`,
-      facts: [[`Type ${t.k}`, "standaard QD-maat"], [`${t.rows.length} boringen`, `van ${t.min} tot ${t.max} in${more('nl')}`], [`${t.tqi} lb·in`, "koppel van de bus"], ["3/4 in per voet", "coniciteit op de diameter"], ["3 bouten", "voor montage en demontage"]],
+      facts: [[`Type ${t.k}`, "standaard QD-maat"], [`${N.n} boringen`, `van ${N.min} tot ${N.max} ${N.u}${more('nl')}`], [`${t.tqi} lb·in`, "koppel van de bus"], ["3/4 in per voet", "coniciteit op de diameter"], ["3 bouten", "voor montage en demontage"]],
       heroCaption: "De letters verwijzen naar de maattabel.",
-      specH: `${t.rows.length} boringen, spiebanen en gewichten`,
+      specH: `${N.n} boringen, spiebanen en gewichten`,
       specNote: "Spiebaanbreedte: breedte van de spie; diepte: van de spiebaan in de bus. † Ondiepe spiebaan: rechthoekige spie meegeleverd, voor een spiebaan van standaarddiepte in de as. Spieën voor standaard spiebanen zijn niet inbegrepen. Gewichten berekend voor nodulair gietijzer, zonder bevestigingsmateriaal; decimalen met punt. Andere boringen op aanvraag." + noKey.nl,
       geomH: "Afmetingen",
       geomNote: `Maten voor selectie. Controleer naaf, as en spie voordat u bestelt. Decimalen met punt. ‡ De koppelcapaciteit geldt voor de bus in de naaf, met een schone, droge conus en bouten op ${t.wrenchFt}, vóór toepassing van een bedrijfsfactor.${noKeyTq.nl}`,
@@ -398,9 +461,9 @@ function content(t) {
       description: description.fr,
       h1Html: `Moyeux Amovibles QD<br><span>Type ${t.k}</span>`,
       lead: `Des bagues coniques fendues qui bloquent un moyeu sur un arbre et se retirent sans dommage. Q2 Machines les fabrique dans son atelier, en fonte ductile, à la taille QD standard type ${t.k}, pour tambours, poulies, pignons, accouplements et tout autre moyeu alésé pour bague QD.`,
-      facts: [[`Type ${t.k}`, "taille QD standard"], [`${t.rows.length} alésages`, `de ${t.min} à ${t.max} in${more('fr')}`], [`${t.tqi} lb·in`, "couple de la bague"], ["3/4 in par pied", "conicité sur le diamètre"], ["3 vis", "pour monter ou retirer"]],
+      facts: [[`Type ${t.k}`, "taille QD standard"], [`${N.n} alésages`, `de ${N.min} à ${N.max} ${N.u}${more('fr')}`], [`${t.tqi} lb·in`, "couple de la bague"], ["3/4 in par pied", "conicité sur le diamètre"], ["3 vis", "pour monter ou retirer"]],
       heroCaption: "Les lettres renvoient au tableau des cotes.",
-      specH: `${t.rows.length} alésages, rainures et poids`,
+      specH: `${N.n} alésages, rainures et poids`,
       specNote: "Largeur de rainure : largeur de la clavette ; profondeur : celle de la rainure dans la bague. † Rainure peu profonde : clavette rectangulaire fournie, pour une rainure d'arbre de profondeur standard. Les clavettes pour rainures standard ne sont pas fournies. Poids calculés pour la fonte ductile, sans visserie ; décimales avec point. Autres alésages sur demande." + noKey.fr,
       geomH: "Cotes",
       geomNote: `Cotes pour la sélection. Vérifiez le moyeu, l'arbre et la clavette avant de commander. Décimales avec point. ‡ La capacité de couple est celle de la bague dans son moyeu, cône propre et sec, vis à ${t.wrenchFt}, avant tout facteur de service.${noKeyTq.fr}`,
@@ -428,7 +491,21 @@ function content(t) {
     },
   };
 
-  if (mt) for (const l of Object.keys(copy)) copy[l].metric = metricCopy(t, l, FEATURES, DIMS);
+  if (mt) for (const l of Object.keys(copy)) copy[l].metric = metricCopy(t, l, COMMON, DIMS);
+  // Metric only: the series takes the main sections of the page
+  if (!t.rows) for (const [l, c] of Object.entries(copy)) {
+    const m = c.metric;
+    delete c.metric;
+    c.facts[2][0] = `${l === 'en' ? t.nm : t.nmi} N·m`;
+    c.facts[3][0] = '1:16';
+    Object.assign(c, {
+      specH: m.boresH, specNote: m.specNote, geom: m.dims, geomCols: [c.geomCols[0], c.geomCols[1], 'mm'], geomExtra: m.features,
+      geomNote: `${c.geomNote.replace('‡ ', '')} ${m.warning}`,
+    });
+    c.faq[0][1] = l5(
+      `Yes, if it is a QD ${t.k} metric hub to ${MPTA}. ${m.warning}`, `Sí, si es un cubo QD ${t.k} métrico según ${MPTA}. ${m.warning}`, `Sim, se for um cubo QD ${t.k} métrico conforme ${MPTA}. ${m.warning}`,
+      `Ja, als het een metrische QD ${t.k}-naaf volgens ${MPTA} is. ${m.warning}`, `Oui, si c'est un moyeu QD ${t.k} métrique selon ${MPTA}. ${m.warning}`)[l];
+  }
 
   return { copy, description, renderAlt, drawingAlt, hubAlt };
 }
@@ -438,6 +515,8 @@ function family(t) {
   const id = t.img.split('/').pop();   // the page slug is the image folder's name
   const { copy, description, renderAlt, drawingAlt, hubAlt } = content(t);
   const sheetFile = (u) => `${t.img}/datasheets/Q2M-QD-Bushing-Type-1-${t.k}-size-${u}-data-sheet.pdf`;   // the owner's file names
+  const sheet = !t.rows ? sheetFile('metric') : t.sheet1 ? sheetFile('inch') : `${t.img}/datasheets/Q2M-QD-Bushing-Type-${t.k}-data-sheet.pdf`;   // English only
+  const both = t.metric && t.rows;
   const img = (name, [w, h], alt) => ({ file: `${t.img}/${name}.webp`, jpg: `${t.img}/${name}.jpg`, w, h, alt });
   return {
     id,
@@ -454,10 +533,10 @@ function family(t) {
     compact: true,   // render beside the title; the drawing sits beside the dimensions table
     images: [img('render', t.render, renderAlt)],
     drawing: img('bushing-drawing', t.drawing, drawingAlt),
-    sheet: t.sheet1 ? sheetFile('inch') : `${t.img}/datasheets/Q2M-QD-Bushing-Type-${t.k}-data-sheet.pdf`,   // English only
+    sheet,
     // Two series: one button each, and the metric section (copy.metric)
-    sheets: t.metric && ['inch', 'metric'].map((u) => ({ file: sheetFile(u), label: SHEET_LABELS[u] })),
-    metric: t.metric && { sheet: sheetFile('metric'), bores: t.metric.bores },
+    sheets: both && [{ file: sheet, label: SHEET_LABELS.inch }, { file: sheetFile('metric'), label: SHEET_LABELS.metric }],
+    metric: both && { sheet: sheetFile('metric'), bores: t.metric.bores },
     rowLinks: false,   // no quote column (owner request); the quote button stays at the foot of the page
     // Matching weld-on hub section (copy.hub)
     hub: t.hubDims && { drawing: img('hub-drawing', t.hubDrawing, hubAlt), sheet: `${t.img}/datasheets/Q2M-QD-Hub-Type-${t.k}-data-sheet.pdf` },
@@ -465,8 +544,9 @@ function family(t) {
     specs: {
       // List filters (products-facets.js); typeLabel names this family in the bushing type list.
       // rowOrder keeps the options in table order (fractions do not sort as text)
-      facets: { typeLabel: t.k },
-      columns: [
+      // units: the unit of the main table
+      facets: { typeLabel: t.k, units: t.rows ? 'inch' : 'metric' },
+      columns: t.rows ? [
         { key: 'model', type: 'text', sticky: true },
         { key: 'bore', type: 'text', unit: 'in', filter: 'list', rowOrder: true, filterLabel: 'facet_bore' },
         { key: 'boremm', type: 'number', unit: 'mm' },
@@ -474,8 +554,15 @@ function family(t) {
         { key: 'keydepth', type: 'text', unit: 'in', filter: 'list', rowOrder: true },
         { key: 'lb', type: 'number', unit: 'lb' },
         { key: 'kg', type: 'number', unit: 'kg' },
+      ] : [
+        { key: 'model', type: 'text', sticky: true },
+        { key: 'mbore', type: 'number', unit: 'mm', filter: 'list', rowOrder: true, filterLabel: 'facet_bore' },
+        { key: 'mkey', type: 'text', unit: 'mm', filter: 'list', rowOrder: true, filterLabel: 'facet_key' },
+        { key: 'mkeyway', type: 'text', unit: 'mm' },
+        { key: 'kg', type: 'number', unit: 'kg' },
+        { key: 'lb', type: 'number', unit: 'lb' },
       ],
-      rows: t.rows,
+      rows: t.rows || t.metric.bores.map(([mbore, mkey, mkeyway, kg, lb]) => ({ id: `QD-${t.k}-${mbore}MM`, model: `QD ${t.k} ${mbore} mm`, mbore, mkey, mkeyway, kg, lb })),
     },
     copy,
   };

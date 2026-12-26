@@ -34,6 +34,7 @@ const PAGES = ['products/index.html', 'products/power-transmission-equipment/ind
   'products/power-transmission-equipment/shaft-bushings/qd-f-bushings/index.html',
   'products/power-transmission-equipment/shaft-bushings/qd-sf-bushings/index.html',
   'products/power-transmission-equipment/shaft-bushings/qd-sk-bushings/index.html',
+  ...['ja', 'sh', 'sds', 'sd'].map((k) => `products/power-transmission-equipment/shaft-bushings/qd-${k}-bushings/index.html`),
   'products/geotechnical-testing-equipment/index.html', 'products/geotechnical-testing-equipment/dynamic-cone-penetrometer/index.html'];
 
 // Spec §7: facts strip directly after the one-line description, above the hero.
@@ -78,7 +79,7 @@ for (const lang of LANGS) {
       }
     });
     if (rel.includes('ocr-rp-series') || rel.includes('cement-silos') || rel.includes('dynamic-cone') || /qd-(\w+-)?bushings/.test(rel)) {
-      const wantOrder = rel.includes('cement-silos') ? SILO_ORDER : rel.includes('dynamic-cone') ? DCP_ORDER : /qd-(\w+-)?bushings/.test(rel) ? (/\/qd-(sf-)?bushings\//.test(rel) ? QD_ORDER.replace('#specs', '#specs #metric') : QD_ORDER) : FAMILY_ORDER;
+      const wantOrder = rel.includes('cement-silos') ? SILO_ORDER : rel.includes('dynamic-cone') ? DCP_ORDER : /qd-(\w+-)?bushings/.test(rel) ? (/\/qd-(s[fk]-)?bushings\//.test(rel) ? QD_ORDER.replace('#specs', '#specs #metric') : /\/qd-(ja|sh|sds|sd)-/.test(rel) ? QD_ORDER.replace(' #hub', '') : QD_ORDER) : FAMILY_ORDER;
       const order = $('.prod-main').children().map((_, el) => {
         const id = $(el).attr('id');
         if (id) return `#${id}`;
@@ -212,16 +213,18 @@ for (const fam of PN.filter((n) => n.specs && n.specs.rows && n.specs.rows.lengt
       if (fam.specs.facets) {
         // Units and the metric lists are added by the generator; the inch lists are checked below with the table columns
         const mb = (fam.metric && fam.metric.bores) || [], units = defs.columns.shift(), extra = mb.length ? defs.columns.splice(-2) : [];
-        check(units.key === 'units' && units.label === UI.facet_units[lang] && units.options.join() === (mb.length ? 'inch,metric' : 'inch')
+        const own = fam.specs.facets.units, opts = own === 'metric' ? 'metric' : mb.length ? 'inch,metric' : 'inch';
+        check(units.key === 'units' && units.label === UI.facet_units[lang] && units.options.join() === opts
           && units.names.inch === UI.facet_inch[lang] && units.names.metric === UI.facet_metric[lang], `${file}: units filter wrong`);
-        check(mb.length > 0 || units.links.length > 0, `${file}: no way to the metric bushings in the units filter`);
-        for (const l of units.links) check(PN.some((s) => s.metric && l.href === `${T.nodeUrl(PN, s.id, lang)}?units=metric`), `${file}: metric link ${l.href}`);
+        check(opts.includes(',') ? units.links.length === 0 : units.links.length === 2, `${file}: ${units.links.length} links to the other unit in the units filter`);
+        for (const l of units.links) check(PN.some((s) => s.specs && s.specs.facets && (own === 'metric' ? s.specs.facets.units === 'inch' && l.href === `${T.nodeUrl(PN, s.id, lang)}?units=inch`
+          : (s.metric || s.specs.facets.units === 'metric') && l.href === `${T.nodeUrl(PN, s.id, lang)}?units=metric`)), `${file}: units link ${l.href}`);
         const mtr = $('#metric tr[data-units="metric"]');
         check(mtr.length === mb.length && mb.every((r, i) => mtr.eq(i).attr('data-mbore') === r[0] && mtr.eq(i).attr('data-mkey') === r[1]
           && mtr.eq(i).children().eq(0).text() === r[0] && mtr.eq(i).children().eq(1).text() === r[1]), `${file}: metric rows do not match the data`);
         extra.forEach((d, i) => check(d.key === ['mbore', 'mkey'][i] && d.label === UI[['facet_bore', 'facet_key'][i]][lang]
           && JSON.stringify(d.options) === JSON.stringify([...new Set(mb.map((r) => r[i]))]), `${file}: metric list ${d.key}`));
-        check($('#specs tr[data-units="inch"]').length === rows.length, `${file}: inch rows without data-units`);
+        check($(`#specs tr[data-units="${own}"]`).length === rows.length, `${file}: rows without data-units`);
       }
       check(JSON.stringify(defs.columns.map((c) => c.key)) === JSON.stringify(fcols.map((c) => c.key)), `${file}: filter-defs columns ${defs.columns.map((c) => c.key)} != ${fcols.map((c) => c.key)}`);
       defs.columns.forEach((d, i) => {

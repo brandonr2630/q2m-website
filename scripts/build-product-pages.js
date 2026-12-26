@@ -314,7 +314,7 @@ function specsHtml(lang, page, opts = {}) {
     return `<th scope="col" class="${cls}"><span class="col-name">${name}</span>${unit}</th>`;
   }).join('');
   const body = n.specs.rows.map((r) => {
-    const data = (n.specs.facets ? ' data-units="inch"' : '') + cols.filter((c) => c.key !== 'model').map((c) => ` data-${c.key}="${attr(r[c.key])}"`).join('');
+    const data = (n.specs.facets ? ` data-units="${n.specs.facets.units}"` : '') + cols.filter((c) => c.key !== 'model').map((c) => ` data-${c.key}="${attr(r[c.key])}"`).join('');
     const cells = cols.map((c) => (c.key === 'model'
       ? `<th scope="row">${esc(r.model)}</th>`
       : `<td class="num"${n.capUnits && c.key === 'cap' ? ` data-t="${attr(r.cap)}" data-bare` : ''}>${esc(r[c.key])}${c.impUnit ? `<span class="imp">${esc(imperial(c.impUnit, r[c.key]))}</span>` : ''}</td>`)).join('');
@@ -364,23 +364,27 @@ function filterDefs(lang, n) {
   strings.type = UI.facet_type[code];
   strings.more = UI.facet_more[code];
   strings.results = UI.facet_results[code];
-  // Units: inch rows and, where the size has them, metric rows with their own lists (set: the unit a list belongs to).
-  // A size without metric bores links Metric to the sibling that has them.
+  // Units: rows of the main table and, where the size has both series, of the #metric section, each unit with its own lists
+  // (set: the unit a list belongs to). A unit the size does not have links to the nearest sizes that have it, at most two.
   const siblings = kids(n.parent).filter((s) => s.specs && s.specs.facets);
   const metric = (s) => (s.metric && s.metric.bores) || [];
+  const has = (s, unit) => s.specs.facets.units === unit || (unit === 'metric' && metric(s).length > 0);
   const mm = metric(n);
   const uniq = (i) => [...new Set(mm.map((r) => r[i]))];
-  columns.forEach((c) => { c.set = 'inch'; });
+  const at = siblings.indexOf(n);
+  const nearest = (unit) => siblings.filter((s) => has(s, unit)).sort((a, b) => Math.abs(siblings.indexOf(a) - at) - Math.abs(siblings.indexOf(b) - at))
+    .slice(0, 2).sort((a, b) => siblings.indexOf(a) - siblings.indexOf(b));
+  columns.forEach((c) => { c.set = n.specs.facets.units; });
   columns.unshift({
     key: 'units', type: 'enum', label: UI.facet_units[code], unit: null, single: true,
-    options: mm.length ? ['inch', 'metric'] : ['inch'], names: { inch: UI.facet_inch[code], metric: UI.facet_metric[code] },
-    links: mm.length ? [] : siblings.filter((s) => metric(s).length).map((s) => ({ label: `${UI.facet_metric[code]} (${s.specs.facets.typeLabel})`, href: `${T.nodeUrl(PNODES, s.id, code)}?units=metric` })),
+    options: ['inch', 'metric'].filter((u) => has(n, u)), names: { inch: UI.facet_inch[code], metric: UI.facet_metric[code] },
+    links: ['inch', 'metric'].filter((u) => !has(n, u)).flatMap((u) => nearest(u).map((s) => ({ label: `${UI[`facet_${u}`][code]} (${s.specs.facets.typeLabel})`, href: `${T.nodeUrl(PNODES, s.id, code)}?units=${u}` }))),
   });
   if (mm.length) {
     columns.push({ key: 'mbore', type: 'enum', label: UI.facet_bore[code], unit: 'mm', set: 'metric', options: uniq(0) },
       { key: 'mkey', type: 'enum', label: UI.facet_key[code], unit: 'mm', set: 'metric', options: uniq(1) });
   }
-  const tuples = (s) => [...s.specs.rows.map((r) => ({ ...r, units: 'inch' })), ...metric(s).map((r) => ({ units: 'metric', mbore: r[0], mkey: r[1] }))]
+  const tuples = (s) => [...s.specs.rows.map((r) => ({ ...r, units: s.specs.facets.units })), ...metric(s).map((r) => ({ units: 'metric', mbore: r[0], mkey: r[1] }))]
     .map((r) => columns.map((c) => (r[c.key] === undefined ? null : r[c.key])));
   const types = siblings.map((s) => (s.id === n.id
     ? { label: s.specs.facets.typeLabel }
