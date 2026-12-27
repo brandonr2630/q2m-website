@@ -34,7 +34,7 @@ const PAGES = ['products/index.html', 'products/power-transmission-equipment/ind
   'products/power-transmission-equipment/shaft-bushings/qd-f-bushings/index.html',
   'products/power-transmission-equipment/shaft-bushings/qd-sf-bushings/index.html',
   'products/power-transmission-equipment/shaft-bushings/qd-sk-bushings/index.html',
-  ...['ja', 'sh', 'sds', 'sd', 'j'].map((k) => `products/power-transmission-equipment/shaft-bushings/qd-${k}-bushings/index.html`),
+  ...['ja', 'sh', 'sds', 'sd', 'j', 'm', 'n', 'p'].map((k) => `products/power-transmission-equipment/shaft-bushings/qd-${k}-bushings/index.html`),
   'products/geotechnical-testing-equipment/index.html', 'products/geotechnical-testing-equipment/dynamic-cone-penetrometer/index.html'];
 
 // Spec §7: facts strip directly after the one-line description, above the hero.
@@ -76,7 +76,7 @@ for (const lang of LANGS) {
       const qd = /\/qd-(?:([a-z]+)-)?bushings\/$/.exec($(el).attr('href'));   // the page without a size in its address is E
       if (qd) {
         const size = { es: 'TAMAÑO', pt: 'TAMANHO', nl: 'MAAT', fr: 'TAILLE' }[$('html').attr('lang').slice(0, 2)] || 'SIZE';
-        const label = `QD-TYP1-${(qd[1] || 'e').toUpperCase()} ${size}`;
+        const label = `QD-TYP${/^[mnpw]$/.test(qd[1] || '') ? 2 : 1}-${(qd[1] || 'e').toUpperCase()} ${size}`;
         check($(el).find('.tile-size').text() === (qd[1] || 'e').toUpperCase(), `${file}: ${label} has the wrong size letter on its picture`);
         check($(el).find('.tile-name').text() === label, `${file}: bushing tile reads "${$(el).find('.tile-name').text()}", expected "${label}"`);
       }
@@ -86,7 +86,7 @@ for (const lang of LANGS) {
       }
     });
     if (rel.includes('ocr-rp-series') || rel.includes('cement-silos') || rel.includes('dynamic-cone') || /qd-(\w+-)?bushings/.test(rel)) {
-      const wantOrder = rel.includes('cement-silos') ? SILO_ORDER : rel.includes('dynamic-cone') ? DCP_ORDER : /qd-(\w+-)?bushings/.test(rel) ? (/\/qd-(ja|sh|sds|sd|j)-/.test(rel) ? QD_ORDER.replace(' #hub', '') : QD_ORDER) : FAMILY_ORDER;
+      const wantOrder = rel.includes('cement-silos') ? SILO_ORDER : rel.includes('dynamic-cone') ? DCP_ORDER : /qd-(\w+-)?bushings/.test(rel) ? (/\/qd-[mnp]-/.test(rel) ? QD_ORDER.replace(' #metric #hub', '') : /\/qd-(ja|sh|sds|sd|j)-/.test(rel) ? QD_ORDER.replace(' #hub', '') : QD_ORDER) : FAMILY_ORDER;
       const order = $('.prod-main').children().map((_, el) => {
         const id = $(el).attr('id');
         if (id) return `#${id}`;
@@ -238,7 +238,7 @@ for (const fam of PN.filter((n) => n.specs && n.specs.rows && n.specs.rows.lengt
       if (fam.specs.facets) {
         check(defs.strings.bushing === UI.facet_bushing[lang] && defs.strings.type === UI.facet_type[lang] && defs.strings.size === UI.facet_class[lang] && defs.strings.more === UI.facet_more[lang] && defs.strings.results === UI.facet_results[lang], `${file}: list filter strings not translated`);
         const sib = PN.filter((x) => x.parent === fam.parent && x.specs && x.specs.facets);
-        check(JSON.stringify(defs.groups) === JSON.stringify({ bushing: [{ label: 'QD', on: true }, { label: UI.facet_taper[lang] }], type: [1, 2, 3].map((k) => ({ label: `${UI.facet_type[lang]} ${k}`, ...(k === 1 && { on: true }) })) }), `${file}: filter groups wrong`);
+        check(JSON.stringify(defs.groups) === JSON.stringify({ bushing: [{ label: 'QD', on: true }, { label: UI.facet_taper[lang] }], type: [['JA', 'SH', 'SDS', 'SD', 'SK', 'SF', 'E', 'F', 'J'], ['M', 'N', 'P'], []].map((sizes, i) => ({ label: `${UI.facet_type[lang]} ${i + 1}`, ...(sizes.includes(fam.specs.facets.typeLabel) ? { on: true } : sizes.length && { sizes }) })) }), `${file}: filter groups wrong`);
         check(defs.types.map((t) => t.label).join() === 'JA,SH,SDS,SD,SK,SF,E,F,J,M,N,P,W,S' && defs.types.filter((t) => t.rows || t.on).length === sib.length && sib.every((s) => defs.types.some((t) => t.label === s.specs.facets.typeLabel
           && (s.id === fam.id ? t.on && !t.rows : t.href === T.nodeUrl(PN, s.id, lang) && t.rows.length === s.specs.rows.length + ((s.metric && s.metric.bores) || []).length))), `${file}: list filter types do not match the sibling families`);
       }

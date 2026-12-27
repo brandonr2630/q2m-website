@@ -381,11 +381,15 @@ function filterDefs(lang, n) {
   }
   const tuples = (s) => [...s.specs.rows.map((r) => ({ ...r, units: s.specs.facets.units })), ...metric(s).map((r) => ({ units: 'metric', mbore: r[0] }))]
     .map((r) => columns.map((c) => (r[c.key] === undefined ? null : r[c.key])));
-  // Fixed groups in the owner's order (bushing, units, type, size class): on = this page, neither on nor rows = nothing to show yet
+  // Groups in the owner's order (bushing, units, type, size class): on = this page, neither on nor rows nor sizes = nothing to show yet.
+  // A type with pages (sizes) links to its smallest size that has a match
   const { classes, typeLabel } = n.specs.facets;
   const groups = {
     bushing: [{ label: 'QD', on: true }, { label: UI.facet_taper[code] }],
-    type: Object.keys(classes).map((k) => ({ label: `${UI.facet_type[code]} ${k}`, ...(classes[k].includes(typeLabel) && { on: true }) })),
+    type: Object.keys(classes).map((k) => {
+      const sizes = classes[k].filter((c) => siblings.some((s) => s.specs.facets.typeLabel === c));
+      return { label: `${UI.facet_type[code]} ${k}`, ...(classes[k].includes(typeLabel) ? { on: true } : sizes.length && { sizes }) };
+    }),
   };
   const link = (s) => (s.id === n.id
     ? { label: typeLabel, on: true }
