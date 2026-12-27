@@ -212,7 +212,7 @@ const GEOTECH_NODES = [
       nl: 'Veld- en laboratoriumapparatuur voor het testen van grond en verhardingslagen. Wij leveren en kalibreren de apparatuur, trainen operators en verzorgen reparatie en reserveonderdelen, allemaal vanuit Trinidad.',
       fr: "Équipements de terrain et de laboratoire pour l'essai des sols et des couches de chaussée. Nous les fournissons, les étalonnons, formons les opérateurs et assurons réparations et pièces détachées, le tout depuis Trinidad.",
     },
-    tileImage: { file: `${IMG}/tile.webp`, w: 600, h: 600, alt: tileAlt },
+    tileImage: { file: `${IMG}/tile.webp`, w: 600, h: 600, fill: true, alt: tileAlt },
   },
   {
     id: 'dynamic-cone-penetrometer',
@@ -224,7 +224,7 @@ const GEOTECH_NODES = [
     quoteItem: 'DCP',   // prefills the enquiry message
     name: { en: 'Dynamic Cone Penetrometer', es: 'Penetrómetro Dinámico de Cono', pt: 'Penetrômetro Dinâmico de Cone', nl: 'Dynamische Kegelpenetrometer', fr: 'Pénétromètre Dynamique à Cône' },
     description,
-    tileImage: { file: `${IMG}/tile.webp`, w: 600, h: 600, alt: tileAlt },
+    tileImage: { file: `${IMG}/tile.webp`, w: 600, h: 600, fill: true, alt: tileAlt },
     compact: true,   // small image beside the title; the schematic sits beside the test geometry table (as QD Bushings)
     images: [{ file: `${IMG}/tile.webp`, jpg: `${IMG}/tile.jpg`, w: 600, h: 600, alt: tileAlt }],
     drawing: { file: `${IMG}/hero.webp`, jpg: `${IMG}/hero.jpg`, w: 1600, h: 1040, alt: heroAlt },
