@@ -34,12 +34,12 @@ const PAGES = ['products/index.html', 'products/power-transmission-equipment/ind
   'products/power-transmission-equipment/shaft-bushings/qd-f-bushings/index.html',
   'products/power-transmission-equipment/shaft-bushings/qd-sf-bushings/index.html',
   'products/power-transmission-equipment/shaft-bushings/qd-sk-bushings/index.html',
-  ...['ja', 'sh', 'sds', 'sd'].map((k) => `products/power-transmission-equipment/shaft-bushings/qd-${k}-bushings/index.html`),
+  ...['ja', 'sh', 'sds', 'sd', 'j'].map((k) => `products/power-transmission-equipment/shaft-bushings/qd-${k}-bushings/index.html`),
   'products/geotechnical-testing-equipment/index.html', 'products/geotechnical-testing-equipment/dynamic-cone-penetrometer/index.html'];
 
 // Spec §7: facts strip directly after the one-line description, above the hero.
 const FAMILY_ORDER = 'crumbs h1 fam-desc #facts fam-hero #specs #how #build #apps #support #faq fam-cta';
-const QD_ORDER = 'crumbs fam-top #facts #features fam-sheet #geometry #specs #hub #how #build #apps #support #faq fam-cta';
+const QD_ORDER = 'crumbs fam-top #facts #features fam-sheet #geometry #specs #metric #hub #how #build #apps #support #faq fam-cta';
 const DCP_ORDER = 'crumbs fam-top #facts #geometry #how #build #apps #support #faq fam-cta';
 const SILO_ORDER = 'crumbs silo-top #specs #equipment #build #delivery #apps fam-cta';
 
@@ -86,7 +86,7 @@ for (const lang of LANGS) {
       }
     });
     if (rel.includes('ocr-rp-series') || rel.includes('cement-silos') || rel.includes('dynamic-cone') || /qd-(\w+-)?bushings/.test(rel)) {
-      const wantOrder = rel.includes('cement-silos') ? SILO_ORDER : rel.includes('dynamic-cone') ? DCP_ORDER : /qd-(\w+-)?bushings/.test(rel) ? (/\/qd-(s[fk]-)?bushings\//.test(rel) ? QD_ORDER.replace('#specs', '#specs #metric') : /\/qd-(ja|sh|sds|sd)-/.test(rel) ? QD_ORDER.replace(' #hub', '') : QD_ORDER) : FAMILY_ORDER;
+      const wantOrder = rel.includes('cement-silos') ? SILO_ORDER : rel.includes('dynamic-cone') ? DCP_ORDER : /qd-(\w+-)?bushings/.test(rel) ? (/\/qd-(ja|sh|sds|sd|j)-/.test(rel) ? QD_ORDER.replace(' #hub', '') : QD_ORDER) : FAMILY_ORDER;
       const order = $('.prod-main').children().map((_, el) => {
         const id = $(el).attr('id');
         if (id) return `#${id}`;

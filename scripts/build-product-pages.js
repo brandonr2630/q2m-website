@@ -552,7 +552,7 @@ function familyHtml(lang, page) {
   const p = pageText(page, code);
   // node.compact: small product image beside the title instead of the full-width hero
   const parts = [crumbsHtml(lang, page), n.compact ? `
-      <div class="fam-top">
+      <div class="fam-top${n.tileLabel ? ' fam-top-sm' : ''}">
         <div>
           <h1>${p.h1Html}</h1>
           <p class="fam-desc">${esc(p.lead)}</p>
@@ -719,6 +719,9 @@ const PRODUCTS_CSS = `
 .products-page .fam-hero figcaption{color:#444;font-size:13px;line-height:1.45;padding:10px 14px 12px;border-top:1px solid #ddd;}
 .products-page .fam-sheet{margin:0 0 44px;}
 .products-page .fam-top{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:32px;align-items:center;margin:0 0 32px;}
+.products-page .fam-top-sm{grid-template-columns:minmax(0,1fr) 150px;margin:0 0 28px;}
+.products-page .fam-top-sm h1{font-size:clamp(22px,2.6vw,32px);letter-spacing:0;line-height:1.2;margin:0 0 10px;}
+.products-page .fam-top-sm h1 span{display:inline-block;}
 .products-page .fam-top .fam-desc{margin:0;}
 .products-page .fam-top figure{margin:0;padding:10px;background:#fff;border:1px solid var(--border);}
 .products-page .fam-top img,.products-page .geom-drawing img{display:block;width:100%;height:auto;}
@@ -861,6 +864,7 @@ const PRODUCTS_CSS = `
 .products-page .geom-side{gap:8px;}
 .products-page .geom-drawing{padding:8px;}
 .products-page .fam-top{grid-template-columns:minmax(0,1fr) 110px;gap:16px;align-items:start;}
+.products-page .fam-top-sm{grid-template-columns:minmax(0,1fr) 88px;}
 .products-page .fam-top figure{padding:6px;}
 .products-page .silo-render img{height:380px;}
 }

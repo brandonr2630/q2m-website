@@ -16,7 +16,7 @@ assert.doesNotThrow(() => T.validate(NODES));
 
 // published set
 assert.deepStrictEqual([...T.published(NODES)].sort(), ['bulk-material-handling', 'cement-silos', 'dynamic-cone-penetrometer', 'gear-reducers',
-  'geotechnical-testing-equipment', 'ocr-rp-series', 'power-transmission-equipment', 'qd-bushings', 'qd-f-bushings', 'qd-ja-bushings', 'qd-sd-bushings', 'qd-sds-bushings', 'qd-sf-bushings', 'qd-sh-bushings', 'qd-sk-bushings', 'shaft-bushings', 'silos']);
+  'geotechnical-testing-equipment', 'ocr-rp-series', 'power-transmission-equipment', 'qd-bushings', 'qd-f-bushings', 'qd-j-bushings', 'qd-ja-bushings', 'qd-sd-bushings', 'qd-sds-bushings', 'qd-sf-bushings', 'qd-sh-bushings', 'qd-sk-bushings', 'shaft-bushings', 'silos']);
 
 // DCP: same requirement rows in every language, and the quote link reaches the geotechnical form option
 const dcp = NODES.find((n) => n.id === 'dynamic-cone-penetrometer');
@@ -38,56 +38,59 @@ assert.strictEqual(silo.serviceParam, 'concrete');
 const qdKids = T.childrenOf(NODES, 'shaft-bushings');
 // millimetres: the last column of the dimensions table
 const taper = (n) => Number(n.copy.en.geom.find((r) => r[0] === 'B').slice(-1)[0]);
-assert.deepStrictEqual(qdKids.map((n) => n.specs.facets.typeLabel), ['JA', 'SH', 'SDS', 'SD', 'SK', 'SF', 'E', 'F']);
+assert.deepStrictEqual(qdKids.map((n) => n.specs.facets.typeLabel), ['JA', 'SH', 'SDS', 'SD', 'SK', 'SF', 'E', 'F', 'J']);
 qdKids.forEach((n, i, all) => assert.ok(!i || taper(n) >= taper(all[i - 1]), `${n.id}: out of size order`));
 
-// QD Types: bores in order, inch and millimetre agree, and the data sheet files exist
-for (const [id, k, count] of [['qd-bushings', 'E', 39], ['qd-f-bushings', 'F', 43], ['qd-sf-bushings', 'SF', 31], ['qd-sk-bushings', 'SK', 29]]) {
+// QD sizes, inch and metric series: [bores, metric bores]. Bores in order, weights fall, lb and kg agree, inch and millimetre agree,
+// E + A = L, the metric dimensions equal the inch ones, and the data sheets exist.
+const LANGS5 = ['en', 'es', 'pt', 'nl', 'fr'];
+const QD_COUNTS = { JA: [15, 5], SH: [20, 6], SDS: [25, 9], SD: [25, 9], SK: [35, 12], SF: [40, 11], E: [41, 11], F: [43, 10], J: [44, 11] };
+const QD_HUBS = ['SK', 'SF', 'E', 'F'];
+const lengths = (dims, id, tol) => {
+  const d = Object.fromEntries(dims.map((g) => [g[0], Number(g[2])]));
+  assert.ok(Math.abs(d.E + d.A - d.L) < tol && d.F < d.E && d.B < d.BC && d.BC < d.D, `${id}: dimensions`);
+};
+for (const [k, [count, mcount]] of Object.entries(QD_COUNTS)) {
+  const id = k === 'E' ? 'qd-bushings' : `qd-${k.toLowerCase()}-bushings`;
   const qd = NODES.find((n) => n.id === id);
-  assert.strictEqual(qd.specs.rows.length, count);
+  const tol = k === 'JA' || k[1] === 'H' || k[1] === 'D' ? 0.02 : 0.08;   // the small sizes give weights to 0.01
+  assert.strictEqual(qd.specs.rows.length, count, k);
   qd.specs.rows.forEach((r, i, all) => {
     const inch = Number(r.id.replace(`QD-${k}-`, ''));
     assert.ok(Math.abs(inch * 25.4 - Number(r.boremm)) < 0.06, `${r.id}: ${r.boremm} mm`);
-    assert.ok(Math.abs(Number(r.lb) * 0.4536 - Number(r.kg)) < 0.08, `${r.id}: weight`);
-    if (i) assert.ok(inch > Number(all[i - 1].id.replace(`QD-${k}-`, '')) && Number(r.lb) <= Number(all[i - 1].lb));
+    assert.ok(Math.abs(Number(r.lb) * 0.4536 - Number(r.kg)) < tol, `${r.id}: weight`);
+    assert.strictEqual(r.keywidth === '—', r.keydepth === '—', r.id);
+    if (i) assert.ok(inch > Number(all[i - 1].id.replace(`QD-${k}-`, '')) && Number(r.lb) <= Number(all[i - 1].lb), `${r.id}: order`);
   });
-  assert.ok(fs.existsSync(path.join(ROOT, qd.sheet)));
-  assert.ok(fs.existsSync(path.join(ROOT, qd.hub.sheet)));
-  for (const l of ['en', 'es', 'pt', 'nl', 'fr']) for (const [ref, , inch, mm] of qd.copy[l].geom) assert.ok(Math.abs(inch * 25.4 - mm) < 0.06, `${k} ${ref}`);
-  for (const l of ['en', 'es', 'pt', 'nl', 'fr']) for (const [ref, , inch, mm] of qd.copy[l].hub.rows) assert.ok(Math.abs(inch * 25.4 - mm) < 0.06, `${k} hub ${ref}`);
+  assert.deepStrictEqual(qd.sheets.map((d) => path.basename(d.file)), ['inch', 'metric'].map((u) => `Q2M-QD-Bushing-Type-1-${k}-size-${u}-data-sheet.pdf`));
+  for (const d of [...qd.sheets.map((x) => x.file), qd.sheet, qd.metric.sheet, ...(qd.hub ? [qd.hub.sheet] : [])]) assert.ok(fs.existsSync(path.join(ROOT, d)), d);
+  assert.strictEqual(!!qd.hub, QD_HUBS.includes(k));
+  const plain = qd.specs.rows.filter((r) => r.keywidth === '—').map((r) => r.bore);
+  for (const l of LANGS5) {
+    const c = qd.copy[l], m = c.metric;
+    for (const [ref, , inch, mm] of [...c.geom, ...(c.hub ? c.hub.rows : [])]) assert.ok(Math.abs(inch * 25.4 - mm) < 0.06, `${k} ${ref}`);
+    lengths(c.geom, k, 0.002);
+    lengths(m.dims, `${k} metric`, 0.06);
+    for (const [ref, , mm] of m.dims) assert.ok(Math.abs(mm - c.geom.find((g) => g[0] === ref)[2] * 25.4) <= 0.15, `${k} ${ref}: metric and inch differ`);
+    assert.strictEqual(m.bores.length, mcount, k);
+    m.bores.forEach(([bore, , , kg, lb], i, all) => {
+      assert.ok(Math.abs(lb * 0.4536 - kg) < tol, `${k} metric ${bore}: weight`);
+      if (i) assert.ok(Number(bore) > Number(all[i - 1][0]) && Number(kg) <= Number(all[i - 1][3]), `${k} metric ${bore}: order`);
+    });
+    // every bore without a keyway is named in the note under the table and with the torque
+    for (const b of plain) assert.ok(c.specNote.includes(b) && c.geomNote.includes(b), `${k} ${l}: ${b} in is not in the notes`);
+    assert.ok(!/undefined|\[object/.test(JSON.stringify([c, qd.description[l]])) && !/\|/.test(JSON.stringify(m)), `${k} ${l}: text`);
+    // owner nomenclature: a size is never called a type
+    assert.ok(!/\b([Tt]ype|[Tt]ipo) (JA|S[HDKF]|SDS|[EFJ])\b/.test(JSON.stringify([c, qd.name, qd.menu, qd.description])), `${k} ${l}: size called a type`);
+  }
 }
 
-// Metric series: bores in order, weights agree, E + A = L, the data sheets exist, and only the known dimensions differ from the inch series.
-// JA, SH, SDS and SD have only this series: it is their main table.
-const metricBores = (bores, id) => bores.forEach(([bore, , , kg, lb], i, all) => {
-  assert.ok(Math.abs(lb * 0.4536 - kg) < 0.08, `${id} metric ${bore}: weight`);
-  if (i) assert.ok(Number(bore) > Number(all[i - 1][0]) && Number(kg) <= Number(all[i - 1][3]));
-});
-const lengths = (dims, id) => {
-  const d = Object.fromEntries(dims.map((g) => [g[0], Number(g[2])]));
-  assert.ok(Math.abs(d.E + d.A - d.L) < 0.06 && d.F < d.E && d.B < d.BC && d.BC < d.D, `${id}: metric dimensions`);
-};
-for (const [id, count, diff] of [['qd-bushings', 11, ''], ['qd-sf-bushings', 11, 'A,L'], ['qd-sk-bushings', 12, 'E,F,L']]) {
-  const e = NODES.find((n) => n.id === id);
-  for (const d of e.sheets) assert.ok(fs.existsSync(path.join(ROOT, d.file)), d.file);
-  for (const l of ['en', 'es', 'pt', 'nl', 'fr']) {
-    const m = e.copy[l].metric;
-    assert.strictEqual(m.bores.length, count);
-    metricBores(m.bores, id);
-    lengths(m.dims, id);
-    assert.strictEqual(m.dims.filter(([ref, , mm]) => Math.abs(mm - e.copy[l].geom.find((g) => g[0] === ref)[2] * 25.4) > 0.15).map((g) => g[0]).join(), diff, `${id}: dimensions that differ`);
-    assert.ok(!/\||undefined/.test(JSON.stringify(m)), `${id} ${l}: metric text`);
-  }
-}
-for (const [id, k, count] of [['qd-ja-bushings', 'JA', 5], ['qd-sh-bushings', 'SH', 6], ['qd-sds-bushings', 'SDS', 9], ['qd-sd-bushings', 'SD', 9]]) {
-  const e = NODES.find((n) => n.id === id);
-  assert.ok(e.sheet.endsWith(`-1-${k}-size-metric-data-sheet.pdf`) && fs.existsSync(path.join(ROOT, e.sheet)) && !e.metric && !e.hub);
-  assert.strictEqual(e.specs.rows.length, count);
-  metricBores(e.specs.rows.map((r) => [r.mbore, r.mkey, r.mkeyway, r.kg, r.lb]), id);
-  for (const l of ['en', 'es', 'pt', 'nl', 'fr']) {
-    lengths(e.copy[l].geom, id);
-    assert.ok(!/\||undefined|‡|†/.test(JSON.stringify([{ ...e.copy[l], title: '' }, e.description[l]])), `${id} ${l}: text`);
-  }
+// Page header of every bushing (owner nomenclature): QD Bushings | Type 1 - Size JA
+const HEADERS = { en: ['QD Bushings', 'Type', 'Size'], es: ['Bujes QD', 'Tipo', 'Tamaño'], pt: ['Buchas QD', 'Tipo', 'Tamanho'], nl: ['QD-klembussen', 'Type', 'Maat'], fr: ['Moyeux Amovibles QD', 'Type', 'Taille'] };
+const bushings = NODES.filter((n) => n.tileLabel);
+assert.strictEqual(bushings.length, 9);
+for (const n of bushings) for (const [l, [product, type, size]] of Object.entries(HEADERS)) {
+  assert.strictEqual(n.copy[l].h1Html, `${product}\u00a0| <span>${type} 1 - ${size} ${n.specs.facets.typeLabel}</span>`);
 }
 
 const family = NODES.find((n) => n.id === 'ocr-rp-series');
