@@ -231,13 +231,13 @@ function tilesHtml(lang, parent) {
   const code = lang.code;
   const items = kids(parent).map((n, i) => {
     const href = attr(T.nodeUrl(PNODES, n.id, code));
-    const name = `<span class="tile-name${n.tileLabel ? ' tile-code' : ''}">${esc((n.tileLabel || n.name)[code])}</span>`;
+    const name = `<span class="tile-name">${esc((n.tileLabel || n.name)[code])}</span>`;
     if (!n.tileImage) return `        <li><a class="tile tile-text" href="${href}">${name}</a></li>`;
     const im = n.tileImage;
     const lazy = i >= FIRST_ROW ? ' loading="lazy"' : '';
     const size = n.tileLabel ? `<span class="tile-size" aria-hidden="true">${esc(n.specs.facets.typeLabel)}</span>` : '';   // the label already says it
     // Decorative: the visible name is the link text, so the image takes alt="" (data alt kept for other uses)
-    return `        <li><a class="tile" href="${href}"><span class="tile-img${n.tileLabel ? ' tile-img-sm' : ''}"><img src="${attr(asset(im.file))}" width="${im.w}" height="${im.h}" alt=""${lazy} decoding="async">${size}</span>${name}</a></li>`;
+    return `        <li><a class="tile" href="${href}"><span class="tile-img${n.tileLabel ? ' tile-img-sm' : ''}${im.fill ? ' tile-img-fill' : ''}"><img src="${attr(asset(im.file))}" width="${im.w}" height="${im.h}" alt=""${lazy} decoding="async">${size}</span>${name}</a></li>`;
   });
   return `
       <ul class="tiles" aria-label="${attr(parent == null ? UI.all_categories[code] : nodeById.get(parent).name[code])}">
@@ -660,18 +660,17 @@ const PRODUCTS_CSS = `
 .products-page h1{font-family:'Oswald',sans-serif;font-size:clamp(32px,4.5vw,52px);font-weight:700;letter-spacing:-.5px;line-height:1.1;text-wrap:balance;overflow-wrap:break-word;margin:0 0 14px;color:var(--text);}
 .products-page h1 span{color:var(--gold);}
 .products-page .cat-intro,.products-page .fam-desc{font-size:16px;color:var(--text-2);line-height:1.7;max-width:720px;margin:0 0 32px;}
-.products-page .tiles{list-style:none;margin:0 0 40px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;}
-.products-page .tile{display:flex;flex-direction:column;height:100%;min-height:44px;background:var(--ink-3);border:1px solid var(--border);border-radius:2px;text-decoration:none;color:var(--text);transition:border-color .2s,box-shadow .2s;}
+.products-page .tiles{list-style:none;margin:0 0 40px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:12px;}
+.products-page .tile{display:flex;flex-direction:column;aspect-ratio:1/1.618;background:var(--ink-3);border:1px solid var(--border);border-radius:2px;text-decoration:none;color:var(--text);transition:border-color .2s,box-shadow .2s;}
 .products-page .tile:hover,.products-page .tile:focus-visible{border-color:var(--gold);outline:none;}
 .products-page .tile:hover,.products-page .tile:focus-visible{box-shadow:0 0 0 2px var(--gold);}
-.products-page .tile-img{display:block;aspect-ratio:1/1;background:#fff;overflow:hidden;}
-.products-page .tile-img img{display:block;width:100%;height:100%;object-fit:contain;}
-.products-page .tile-name{display:grid;align-content:center;flex:1;padding:11px 10px;background:var(--ivory-buff);text-align:center;font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;letter-spacing:.3px;line-height:1.25;color:var(--ink);overflow-wrap:break-word;}
-.products-page .tile-img-sm{position:relative;display:grid;place-items:center;}
-.products-page .tile-size{position:absolute;top:0;left:0;min-width:34px;padding:4px 8px;background:var(--ivory-buff);color:var(--ink);font-family:'Oswald',sans-serif;font-size:18px;font-weight:700;line-height:1.3;text-align:center;}
+.products-page .tile-img{position:relative;display:block;flex:1;min-height:0;background:#fff;overflow:hidden;}
+.products-page .tile-img img{position:absolute;inset:0;margin:auto;width:100%;height:100%;object-fit:contain;}
+.products-page .tile-name{display:grid;align-content:center;flex:none;box-sizing:border-box;min-height:64px;padding:5px 4px;background:var(--ivory-buff);text-align:center;font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;line-height:1.25;color:var(--ink);overflow-wrap:break-word;}
+.products-page .tile-size{position:absolute;top:0;left:0;min-width:30px;padding:3px 7px;background:var(--ivory-buff);color:var(--ink);font-family:'Oswald',sans-serif;font-size:16px;font-weight:700;line-height:1.3;text-align:center;}
 .products-page .tile-img-sm img{width:85%;height:85%;}
-.products-page .tile-code{padding:11px 6px;}
-.products-page .tile-text{justify-content:center;min-height:120px;}
+.products-page .tile-img-fill img{object-fit:cover;}
+.products-page .tile-text .tile-name{flex:1;}
 .products-page .cat-narr{margin:0 0 18px;}
 .products-page .tiles-first{margin:0 0 36px;}
 .products-page .cat-wide,.products-page .cat-narr,.products-page .cat-ratio,.products-page .cat-svc,.products-page .cat-topic,.products-page .cat-sizing{max-width:860px;}
