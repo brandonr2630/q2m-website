@@ -18,7 +18,7 @@ const n = (st, set = { cols, rows }) => set.rows.filter((r) => F.matches(r, st, 
 const [bore, kw, kd] = cols;
 
 assert.deepStrictEqual(cols.map((c) => c.key), ['bore', 'keywidth', 'keydepth']);
-assert.strictEqual(n({}), 31);
+assert.strictEqual(n({}), 40);
 // values in one list add up, lists narrow each other
 let st = F.toggle(F.toggle({}, bore, '2-1/16'), bore, '2');
 assert.deepStrictEqual(st, { bore: ['2', '2-1/16'] });
@@ -29,7 +29,7 @@ assert.deepStrictEqual(F.toggle({ bore: ['2'] }, bore, '2'), {});
 // only values that still apply; the list itself does not narrow its own values
 assert.deepStrictEqual(F.available(kd, 2, rows, { keywidth: ['5/8'] }, cols), ['3/16 †', '1/16 †']);
 assert.deepStrictEqual(F.available(kw, 1, rows, { bore: ['2'] }, cols), ['1/2']);
-assert.strictEqual(F.available(bore, 0, rows, { bore: ['2'] }, cols).length, 31);
+assert.strictEqual(F.available(bore, 0, rows, { bore: ['2'] }, cols).length, 40);
 // URL round trip; other parameters kept, unknown keys and values dropped
 const q = F.withState('?utm_source=x&bore=1', { bore: ['2', '2-1/16'], keydepth: ['1/16 †'] }, cols);
 assert.strictEqual(q, '?utm_source=x&bore=2,2-1%2F16&keydepth=1%2F16%20%E2%80%A0');
@@ -46,11 +46,10 @@ assert.strictEqual(n({}, FF), 43);
 assert.strictEqual(n({ bore: ['4'] }, FF), 1);
 assert.deepStrictEqual(F.available(FF.cols[1], 1, FF.rows, { bore: ['4'] }, FF.cols), []);
 assert.strictEqual(n({ keywidth: ['7/8'] }, FF), 7);
-// Metric only sizes: 24 mm is in SH, SDS and SD, not in JA
-for (const [id, has] of [['qd-ja-bushings', 0], ['qd-sh-bushings', 1], ['qd-sds-bushings', 1], ['qd-sd-bushings', 1]]) {
+// Small sizes: 1/2 in is in SH and JA, 2 in is not in SH; keyless bores never show under a keyway
+for (const [id, half, two] of [['qd-ja-bushings', 1, 0], ['qd-sh-bushings', 1, 0], ['qd-sds-bushings', 1, 1], ['qd-sd-bushings', 1, 1], ['qd-j-bushings', 0, 1]]) {
   const m = load(id);
-  assert.deepStrictEqual(m.cols.map((c) => c.key), ['mbore', 'mkey']);
-  assert.strictEqual(n({ mbore: ['24'] }, m), has);
+  assert.deepStrictEqual([n({ bore: ['1/2'] }, m), n({ bore: ['2'] }, m)], [half, two], id);
 }
 // Units: single choice that drops the other unit's selections; inch and metric rows never mix
 {
