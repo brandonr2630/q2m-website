@@ -51,8 +51,12 @@
     if (!out[col.key].length) delete out[col.key];
     return out;
   }
+  // First size of a QD type with a matching row; sizes: labels in order, types: the size entries { label, rows }
+  function firstMatch(sizes, types, st, cols) {
+    return types.filter(function (t) { return sizes.indexOf(t.label) >= 0 && t.rows && t.rows.some(function (r) { return matches(r, st, cols); }); })[0];
+  }
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { parseQuery: parseQuery, withState: withState, matches: matches, available: available, toggle: toggle, choose: choose };
+    module.exports = { firstMatch: firstMatch, parseQuery: parseQuery, withState: withState, matches: matches, available: available, toggle: toggle, choose: choose };
     return;
   }
 
@@ -86,6 +90,7 @@
     function fixed(t, current) {
       return el('span', t.on ? { class: 'facet-v on', 'aria-current': current, text: t.label } : { class: 'facet-v off', role: 'link', 'aria-disabled': 'true', text: t.label });
     }
+    var typeLinks = D.groups.type.map(function (t) { return t.sizes ? el('a', { class: 'facet-v', text: t.label }) : fixed(t, 'true'); });
     function group(id, title, items) { return facet(id, title, [el('div', { class: 'facet-list facet-types facet-wide' }, items.map(function (t) { return fixed(t, 'true'); }))]); }
     body.appendChild(group('fc-bushing', S.bushing, D.groups.bushing));
     var lists = cols.map(function (c, i) {
@@ -103,7 +108,7 @@
       });
       var box = body.appendChild(facet('fc-' + c.key, c.label + (c.unit ? ' (' + c.unit + ')' : ''), [el('div', { class: 'facet-list' }, btns), more]));
       if (!i) {   // after the units
-        body.appendChild(group('fc-type', S.type, D.groups.type));
+        body.appendChild(facet('fc-type', S.type, [el('div', { class: 'facet-list facet-types facet-wide' }, typeLinks)]));
         body.appendChild(facet('fc-size', S.size, [el('div', { class: 'facet-list facet-types' }, links)]));
       }
       return { btns: btns, more: more, group: box };
@@ -130,6 +135,12 @@
     var none = el('tr', { class: 'spec-none', hidden: '' }, [el('td', { colspan: String(table.tHead.rows[0].cells.length) }, [el('span', { text: S.none + ' ' }), clear2])]);
     table.appendChild(el('tbody', { class: 'spec-none-body' }, [none]));
 
+    // Link to a size, with the selection; without a size it stays in view but is not clickable
+    function point(a, t) {
+      a.setAttribute('class', 'facet-v' + (t ? '' : ' off'));
+      if (t) { a.setAttribute('href', t.href + withState('', st, cols)); a.removeAttribute('role'); a.removeAttribute('aria-disabled'); }
+      else { a.removeAttribute('href'); a.setAttribute('role', 'link'); a.setAttribute('aria-disabled', 'true'); }
+    }
     function apply(next) {
       var n = 0, inch = 0, a = Object.keys(next).length;
       st = next;
@@ -148,13 +159,8 @@
         lists[i].more.hidden = !spare;
         lists[i].group.hidden = !can.length;
       });
-      D.types.forEach(function (t, i) {
-        if (!t.rows) return;
-        var ok = t.rows.some(function (r) { return matches(r, st, cols); }), a = links[i];
-        a.setAttribute('class', 'facet-v' + (ok ? '' : ' off'));
-        if (ok) { a.setAttribute('href', t.href + withState('', st, cols)); a.removeAttribute('role'); a.removeAttribute('aria-disabled'); }
-        else { a.removeAttribute('href'); a.setAttribute('role', 'link'); a.setAttribute('aria-disabled', 'true'); }
-      });
+      D.types.forEach(function (t, i) { if (t.rows) point(links[i], firstMatch([t.label], D.types, st, cols)); });
+      D.groups.type.forEach(function (t, i) { if (t.sizes) point(typeLinks[i], firstMatch(t.sizes, D.types, st, cols)); });
       none.hidden = n > 0;
       clear.disabled = !a;
       badge.textContent = a ? S.active.replace('{n}', a) : '';

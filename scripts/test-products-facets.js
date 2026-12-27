@@ -51,6 +51,15 @@ for (const [id, half, two] of [['qd-ja-bushings', 1, 0], ['qd-sh-bushings', 1, 0
   const m = load(id);
   assert.deepStrictEqual([n({ bore: ['1/2'] }, m), n({ bore: ['2'] }, m)], [half, two], id);
 }
+// Type 2, and the type links: the first size of the type that has a match
+{
+  const M = load('qd-m-bushings'), P = load('qd-p-bushings');
+  assert.deepStrictEqual([n({}, M), n({}, load('qd-n-bushings')), n({}, P)], [40, 30, 35]);
+  const sizes = [{ label: 'J', on: true }, { label: 'M', rows: M.rows }, { label: 'P', rows: P.rows }];
+  const first = (st) => (F.firstMatch(['M', 'P'], sizes, st, M.cols) || {}).label;
+  assert.deepStrictEqual([first({}), first({ bore: ['2'] }), first({ bore: ['7'] }), first({ bore: ['1/2'] })], ['M', 'M', 'P', undefined]);
+  assert.strictEqual(F.firstMatch(['J'], sizes, {}, M.cols), undefined);
+}
 // Units: single choice that drops the other unit's selections; inch and metric rows never mix
 {
   const u = { key: 'units', options: ['inch', 'metric'] }, b = { key: 'bore', set: 'inch', options: ['2'] }, m = { key: 'mbore', set: 'metric', options: ['50', '55'] };

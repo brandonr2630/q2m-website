@@ -11,7 +11,7 @@ const sharp = require('sharp');
 const SRC = path.join(__dirname, 'products-data', 'qd');
 const ASSETS = path.resolve(__dirname, '..', 'assets', 'products');
 const HUBS = ['sk', 'sf', 'e', 'f'];   // sizes with a hub drawing
-const TYPES = ['ja', 'sh', 'sds', 'sd', 'sk', 'sf', 'e', 'f', 'j'].map((k) => ({
+const TYPES = ['ja', 'sh', 'sds', 'sd', 'sk', 'sf', 'e', 'f', 'j', 'm', 'n', 'p'].map((k) => ({
   out: k === 'e' ? 'qd-bushings' : `qd-${k}-bushings`, render: `${k}-render.png`, drawing: `${k}-drawing.png`, hub: HUBS.includes(k) && `${k}-hub-drawing.png`,
 }));
 const WHITE = { r: 255, g: 255, b: 255 };
