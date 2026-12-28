@@ -415,7 +415,9 @@ for (const e of EXPECTED) {
     `${e.file}: .cat-tree must be <div role="navigation" aria-label="${UI.categories[e.lang]}"> (got <${tree.prop('tagName')} role="${tree.attr('role')}" aria-label="${tree.attr('aria-label')}">)`);
   check(tree.find('nav').length === 0, `${e.file}: <nav> inside .cat-tree`);
   const hrefs = tree.find('a').map((_, a) => $(a).attr('href')).get();
-  const want = [urlOf(null, e.lang)].concat(PL.pn.map((n) => urlOf(n.id, e.lang)));
+  // Sizes under a grid with its own filter are not in the menu (owner request)
+  const inMenu = (n) => !PL.pn.some((p) => p.id === n.parent && p.filterGrid);
+  const want = [urlOf(null, e.lang)].concat(PL.pn.filter(inMenu).map((n) => urlOf(n.id, e.lang)));
   const missing = want.filter((u) => !hrefs.includes(u));
   const extra = hrefs.filter((u) => !want.includes(u));
   check(missing.length === 0, `${e.file}: tree is missing link(s) to ${missing.join(', ')}`);
@@ -427,6 +429,32 @@ for (const e of EXPECTED) {
   const cur = tree.find('[aria-current]');
   check(cur.length === 1 && cur.attr('aria-current') === 'page' && cur.attr('href') === e.url,
     `${e.file}: tree aria-current must be one link to the page itself (${e.url}); found ${cur.length}: ${cur.map((_, a) => `${$(a).attr('href')}=${$(a).attr('aria-current')}`).get().join(', ')}`);
+}
+
+// ── FILTER GRID (category whose filter narrows the grid of sizes) ──
+SECTION = 'filter grid';
+for (const cat of PL.pn.filter((n) => n.filterGrid)) {
+  const sizes = PL.pn.filter((n) => n.parent === cat.id).sort((a, b) => a.order - b.order);
+  for (const e of EXPECTED.filter((x) => x.url === urlOf(cat.id, x.lang))) {
+    const { $ } = LOADED.get(e.file) || {};
+    if (!$) { check(false, `${e.file}: missing`); continue; }
+    let d = null;
+    try { d = JSON.parse($('script#filter-defs').html()); } catch (err) { /* reported below */ }
+    check(!!d && d.grid === true && d.columns.map((c) => c.key).join() === 'units,type,bore,mbore', `${e.file}: grid filter definitions missing or wrong`);
+    if (!d) continue;
+    check($('.prod-rail').children().length === 0 && $('.tiles-first > .spec-filter-slot').length === 1, `${e.file}: the rail must be empty and the grid needs one .spec-filter-slot`);
+    check($('script:not([type])').filter((_, el) => ($(el).html() || '').replace(/\r\n/g, '\n').trim() === FACET_SRC).length === 1, `${e.file}: filter script not inlined once`);
+    const label = (n) => n.specs.facets.typeLabel;
+    const tiles = $('.tiles > li').map((_, el) => `${$(el).attr('data-size')} ${$(el).find('a').attr('href')}`).get();
+    check(tiles.join() === sizes.map((n) => `${label(n)} ${urlOf(n.id, e.lang)}`).join(), `${e.file}: grid tiles do not match the sizes`);
+    for (const n of sizes) {
+      const t = d.types.find((x) => x.label === label(n));
+      const inch = t && t.rows ? t.rows.filter((r) => r[0] === 'inch').map((r) => r[2]).join() : '';
+      const mm = t && t.rows ? t.rows.filter((r) => r[0] === 'metric').map((r) => r[3]).join() : '';
+      check(!!t && t.href === urlOf(n.id, e.lang) && inch === n.specs.rows.map((r) => r.bore).join() && mm === ((n.metric && n.metric.bores) || []).map((r) => r[0]).join(), `${e.file}: filter rows of size ${label(n)} differ from its page`);
+    }
+    check(d.strings.count === UI.filter_count_sizes[e.lang] && d.strings.none === UI.filter_none_sizes[e.lang], `${e.file}: grid filter strings`);
+  }
 }
 
 // ── BREADCRUMBS ─────────────────────────────────────────────

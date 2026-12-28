@@ -207,7 +207,7 @@ function treeHtml(lang, page) {
   const level = (parent, depth) => {
     const pad = '  '.repeat(depth);
     return kids(parent).map((n) => {
-      const ch = kids(n.id);
+      const ch = n.filterGrid ? [] : kids(n.id);   // a grid with its own filter: its page lists the children
       if (!ch.length) return `${pad}<li>${link(n.id, label(n))}</li>`;
       // Branch: the link and the disclosure are siblings, so no link sits inside <summary> (axe nested-interactive).
       // The summary is a 44 px toggle named after the node; its children list sits below the link.
@@ -229,6 +229,7 @@ ${level(null, 6)}
 // ── TILES ───────────────────────────────────────────────────
 function tilesHtml(lang, parent) {
   const code = lang.code;
+  const { filterGrid } = (parent != null && nodeById.get(parent)) || {};
   const items = kids(parent).map((n, i) => {
     const href = attr(T.nodeUrl(PNODES, n.id, code));
     const name = `<span class="tile-name">${esc((n.tileLabel || n.name)[code])}</span>`;
@@ -237,7 +238,7 @@ function tilesHtml(lang, parent) {
     const lazy = i >= FIRST_ROW ? ' loading="lazy"' : '';
     const size = n.tileLabel ? `<span class="tile-size" aria-hidden="true">${esc(n.specs.facets.typeLabel)}</span>` : '';   // the label already says it
     // Decorative: the visible name is the link text, so the image takes alt="" (data alt kept for other uses)
-    return `        <li><a class="tile" href="${href}"><span class="tile-img${n.tileLabel ? ' tile-img-sm' : ''}${im.fill ? ' tile-img-fill' : ''}"><img src="${attr(asset(im.file))}" width="${im.w}" height="${im.h}" alt=""${lazy} decoding="async">${size}</span>${name}</a></li>`;
+    return `        <li${filterGrid ? ` data-size="${attr(n.specs.facets.typeLabel)}"` : ''}><a class="tile" href="${href}"><span class="tile-img${n.tileLabel ? ' tile-img-sm' : ''}${im.fill ? ' tile-img-fill' : ''}"><img src="${attr(asset(im.file))}" width="${im.w}" height="${im.h}" alt=""${lazy} decoding="async">${size}</span>${name}</a></li>`;
   });
   return `
       <ul class="tiles" aria-label="${attr(parent == null ? UI.all_categories[code] : nodeById.get(parent).name[code])}">
@@ -399,6 +400,41 @@ function filterDefs(lang, n) {
   if (lost.length) throw new Error(`${lost.map((s) => s.id)}: size class missing from the filter`);
   const types = all.map((label) => { const s = siblings.find((x) => x.specs.facets.typeLabel === label); return s ? link(s) : { label }; });
   return JSON.stringify({ columns, strings, groups, types }).replace(/</g, '\\u003c');
+}
+
+// The same filter over a grid of sizes (category with filterGrid): type is a list, and every size comes with its rows.
+const boreValue = (b) => {
+  const m = /^(?:(\d+)-)?(\d+)\/(\d+)$/.exec(b);
+  const v = m ? Number(m[1] || 0) + m[2] / m[3] : Number(b);
+  if (!Number.isFinite(v)) throw new Error(`bore "${b}" is not a number or a fraction`);
+  return v;
+};
+function gridDefs(lang, n) {
+  const code = lang.code;
+  const sizes = kids(n.id);
+  const { classes } = sizes[0].specs.facets;
+  const typeOf = (s) => Object.keys(classes).find((k) => classes[k].includes(s.specs.facets.typeLabel));
+  const lost = sizes.filter((s) => !typeOf(s));
+  if (lost.length) throw new Error(`${lost.map((s) => s.id)}: size class missing from the filter`);
+  const tuples = (s) => [...s.specs.rows.map((r) => [s.specs.facets.units, typeOf(s), r.bore, null]),
+    ...((s.metric && s.metric.bores) || []).map((r) => ['metric', typeOf(s), null, String(r[0])])];
+  const all = sizes.flatMap(tuples);
+  const bores = (i) => [...new Set(all.map((r) => r[i]).filter((v) => v !== null))].sort((a, b) => boreValue(a) - boreValue(b));
+  const columns = [
+    { key: 'units', type: 'enum', label: UI.facet_units[code], unit: null, single: true, options: ['inch', 'metric'], names: { inch: UI.facet_inch[code], metric: UI.facet_metric[code] } },
+    { key: 'type', type: 'enum', label: UI.facet_type[code], unit: null, single: true, options: Object.keys(classes), names: Object.fromEntries(Object.keys(classes).map((k) => [k, `${UI.facet_type[code]} ${k}`])) },
+    { key: 'bore', type: 'enum', label: UI.facet_bore[code], unit: 'in', set: 'inch', options: bores(2) },
+    { key: 'mbore', type: 'enum', label: UI.facet_bore[code], unit: 'mm', set: 'metric', options: bores(3) },
+  ];
+  const strings = {
+    models: UI.filter_models[code], clear: UI.filter_clear[code], count: UI.filter_count_sizes[code], none: UI.filter_none_sizes[code], active: UI.filter_active[code],
+    bushing: UI.facet_bushing[code], type: UI.facet_type[code], size: UI.facet_class[code], more: UI.facet_more[code], results: UI.facet_results[code],
+  };
+  const types = Object.values(classes).flat().map((label) => {
+    const s = sizes.find((x) => x.specs.facets.typeLabel === label);
+    return s ? { label, href: T.nodeUrl(PNODES, s.id, code), rows: tuples(s) } : { label };
+  });
+  return JSON.stringify({ grid: true, columns, strings, groups: { bushing: [{ label: 'QD', on: true }, { label: UI.facet_taper[code] }] }, types }).replace(/</g, '\\u003c');
 }
 
 const { GEARBOX } = require('./products-gear-intro');
@@ -633,7 +669,8 @@ function listingHtml(lang, page) {
   const nar = page.node && page.node.narrative && page.node.narrative[code];
   // The tiles come first on every listing page, above the heading and text (owner request)
   parts.push(`
-      <div class="tiles-first">${tilesHtml(lang, nodeId(page))}
+      <div class="tiles-first">${page.node && page.node.filterGrid ? `
+      <div class="spec-filter-slot"></div>` : ''}${tilesHtml(lang, nodeId(page))}
       </div>`);
   parts.push(`
       <h1>${p.h1Html}</h1>
@@ -678,6 +715,9 @@ const PRODUCTS_CSS = `
 .products-page .tile-text .tile-name{flex:1;}
 .products-page .cat-narr{margin:0 0 18px;}
 .products-page .tiles-first{margin:0 0 36px;}
+.products-page .tiles:focus{outline:none;}
+.products-page .tiles-none{padding:16px 0;font-size:16px;color:var(--text);}
+.products-page .tiles-none[hidden]{display:none;}
 .products-page .cat-wide,.products-page .cat-narr,.products-page .cat-ratio,.products-page .cat-svc,.products-page .cat-topic,.products-page .cat-sizing{max-width:860px;}
 .products-page .cat-ratio h2,.products-page .cat-svc h2,.products-page .cat-topic h2,.products-page .cat-sizing h2{margin-top:36px;}
 .products-page .size-list{margin:0 0 32px;padding-left:20px;color:var(--text-2);font-size:15px;line-height:1.7;}
@@ -981,9 +1021,10 @@ function build(page, lang) {
   hero.remove();
   const main = page.kind !== 'family' ? listingHtml(lang, page)
     : page.node.layout === 'silo' ? siloHtml(lang, page) : familyHtml(lang, page);
-  // Family with filters: the rail is left empty for them (breadcrumbs carry the navigation); otherwise the tree.
+  // Family or category with filters: the rail is left empty for them (breadcrumbs carry the navigation); otherwise the tree.
   const withTable = page.kind === 'family' && hasFilters(page.node);
-  const rail = withTable ? '<div class="prod-rail"></div>' : `<div class="prod-rail">${treeHtml(lang, page)}
+  const withGrid = !!(page.node && page.node.filterGrid);
+  const rail = withTable || withGrid ? '<div class="prod-rail"></div>' : `<div class="prod-rail">${treeHtml(lang, page)}
     </div>`;
   content.replaceWith(`<main class="page-section products-page">
   <div class="prod-layout">
@@ -1044,10 +1085,10 @@ function build(page, lang) {
   if (patched !== 1) throw new Error(`about.html: expected one script with the i18n and REVEAL markers, found ${patched}`);
 
   // Spec-table filters: definitions + strings as inline JSON, then the client script, at the end of <body>
-  if (withTable) {
-    $('body').append(`<script type="application/json" id="filter-defs">${filterDefs(lang, page.node)}</script>
+  if (withTable || withGrid) {
+    $('body').append(`<script type="application/json" id="filter-defs">${withGrid ? gridDefs(lang, page.node) : filterDefs(lang, page.node)}</script>
 <script>
-${page.node.specs.facets ? FACETS_JS : FILTERS_JS}
+${withGrid || page.node.specs.facets ? FACETS_JS : FILTERS_JS}
 </script>
 `);
   }
