@@ -40,7 +40,7 @@ const rowsOf = (k, bores) => bores.map(([bore, , keyway, lb, kg]) => {
   return { id: `QD-${k}-${decimal(bore)}`, model: `QD ${k} ${bore}`, bore, keywidth, keydepth, lb, kg };
 });
 
-// Units (owner rule, 2026-12-28): the inch series and the hubs show inch units only, the metric series metric only; weights are in both lb and kg.
+// Units (owner rule, 2026-12-28): the inch series and the hubs give dimensions in inches only, the metric series in mm only; weights and torque are in both units.
 // The mm figures in dims are not shown; they serve the size order and the tests.
 // Per size: torque in lb·in and N·m (tq, nm in English format; tqi, nmi in the other languages), cap screw, set screw,
 // tightening torque, and the bushing and hub dimensions as [in, mm]. Without metric the page has no metric section. The weld-on hubs (Type 1) are in products-data/qd/hubs.json.
@@ -51,110 +51,110 @@ const HUB_IMG = 'assets/products/qd-hubs';   // one drawing and one data sheet f
 const TYPES = {
   JA: {
     k: 'JA', img: 'assets/products/qd-ja-bushings', rows: rowsOf('JA', require('./products-data/qd/ja-bores.json')), min: '3/8', max: '1-1/4',
-    tq: '1,000', tqi: '1000', nm: '113', nmi: '113', wrenchFt: '5 lb·ft',
+    tq: '1,000', tqi: '1000', nm: '113', nmi: '113', wrenchFt: '5 lb·ft', wrench: '5 lb·ft (7 N·m)',
     screw: '#10-24 UNC', screwL: '1', set: '#10-24 UNC', setMin: '1/4', setMax: '1/2',
     dims: { A: ['0.375', '9.5'], B: ['1.375', '34.9'], D: ['2.000', '50.8'], E: ['0.563', '14.3'], F: ['0.353', '9.0'], L: ['0.938', '23.8'], BC: ['1.656', '42.1'] }, gauge: '0.210',
     metric: {
-      bores: require('./products-data/qd/ja-metric-bores.json'), min: '15', max: '22', gauge: '5.33', thread: 'M5 × 0.8', screwL: '25', set: 'M5 × 0.8', setL: ['10', '12'], wrench: '7 N·m', inchScrew: l5('No. 10', 'N.° 10', 'n.º 10', 'nr. 10', 'n° 10'),
+      bores: require('./products-data/qd/ja-metric-bores.json'), min: '15', max: '22', gauge: '5.33', thread: 'M5 × 0.8', screwL: '25', set: 'M5 × 0.8', setL: ['10', '12'], wrench: '7 N·m (5 lb·ft)', inchScrew: l5('No. 10', 'N.° 10', 'n.º 10', 'nr. 10', 'n° 10'),
       dims: { A: '9.5', B: '34.93', D: '50.80', E: '14.29', F: '8.96', L: '23.82', BC: '42.06' },
     },
   },
   SH: {
     k: 'SH', img: 'assets/products/qd-sh-bushings', rows: rowsOf('SH', require('./products-data/qd/sh-bores.json')), min: '1/2', max: '1-11/16',
-    tq: '3,500', tqi: '3500', nm: '395', nmi: '395', wrenchFt: '9 lb·ft',
+    tq: '3,500', tqi: '3500', nm: '395', nmi: '395', wrenchFt: '9 lb·ft', wrench: '9 lb·ft (12 N·m)',
     screw: '1/4-20 UNC', screwL: '1-3/8', set: '1/4-20 UNC', setMin: '3/8', setMax: '3/4',
     dims: { A: ['0.438', '11.1'], B: ['1.871', '47.5'], D: ['2.688', '68.3'], E: ['0.813', '20.6'], F: ['0.563', '14.3'], L: ['1.250', '31.8'], BC: ['2.250', '57.2'] }, gauge: '0.250',
     metric: {
-      bores: require('./products-data/qd/sh-metric-bores.json'), min: '24', max: '35', gauge: '6.35', thread: 'M6 × 1', screwL: '35', set: 'M6 × 1', setL: ['12', '16'], wrench: '12 N·m', inchScrew: '1/4 in',
+      bores: require('./products-data/qd/sh-metric-bores.json'), min: '24', max: '35', gauge: '6.35', thread: 'M6 × 1', screwL: '35', set: 'M6 × 1', setL: ['12', '16'], wrench: '12 N·m (9 lb·ft)', inchScrew: '1/4 in',
       dims: { A: '11.1', B: '47.52', D: '68.26', E: '20.64', F: '14.29', L: '31.75', BC: '57.15' },
     },
   },
   SDS: {
     k: 'SDS', img: 'assets/products/qd-sds-bushings', rows: rowsOf('SDS', require('./products-data/qd/sds-bores.json')), min: '1/2', max: '2',
-    tq: '5,000', tqi: '5000', nm: '565', nmi: '565', wrenchFt: '9 lb·ft',
+    tq: '5,000', tqi: '5000', nm: '565', nmi: '565', wrenchFt: '9 lb·ft', wrench: '9 lb·ft (12 N·m)',
     screw: '1/4-20 UNC', screwL: '1-3/8', set: '1/4-20 UNC', setMin: '1/2', setMax: '1',
     dims: { A: ['0.500', '12.7'], B: ['2.1875', '55.6'], D: ['3.188', '81.0'], E: ['0.875', '22.2'], F: ['0.625', '15.9'], L: ['1.375', '34.9'], BC: ['2.688', '68.3'] }, gauge: '0.250',
     metric: {
-      bores: require('./products-data/qd/sds-metric-bores.json'), min: '24', max: '42', gauge: '6.35', thread: 'M6 × 1', screwL: '35', set: 'M6 × 1', setL: ['12', '20'], wrench: '12 N·m', inchScrew: '1/4 in',
+      bores: require('./products-data/qd/sds-metric-bores.json'), min: '24', max: '42', gauge: '6.35', thread: 'M6 × 1', screwL: '35', set: 'M6 × 1', setL: ['12', '20'], wrench: '12 N·m (9 lb·ft)', inchScrew: '1/4 in',
       dims: { A: '12.7', B: '55.56', D: '80.96', E: '22.23', F: '15.88', L: '34.93', BC: '68.26' },
     },
   },
   SD: {
     k: 'SD', img: 'assets/products/qd-sd-bushings', rows: rowsOf('SD', require('./products-data/qd/sd-bores.json')), min: '1/2', max: '2',
-    tq: '5,000', tqi: '5000', nm: '565', nmi: '565', wrenchFt: '9 lb·ft',
+    tq: '5,000', tqi: '5000', nm: '565', nmi: '565', wrenchFt: '9 lb·ft', wrench: '9 lb·ft (12 N·m)',
     screw: '1/4-20 UNC', screwL: '1-7/8', set: '1/4-20 UNC', setMin: '1/2', setMax: '1',
     dims: { A: ['0.500', '12.7'], B: ['2.1875', '55.6'], D: ['3.188', '81.0'], E: ['1.375', '34.9'], F: ['1.125', '28.6'], L: ['1.875', '47.6'], BC: ['2.688', '68.3'] }, gauge: '0.250',
     metric: {
-      bores: require('./products-data/qd/sd-metric-bores.json'), min: '24', max: '42', gauge: '6.35', thread: 'M6 × 1', screwL: '50', set: 'M6 × 1', setL: ['12', '20'], wrench: '12 N·m', inchScrew: '1/4 in',
+      bores: require('./products-data/qd/sd-metric-bores.json'), min: '24', max: '42', gauge: '6.35', thread: 'M6 × 1', screwL: '50', set: 'M6 × 1', setL: ['12', '20'], wrench: '12 N·m (9 lb·ft)', inchScrew: '1/4 in',
       dims: { A: '12.7', B: '55.56', D: '80.96', E: '34.93', F: '28.58', L: '47.63', BC: '68.26' },
     },
   },
   SK: {
     k: 'SK', img: 'assets/products/qd-sk-bushings', rows: rowsOf('SK', require('./products-data/qd/sk-bores.json')), min: '1/2', max: '2-5/8',
-    tq: '7,000', tqi: '7000', nm: '791', nmi: '791', wrenchFt: '15 lb·ft',
+    tq: '7,000', tqi: '7000', nm: '791', nmi: '791', wrenchFt: '15 lb·ft', wrench: '15 lb·ft (20 N·m)',
     screw: '5/16-18 UNC', screwL: '2', set: '5/16-18 UNC', setMin: '1/2', setMax: '1-1/4',
     dims: { A: ['0.563', '14.3'], B: ['2.8125', '71.4'], D: ['3.875', '98.4'], E: ['1.250', '31.8'], F: ['0.938', '23.8'], L: ['1.813', '46.0'], BC: ['3.313', '84.1'] }, gauge: '0.313',
     metric: {
-      bores: require('./products-data/qd/sk-metric-bores.json'), min: '24', max: '55', gauge: '7.94', thread: 'M8 × 1.25', screwL: '50', set: 'M8 × 1.25', setL: ['16', '25'], wrench: '20 N·m', inchScrew: '5/16 in',
+      bores: require('./products-data/qd/sk-metric-bores.json'), min: '24', max: '55', gauge: '7.94', thread: 'M8 × 1.25', screwL: '50', set: 'M8 × 1.25', setL: ['16', '25'], wrench: '20 N·m (15 lb·ft)', inchScrew: '5/16 in',
       dims: { A: '14.3', B: '71.44', D: '98.4', E: '31.75', F: '23.81', L: '46.04', BC: '84.14' },
     },
   },
   SF: {
     k: 'SF', img: 'assets/products/qd-sf-bushings', rows: rowsOf('SF', require('./products-data/qd/sf-bores.json')), min: '1/2', max: '2-15/16',
-    tq: '11,000', tqi: '11 000', nm: '1,243', nmi: '1243', wrenchFt: '30 lb·ft',
+    tq: '11,000', tqi: '11 000', nm: '1,243', nmi: '1243', wrenchFt: '30 lb·ft', wrench: '30 lb·ft (41 N·m)',
     screw: '3/8-16 UNC', screwL: '2', set: '5/16-18 UNC', setMin: '3/4', setMax: '1-1/4',
     dims: { A: ['0.563', '14.3'], B: ['3.125', '79.4'], D: ['4.625', '117.5'], E: ['1.438', '36.5'], F: ['1.125', '28.6'], L: ['2.000', '50.8'], BC: ['3.875', '98.4'] }, gauge: '0.313',
     metric: {
-      bores: require('./products-data/qd/sf-metric-bores.json'), min: '28', max: '60', gauge: '7.94', thread: 'M10 × 1.5', screwL: '50', set: 'M8 × 1.25', setL: ['20', '30'], wrench: '41 N·m', inchScrew: '3/8 in',
+      bores: require('./products-data/qd/sf-metric-bores.json'), min: '28', max: '60', gauge: '7.94', thread: 'M10 × 1.5', screwL: '50', set: 'M8 × 1.25', setL: ['20', '30'], wrench: '41 N·m (30 lb·ft)', inchScrew: '3/8 in',
       dims: { A: '14.3', B: '79.38', D: '117.5', E: '36.51', F: '28.57', L: '50.80', BC: '98.43' },
     },
   },
   E: {
     k: 'E', img: 'assets/products/qd-bushings', rows: rowsOf('E', require('./products-data/qd/e-bores.json')), min: '7/8', max: '3-1/2',
-    tq: '20,000', tqi: '20 000', nm: '2,260', nmi: '2260', wrenchFt: '60 lb·ft',
+    tq: '20,000', tqi: '20 000', nm: '2,260', nmi: '2260', wrenchFt: '60 lb·ft', wrench: '60 lb·ft (81 N·m)',
     screw: '1/2-13 UNC', screwL: '2-3/4', set: '3/8-16 UNC', setMin: '1', setMax: '1-1/2',
     dims: { A: ['0.750', '19.1'], B: ['3.834', '97.4'], D: ['6.000', '152.4'], E: ['1.875', '47.6'], F: ['1.563', '39.7'], L: ['2.625', '66.7'], BC: ['5.000', '127.0'] }, gauge: '0.313',
     metric: {
-      bores: require('./products-data/qd/e-metric-bores.json'), min: '35', max: '75', gauge: '7.94', thread: 'M12 × 1.75', screwL: '70', set: 'M10 × 1.5', setL: ['25', '35'], wrench: '81 N·m', inchScrew: '1/2 in',
+      bores: require('./products-data/qd/e-metric-bores.json'), min: '35', max: '75', gauge: '7.94', thread: 'M12 × 1.75', screwL: '70', set: 'M10 × 1.5', setL: ['25', '35'], wrench: '81 N·m (60 lb·ft)', inchScrew: '1/2 in',
       dims: { A: '19.1', B: '97.38', D: '152.4', E: '47.63', F: '39.69', L: '66.73', BC: '127.0' },
     },
   },
   F: {
     k: 'F', img: 'assets/products/qd-f-bushings', rows: rowsOf('F', require('./products-data/qd/f-bores.json')), min: '1', max: '4',
-    tq: '30,000', tqi: '30 000', nm: '3,390', nmi: '3390', wrenchFt: '75 lb·ft',
+    tq: '30,000', tqi: '30 000', nm: '3,390', nmi: '3390', wrenchFt: '75 lb·ft', wrench: '75 lb·ft (102 N·m)',
     screw: '9/16-12 UNC', screwL: '3-5/8', set: '1/2-13 UNC', setMin: '1', setMax: '1-3/4',
     dims: { A: ['0.813', '20.6'], B: ['4.4375', '112.7'], D: ['6.625', '168.3'], E: ['2.750', '69.9'], F: ['2.327', '59.1'], L: ['3.563', '90.5'], BC: ['5.625', '142.9'] }, gauge: '0.423',
     metric: {
-      bores: require('./products-data/qd/f-metric-bores.json'), min: '48', max: '90', gauge: '10.74', thread: 'M16 × 2', screwL: '100', set: 'M12 × 1.75', setL: ['30', '40'], wrench: '149 N·m', inchScrew: l5('9/16 or 5/8 in', '9/16 o 5/8 in', '9/16 ou 5/8 in', '9/16 of 5/8 in', '9/16 ou 5/8 in'),
+      bores: require('./products-data/qd/f-metric-bores.json'), min: '48', max: '90', gauge: '10.74', thread: 'M16 × 2', screwL: '100', set: 'M12 × 1.75', setL: ['30', '40'], wrench: '149 N·m (110 lb·ft)', inchScrew: l5('9/16 or 5/8 in', '9/16 o 5/8 in', '9/16 ou 5/8 in', '9/16 of 5/8 in', '9/16 ou 5/8 in'),
       dims: { A: '20.6', B: '112.71', D: '168.3', E: '69.85', F: '59.11', L: '90.49', BC: '142.88' },
     },
   },
   J: {
     k: 'J', img: 'assets/products/qd-j-bushings', rows: rowsOf('J', require('./products-data/qd/j-bores.json')), min: '1-1/4', max: '4-1/2',
-    tq: '45,000', tqi: '45 000', nm: '5,084', nmi: '5084', wrenchFt: '135 lb·ft',
+    tq: '45,000', tqi: '45 000', nm: '5,084', nmi: '5084', wrenchFt: '135 lb·ft', wrench: '135 lb·ft (183 N·m)',
     screw: '5/8-11 UNC', screwL: '4-1/2', set: '5/8-11 UNC', setMin: '1', setMax: '2',
     dims: { A: ['1.000', '25.4'], B: ['5.1484', '130.8'], D: ['7.250', '184.2'], E: ['3.500', '88.9'], F: ['3.077', '78.2'], L: ['4.500', '114.3'], BC: ['6.250', '158.8'] }, gauge: '0.423',
     metric: {
-      bores: require('./products-data/qd/j-metric-bores.json'), min: '50', max: '100', gauge: '10.74', thread: 'M16 × 2', screwL: '120', set: 'M16 × 2', setL: ['30', '45'], wrench: '183 N·m', inchScrew: '5/8 in',
+      bores: require('./products-data/qd/j-metric-bores.json'), min: '50', max: '100', gauge: '10.74', thread: 'M16 × 2', screwL: '120', set: 'M16 × 2', setL: ['30', '45'], wrench: '183 N·m (135 lb·ft)', inchScrew: '5/8 in',
       dims: { A: '25.4', B: '130.77', D: '184.2', E: '88.90', F: '78.16', L: '114.30', BC: '158.75' },
     },
   },
   // Type 2: four cap screws go through the hub into the threaded flange holes; two threaded holes in the hub push it off (MPTA-B6c-2020)
   M: {
     k: 'M', img: 'assets/products/qd-m-bushings', rows: rowsOf('M', require('./products-data/qd/m-bores.json')), min: '1-15/16', max: '5-1/2',
-    tq: '85,000', tqi: '85 000', nm: '9,604', nmi: '9604', wrenchFt: '225 lb·ft',
+    tq: '85,000', tqi: '85 000', nm: '9,604', nmi: '9604', wrenchFt: '225 lb·ft', wrench: '225 lb·ft (305 N·m)',
     screw: '3/4-10 UNC', screwL: '6-3/4', set: '3/4-10 UNC', setMin: '1-1/2', setMax: '2-1/4',
     dims: { A: ['1.250', '31.8'], B: ['6.500', '165.1'], D: ['9.000', '228.6'], E: ['5.500', '139.7'], F: ['5.077', '129.0'], L: ['6.750', '171.5'], BC: ['7.875', '200.0'] }, gauge: '0.423',
   },
   N: {
     k: 'N', img: 'assets/products/qd-n-bushings', rows: rowsOf('N', require('./products-data/qd/n-bores.json')), min: '2-7/16', max: '6',
-    tq: '150,000', tqi: '150 000', nm: '16,948', nmi: '16 948', wrenchFt: '300 lb·ft',
+    tq: '150,000', tqi: '150 000', nm: '16,948', nmi: '16 948', wrenchFt: '300 lb·ft', wrench: '300 lb·ft (407 N·m)',
     screw: '7/8-9 UNC', screwL: '8', set: '7/8-9 UNC', setMin: '1-1/2', setMax: '2-1/2',
     dims: { A: ['1.500', '38.1'], B: ['7.000', '177.8'], D: ['10.000', '254.0'], E: ['6.625', '168.3'], F: ['6.202', '157.5'], L: ['8.125', '206.4'], BC: ['8.500', '215.9'] }, gauge: '0.423',
   },
   P: {
     k: 'P', img: 'assets/products/qd-p-bushings', rows: rowsOf('P', require('./products-data/qd/p-bores.json')), min: '2-15/16', max: '7',
-    tq: '250,000', tqi: '250 000', nm: '28,246', nmi: '28 246', wrenchFt: '450 lb·ft',
+    tq: '250,000', tqi: '250 000', nm: '28,246', nmi: '28 246', wrenchFt: '450 lb·ft', wrench: '450 lb·ft (610 N·m)',
     screw: '1-8 UNC', screwL: '9-1/2', set: '7/8-9 UNC', setMin: '1-3/4', setMax: '2-3/4',
     dims: { A: ['1.750', '44.5'], B: ['8.250', '209.6'], D: ['11.750', '298.5'], E: ['7.625', '193.7'], F: ['7.202', '182.9'], L: ['9.375', '238.1'], BC: ['10.000', '254.0'] }, gauge: '0.423',
   },
@@ -216,7 +216,7 @@ const INTER = l5('Interchangeable with', 'Intercambiable con', 'Intercambiável 
 // Text and tables of the metric series, one language (section #metric). F: the feature rows common to all types; dimNames: [ref, name]
 function metricCopy(t, l, F, dimNames) {
   const S = sizeName(t.k)[l];   // Type 1 - Size JA
-  const m = t.metric, inchScrew = m.inchScrew[l] || m.inchScrew, tq = `${l === 'en' ? t.nm : t.nmi} N·m`;
+  const m = t.metric, inchScrew = m.inchScrew[l] || m.inchScrew, tq = l === 'en' ? `${t.nm} N·m (${t.tq} lb·in)` : `${t.nmi} N·m (${t.tqi} lb·in)`;
   const pick = (...a) => l5(...a)[l];
   // Dimensions that differ from the inch series by more than rounding
   const diff = dimNames.map(([ref]) => ref).filter((ref) => Math.abs(m.dims[ref] - t.dims[ref][1]) > 0.15);
@@ -304,7 +304,7 @@ function content(t) {
     [l5('Type', 'Tipo', 'Tipo', 'Type', 'Type'), l5(`${typeName.en}, split taper with flange`, `${typeName.es}, cono partido con brida`, `${typeName.pt}, cone bipartido com flange`, `${typeName.nl}, gespleten conus met flens`, `${typeName.fr}, cône fendu avec bride`)],
     [l5('Material', 'Material', 'Material', 'Materiaal', 'Matériau'), MATERIAL[typeNo(t.k)]],
     [l5('Finish', 'Acabado', 'Acabamento', 'Afwerking', 'Finition'), l5('Black oxide', 'Óxido negro', 'Óxido negro', 'Zwart geoxideerd', 'Oxyde noir')],
-    [l5('Torque capacity', 'Capacidad de par', 'Capacidade de torque', 'Koppelcapaciteit', 'Capacité de couple'), l5(`${t.tq} lb·in, ${allBores.en} ‡`, `${t.tqi} lb·in, ${allBores.es} ‡`, `${t.tqi} lb·in, ${allBores.pt} ‡`, `${t.tqi} lb·in, ${allBores.nl} ‡`, `${t.tqi} lb·in, ${allBores.fr} ‡`)],
+    [l5('Torque capacity', 'Capacidad de par', 'Capacidade de torque', 'Koppelcapaciteit', 'Capacité de couple'), l5(`${t.tq} lb·in (${t.nm} N·m), ${allBores.en} ‡`, `${t.tqi} lb·in (${t.nmi} N·m), ${allBores.es} ‡`, `${t.tqi} lb·in (${t.nmi} N·m), ${allBores.pt} ‡`, `${t.tqi} lb·in (${t.nmi} N·m), ${allBores.nl} ‡`, `${t.tqi} lb·in (${t.nmi} N·m), ${allBores.fr} ‡`)],
     [l5('Taper', 'Conicidad', 'Conicidade', 'Coniciteit', 'Conicité'), l5('3/4 in per ft on diameter (1°47\'24" ±2\' per side)', '3/4 in por pie en el diámetro (1°47\'24" ±2\' por lado)', '3/4 in por pé no diâmetro (1°47\'24" ±2\' por lado)', '3/4 in per voet op de diameter (1°47\'24" ±2\' per zijde)', '3/4 in par pied sur le diamètre (1°47\'24" ±2\' par côté)')],
     [INTER, l5(`Any QD ${t.k} bushing or hub to ${MPTA}`, `Cualquier buje o cubo QD ${t.k} según ${MPTA}`, `Qualquer bucha ou cubo QD ${t.k} conforme ${MPTA}`, `Elke QD ${t.k}-bus of -naaf volgens ${MPTA}`, `Toute bague ou tout moyeu QD ${t.k} selon ${MPTA}`)],
     [l5('Flange holes', 'Agujeros de la brida', 'Furos do flange', 'Flensgaten', 'Trous de la bride'), two ? l5(`4 tapped ${t.screw}, for the cap screws`, `4 roscados ${t.screw}, para los tornillos`, `4 roscados ${t.screw}, para os parafusos`, `4 met draad ${t.screw}, voor de bouten`, `4 taraudés ${t.screw}, pour les vis`)
@@ -343,11 +343,11 @@ function content(t) {
       `3 met draad ${h.tap} + 3 doorlopend ${h.clear} in, op 45° van de draadgaten`,
       `3 taraudés ${h.tap} + 3 lisses de ${h.clear} in, à 45° des trous taraudés`)],
     [l5('Cap screws', 'Tornillos', 'Parafusos', 'Bouten', 'Vis'), l5(
-      `${h.screw}, Grade 5, supplied with the bushing, tightened to ${t.wrenchFt}`,
-      `${h.screw}, grado 5, incluidos con el buje, apretados a ${t.wrenchFt}`,
-      `${h.screw}, grau 5, fornecidos com a bucha, apertados a ${t.wrenchFt}`,
-      `${h.screw}, Grade 5, meegeleverd met de bus, aangedraaid tot ${t.wrenchFt}`,
-      `${h.screw}, grade 5, fournies avec la bague, serrées à ${t.wrenchFt}`)],
+      `${h.screw}, Grade 5, supplied with the bushing, tightened to ${t.wrench}`,
+      `${h.screw}, grado 5, incluidos con el buje, apretados a ${t.wrench}`,
+      `${h.screw}, grau 5, fornecidos com a bucha, apertados a ${t.wrench}`,
+      `${h.screw}, Grade 5, meegeleverd met de bus, aangedraaid tot ${t.wrench}`,
+      `${h.screw}, grade 5, fournies avec la bague, serrées à ${t.wrench}`)],
     [l5('Flange gap before tightening', 'Separación de la brida antes de apretar', 'Folga do flange antes do aperto', 'Flensspleet vóór het aandraaien', 'Jeu de bride avant serrage'), l5(...['to', 'a', 'a', 'tot', 'à'].map((w) => `${h.gap[0]} ${w} ${h.gap[1]} in`))],
     [QD_UI.col_kg, l5(...Array(5).fill(`${h.lb} lb (${h.kg} kg)`))],
     [l5('Standard mounting', 'Montaje estándar', 'Montagem padrão', 'Standaardmontage', 'Montage standard'), l5('Screws through the hub, into the bushing flange', 'Tornillos a través del cubo, en la brida del buje', 'Parafusos através do cubo, no flange da bucha', 'Bouten door de naaf, in de busflens', 'Vis à travers le moyeu, dans la bride de la bague')],
@@ -388,11 +388,13 @@ function content(t) {
   const more = (l) => (!mt ? '' : l5(` and ${mt.bores.length} metric`, ` y ${mt.bores.length} métricos`, ` e ${mt.bores.length} métricos`, ` en ${mt.bores.length} metrisch`, ` et ${mt.bores.length} métriques`)[l]);
 
   const LINK = '/services/fabrication-and-machining.html';
-  // Fitting steps and FAQ serve both series, so each figure names its series; Type 2 has inch only
-  const both = (inch, metric) => l5(...[['inch series', 'or', 'metric series'], ['serie en pulgadas', 'o', 'serie métrica'], ['série em polegadas', 'ou', 'série métrica'], ['inch-serie', 'of', 'metrische serie'], ['série en pouces', 'ou', 'série métrique']]
-    .map(([i, or, m], n) => (mt ? `${inch[n]} (${i}) ${or} ${metric[n]} (${m})` : inch[n])));
-  const tighten = both(Array(5).fill(t.wrenchFt), Array(5).fill(mt && mt.wrench));
-  const torque = both([t.tq, ...Array(4).fill(t.tqi)].map((v) => `${v} lb·in`), [t.nm, ...Array(4).fill(t.nmi)].map((v) => `${v} N·m`));
+  // The fitting steps serve both series: name them where the metric screws take another torque (size F)
+  const swap = mt && mt.wrench.replace(/^(.*) \((.*)\)$/, '$2 ($1)');   // 81 N·m (60 lb·ft) in the order of the inch series
+  const tighten = !mt || swap === t.wrench ? l5(...Array(5).fill(t.wrench)) : l5(
+    `${t.wrench} for the inch series or ${mt.wrench} for the metric series`, `${t.wrench} en la serie en pulgadas o ${mt.wrench} en la serie métrica`,
+    `${t.wrench} na série em polegadas ou ${mt.wrench} na série métrica`, `${t.wrench} voor de inch-serie of ${mt.wrench} voor de metrische serie`,
+    `${t.wrench} pour la série en pouces ou ${mt.wrench} pour la série métrique`);
+  const torque = l5(`${t.tq} lb·in (${t.nm} N·m)`, ...Array(4).fill(`${t.tqi} lb·in (${t.nmi} N·m)`));
   const copy = {
     en: {
       title: `QD Bushings, ${S.en} — Trinidad | Q2 Machines`,
