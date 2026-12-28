@@ -26,6 +26,7 @@ const fs      = require('fs');
 const path    = require('path');
 const vm      = require('vm');
 const cheerio = require('cheerio');
+const { setShareAlt } = require('./share-alts');
 const T       = require('./products-tree');
 const { UI, NODES, HUB } = require('./products-data');
 const { MOVED } = require('./products-categories');
@@ -237,8 +238,8 @@ function tilesHtml(lang, parent) {
     const im = n.tileImage;
     const lazy = i >= FIRST_ROW ? ' loading="lazy"' : '';
     const size = n.tileLabel ? `<span class="tile-size" aria-hidden="true">${esc(n.specs.facets.typeLabel)}</span>` : '';   // the label already says it
-    // Decorative: the visible name is the link text, so the image takes alt="" (data alt kept for other uses)
-    return `        <li${filterGrid ? ` data-size="${attr(n.specs.facets.typeLabel)}"` : ''}><a class="tile" href="${href}"><span class="tile-img${n.tileLabel ? ' tile-img-sm' : ''}${im.fill ? ' tile-img-fill' : ''}"><img src="${attr(asset(im.file))}" width="${im.w}" height="${im.h}" alt=""${lazy} decoding="async">${size}</span>${name}</a></li>`;
+    // The visible name is below the picture; the alt text says what the picture shows (owner request, for image search)
+    return `        <li${filterGrid ? ` data-size="${attr(n.specs.facets.typeLabel)}"` : ''}><a class="tile" href="${href}"><span class="tile-img${n.tileLabel ? ' tile-img-sm' : ''}${im.fill ? ' tile-img-fill' : ''}"><img src="${attr(asset(im.file))}" width="${im.w}" height="${im.h}" alt="${attr(im.alt[code])}"${lazy} decoding="async">${size}</span>${name}</a></li>`;
   });
   return `
       <ul class="tiles" aria-label="${attr(parent == null ? UI.all_categories[code] : nodeById.get(parent).name[code])}">
@@ -1120,6 +1121,7 @@ function build(page, lang) {
   $('meta[property="og:description"]').attr('content', p.description);
   $('meta[property="og:url"]').attr('content', url);
   $('meta[property="og:locale"]').attr('content', lang.ogLocale);
+  setShareAlt($, 'firm', lang.code);
   $('meta[name="twitter:title"]').attr('content', p.title);
   $('meta[name="twitter:description"]').attr('content', p.description);
   // Canonical: replace the shell's existing tag in place (never append a second one)

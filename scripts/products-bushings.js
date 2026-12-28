@@ -33,7 +33,7 @@ const QD_UI = {
 };
 
 // All sheets: the same view, picture size and drawing size
-const VIEW = l5('the taper end', 'el extremo del cono', 'da extremidade do cone', 'de conuszijde', "l'extrémité du cône");
+const VIEW = l5('the taper end', 'del extremo del cono', 'da extremidade do cone', 'de conuszijde', "l'extrémité du cône");
 const RENDER = [848, 928], DRAWING = { 1: [1600, 1073], 2: [1600, 977] };   // drawing size by QD type
 
 // Row ids use the decimal bore (QD-E-2.0625); an id can go in a ?item= quote link
@@ -179,7 +179,7 @@ const pageHeader = (product, l, k) => `${product}\u00a0| <span>${sizeName(k)[l]}
 const BY_SIZE = Object.values(TYPES).sort((a, b) => mm(a, 'B') - mm(b, 'B') || mm(a, 'L') - mm(b, 'L'));
 const typeList = (and) => `${BY_SIZE.slice(0, -1).map((t) => t.k).join(', ')} ${and} ${BY_SIZE[BY_SIZE.length - 1].k}`;
 
-const tileAlt = l5('QD shaft bushing schematic', 'Esquema de buje QD', 'Esquema de bucha QD', 'Schema van QD-klembus', 'Schéma de moyeu amovible QD');
+const tileAlt = l5('Q2M QD shaft bushing with flange, keyway and tapered barrel', 'Buje QD de Q2M con brida, chavetero y cuerpo cónico', 'Bucha QD da Q2M com flange, rasgo de chaveta e corpo cônico', 'Q2M QD-klembus met flens, spiebaan en conische bus', 'Moyeu amovible QD Q2M avec bride, rainure de clavette et corps conique');
 
 const HUB_ROW = l5('Weld-on hub, optional', 'Cubo soldable, opcional', 'Cubo soldável, opcional', 'Lasnaaf, optioneel', 'Moyeu à souder, en option');
 // Type 1: one hub serves both mountings. Type 2: hub on application, and reverse mounting needs a bushing drilled to order (sheets of 2026-12-28)
@@ -369,7 +369,7 @@ function content(t) {
     `Moyeu amovible QD ${S.fr} Q2M avec rainure de clavette, fente, trou de vis de pression et ${two ? 'quatre trous taraudés' : 'six trous'} de bride`);
   const drawingAlt = l5(
     `Drawing of the QD ${S.en} bushing: view on ${VIEW.en} and section through the bolt holes, with dimension letters A, B, D, E, F, L and BC`,
-    `Plano del buje QD ${S.es}: vista de ${VIEW.es} y sección por los agujeros, con las cotas A, B, D, E, F, L y BC`,
+    `Plano del buje QD ${S.es}: vista ${VIEW.es} y sección por los agujeros, con las cotas A, B, D, E, F, L y BC`,
     `Desenho da bucha QD ${S.pt}: vista ${VIEW.pt} e corte pelos furos, com as cotas A, B, D, E, F, L e BC`,
     `Tekening van de QD-klembus ${S.nl}: aanzicht op ${VIEW.nl} en doorsnede door de boutgaten, met maatletters A, B, D, E, F, L en BC`,
     `Plan du moyeu amovible QD ${S.fr} : vue de ${VIEW.fr} et coupe par les trous, avec les cotes A, B, D, E, F, L et BC`);
@@ -577,7 +577,7 @@ function family(t) {
     name: l5(...['QD Bushings', 'Bujes QD', 'Buchas QD', 'QD-klembussen', 'Moyeux Amovibles QD'].map((n, i) => `${n}, ${Object.values(sizeName(t.k))[i]}`)),
     menu: l5(...Object.values(sizeName(t.k)).map((name) => `QD ${name}`)),
     description,
-    tileImage: { file: `${t.img}/tile.webp`, w: 600, h: 600, alt: tileAlt },
+    tileImage: { file: `${t.img}/tile.webp`, w: 600, h: 600, alt: renderAlt },
     images: [img('render', RENDER, renderAlt)],
     drawing: img('bushing-drawing', DRAWING[typeNo(t.k)], drawingAlt),
     sheet,

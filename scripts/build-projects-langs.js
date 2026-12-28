@@ -20,6 +20,7 @@
 const fs   = require('fs');
 const path = require('path');
 const cheerio = require('cheerio');
+const { setShareAlt } = require('./share-alts');
 
 const ROOT    = path.resolve(__dirname, '..');
 const rawHtml = fs.readFileSync(path.join(ROOT, 'projects.html'), 'utf-8');
@@ -85,7 +86,7 @@ const HREFLANG = `
 
 for (const lang of LANGS) {
   const t = translations[lang.code];
-  const $ = cheerio.load(rawHtml, { decodeEntities: false });
+  const $ = cheerio.load(rawHtml.replace("let currentLang = 'en';", `let currentLang = '${lang.code}';`), { decodeEntities: false });
 
   // <html lang>
   $('html').attr('lang', lang.htmlLang);
@@ -99,6 +100,7 @@ for (const lang of LANGS) {
   $('meta[property="og:description"]').attr('content', lang.description);
   $('meta[property="og:url"]').attr('content', lang.canonical);
   $('meta[property="og:locale"]').attr('content', lang.ogLocale);
+  setShareAlt($, 'projects', lang.code);
   $('meta[name="twitter:title"]').attr('content', lang.title);
   $('meta[name="twitter:description"]').attr('content', lang.description);
 

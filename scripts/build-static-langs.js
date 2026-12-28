@@ -24,6 +24,7 @@
 const fs      = require('fs');
 const path    = require('path');
 const cheerio = require('cheerio');
+const { setShareAlt } = require('./share-alts');
 
 const ROOT  = path.resolve(__dirname, '..');
 const BASE  = 'https://www.q2m.io';
@@ -78,6 +79,7 @@ for (const page of PAGES) {
     $('meta[property="og:description"]').attr('content', m.description);
     $('meta[property="og:url"]').attr('content', canonical);
     $('meta[property="og:locale"]').attr('content', lang.ogLocale);
+    setShareAlt($, 'firm', lang.code);
     $('meta[name="twitter:title"]').attr('content', m.title);
     $('meta[name="twitter:description"]').attr('content', m.description);
 

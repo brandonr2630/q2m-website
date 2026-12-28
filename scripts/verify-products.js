@@ -83,7 +83,8 @@ for (const lang of LANGS) {
       }
       const img = $(el).find('img');
       if (img.length && $(el).find('.tile-name').text().trim()) {
-        check(img.attr('alt') === '', `${file}: tile image next to a visible name must have alt="" (got "${img.attr('alt')}")`);
+        const alt = (img.attr('alt') || '').trim();   // describes the picture, not just the name printed below it
+        check(alt !== '' && alt !== $(el).find('.tile-name').text().trim(), `${file}: tile image alt text missing or only the name ("${alt}")`);
       }
     });
     if (rel.includes('ocr-rp-series') || rel.includes('cement-silos') || rel.includes('dynamic-cone') || /qd-(\w+-)?bushings/.test(rel)) {
