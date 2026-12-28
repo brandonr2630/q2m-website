@@ -438,14 +438,14 @@ footer {
 <!-- ── MOBILE MENU ── -->
 <div class="mobile-menu" id="mobile-menu">
   <button class="mobile-close" onclick="closeMobileMenu()">✕</button>
-  <a href="/" onclick="closeMobileMenu()" data-i18n="nav_home">Accueil</a>
+  <a href="/fr/" onclick="closeMobileMenu()" data-i18n="nav_home">Accueil</a>
   <a href="/fr/about.html" onclick="closeMobileMenu()" data-i18n="nav_about">À Propos</a>
-  <a href="/#services" onclick="closeMobileMenu()" data-i18n="nav_services">Services</a>
+  <a href="/fr/#services" onclick="closeMobileMenu()" data-i18n="nav_services">Services</a>
   <a href="/fr/products/" onclick="closeMobileMenu()" data-i18n="nav_products">Produits</a>
   <a href="/fr/depot.html" onclick="closeMobileMenu()" data-i18n="nav_depot">Dépôt</a>
   <a href="/fr/projects.html" onclick="closeMobileMenu()" data-i18n="nav_projects">Projets</a>
-  <a href="/#contact" onclick="closeMobileMenu()" data-i18n="nav_contact">Contact</a>
-  <a href="/#contact" onclick="closeMobileMenu()" data-i18n="nav_cta" style="background:var(--gold);color:var(--ink);padding:14px 32px;border-radius:2px;font-size:20px;margin-top:8px;">Parlez-nous de Votre Projet</a>
+  <a href="/fr/#contact" onclick="closeMobileMenu()" data-i18n="nav_contact">Contact</a>
+  <a href="/fr/#contact" onclick="closeMobileMenu()" data-i18n="nav_cta" style="background:var(--gold);color:var(--ink);padding:14px 32px;border-radius:2px;font-size:20px;margin-top:8px;">Parlez-nous de Votre Projet</a>
   <div class="mobile-lang-flags">
     <button class="lang-flag" data-lang="en" title="English" data-abbr="EN"><span class="fi fi-tt"></span></button>
     <button class="lang-flag" data-lang="es" title="Español" data-abbr="ES"><span class="fi fi-es"></span></button>
@@ -457,7 +457,7 @@ footer {
 
 <!-- ── NAV ── -->
 <nav id="navbar">
-  <a href="/" class="nav-logo">
+  <a href="/fr/" class="nav-logo">
     <div class="nav-logo-mark">
       <img src="/assets/branding/Q2M_Logo_blue.svg" alt="Q2 Machines Logo" class="nav-logo-img">
     </div>
@@ -471,13 +471,13 @@ footer {
       <button class="lang-flag active" data-lang="fr" title="Français" data-abbr="FR"><span class="fi fi-fr"></span></button>
     </div>
     <ul class="nav-links">
-      <li><a href="/" data-i18n="nav_home">Accueil</a></li>
+      <li><a href="/fr/" data-i18n="nav_home">Accueil</a></li>
       <li><a href="/fr/about.html" data-i18n="nav_about">À Propos</a></li>
-      <li><a href="/#services" data-i18n="nav_services">Services</a></li>
+      <li><a href="/fr/#services" data-i18n="nav_services">Services</a></li>
       <li><a href="/fr/products/" data-i18n="nav_products">Produits</a></li>
       <li><a href="/fr/depot.html" class="active" data-i18n="nav_depot">Dépôt</a></li>
       <li><a href="/fr/projects.html" data-i18n="nav_projects">Projets</a></li>
-      <li><a href="/#contact" data-i18n="nav_contact">Contact</a></li>
+      <li><a href="/fr/#contact" data-i18n="nav_contact">Contact</a></li>
     </ul>
   </div>
   <button class="hamburger" onclick="openMobileMenu()" aria-label="Menu">
@@ -583,13 +583,13 @@ footer {
     <div class="footer-name">Q2 Machines</div>
     <div class="footer-slogan" data-i18n="footer_slogan">Sécurité, Service &amp; Durabilité</div>
     <ul class="footer-links">
-      <li><a href="/" data-i18n="nav_home">Accueil</a></li>
+      <li><a href="/fr/" data-i18n="nav_home">Accueil</a></li>
       <li><a href="/fr/about.html" data-i18n="footer_about">À Propos</a></li>
-      <li><a href="/#services" data-i18n="footer_services">Services</a></li>
+      <li><a href="/fr/#services" data-i18n="footer_services">Services</a></li>
       <li><a href="/fr/products/" data-i18n="nav_products">Produits</a></li>
       <li><a href="/fr/depot.html" data-i18n="nav_depot">Dépôt</a></li>
       <li><a href="/fr/projects.html" data-i18n="nav_projects">Projets</a></li>
-      <li><a href="/#contact" data-i18n="footer_contact">Contact</a></li>
+      <li><a href="/fr/#contact" data-i18n="footer_contact">Contact</a></li>
       <li><a href="/fr/privacy.html" data-i18n="footer_privacy">Politique de Confidentialité</a></li>
     </ul>
     <div class="footer-langs" role="navigation" aria-label="Languages"><a href="/depot.html" lang="en" hreflang="en">English</a>
@@ -649,6 +649,8 @@ const translations = {
     depot_message_ph:'Describe what you need — specs, quantities, pricing, availability…',
     depot_btn_submit:'Send Enquiry', depot_enquire_btn:'Enquire About This Item →',
     depot_badge_new:'New', depot_badge_used:'Used', depot_badge_refurbished:'Refurbished',
+    depot_count_one:'item', depot_count_other:'items',
+    depot_error_title:'Unable to load listings', depot_error_sub:'Please try refreshing, or contact us at',
     depot_send_ok:"✓ Enquiry sent — we'll be in touch shortly.", depot_send_fail:'✗ Send failed. Please email qhub@q2m.io directly.',
     depot_sending:'Sending…', depot_sent:'Sent ✓',
   },
@@ -674,6 +676,8 @@ const translations = {
     depot_message_ph:'Describa lo que necesita — especificaciones, cantidades, precios, disponibilidad…',
     depot_btn_submit:'Enviar Consulta', depot_enquire_btn:'Consultar sobre este artículo →',
     depot_badge_new:'Nuevo', depot_badge_used:'Usado', depot_badge_refurbished:'Reacondicionado',
+    depot_count_one:'artículo', depot_count_other:'artículos',
+    depot_error_title:'No se pudieron cargar los artículos', depot_error_sub:'Actualice la página o escríbanos a',
     depot_send_ok:'✓ Consulta enviada — nos pondremos en contacto pronto.', depot_send_fail:'✗ Error al enviar. Por favor escriba a qhub@q2m.io directamente.',
     depot_sending:'Enviando…', depot_sent:'Enviado ✓',
   },
@@ -699,6 +703,8 @@ const translations = {
     depot_message_ph:'Descreva o que precisa — especificações, quantidades, preços, disponibilidade…',
     depot_btn_submit:'Enviar Consulta', depot_enquire_btn:'Consultar sobre este item →',
     depot_badge_new:'Novo', depot_badge_used:'Usado', depot_badge_refurbished:'Recondicionado',
+    depot_count_one:'item', depot_count_other:'itens',
+    depot_error_title:'Não foi possível carregar os itens', depot_error_sub:'Atualize a página ou escreva para',
     depot_send_ok:'✓ Consulta enviada — entraremos em contato em breve.', depot_send_fail:'✗ Falha no envio. Por favor, envie um e-mail para qhub@q2m.io diretamente.',
     depot_sending:'Enviando…', depot_sent:'Enviado ✓',
   },
@@ -724,6 +730,8 @@ const translations = {
     depot_message_ph:'Beschrijf wat u nodig heeft — specificaties, hoeveelheden, prijzen, beschikbaarheid…',
     depot_btn_submit:'Aanvraag Verzenden', depot_enquire_btn:'Informeer over dit item →',
     depot_badge_new:'Nieuw', depot_badge_used:'Gebruikt', depot_badge_refurbished:'Gereviseerd',
+    depot_count_one:'artikel', depot_count_other:'artikelen',
+    depot_error_title:'De artikelen konden niet worden geladen', depot_error_sub:'Vernieuw de pagina of mail naar',
     depot_send_ok:'✓ Aanvraag verzonden — we nemen spoedig contact op.', depot_send_fail:'✗ Verzenden mislukt. Stuur een e-mail naar qhub@q2m.io.',
     depot_sending:'Verzenden…', depot_sent:'Verzonden ✓',
   },
@@ -749,6 +757,8 @@ const translations = {
     depot_message_ph:'Décrivez ce dont vous avez besoin — spécifications, quantités, tarifs, disponibilité…',
     depot_btn_submit:'Envoyer la Demande', depot_enquire_btn:'Renseignements sur cet article →',
     depot_badge_new:'Neuf', depot_badge_used:'Occasion', depot_badge_refurbished:'Reconditionné',
+    depot_count_one:'article', depot_count_other:'articles',
+    depot_error_title:'Impossible de charger les articles', depot_error_sub:'Actualisez la page ou écrivez à',
     depot_send_ok:'✓ Demande envoyée — nous vous contacterons sous peu.', depot_send_fail:'✗ Échec de l\'envoi. Veuillez envoyer un e-mail à qhub@q2m.io directement.',
     depot_sending:'Envoi…', depot_sent:'Envoyé ✓',
   }
@@ -789,24 +799,31 @@ async function loadListings() {
     if (!res.ok) throw new Error('HTTP ' + res.status);
     const data = await res.json();
     allListings = Array.isArray(data) ? [...data].reverse() : [];
-    allListings.forEach(item => { if (item.photo) item.photo = fromRoot(item.photo); });
+    allListings.forEach(item => {
+      if (item.photo) item.photo = fromRoot(item.photo);
+      item.condition = String(item.condition || '').toLowerCase();   // as in the filter buttons and badge styles
+    });
     renderListings();
   } catch(e) {
+    const t = translations[currentLang] || translations.en;
     document.getElementById('listings-grid').innerHTML = `
       <div class="state-wrap bordered">
         <div class="state-icon"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#F5C500" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
-        <h3>Unable to load listings</h3>
-        <p>Please try refreshing, or contact us at <a href="mailto:qhub@q2m.io" style="color:var(--gold);">qhub@q2m.io</a></p>
+        <h3>${t.depot_error_title}</h3>
+        <p>${t.depot_error_sub} <a href="mailto:qhub@q2m.io" style="color:var(--gold);">qhub@q2m.io</a></p>
       </div>`;
   }
 }
+
+// Text of an item in the page's language; English where there is no translation
+const local = (item, key) => item[key + '_' + currentLang] || item[key];
 
 function renderListings() {
   const grid = document.getElementById('listings-grid');
   const countEl = document.getElementById('filter-count');
   const t = translations[currentLang] || translations.en;
   const filtered = currentFilter === 'all' ? allListings : allListings.filter(l => l.condition === currentFilter);
-  countEl.textContent = filtered.length + ' item' + (filtered.length !== 1 ? 's' : '');
+  countEl.textContent = filtered.length + ' ' + (filtered.length === 1 ? t.depot_count_one : t.depot_count_other);
   if (filtered.length === 0) {
     const isEmpty = allListings.length === 0;
     grid.innerHTML = `
@@ -821,16 +838,16 @@ function renderListings() {
   grid.innerHTML = filtered.map((item, i) => `
     <div class="listing-card" style="animation-delay:${i * 0.06}s">
       ${item.photo
-        ? `<div class="listing-photo-wrap" onclick="openLightbox('${esc(item.photo)}',this.querySelector('img').alt)"><img class="listing-photo" src="${esc(item.photo)}" alt="${esc(item['alt_' + currentLang] || item.alt || item.title)}" loading="lazy"></div>`
+        ? `<div class="listing-photo-wrap" onclick="openLightbox('${esc(item.photo)}',this.querySelector('img').alt)"><img class="listing-photo" src="${esc(item.photo)}" alt="${esc(local(item, 'alt') || local(item, 'title'))}" loading="lazy"></div>`
         : `<div class="listing-photo-placeholder"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#505050" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div>`}
       <div class="listing-body">
         <div class="listing-meta">
           <span class="condition-badge ${esc(item.condition)}">${badge[item.condition] || esc(item.condition)}</span>
           <span class="listing-ref">REF-${String(item.id).padStart(4,'0')}</span>
         </div>
-        <div class="listing-title">${esc(item.title)}</div>
-        <div class="listing-desc">${esc(item.description)}</div>
-        <button class="listing-enquire" onclick="enquireAbout('${esc(item.title)}','REF-${String(item.id).padStart(4,'0')}')">${t.depot_enquire_btn}</button>
+        <div class="listing-title">${esc(local(item, 'title'))}</div>
+        <div class="listing-desc">${esc(local(item, 'description'))}</div>
+        <button class="listing-enquire" onclick="enquireAbout(this.closest('.listing-card').querySelector('.listing-title').textContent,'REF-${String(item.id).padStart(4,'0')}')">${t.depot_enquire_btn}</button>
       </div>
     </div>`).join('');
 }

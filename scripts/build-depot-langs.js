@@ -148,6 +148,8 @@ for (const lang of LANGS) {
   $('a[href="/about.html"]').not('.footer-langs a').attr('href', `/${lang.code}/about.html`);
   $('a[href^="/products/"]').not('.footer-langs a').each((_, el) => { $(el).attr('href', `/${lang.code}${$(el).attr('href')}`); });
   $('a[href="/privacy.html"]').not('.footer-langs a').attr('href', `/${lang.code}/privacy.html`);
+  // Home and its sections (/#services, /#contact)
+  $('a[href="/"], a[href^="/#"]').not('.footer-langs a').each((_, el) => { $(el).attr('href', `/${lang.code}${$(el).attr('href')}`); });
 
   // Fix relative asset paths for subdirectory (assets/ → /assets/)
   $('img[src]').each((_, el) => {
