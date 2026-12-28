@@ -537,14 +537,15 @@ const metricHtml = (c, n, code) => { const m = c.metric; return sec('metric', m.
         <p style="margin-top:16px">${esc(m.note)}</p>
         <p class="hub-sheet"><a class="cta-btn cta-btn-primary" href="${attr(asset(n.metric.sheet))}" style="color:var(--ink);text-decoration:none" download>${esc(m.button)} (PDF${code === 'en' ? '' : ', EN'})</a></p>`); };
 
-// Matching part (optional node.hub + copy.hub): text, drawing beside its size table, data sheet button (English PDF)
+// Matching part (optional node.hub + copy.hub): text, drawing beside its size table, features, note, data sheet button (English PDF)
 const hubHtml = (c, n, code) => sec('hub', c.hub.h, `        <p>${esc(c.hub.text)}</p>
         <div class="geom-side">
           <figure class="geom-drawing">
             ${pictureHtml(n.hub.drawing, code)}
             <figcaption>${esc(c.hub.caption)}</figcaption>
           </figure>${plainTable(c.hub.h, c.geomCols, c.hub.rows)}
-        </div>
+        </div>${plainTable(c.hub.h, c.geomExtraCols, c.hub.features)}
+        <p style="margin-top:16px">${esc(c.hub.note)}</p>
         <p class="hub-sheet"><a class="cta-btn cta-btn-primary" href="${attr(asset(n.hub.sheet))}" download>${esc(c.hub.button)} (PDF${code === 'en' ? '' : ', EN'})</a></p>`);
 
 const featuresHtml = (c, code) => sec('features', UI.specs_heading[code], plainTable(UI.specs_heading[code], c.geomExtraCols, c.geomExtra));

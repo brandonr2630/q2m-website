@@ -6,6 +6,8 @@ RewriteRule ^((?:(?:es|pt|nl|fr)/)?)products/gear-reducers(?:/(.*))?$ https://ww
 RewriteRule ^((?:(?:es|pt|nl|fr)/)?)products/motors-gear-reducers(?:/(.*))?$ https://www.q2m.io/$1products/power-transmission-equipment/$2 [R=301,L]
 # Data sheets replaced 2026-12-25 (new file names)
 RewriteRule ^assets/products/qd-(sf-|sk-|f-)?bushings/datasheets/Q2M-QD-Bushing-Type-(E|SF|SK|F)-data-sheet\.pdf$ https://www.q2m.io/assets/products/qd-$1bushings/datasheets/Q2M-QD-Bushing-Type-1-$2-size-inch-data-sheet.pdf [R=301,L]
+# Hub sheets of the single sizes replaced by one Type 1 sheet, 2026-12-28
+RewriteRule ^assets/products/qd-(sf-|sk-|f-)?bushings/datasheets/Q2M-QD-Hub-Type-(E|SF|SK|F)-data-sheet\.pdf$ https://www.q2m.io/assets/products/qd-hubs/datasheets/Q2M-QD-Hub-Type-1-inch-data-sheet.pdf [R=301,L]
 
 # Redirect non-www to www
 RewriteCond %{HTTP_HOST} ^q2m\.io [NC]
