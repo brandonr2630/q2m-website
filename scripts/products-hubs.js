@@ -14,11 +14,11 @@ const MPTA = 'MPTA-B6c-2020';
 const LANGS = ['en', 'es', 'pt', 'nl', 'fr'];
 
 const HUB_UI = {
-  // First filter list, three rows: QD, Taper, Hub (owner's wording); the other lists follow from it
+  // First filter list, on one row: QD, Taper, Hubs (owner's wording); the other lists follow from it
   facet_bushing: l5('Bushings and Hubs', 'Bujes y cubos', 'Buchas e cubos', 'Klembussen en naven', 'Bagues et moyeux'),
   facet_qd: l5('QD', 'QD', 'QD', 'QD', 'QD'),
   facet_taper: l5('Taper', 'Cónico', 'Cônica', 'Conisch', 'Conique'),
-  facet_hubs: l5('Hub', 'Cubo', 'Cubo', 'Naaf', 'Moyeu'),
+  facet_hubs: l5('Hubs', 'Cubos', 'Cubos', 'Naven', 'Moyeux'),
   group_qd: l5('QD Bushings', 'Bujes QD', 'Buchas QD', 'QD-klembussen', 'Bagues QD'),
   group_hubs: l5('QD Weld-on Hubs', 'Cubos soldables QD', 'Cubos soldáveis QD', 'QD-lasnaven', 'Moyeux à souder QD'),
   // Line on the bushing pages, linked to the hub of the same size
