@@ -21,6 +21,7 @@ const fs      = require('fs');
 const path    = require('path');
 const vm      = require('vm');
 const cheerio = require('cheerio');
+const { setShareAlt } = require('./share-alts');
 const { COMMON, PAGES } = require('./service-pages-content');
 const HUB = require('./service-hub-content');
 
@@ -245,6 +246,7 @@ function build(page, lang) {
   $('meta[property="og:description"]').attr('content', p.description);
   $('meta[property="og:url"]').attr('content', url);
   $('meta[property="og:locale"]').attr('content', lang.ogLocale);
+  setShareAlt($, 'firm', lang.code);
   $('meta[name="twitter:title"]').attr('content', p.title);
   $('meta[name="twitter:description"]').attr('content', p.description);
   $('link[rel="canonical"]').attr('href', url);
