@@ -71,12 +71,13 @@ for (const [k, [count, mcount]] of Object.entries(QD_COUNTS)) {
   const plain = qd.specs.rows.filter((r) => r.keywidth === '—').map((r) => r.bore);
   for (const l of LANGS5) {
     const c = qd.copy[l], m = c.metric;
-    // Owner rule: no converted units. Inch tables and hub in inch units only, metric section in metric only (its thread warning names the inch screw), weights in both
+    // Owner rule: no converted units. Dimensions of the inch series and hub in inches only, of the metric section in mm only (its thread warning names the inch screw); weights and torque in both units
     assert.deepStrictEqual(c.geomCols.slice(2), ['in'], `${k} ${l}: dimension columns`);
     assert.ok([...c.geom, ...(c.hub ? c.hub.rows : [])].every((g) => g.length === 3) && !qd.specs.columns.some((x) => x.unit === 'mm'), `${k} ${l}: mm column`);
-    assert.ok(!/\d mm\b|N·m/.test(JSON.stringify([c.geom, c.geomExtra, c.geomNote, c.specNote, c.hub])), `${k} ${l}: metric units in the inch text`);
-    if (m) assert.ok(!/lb·|\d in\b/.test(JSON.stringify({ ...m, warning: '' })), `${k} ${l}: inch units in the metric text`);
-    for (const x of [c.build[2], c.faq[2][1]]) assert.ok(/lb·(ft|in)/.test(x) && x.includes('N·m') === !!m, `${k} ${l}: ${x}`);
+    assert.ok(!/\d mm\b/.test(JSON.stringify([c.geom, c.geomExtra, c.geomNote, c.specNote, c.hub])), `${k} ${l}: mm in the inch text`);
+    if (m) assert.ok(!/\d in\b/.test(JSON.stringify({ ...m, warning: '' })), `${k} ${l}: inches in the metric text`);
+    for (const x of [c.build[2], c.faq[2][1], c.geomExtra[3][1], ...(c.hub ? [c.hub.features[4][1]] : []), ...(m ? [m.features[3][1], m.note] : [])]) assert.ok(/lb·(ft|in)/.test(x) && x.includes('N·m'), `${k} ${l}: ${x}`);
+    if (k === 'F') assert.ok(c.build[2].includes('75 lb·ft (102 N·m)') && c.build[2].includes('149 N·m (110 lb·ft)'), `F ${l}: tightening torque`);
     assert.deepStrictEqual(qd.specs.columns.slice(-2).map((x) => x.unit), ['lb', 'kg']);
     lengths(c.geom, k, 0.002);
     // Type 2: four screws into the bushing flange, removed from the hub side; Type 1: three
