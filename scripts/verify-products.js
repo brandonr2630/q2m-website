@@ -118,11 +118,18 @@ const { UI, NODES, HUB } = require(DATA_FILE);
 const T = require('./products-tree');
 const FILTER_SRC = fs.readFileSync(path.join(__dirname, 'products-filters.js'), 'utf-8').replace(/\r\n/g, '\n').trim();
 const FACET_SRC = fs.readFileSync(path.join(__dirname, 'products-facets.js'), 'utf-8').replace(/\r\n/g, '\n').trim();
+const SWAP_SRC = fs.readFileSync(path.join(__dirname, 'products-swap.js'), 'utf-8').replace(/\r\n/g, '\n').trim();
+// Bushing pages exchange their content in place: the script must be there once, after the filter
+const swaps = ($) => {
+  const all = $('script:not([type])').map((_, el) => ($(el).html() || '').replace(/\r\n/g, '\n').trim()).get();
+  return all.filter((x) => x === SWAP_SRC).length === 1 && all.indexOf(SWAP_SRC) > all.indexOf(FACET_SRC);
+};
 const PUBSET = T.published(NODES);
 const PN = NODES.filter((n) => PUBSET.has(n.id));
 // Bore tables of a bushing size: columns, every row against the data, data sheet line, one part per series
 function boreTables($, file, fam, lang) {
   const own = fam.sheets.map((d) => d.file);
+  check(swaps($), `${file}: products-swap.js missing or before the filter`);
   const sheet = (sel, want) => {
     const a = $(sel).find('caption a.pdf-line');
     check(a.length === 1 && a.attr('href') === `/${want}` && a.attr('download') !== undefined && a.find('img').length === 1 && fs.existsSync(path.join(ROOT, want)), `${file}: ${sel} needs one data sheet line to ${want}`);
@@ -495,6 +502,7 @@ for (const cat of PL.pn.filter((n) => n.filterGrid)) {
     if (!d) continue;
     check($('.prod-rail').children().length === 0 && $('.tiles-first > .spec-filter-slot').length === 1, `${e.file}: the rail must be empty and the grid needs one .spec-filter-slot`);
     check($('script:not([type])').filter((_, el) => ($(el).html() || '').replace(/\r\n/g, '\n').trim() === FACET_SRC).length === 1, `${e.file}: filter script not inlined once`);
+    check(swaps($), `${e.file}: products-swap.js missing or before the filter`);
     const label = (n) => n.specs.facets.typeLabel;
     const tiles = $('.tiles > li').map((_, el) => `${$(el).attr('data-size')} ${$(el).find('a').attr('href')}`).get();
     check(tiles.join() === sizes.map((n) => `${label(n)} ${urlOf(n.id, e.lang)}`).join(), `${e.file}: grid tiles do not match the sizes`);
@@ -763,7 +771,12 @@ SECTION = 'tracking';
   const filt = readRoot('scripts/products-filters.js');
   check(filt !== null, 'scripts/products-filters.js: missing');
   const srcs = [...LOADED.entries()].map(([f, p]) => [f, p.raw]).concat(filt === null ? [] : [['scripts/products-filters.js', filt]]);
-  for (const [f, raw] of srcs) {
+  // One exception: products-swap.js fetches the site's own bushing pages in place of a page load (same origin only)
+  const code = SWAP_SRC.replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, '');
+  check((code.match(new RegExp(BAD.source, 'gi')) || []).join() === 'fetch(' && code.includes('fetch(path)') && code.includes('a.origin === location.origin'),
+    'scripts/products-swap.js: only one fetch, of a page of this site, is allowed');
+  for (const [f, page] of srcs) {
+    const raw = page.replace(/\r\n/g, '\n').replace(SWAP_SRC, () => '');
     const m = raw.match(new RegExp(BAD.source, 'gi')) || [];
     check(m.length === 0, `${f}: tracking/storage/network string(s): ${[...new Set(m)].join(', ')}`);
     if (!f.endsWith('.html')) continue;
