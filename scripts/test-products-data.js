@@ -81,7 +81,7 @@ for (const [k, [count, mcount]] of Object.entries(QD_COUNTS)) {
     assert.deepStrictEqual(qd.specs.columns.slice(-2).map((x) => x.unit), ['lb', 'kg']);
     lengths(c.geom, k, 0.002);
     // Type 2: four screws into the bushing flange, removed from the hub side; Type 1: three
-    assert.ok(c.facts[4][0].startsWith(two ? '4 ' : '3 ') && c.geomExtra[6][1].startsWith(two ? '4 ' : '3 ') && c.geomExtra[7][1].startsWith(two ? '4 ' : '3 '), `${k} ${l}: screws`);
+    assert.ok(c.geomExtra[6][1].startsWith(two ? '4 ' : '3 ') && c.geomExtra[7][1].startsWith(two ? '4 ' : '3 '), `${k} ${l}: screws`);
     // sheets of 2026-12-28: Type 1 in ductile iron or steel, one hub for both mountings; Type 2 in ductile iron only, hub on application
     const steel = (x) => JSON.stringify(x).includes('AISI 1045');
     assert.ok(steel(c.geomExtra) === !two && (!m || steel(m.features)) && /9\s?%/.test(c.specNote) === !two && (!m || /9\s?%/.test(m.note)), `${k} ${l}: material`);

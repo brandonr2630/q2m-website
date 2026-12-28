@@ -541,9 +541,9 @@ ${c.equip.map(([h, items]) => `        <div>\n        <h3>${esc(h)}</h3>\n${list
 }
 
 // rowAttrs: optional function, extra attributes of a body row
-const plainTable = (label, cols, data, rowAttrs = () => '') => `
+const plainTable = (label, cols, data, rowAttrs = () => '', caption = '') => `
         <div class="geom-scroll" tabindex="0" role="region" aria-label="${attr(label)}">
-          <table class="geom-table">
+          <table class="geom-table">${caption}
             <thead><tr>${cols.map((h) => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead>
             <tbody>
 ${data.map((r) => `            <tr${rowAttrs(r)}><th scope="row">${esc(r[0])}</th>${r.slice(1).map((v) => `<td>${esc(v)}</td>`).join('')}</tr>`).join('\n')}
@@ -552,7 +552,6 @@ ${data.map((r) => `            <tr${rowAttrs(r)}><th scope="row">${esc(r[0])}</t
         </div>`;
 
 // Requirements table of a test standard (optional copy.geom: [item, requirement, tolerance] rows).
-// copy.geomExtra (with geomExtraCols) is a feature / specification table in its own section, see featuresHtml.
 // With node.drawing the drawing sits beside the first table, so its letters can be read against the figures.
 function geometryHtml(c, n, code) {
   const table = (cols, data) => plainTable(c.geomH, cols, data);
@@ -565,26 +564,94 @@ function geometryHtml(c, n, code) {
         </div>` : table(c.geomCols, c.geom)}`);
 }
 
-// Second series of the same product in other units (optional node.metric + copy.metric), after the main table
-const metricHtml = (c, n, code) => { const m = c.metric; return sec('metric', m.h, `        <p>${esc(m.text)}</p>
-        <p><strong>${esc(m.warning)}</strong></p>${plainTable(m.h, c.geomExtraCols, m.features)}
-        <h3>${esc(m.dimsH)}</h3>${plainTable(m.dimsH, [c.geomCols[0], c.geomCols[1], 'mm'], m.dims)}
-        <h3>${esc(m.boresH)}</h3>${plainTable(m.boresH, m.boreCols, m.bores, (r) => ` data-units="metric" data-mbore="${attr(r[0])}"`)}
-        <p style="margin-top:16px">${esc(m.note)}</p>
-        <p class="hub-sheet"><a class="cta-btn cta-btn-primary" href="${attr(asset(n.metric.sheet))}" style="color:var(--ink);text-decoration:none" download>${esc(m.button)} (PDF${code === 'en' ? '' : ', EN'})</a></p>`); };
+// ── BUSHING SIZE PAGE (node.layout 'bores') ─────────────────
+// Bore table beside the filter; drawing, dimensions and specifications to its right; the other sections folded.
+// The inch series and, where there is one, the metric series are both in the HTML: products-facets.js shows one at
+// a time (data-units on .prod-main; .u-inch / .u-metric are the parts that belong to one series).
+const pdfCaption = (file, label, code) => `<caption><a class="pdf-line" href="${attr(asset(file))}" download><img src="${DS_ICON}" width="28" height="28" alt="" decoding="async"><span>${esc(label)} (PDF${code === 'en' ? '' : ', EN'})</span></a></caption>`;
+const foldHtml = (id, heading, inner) => `
+      <details id="${id}" class="fold">
+        <summary><h2>${esc(heading)}</h2></summary>
+        <div class="content-block">
+${inner}
+        </div>
+      </details>`;
+const keyway = (r) => (r.keywidth === '—' ? '—' : `${r.keywidth} × ${r.keydepth}`);
 
-// Matching part (optional node.hub + copy.hub): text, drawing beside its size table, features, note, data sheet button (English PDF)
-const hubHtml = (c, n, code) => sec('hub', c.hub.h, `        <p>${esc(c.hub.text)}</p>
-        <div class="geom-side">
+function boreTable(id, heading, before, caption, head, body, note) {
+  return `
+      <section id="${id}" class="content-block">
+        <h2 id="${id}-h">${esc(heading)}</h2>${before}
+        <div class="bore-scroll" tabindex="-1" role="region" aria-labelledby="${id}-h">
+          <table class="spec-table">
+            ${caption}
+            <thead><tr>${head}</tr></thead>
+            <tbody>
+${body.join('\n')}
+            </tbody>
+          </table>
+        </div>
+        <p class="bore-note">${esc(note)}</p>
+      </section>`;
+}
+
+function boresHtml(lang, page) {
+  const code = lang.code;
+  const n = page.node;
+  const c = n.copy[code];
+  const m = n.metric && c.metric;
+  const p = pageText(page, code);
+  const th = (label, unit) => `<th scope="col"><span class="col-name">${esc(label)}</span> <span class="unit">(${esc(unit)})</span></th>`;
+  const inch = boreTable('specs', c.specH, '', pdfCaption(n.sheet, n.sheets[0].label[code], code),
+    th(UI.col_bore[code], 'in') + th(UI.col_mkeyway[code], 'in') + th(UI.col_lb[code], 'lb') + th(UI.col_kg[code], 'kg'),
+    n.specs.rows.map((r) => `            <tr id="${attr(r.id)}" data-units="inch"${['bore', 'keywidth', 'keydepth', 'lb', 'kg'].map((k) => ` data-${k}="${attr(r[k])}"`).join('')}><th scope="row">${esc(r.bore)}</th><td>${esc(keyway(r))}</td><td>${esc(r.lb)}</td><td>${esc(r.kg)}</td></tr>`),
+    `${UI.keyway_note[code]} ${c.specNote}`);
+  const metric = !m ? '' : boreTable('metric', m.boresH, `
+        <p class="bore-warn"><strong>${esc(m.warning)}</strong></p>`, pdfCaption(n.metric.sheet, m.button, code),
+    [['col_mbore', 'mm'], ['col_mkey', 'mm'], ['col_mkeyway', 'mm'], ['col_kg', 'kg'], ['col_lb', 'lb']].map(([k, u]) => th(UI[k][code], u)).join(''),
+    m.bores.map((r) => `            <tr data-units="metric" data-mbore="${attr(r[0])}"><th scope="row">${esc(r[0])}</th>${r.slice(1).map((v) => `<td>${esc(v)}</td>`).join('')}</tr>`),
+    m.note);
+  // One part per series; a size with the inch series only needs no switch
+  const series = (a, b) => (m ? `
+        <div class="u-inch">${a}
+        </div>${b && `
+        <div class="u-metric">${b}
+        </div>`}` : a);
+  const specsH = UI.specs_heading[code];
+  const [general, torque] = c.geomNote.split(' ‡ ');   // the torque note names the inch screws; the metric one is in m.note
+  if (!torque) throw new Error(`${n.id}/${code}: geomNote without the ‡ torque note`);
+  const figure = (im, caption) => `
           <figure class="geom-drawing">
-            ${pictureHtml(n.hub.drawing, code)}
-            <figcaption>${esc(c.hub.caption)}</figcaption>
-          </figure>${plainTable(c.hub.h, c.geomCols, c.hub.rows)}
-        </div>${plainTable(c.hub.h, c.geomExtraCols, c.hub.features)}
-        <p style="margin-top:16px">${esc(c.hub.note)}</p>
-        <p class="hub-sheet"><a class="cta-btn cta-btn-primary" href="${attr(asset(n.hub.sheet))}" download>${esc(c.hub.button)} (PDF${code === 'en' ? '' : ', EN'})</a></p>`);
-
-const featuresHtml = (c, code) => sec('features', UI.specs_heading[code], plainTable(UI.specs_heading[code], c.geomExtraCols, c.geomExtra));
+            ${pictureHtml(im, code)}
+            <figcaption>${esc(caption)}</figcaption>
+          </figure>`;
+  const para = (t) => `        <p>${esc(t)}</p>`;
+  const list = (a) => `        <ul class="facts-list">\n${li(a)}\n        </ul>`;
+  const h = n.hub && c.hub;
+  return `${crumbsHtml(lang, page)}
+      <div class="fam-top fam-top-sm">
+        <div>
+          <h1>${p.h1Html}</h1>
+          <p class="fam-desc">${esc(p.lead)}</p>
+        </div>
+        <figure>${pictureHtml(n.images[0], code)}</figure>
+      </div>
+      <div class="bores-duo">
+      <div class="bores-main">
+      <div class="spec-filter-slot"></div>${inch}${metric}
+      </div>
+      <div class="bores-side">${sec('geometry', c.geomH, `${figure(n.drawing, c.heroCaption)}${series(plainTable(c.geomH, c.geomCols, c.geom), m && plainTable(m.dimsH, [c.geomCols[0], c.geomCols[1], 'mm'], m.dims))}
+        <p class="bore-note">${esc(general)}</p>${series(`
+        <p class="bore-note">‡ ${esc(torque)}</p>`, m && m.text && `
+        <p class="bore-note">${esc(m.text)}</p>`)}`)}${sec('features', specsH, series(plainTable(specsH, c.geomExtraCols, c.geomExtra), m && plainTable(specsH, c.geomExtraCols, m.features)))}
+      </div>
+      </div>
+      <div class="bores-folds">${!h ? '' : foldHtml('hub', h.h, `${para(h.text)}
+        <div class="geom-side">${figure(n.hub.drawing, h.caption)}${plainTable(h.h, c.geomCols, h.rows)}
+        </div>${plainTable(h.h, c.geomExtraCols, h.features, undefined, pdfCaption(n.hub.sheet, h.button, code))}
+        <p class="bore-note">${esc(h.note)}</p>`)}${foldHtml('how', c.howH, para(c.how))}${foldHtml('build', c.buildH, `${list(c.build)}\n${para(c.buildNote)}`)}${foldHtml('apps', c.appH, list(c.apps))}${foldHtml('support', c.supportH, `        <p>${c.supportHtml}</p>`)}${foldHtml('faq', c.faqH, c.faq.map(([q, a]) => `        <h3>${esc(q)}</h3>\n${para(a)}`).join('\n'))}
+      </div>`;
+}
 
 function familyHtml(lang, page) {
   const code = lang.code;
@@ -611,14 +678,10 @@ ${c.facts.map(([v, l]) => `        <div class="fact"><strong>${esc(v)}</strong><
   }
   if (!n.compact) parts.push(heroHtml(lang, n));
   const sheet = !n.sheet ? '' : `
-      <p class="fam-sheet">${(n.sheets || [{ file: n.sheet, label: UI.datasheet_download }]).map((d) => `<a class="cta-btn cta-btn-primary" href="${attr(asset(d.file))}"${n.sheets ? ' style="margin:0 10px 10px 0"' : ''} download>${esc(d.label[code])} (PDF${code === 'en' ? '' : ', EN'})</a>`).join(' ')}</p>`;
+      <p class="fam-sheet"><a class="cta-btn cta-btn-primary" href="${attr(asset(n.sheet))}" download>${esc(UI.datasheet_download[code])} (PDF${code === 'en' ? '' : ', EN'})</a></p>`;
   const specs = hasRows(n) ? specsHtml(lang, page, { heading: c && c.specH, note: c && c.specNote }) : '';
   const geom = c && c.geom ? geometryHtml(c, n, code) : '';
-  // Specifications and the data sheet come before the drawing, so the size table follows it directly (owner request)
-  if (c && c.geomExtra) parts.push(featuresHtml(c, code));
-  parts.push(sheet, ...(n.geomFirst ? [geom, specs] : [specs, geom]));
-  if (n.metric && c && c.metric) parts.push(metricHtml(c, n, code));
-  if (n.hub && c && c.hub) parts.push(hubHtml(c, n, code));
+  parts.push(sheet, specs, geom);
   if (c) {
     parts.push(sec('how', c.howH, `        <p>${esc(c.how)}</p>`));
     parts.push(sec('build', c.buildH, `        <ul class="facts-list">\n${li(c.build)}\n        </ul>\n        <p>${esc(c.buildNote)}</p>`));
@@ -777,8 +840,7 @@ const PRODUCTS_CSS = `
 @media (max-width:1100px){.products-page .geom-side .geom-table{font-size:13px;}.products-page .geom-side .geom-table th,.products-page .geom-side .geom-table td{padding:6px;}.products-page .geom-side .geom-table thead th{font-size:12px;letter-spacing:.3px;}}
 .products-page .geom-drawing{margin:0;padding:12px;background:#fff;border:1px solid var(--border);display:flex;flex-direction:column;justify-content:center;}
 .products-page .geom-drawing figcaption{color:#444;font-size:12px;line-height:1.4;margin-top:8px;}
-.products-page .fam-sheet .cta-btn,.products-page .hub-sheet .cta-btn{display:inline-block;}
-.products-page .hub-sheet{margin:20px 0 0;}.products-page #hub .hub-sheet a.cta-btn{color:var(--ink);text-decoration:none;}
+.products-page .fam-sheet .cta-btn{display:inline-block;}
 .products-page .geom-scroll{overflow-x:auto;border:1px solid var(--border);margin:16px 0 0;}
 .products-page .geom-scroll:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
 .products-page .geom-table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums;}
@@ -915,6 +977,42 @@ const PRODUCTS_CSS = `
 }
 @media(max-width:768px){.products-page.page-section{padding-top:140px;}}
 @media(max-width:340px){.products-page .cat-tree-box{padding:4px 12px;}.products-page .cat-tree-root>li>a{font-size:14px;letter-spacing:0;}.products-page .tree-branch>a{padding-right:44px;}}
+/* Bushing size pages (layout 'bores') */
+.products-page .prod-main:has(.bores-duo){max-width:1080px;}
+.products-page .prod-main:has(.bores-duo) .fam-top{grid-template-columns:minmax(0,1fr) 120px;gap:24px;margin:0 0 18px;}
+.products-page .prod-main:has(.bores-duo) .fam-desc{font-size:15px;line-height:1.5;}
+.products-page .bores-duo{display:grid;grid-template-columns:minmax(330px,2fr) minmax(0,3fr);gap:28px;align-items:start;}
+.products-page .bores-main,.products-page .bores-side{min-width:0;}
+.products-page .bores-duo .content-block{margin:0 0 22px;}
+.products-page .bores-duo h2{font-size:19px;margin:0 0 8px;}
+.products-page .bore-scroll{border:1px solid var(--border);}
+.products-page .bore-scroll:focus{outline:none;}
+.products-page .bores-duo .spec-table th,.products-page .bores-duo .spec-table td{padding:2px 8px;line-height:21px;}
+.products-page .bores-duo .spec-table thead th{top:var(--nav-h,102px);padding:5px 6px;letter-spacing:.4px;white-space:normal;}
+.products-page .bores-duo .spec-table .unit{white-space:nowrap;}
+.products-page .bores-duo .spec-table caption{padding:0;border-bottom:1px solid var(--border);}
+.products-page .bores-duo .spec-none td{white-space:normal;padding:12px;}
+.products-page .pdf-line{display:flex;align-items:center;gap:10px;min-height:44px;box-sizing:border-box;padding:5px 8px;color:var(--text);font-size:14px;font-weight:600;text-align:left;text-decoration:none;}
+.products-page .pdf-line img{padding:2px;background:#fff;border-radius:5px;}
+.products-page .pdf-line:hover,.products-page .pdf-line:focus-visible{color:var(--gold);text-decoration:underline;}
+.products-page .pdf-line:focus-visible{outline:2px solid var(--gold);outline-offset:-2px;}
+.products-page .bores-duo .geom-scroll{margin:0;}
+.products-page .bores-duo .geom-table{font-size:14px;}
+.products-page .bores-duo .geom-table th,.products-page .bores-duo .geom-table td,.products-page .fold .geom-table th,.products-page .fold .geom-table td{padding:3px 10px;line-height:20px;vertical-align:top;}
+.products-page #features .geom-table tbody th{width:32%;color:var(--text-2);}
+.products-page .bores-duo .geom-drawing{padding:8px;margin:0 0 8px;}
+.products-page .bores-duo .geom-drawing img{max-height:290px;object-fit:contain;}
+.products-page .content-block .bore-note{max-width:none;margin:8px 0 0;font-size:13px;line-height:1.5;color:var(--text-2);}
+.products-page .content-block .bore-warn{margin:0 0 8px;padding:6px 10px;border:1px solid var(--gold);font-size:14px;line-height:1.4;}
+.products-page [data-units="inch"] .u-metric,.products-page [data-units="metric"] .u-inch{display:none;}
+.products-page .bores-folds{border-top:1px solid var(--border);}
+.products-page .fold{border-bottom:1px solid var(--border);scroll-margin-top:140px;}
+.products-page .fold>summary{cursor:pointer;padding:10px 0;min-height:44px;box-sizing:border-box;color:var(--gold);}
+.products-page .fold>summary h2{display:inline;margin:0;font-size:18px;}
+.products-page .fold>summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
+.products-page .fold .content-block{margin:4px 0 18px;}
+@media(max-width:1180px){.products-page .bores-duo{grid-template-columns:minmax(0,1fr);gap:8px;}}
+@media(max-width:899px){.products-page .prod-main:has(.bores-duo) .fam-top{grid-template-columns:minmax(0,1fr) 88px;gap:16px;}.products-page .bores-duo .spec-table th,.products-page .bores-duo .spec-table td{padding:4px 5px;}}
 `;
 
 const FLAG_SCRIPT = `// ── LANGUAGE FLAGS ────────────────────────────────────────
@@ -951,7 +1049,7 @@ function checkPage(page, lang) {
     for (const k of texts) {
       if (typeof c[k] !== 'string' || c[k].trim() === '') throw new Error(`${label}: copy.${k} missing or empty`);
     }
-    for (const k of silo ? ['facts', 'equip', 'build', 'delivery', 'apps'] : ['facts', 'build', 'apps', 'faq']) {
+    for (const k of silo ? ['facts', 'equip', 'build', 'delivery', 'apps'] : [...(page.node.layout === 'bores' ? [] : ['facts']), 'build', 'apps', 'faq']) {
       if (!Array.isArray(c[k]) || !c[k].length) throw new Error(`${label}: copy.${k} missing or empty`);
     }
   }
@@ -1020,7 +1118,7 @@ function build(page, lang) {
   hero.next('.gold-divider').remove();
   hero.remove();
   const main = page.kind !== 'family' ? listingHtml(lang, page)
-    : page.node.layout === 'silo' ? siloHtml(lang, page) : familyHtml(lang, page);
+    : page.node.layout === 'silo' ? siloHtml(lang, page) : page.node.layout === 'bores' ? boresHtml(lang, page) : familyHtml(lang, page);
   // Family or category with filters: the rail is left empty for them (breadcrumbs carry the navigation); otherwise the tree.
   const withTable = page.kind === 'family' && hasFilters(page.node);
   const withGrid = !!(page.node && page.node.filterGrid);
@@ -1092,6 +1190,19 @@ ${withGrid || page.node.specs.facets ? FACETS_JS : FILTERS_JS}
 </script>
 `);
   }
+
+  // Table header under the site header, whose height changes with scrolling; a link to a folded section opens it
+  if (page.node && page.node.layout === 'bores') $('body').append(`<script>
+(function () {
+  var nav = document.getElementById('navbar'), root = document.documentElement;
+  function height() { root.style.setProperty('--nav-h', Math.round(nav.getBoundingClientRect().height) + 'px'); }
+  function unfold() { var d = document.getElementById(location.hash.slice(1)); if (d && d.tagName === 'DETAILS') d.open = true; }
+  height(); unfold();
+  if (window.ResizeObserver) new ResizeObserver(height).observe(nav);
+  window.addEventListener('hashchange', unfold);
+})();
+</script>
+`);
 
   if (page.node && page.node.capUnits) $('body').append(`<script type="application/json" id="unit-defs">${unitDefs(lang, page.node)}</script>
 <script>

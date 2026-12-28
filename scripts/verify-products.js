@@ -39,7 +39,8 @@ const PAGES = ['products/index.html', 'products/power-transmission-equipment/ind
 
 // Spec §7: facts strip directly after the one-line description, above the hero.
 const FAMILY_ORDER = 'crumbs h1 fam-desc #facts fam-hero #specs #how #build #apps #support #faq fam-cta';
-const QD_ORDER = 'crumbs fam-top #facts #features fam-sheet #geometry #specs #metric #hub #how #build #apps #support #faq fam-cta';
+const QD_ORDER = 'crumbs fam-top bores-duo bores-folds';
+const QD_SECTIONS = '#specs #metric #geometry #features #hub #how #build #apps #support #faq';   // M, N and P have no metric series and no hub sheet
 const DCP_ORDER = 'crumbs fam-top #facts #geometry #how #build #apps #support #faq fam-cta';
 const SILO_ORDER = 'crumbs silo-top #specs #equipment #build #delivery #apps fam-cta';
 
@@ -86,7 +87,7 @@ for (const lang of LANGS) {
       }
     });
     if (rel.includes('ocr-rp-series') || rel.includes('cement-silos') || rel.includes('dynamic-cone') || /qd-(\w+-)?bushings/.test(rel)) {
-      const wantOrder = rel.includes('cement-silos') ? SILO_ORDER : rel.includes('dynamic-cone') ? DCP_ORDER : /qd-(\w+-)?bushings/.test(rel) ? (/\/qd-[mnp]-/.test(rel) ? QD_ORDER.replace(' #metric #hub', '') : QD_ORDER) : FAMILY_ORDER;
+      const wantOrder = rel.includes('cement-silos') ? SILO_ORDER : rel.includes('dynamic-cone') ? DCP_ORDER : /qd-(\w+-)?bushings/.test(rel) ? QD_ORDER : FAMILY_ORDER;
       const order = $('.prod-main').children().map((_, el) => {
         const id = $(el).attr('id');
         if (id) return `#${id}`;
@@ -94,6 +95,13 @@ for (const lang of LANGS) {
         return cls || el.tagName;
       }).get().join(' ');
       check(order === wantOrder, `${file}: family section order is "${order}", expected "${wantOrder}"`);
+      if (wantOrder === QD_ORDER) {
+        const ids = $('.bores-duo section, .bores-folds > details').map((_, el) => `#${$(el).attr('id')}`).get().join(' ');
+        const want = /\/qd-[mnp]-/.test(rel) ? QD_SECTIONS.replace(' #metric', '').replace(' #hub', '') : QD_SECTIONS;
+        check(ids === want, `${file}: bushing sections are "${ids}", expected "${want}"`);
+        check($('.bores-folds > details[open]').length === 0 && $('.bores-folds > details > summary > h2').length === $('.bores-folds > details').length, `${file}: folded sections must be closed and headed`);
+        check($('.prod-main .cta-btn').length === 0, `${file}: button in a bushing page (owner request: none)`);
+      }
     }
     if (lang !== 'en') {
       const bad = raw.match(/(^|[^/\w.-])assets\/[^"' )]*/g) || [];
@@ -112,6 +120,44 @@ const FILTER_SRC = fs.readFileSync(path.join(__dirname, 'products-filters.js'), 
 const FACET_SRC = fs.readFileSync(path.join(__dirname, 'products-facets.js'), 'utf-8').replace(/\r\n/g, '\n').trim();
 const PUBSET = T.published(NODES);
 const PN = NODES.filter((n) => PUBSET.has(n.id));
+// Bore tables of a bushing size: columns, every row against the data, data sheet line, one part per series
+function boreTables($, file, fam, lang) {
+  const own = fam.sheets.map((d) => d.file);
+  const sheet = (sel, want) => {
+    const a = $(sel).find('caption a.pdf-line');
+    check(a.length === 1 && a.attr('href') === `/${want}` && a.attr('download') !== undefined && a.find('img').length === 1 && fs.existsSync(path.join(ROOT, want)), `${file}: ${sel} needs one data sheet line to ${want}`);
+  };
+  const heads = (sel, keys) => {
+    const got = $(sel).find('thead th[scope="col"]').map((_, el) => $(el).text().trim()).get().join('|');
+    const want = keys.map(([k, u]) => `${UI[k][lang]} (${u})`).join('|');
+    check(got === want, `${file}: ${sel} headers "${got}", expected "${want}"`);
+    const box = $(sel).find('table').parent();
+    check(box.attr('role') === 'region' && $(`#${box.attr('aria-labelledby')}`).is('h2'), `${file}: ${sel} table region without its heading`);
+  };
+  const cells = (tr) => tr.children().map((_, el) => $(el).text().trim()).get().join('|');
+  heads('#specs', [['col_bore', 'in'], ['col_mkeyway', 'in'], ['col_lb', 'lb'], ['col_kg', 'kg']]);
+  sheet('#specs', own[0]);
+  const trs = $('#specs tbody tr');
+  const bad = fam.specs.rows.filter((r, i) => {
+    const tr = trs.eq(i);
+    const key = r.keywidth === '—' ? '—' : `${r.keywidth} × ${r.keydepth}`;
+    return tr.attr('id') !== r.id || tr.attr('data-bore') !== r.bore || tr.attr('hidden') !== undefined || !tr.children().eq(0).is('th[scope="row"]')
+      || cells(tr) !== [r.bore, key, r.lb, r.kg].join('|');
+  });
+  check(trs.length === fam.specs.rows.length && !bad.length, `${file}: bore rows differ from the data: ${bad.slice(0, 5).map((r) => r.id)}`);
+  const m = fam.metric && fam.copy[lang].metric;
+  if (m) {
+    heads('#metric', [['col_mbore', 'mm'], ['col_mkey', 'mm'], ['col_mkeyway', 'mm'], ['col_kg', 'kg'], ['col_lb', 'lb']]);
+    sheet('#metric', own[1]);
+    const mtr = $('#metric tbody tr');
+    check(m.bores.every((r, i) => cells(mtr.eq(i)) === r.join('|')), `${file}: metric bore rows differ from the data`);
+    check($('#metric .bore-warn').text().trim() === m.warning, `${file}: thread warning missing above the metric bores`);
+  }
+  if (fam.hub) sheet('#hub', fam.hub.sheet);
+  for (const id of ['#geometry', '#features']) {
+    check($(`${id} .u-inch table`).length === (m ? 1 : 0) && $(`${id} .u-metric table`).length === (m ? 1 : 0) && $(`${id} table`).length === (m ? 2 : 1), `${file}: ${id} needs one table per series`);
+  }
+}
 for (const fam of PN.filter((n) => n.specs && n.specs.rows && n.specs.rows.length)) {
   const cols = fam.specs.columns;
   const rows = fam.specs.rows;
@@ -121,9 +167,12 @@ for (const fam of PN.filter((n) => n.specs && n.specs.rows && n.specs.rows.lengt
     const abs = path.join(ROOT, file);
     if (!fs.existsSync(abs)) { check(false, `${file}: missing (family with rows)`); continue; }
     const $ = cheerio.load(fs.readFileSync(abs, 'utf-8'));
+    const bores = fam.layout === 'bores';   // bushing sizes: own columns, checked in boreTables()
     const table = $('#specs table.spec-table');
     check(table.length === 1, `${file}: expected one table.spec-table inside #specs, found ${table.length}`);
     if (table.length !== 1) continue;
+    if (bores) boreTables($, file, fam, lang);
+    else {
     const capId = table.find('caption').attr('id');
     check(table.find('caption').text().trim() !== '' && !!capId, `${file}: spec table caption missing, empty or without id`);
     const scroll = table.parent('.spec-scroll');
@@ -195,6 +244,7 @@ for (const fam of PN.filter((n) => n.specs && n.specs.rows && n.specs.rows.lengt
       }
     });
     check(bad.length === 0, `${file}: ${bad.length} table problem(s): ${bad.slice(0, 5).join('; ')}`);
+    }
     // A table with no filterable column has no filter script and keeps the tree in the rail
     if (!cols.some((c) => c.filter)) {
       check($('script#filter-defs').length === 0 && $('.filters, .spec-filter-slot').length === 0, `${file}: filter markup on a table with no filterable column`);
@@ -258,7 +308,7 @@ for (const fam of PN.filter((n) => n.specs && n.specs.rows && n.specs.rows.lengt
     check(!/localStorage|document\.cookie|fetch\(|XMLHttpRequest/.test(FILTER_SRC + FACET_SRC), `${file}: filter script uses storage or network`);
     check($('.prod-rail').children().length === 0, `${file}: rail must be empty in static HTML on a family with rows (JS puts the filters there)`);
     check($('.cat-tree').length === 0, `${file}: no Categories tree on a family with spec filters`);
-    check($('#specs .spec-filter-slot').length === 1, `${file}: #specs needs one .spec-filter-slot for the phone filters`);
+    check($(bores ? '.bores-main > .spec-filter-slot' : '#specs .spec-filter-slot').length === 1, `${file}: one .spec-filter-slot needed above the table for the phone filters`);
   }
 }
 

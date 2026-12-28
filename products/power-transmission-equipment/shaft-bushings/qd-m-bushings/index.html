@@ -401,8 +401,7 @@ footer{background:#F4F3EF;border-top:2px solid var(--gold);padding:16px 60px;pos
 @media (max-width:1100px){.products-page .geom-side .geom-table{font-size:13px;}.products-page .geom-side .geom-table th,.products-page .geom-side .geom-table td{padding:6px;}.products-page .geom-side .geom-table thead th{font-size:12px;letter-spacing:.3px;}}
 .products-page .geom-drawing{margin:0;padding:12px;background:#fff;border:1px solid var(--border);display:flex;flex-direction:column;justify-content:center;}
 .products-page .geom-drawing figcaption{color:#444;font-size:12px;line-height:1.4;margin-top:8px;}
-.products-page .fam-sheet .cta-btn,.products-page .hub-sheet .cta-btn{display:inline-block;}
-.products-page .hub-sheet{margin:20px 0 0;}.products-page #hub .hub-sheet a.cta-btn{color:var(--ink);text-decoration:none;}
+.products-page .fam-sheet .cta-btn{display:inline-block;}
 .products-page .geom-scroll{overflow-x:auto;border:1px solid var(--border);margin:16px 0 0;}
 .products-page .geom-scroll:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
 .products-page .geom-table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums;}
@@ -539,6 +538,42 @@ footer{background:#F4F3EF;border-top:2px solid var(--gold);padding:16px 60px;pos
 }
 @media(max-width:768px){.products-page.page-section{padding-top:140px;}}
 @media(max-width:340px){.products-page .cat-tree-box{padding:4px 12px;}.products-page .cat-tree-root>li>a{font-size:14px;letter-spacing:0;}.products-page .tree-branch>a{padding-right:44px;}}
+/* Bushing size pages (layout 'bores') */
+.products-page .prod-main:has(.bores-duo){max-width:1080px;}
+.products-page .prod-main:has(.bores-duo) .fam-top{grid-template-columns:minmax(0,1fr) 120px;gap:24px;margin:0 0 18px;}
+.products-page .prod-main:has(.bores-duo) .fam-desc{font-size:15px;line-height:1.5;}
+.products-page .bores-duo{display:grid;grid-template-columns:minmax(330px,2fr) minmax(0,3fr);gap:28px;align-items:start;}
+.products-page .bores-main,.products-page .bores-side{min-width:0;}
+.products-page .bores-duo .content-block{margin:0 0 22px;}
+.products-page .bores-duo h2{font-size:19px;margin:0 0 8px;}
+.products-page .bore-scroll{border:1px solid var(--border);}
+.products-page .bore-scroll:focus{outline:none;}
+.products-page .bores-duo .spec-table th,.products-page .bores-duo .spec-table td{padding:2px 8px;line-height:21px;}
+.products-page .bores-duo .spec-table thead th{top:var(--nav-h,102px);padding:5px 6px;letter-spacing:.4px;white-space:normal;}
+.products-page .bores-duo .spec-table .unit{white-space:nowrap;}
+.products-page .bores-duo .spec-table caption{padding:0;border-bottom:1px solid var(--border);}
+.products-page .bores-duo .spec-none td{white-space:normal;padding:12px;}
+.products-page .pdf-line{display:flex;align-items:center;gap:10px;min-height:44px;box-sizing:border-box;padding:5px 8px;color:var(--text);font-size:14px;font-weight:600;text-align:left;text-decoration:none;}
+.products-page .pdf-line img{padding:2px;background:#fff;border-radius:5px;}
+.products-page .pdf-line:hover,.products-page .pdf-line:focus-visible{color:var(--gold);text-decoration:underline;}
+.products-page .pdf-line:focus-visible{outline:2px solid var(--gold);outline-offset:-2px;}
+.products-page .bores-duo .geom-scroll{margin:0;}
+.products-page .bores-duo .geom-table{font-size:14px;}
+.products-page .bores-duo .geom-table th,.products-page .bores-duo .geom-table td,.products-page .fold .geom-table th,.products-page .fold .geom-table td{padding:3px 10px;line-height:20px;vertical-align:top;}
+.products-page #features .geom-table tbody th{width:32%;color:var(--text-2);}
+.products-page .bores-duo .geom-drawing{padding:8px;margin:0 0 8px;}
+.products-page .bores-duo .geom-drawing img{max-height:290px;object-fit:contain;}
+.products-page .content-block .bore-note{max-width:none;margin:8px 0 0;font-size:13px;line-height:1.5;color:var(--text-2);}
+.products-page .content-block .bore-warn{margin:0 0 8px;padding:6px 10px;border:1px solid var(--gold);font-size:14px;line-height:1.4;}
+.products-page [data-units="inch"] .u-metric,.products-page [data-units="metric"] .u-inch{display:none;}
+.products-page .bores-folds{border-top:1px solid var(--border);}
+.products-page .fold{border-bottom:1px solid var(--border);scroll-margin-top:140px;}
+.products-page .fold>summary{cursor:pointer;padding:10px 0;min-height:44px;box-sizing:border-box;color:var(--gold);}
+.products-page .fold>summary h2{display:inline;margin:0;font-size:18px;}
+.products-page .fold>summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
+.products-page .fold .content-block{margin:4px 0 18px;}
+@media(max-width:1180px){.products-page .bores-duo{grid-template-columns:minmax(0,1fr);gap:8px;}}
+@media(max-width:899px){.products-page .prod-main:has(.bores-duo) .fam-top{grid-template-columns:minmax(0,1fr) 88px;gap:16px;}.products-page .bores-duo .spec-table th,.products-page .bores-duo .spec-table td{padding:4px 5px;}}
 </style>
 </head>
 <body>
@@ -620,12 +655,86 @@ footer{background:#F4F3EF;border-top:2px solid var(--gold);padding:16px 60px;pos
         </div>
         <figure><picture><source type="image/webp" srcset="/assets/products/qd-m-bushings/render.webp"><img src="/assets/products/qd-m-bushings/render.jpg" width="848" height="928" alt="Q2M QD Type 2 - Size M bushing with keyway, saw cut, set screw hole and four threaded flange holes" decoding="async"></picture></figure>
       </div>
-      <section id="facts" class="facts-strip">
-        <div class="fact"><strong>Type 2 - Size M</strong><span>standard QD size</span></div>
-        <div class="fact"><strong>40 bores</strong><span>1-15/16 to 5-1/2 in</span></div>
-        <div class="fact"><strong>85,000 lb·in</strong><span>bushing torque capacity</span></div>
-        <div class="fact"><strong>3/4 in per ft</strong><span>taper on diameter</span></div>
-        <div class="fact"><strong>4 bolts</strong><span>to fit, 2 to remove</span></div>
+      <div class="bores-duo">
+      <div class="bores-main">
+      <div class="spec-filter-slot"></div>
+      <section id="specs" class="content-block">
+        <h2 id="specs-h">40 bores, keyways and weights</h2>
+        <div class="bore-scroll" tabindex="-1" role="region" aria-labelledby="specs-h">
+          <table class="spec-table">
+            <caption><a class="pdf-line" href="/assets/products/qd-m-bushings/datasheets/Q2M-QD-Bushing-Type-2-M-size-inch-data-sheet.pdf" download=""><img src="/assets/products/icons/pdf-datasheet.webp" width="28" height="28" alt="" decoding="async"><span>Inch data sheet (PDF)</span></a></caption>
+            <thead><tr><th scope="col"><span class="col-name">Bore</span> <span class="unit">(in)</span></th><th scope="col"><span class="col-name">Keyway</span> <span class="unit">(in)</span></th><th scope="col"><span class="col-name">Weight</span> <span class="unit">(lb)</span></th><th scope="col"><span class="col-name">Weight</span> <span class="unit">(kg)</span></th></tr></thead>
+            <tbody>
+            <tr id="QD-M-1.9375" data-units="inch" data-bore="1-15/16" data-keywidth="1/2" data-keydepth="1/4" data-lb="59.7" data-kg="27.1"><th scope="row">1-15/16</th><td>1/2 × 1/4</td><td>59.7</td><td>27.1</td></tr>
+            <tr id="QD-M-2" data-units="inch" data-bore="2" data-keywidth="1/2" data-keydepth="1/4" data-lb="59.4" data-kg="26.9"><th scope="row">2</th><td>1/2 × 1/4</td><td>59.4</td><td>26.9</td></tr>
+            <tr id="QD-M-2.1875" data-units="inch" data-bore="2-3/16" data-keywidth="1/2" data-keydepth="1/4" data-lb="58.3" data-kg="26.4"><th scope="row">2-3/16</th><td>1/2 × 1/4</td><td>58.3</td><td>26.4</td></tr>
+            <tr id="QD-M-2.25" data-units="inch" data-bore="2-1/4" data-keywidth="1/2" data-keydepth="1/4" data-lb="57.9" data-kg="26.3"><th scope="row">2-1/4</th><td>1/2 × 1/4</td><td>57.9</td><td>26.3</td></tr>
+            <tr id="QD-M-2.375" data-units="inch" data-bore="2-3/8" data-keywidth="5/8" data-keydepth="5/16" data-lb="57.0" data-kg="25.9"><th scope="row">2-3/8</th><td>5/8 × 5/16</td><td>57.0</td><td>25.9</td></tr>
+            <tr id="QD-M-2.4375" data-units="inch" data-bore="2-7/16" data-keywidth="5/8" data-keydepth="5/16" data-lb="56.6" data-kg="25.7"><th scope="row">2-7/16</th><td>5/8 × 5/16</td><td>56.6</td><td>25.7</td></tr>
+            <tr id="QD-M-2.5" data-units="inch" data-bore="2-1/2" data-keywidth="5/8" data-keydepth="5/16" data-lb="56.2" data-kg="25.5"><th scope="row">2-1/2</th><td>5/8 × 5/16</td><td>56.2</td><td>25.5</td></tr>
+            <tr id="QD-M-2.625" data-units="inch" data-bore="2-5/8" data-keywidth="5/8" data-keydepth="5/16" data-lb="55.3" data-kg="25.1"><th scope="row">2-5/8</th><td>5/8 × 5/16</td><td>55.3</td><td>25.1</td></tr>
+            <tr id="QD-M-2.6875" data-units="inch" data-bore="2-11/16" data-keywidth="5/8" data-keydepth="5/16" data-lb="54.9" data-kg="24.9"><th scope="row">2-11/16</th><td>5/8 × 5/16</td><td>54.9</td><td>24.9</td></tr>
+            <tr id="QD-M-2.75" data-units="inch" data-bore="2-3/4" data-keywidth="5/8" data-keydepth="5/16" data-lb="54.4" data-kg="24.7"><th scope="row">2-3/4</th><td>5/8 × 5/16</td><td>54.4</td><td>24.7</td></tr>
+            <tr id="QD-M-2.875" data-units="inch" data-bore="2-7/8" data-keywidth="3/4" data-keydepth="3/8" data-lb="53.3" data-kg="24.2"><th scope="row">2-7/8</th><td>3/4 × 3/8</td><td>53.3</td><td>24.2</td></tr>
+            <tr id="QD-M-2.9375" data-units="inch" data-bore="2-15/16" data-keywidth="3/4" data-keydepth="3/8" data-lb="52.8" data-kg="24.0"><th scope="row">2-15/16</th><td>3/4 × 3/8</td><td>52.8</td><td>24.0</td></tr>
+            <tr id="QD-M-3" data-units="inch" data-bore="3" data-keywidth="3/4" data-keydepth="3/8" data-lb="52.3" data-kg="23.7"><th scope="row">3</th><td>3/4 × 3/8</td><td>52.3</td><td>23.7</td></tr>
+            <tr id="QD-M-3.125" data-units="inch" data-bore="3-1/8" data-keywidth="3/4" data-keydepth="3/8" data-lb="51.3" data-kg="23.3"><th scope="row">3-1/8</th><td>3/4 × 3/8</td><td>51.3</td><td>23.3</td></tr>
+            <tr id="QD-M-3.1875" data-units="inch" data-bore="3-3/16" data-keywidth="3/4" data-keydepth="3/8" data-lb="50.7" data-kg="23.0"><th scope="row">3-3/16</th><td>3/4 × 3/8</td><td>50.7</td><td>23.0</td></tr>
+            <tr id="QD-M-3.25" data-units="inch" data-bore="3-1/4" data-keywidth="3/4" data-keydepth="3/8" data-lb="50.2" data-kg="22.8"><th scope="row">3-1/4</th><td>3/4 × 3/8</td><td>50.2</td><td>22.8</td></tr>
+            <tr id="QD-M-3.375" data-units="inch" data-bore="3-3/8" data-keywidth="7/8" data-keydepth="7/16" data-lb="48.9" data-kg="22.2"><th scope="row">3-3/8</th><td>7/8 × 7/16</td><td>48.9</td><td>22.2</td></tr>
+            <tr id="QD-M-3.4375" data-units="inch" data-bore="3-7/16" data-keywidth="7/8" data-keydepth="7/16" data-lb="48.3" data-kg="21.9"><th scope="row">3-7/16</th><td>7/8 × 7/16</td><td>48.3</td><td>21.9</td></tr>
+            <tr id="QD-M-3.5" data-units="inch" data-bore="3-1/2" data-keywidth="7/8" data-keydepth="7/16" data-lb="47.7" data-kg="21.7"><th scope="row">3-1/2</th><td>7/8 × 7/16</td><td>47.7</td><td>21.7</td></tr>
+            <tr id="QD-M-3.625" data-units="inch" data-bore="3-5/8" data-keywidth="7/8" data-keydepth="7/16" data-lb="46.5" data-kg="21.1"><th scope="row">3-5/8</th><td>7/8 × 7/16</td><td>46.5</td><td>21.1</td></tr>
+            <tr id="QD-M-3.6875" data-units="inch" data-bore="3-11/16" data-keywidth="7/8" data-keydepth="7/16" data-lb="45.9" data-kg="20.8"><th scope="row">3-11/16</th><td>7/8 × 7/16</td><td>45.9</td><td>20.8</td></tr>
+            <tr id="QD-M-3.75" data-units="inch" data-bore="3-3/4" data-keywidth="7/8" data-keydepth="7/16" data-lb="45.3" data-kg="20.5"><th scope="row">3-3/4</th><td>7/8 × 7/16</td><td>45.3</td><td>20.5</td></tr>
+            <tr id="QD-M-3.875" data-units="inch" data-bore="3-7/8" data-keywidth="1" data-keydepth="1/2" data-lb="43.8" data-kg="19.9"><th scope="row">3-7/8</th><td>1 × 1/2</td><td>43.8</td><td>19.9</td></tr>
+            <tr id="QD-M-3.9375" data-units="inch" data-bore="3-15/16" data-keywidth="1" data-keydepth="1/2" data-lb="43.1" data-kg="19.6"><th scope="row">3-15/16</th><td>1 × 1/2</td><td>43.1</td><td>19.6</td></tr>
+            <tr id="QD-M-4" data-units="inch" data-bore="4" data-keywidth="1" data-keydepth="1/2" data-lb="42.4" data-kg="19.2"><th scope="row">4</th><td>1 × 1/2</td><td>42.4</td><td>19.2</td></tr>
+            <tr id="QD-M-4.125" data-units="inch" data-bore="4-1/8" data-keywidth="1" data-keydepth="1/2" data-lb="41.0" data-kg="18.6"><th scope="row">4-1/8</th><td>1 × 1/2</td><td>41.0</td><td>18.6</td></tr>
+            <tr id="QD-M-4.1875" data-units="inch" data-bore="4-3/16" data-keywidth="1" data-keydepth="1/2" data-lb="40.3" data-kg="18.3"><th scope="row">4-3/16</th><td>1 × 1/2</td><td>40.3</td><td>18.3</td></tr>
+            <tr id="QD-M-4.25" data-units="inch" data-bore="4-1/4" data-keywidth="1" data-keydepth="1/2" data-lb="39.6" data-kg="18.0"><th scope="row">4-1/4</th><td>1 × 1/2</td><td>39.6</td><td>18.0</td></tr>
+            <tr id="QD-M-4.375" data-units="inch" data-bore="4-3/8" data-keywidth="1" data-keydepth="1/2" data-lb="38.1" data-kg="17.3"><th scope="row">4-3/8</th><td>1 × 1/2</td><td>38.1</td><td>17.3</td></tr>
+            <tr id="QD-M-4.4375" data-units="inch" data-bore="4-7/16" data-keywidth="1" data-keydepth="1/2" data-lb="37.4" data-kg="17.0"><th scope="row">4-7/16</th><td>1 × 1/2</td><td>37.4</td><td>17.0</td></tr>
+            <tr id="QD-M-4.5" data-units="inch" data-bore="4-1/2" data-keywidth="1" data-keydepth="1/2" data-lb="36.6" data-kg="16.6"><th scope="row">4-1/2</th><td>1 × 1/2</td><td>36.6</td><td>16.6</td></tr>
+            <tr id="QD-M-4.6875" data-units="inch" data-bore="4-11/16" data-keywidth="1-1/4" data-keydepth="5/8" data-lb="33.8" data-kg="15.3"><th scope="row">4-11/16</th><td>1-1/4 × 5/8</td><td>33.8</td><td>15.3</td></tr>
+            <tr id="QD-M-4.75" data-units="inch" data-bore="4-3/4" data-keywidth="1-1/4" data-keydepth="5/8" data-lb="33.0" data-kg="15.0"><th scope="row">4-3/4</th><td>1-1/4 × 5/8</td><td>33.0</td><td>15.0</td></tr>
+            <tr id="QD-M-4.875" data-units="inch" data-bore="4-7/8" data-keywidth="1-1/4" data-keydepth="1/4 †" data-lb="32.1" data-kg="14.6"><th scope="row">4-7/8</th><td>1-1/4 × 1/4 †</td><td>32.1</td><td>14.6</td></tr>
+            <tr id="QD-M-4.9375" data-units="inch" data-bore="4-15/16" data-keywidth="1-1/4" data-keydepth="1/4 †" data-lb="31.3" data-kg="14.2"><th scope="row">4-15/16</th><td>1-1/4 × 1/4 †</td><td>31.3</td><td>14.2</td></tr>
+            <tr id="QD-M-5" data-units="inch" data-bore="5" data-keywidth="1-1/4" data-keydepth="1/4 †" data-lb="30.4" data-kg="13.8"><th scope="row">5</th><td>1-1/4 × 1/4 †</td><td>30.4</td><td>13.8</td></tr>
+            <tr id="QD-M-5.1875" data-units="inch" data-bore="5-3/16" data-keywidth="1-1/4" data-keydepth="1/4 †" data-lb="27.8" data-kg="12.6"><th scope="row">5-3/16</th><td>1-1/4 × 1/4 †</td><td>27.8</td><td>12.6</td></tr>
+            <tr id="QD-M-5.25" data-units="inch" data-bore="5-1/4" data-keywidth="1-1/4" data-keydepth="1/4 †" data-lb="26.9" data-kg="12.2"><th scope="row">5-1/4</th><td>1-1/4 × 1/4 †</td><td>26.9</td><td>12.2</td></tr>
+            <tr id="QD-M-5.4375" data-units="inch" data-bore="5-7/16" data-keywidth="1-1/4" data-keydepth="1/4 †" data-lb="24.2" data-kg="11.0"><th scope="row">5-7/16</th><td>1-1/4 × 1/4 †</td><td>24.2</td><td>11.0</td></tr>
+            <tr id="QD-M-5.5" data-units="inch" data-bore="5-1/2" data-keywidth="1-1/4" data-keydepth="1/4 †" data-lb="23.2" data-kg="10.5"><th scope="row">5-1/2</th><td>1-1/4 × 1/4 †</td><td>23.2</td><td>10.5</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="bore-note">Keyway: width × depth. Keyway width is the key width; depth is the keyseat depth in the bushing. † Shallow keyway: rectangular key supplied, for a standard depth shaft keyseat. Keys for standard keyways are not included. Weights are calculated for ductile iron, without hardware. Other bores on application.</p>
+      </section>
+      </div>
+      <div class="bores-side">
+      <section id="geometry" class="content-block">
+        <h2>Dimensions</h2>
+
+          <figure class="geom-drawing">
+            <picture><source type="image/webp" srcset="/assets/products/qd-m-bushings/bushing-drawing.webp"><img src="/assets/products/qd-m-bushings/bushing-drawing.jpg" width="1600" height="977" alt="Drawing of the QD Type 2 - Size M bushing: view on the taper end and section through the bolt holes, with dimension letters A, B, D, E, F, L and BC" decoding="async"></picture>
+            <figcaption>Letters refer to the dimensions table.</figcaption>
+          </figure>
+        <div class="geom-scroll" tabindex="0" role="region" aria-label="Dimensions">
+          <table class="geom-table">
+            <thead><tr><th scope="col">Ref</th><th scope="col">Dimension</th><th scope="col">in</th></tr></thead>
+            <tbody>
+            <tr><th scope="row">A</th><td>Flange thickness</td><td>1.250</td></tr>
+            <tr><th scope="row">B</th><td>Taper diameter, 0.423 in from flange</td><td>6.500</td></tr>
+            <tr><th scope="row">D</th><td>Flange diameter</td><td>9.000</td></tr>
+            <tr><th scope="row">E</th><td>Length behind flange</td><td>5.500</td></tr>
+            <tr><th scope="row">F</th><td>Taper length</td><td>5.077</td></tr>
+            <tr><th scope="row">L</th><td>Overall length</td><td>6.750</td></tr>
+            <tr><th scope="row">BC</th><td>Bolt circle</td><td>7.875</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="bore-note">Dimensions are for selection. Confirm the mating hub, shaft and key sizes before ordering.</p>
+        <p class="bore-note">‡ Torque capacity is for the bushing in its hub, with a clean dry taper and bolts at 225 lb·ft, before any drive service factor.</p>
       </section>
       <section id="features" class="content-block">
         <h2>Specifications</h2>
@@ -648,89 +757,18 @@ footer{background:#F4F3EF;border-top:2px solid var(--gold);padding:16px 60px;pos
           </table>
         </div>
       </section>
-      <p class="fam-sheet"><a class="cta-btn cta-btn-primary" href="/assets/products/qd-m-bushings/datasheets/Q2M-QD-Bushing-Type-2-M-size-inch-data-sheet.pdf" style="margin:0 10px 10px 0" download="">Inch data sheet (PDF)</a></p>
-      <section id="geometry" class="content-block">
-        <h2>Dimensions</h2>
-        <p>Dimensions are for selection. Confirm the mating hub, shaft and key sizes before ordering. ‡ Torque capacity is for the bushing in its hub, with a clean dry taper and bolts at 225 lb·ft, before any drive service factor.</p>
-        <div class="geom-side">
-          <figure class="geom-drawing">
-            <picture><source type="image/webp" srcset="/assets/products/qd-m-bushings/bushing-drawing.webp"><img src="/assets/products/qd-m-bushings/bushing-drawing.jpg" width="1600" height="977" alt="Drawing of the QD Type 2 - Size M bushing: view on the taper end and section through the bolt holes, with dimension letters A, B, D, E, F, L and BC" decoding="async"></picture>
-            <figcaption>Letters refer to the dimensions table.</figcaption>
-          </figure>
-        <div class="geom-scroll" tabindex="0" role="region" aria-label="Dimensions">
-          <table class="geom-table">
-            <thead><tr><th scope="col">Ref</th><th scope="col">Dimension</th><th scope="col">in</th></tr></thead>
-            <tbody>
-            <tr><th scope="row">A</th><td>Flange thickness</td><td>1.250</td></tr>
-            <tr><th scope="row">B</th><td>Taper diameter, 0.423 in from flange</td><td>6.500</td></tr>
-            <tr><th scope="row">D</th><td>Flange diameter</td><td>9.000</td></tr>
-            <tr><th scope="row">E</th><td>Length behind flange</td><td>5.500</td></tr>
-            <tr><th scope="row">F</th><td>Taper length</td><td>5.077</td></tr>
-            <tr><th scope="row">L</th><td>Overall length</td><td>6.750</td></tr>
-            <tr><th scope="row">BC</th><td>Bolt circle</td><td>7.875</td></tr>
-            </tbody>
-          </table>
-        </div>
-        </div>
-      </section>
-      <section id="specs" class="content-block">
-        <h2>40 bores, keyways and weights</h2>
-        <div class="spec-filter-slot"></div>
-        <div class="spec-scroll" tabindex="0" role="region" aria-labelledby="spec-cap-qd-m-bushings">
-          <table class="spec-table">
-            <caption id="spec-cap-qd-m-bushings"><span class="cap-title">QD Bushings, Type 2 - Size M: Specifications</span> <span class="cap-note">Keyway width is the key width; depth is the keyseat depth in the bushing. † Shallow keyway: rectangular key supplied, for a standard depth shaft keyseat. Keys for standard keyways are not included. Weights are calculated for ductile iron, without hardware. Other bores on application.</span></caption>
-            <thead><tr><th scope="col" class="col-model"><span class="col-name">Model</span></th><th scope="col" class="num"><span class="col-name">Bore</span> <span class="unit">(in)</span></th><th scope="col" class="num"><span class="col-name">Keyway width</span> <span class="unit">(in)</span></th><th scope="col" class="num"><span class="col-name">Keyway depth</span> <span class="unit">(in)</span></th><th scope="col" class="num"><span class="col-name">Weight</span> <span class="unit">(lb)</span></th><th scope="col" class="num"><span class="col-name">Weight</span> <span class="unit">(kg)</span></th></tr></thead>
-            <tbody>
-            <tr id="QD-M-1.9375" data-units="inch" data-bore="1-15/16" data-keywidth="1/2" data-keydepth="1/4" data-lb="59.7" data-kg="27.1"><th scope="row">QD M 1-15/16</th><td class="num">1-15/16</td><td class="num">1/2</td><td class="num">1/4</td><td class="num">59.7</td><td class="num">27.1</td></tr>
-            <tr id="QD-M-2" data-units="inch" data-bore="2" data-keywidth="1/2" data-keydepth="1/4" data-lb="59.4" data-kg="26.9"><th scope="row">QD M 2</th><td class="num">2</td><td class="num">1/2</td><td class="num">1/4</td><td class="num">59.4</td><td class="num">26.9</td></tr>
-            <tr id="QD-M-2.1875" data-units="inch" data-bore="2-3/16" data-keywidth="1/2" data-keydepth="1/4" data-lb="58.3" data-kg="26.4"><th scope="row">QD M 2-3/16</th><td class="num">2-3/16</td><td class="num">1/2</td><td class="num">1/4</td><td class="num">58.3</td><td class="num">26.4</td></tr>
-            <tr id="QD-M-2.25" data-units="inch" data-bore="2-1/4" data-keywidth="1/2" data-keydepth="1/4" data-lb="57.9" data-kg="26.3"><th scope="row">QD M 2-1/4</th><td class="num">2-1/4</td><td class="num">1/2</td><td class="num">1/4</td><td class="num">57.9</td><td class="num">26.3</td></tr>
-            <tr id="QD-M-2.375" data-units="inch" data-bore="2-3/8" data-keywidth="5/8" data-keydepth="5/16" data-lb="57.0" data-kg="25.9"><th scope="row">QD M 2-3/8</th><td class="num">2-3/8</td><td class="num">5/8</td><td class="num">5/16</td><td class="num">57.0</td><td class="num">25.9</td></tr>
-            <tr id="QD-M-2.4375" data-units="inch" data-bore="2-7/16" data-keywidth="5/8" data-keydepth="5/16" data-lb="56.6" data-kg="25.7"><th scope="row">QD M 2-7/16</th><td class="num">2-7/16</td><td class="num">5/8</td><td class="num">5/16</td><td class="num">56.6</td><td class="num">25.7</td></tr>
-            <tr id="QD-M-2.5" data-units="inch" data-bore="2-1/2" data-keywidth="5/8" data-keydepth="5/16" data-lb="56.2" data-kg="25.5"><th scope="row">QD M 2-1/2</th><td class="num">2-1/2</td><td class="num">5/8</td><td class="num">5/16</td><td class="num">56.2</td><td class="num">25.5</td></tr>
-            <tr id="QD-M-2.625" data-units="inch" data-bore="2-5/8" data-keywidth="5/8" data-keydepth="5/16" data-lb="55.3" data-kg="25.1"><th scope="row">QD M 2-5/8</th><td class="num">2-5/8</td><td class="num">5/8</td><td class="num">5/16</td><td class="num">55.3</td><td class="num">25.1</td></tr>
-            <tr id="QD-M-2.6875" data-units="inch" data-bore="2-11/16" data-keywidth="5/8" data-keydepth="5/16" data-lb="54.9" data-kg="24.9"><th scope="row">QD M 2-11/16</th><td class="num">2-11/16</td><td class="num">5/8</td><td class="num">5/16</td><td class="num">54.9</td><td class="num">24.9</td></tr>
-            <tr id="QD-M-2.75" data-units="inch" data-bore="2-3/4" data-keywidth="5/8" data-keydepth="5/16" data-lb="54.4" data-kg="24.7"><th scope="row">QD M 2-3/4</th><td class="num">2-3/4</td><td class="num">5/8</td><td class="num">5/16</td><td class="num">54.4</td><td class="num">24.7</td></tr>
-            <tr id="QD-M-2.875" data-units="inch" data-bore="2-7/8" data-keywidth="3/4" data-keydepth="3/8" data-lb="53.3" data-kg="24.2"><th scope="row">QD M 2-7/8</th><td class="num">2-7/8</td><td class="num">3/4</td><td class="num">3/8</td><td class="num">53.3</td><td class="num">24.2</td></tr>
-            <tr id="QD-M-2.9375" data-units="inch" data-bore="2-15/16" data-keywidth="3/4" data-keydepth="3/8" data-lb="52.8" data-kg="24.0"><th scope="row">QD M 2-15/16</th><td class="num">2-15/16</td><td class="num">3/4</td><td class="num">3/8</td><td class="num">52.8</td><td class="num">24.0</td></tr>
-            <tr id="QD-M-3" data-units="inch" data-bore="3" data-keywidth="3/4" data-keydepth="3/8" data-lb="52.3" data-kg="23.7"><th scope="row">QD M 3</th><td class="num">3</td><td class="num">3/4</td><td class="num">3/8</td><td class="num">52.3</td><td class="num">23.7</td></tr>
-            <tr id="QD-M-3.125" data-units="inch" data-bore="3-1/8" data-keywidth="3/4" data-keydepth="3/8" data-lb="51.3" data-kg="23.3"><th scope="row">QD M 3-1/8</th><td class="num">3-1/8</td><td class="num">3/4</td><td class="num">3/8</td><td class="num">51.3</td><td class="num">23.3</td></tr>
-            <tr id="QD-M-3.1875" data-units="inch" data-bore="3-3/16" data-keywidth="3/4" data-keydepth="3/8" data-lb="50.7" data-kg="23.0"><th scope="row">QD M 3-3/16</th><td class="num">3-3/16</td><td class="num">3/4</td><td class="num">3/8</td><td class="num">50.7</td><td class="num">23.0</td></tr>
-            <tr id="QD-M-3.25" data-units="inch" data-bore="3-1/4" data-keywidth="3/4" data-keydepth="3/8" data-lb="50.2" data-kg="22.8"><th scope="row">QD M 3-1/4</th><td class="num">3-1/4</td><td class="num">3/4</td><td class="num">3/8</td><td class="num">50.2</td><td class="num">22.8</td></tr>
-            <tr id="QD-M-3.375" data-units="inch" data-bore="3-3/8" data-keywidth="7/8" data-keydepth="7/16" data-lb="48.9" data-kg="22.2"><th scope="row">QD M 3-3/8</th><td class="num">3-3/8</td><td class="num">7/8</td><td class="num">7/16</td><td class="num">48.9</td><td class="num">22.2</td></tr>
-            <tr id="QD-M-3.4375" data-units="inch" data-bore="3-7/16" data-keywidth="7/8" data-keydepth="7/16" data-lb="48.3" data-kg="21.9"><th scope="row">QD M 3-7/16</th><td class="num">3-7/16</td><td class="num">7/8</td><td class="num">7/16</td><td class="num">48.3</td><td class="num">21.9</td></tr>
-            <tr id="QD-M-3.5" data-units="inch" data-bore="3-1/2" data-keywidth="7/8" data-keydepth="7/16" data-lb="47.7" data-kg="21.7"><th scope="row">QD M 3-1/2</th><td class="num">3-1/2</td><td class="num">7/8</td><td class="num">7/16</td><td class="num">47.7</td><td class="num">21.7</td></tr>
-            <tr id="QD-M-3.625" data-units="inch" data-bore="3-5/8" data-keywidth="7/8" data-keydepth="7/16" data-lb="46.5" data-kg="21.1"><th scope="row">QD M 3-5/8</th><td class="num">3-5/8</td><td class="num">7/8</td><td class="num">7/16</td><td class="num">46.5</td><td class="num">21.1</td></tr>
-            <tr id="QD-M-3.6875" data-units="inch" data-bore="3-11/16" data-keywidth="7/8" data-keydepth="7/16" data-lb="45.9" data-kg="20.8"><th scope="row">QD M 3-11/16</th><td class="num">3-11/16</td><td class="num">7/8</td><td class="num">7/16</td><td class="num">45.9</td><td class="num">20.8</td></tr>
-            <tr id="QD-M-3.75" data-units="inch" data-bore="3-3/4" data-keywidth="7/8" data-keydepth="7/16" data-lb="45.3" data-kg="20.5"><th scope="row">QD M 3-3/4</th><td class="num">3-3/4</td><td class="num">7/8</td><td class="num">7/16</td><td class="num">45.3</td><td class="num">20.5</td></tr>
-            <tr id="QD-M-3.875" data-units="inch" data-bore="3-7/8" data-keywidth="1" data-keydepth="1/2" data-lb="43.8" data-kg="19.9"><th scope="row">QD M 3-7/8</th><td class="num">3-7/8</td><td class="num">1</td><td class="num">1/2</td><td class="num">43.8</td><td class="num">19.9</td></tr>
-            <tr id="QD-M-3.9375" data-units="inch" data-bore="3-15/16" data-keywidth="1" data-keydepth="1/2" data-lb="43.1" data-kg="19.6"><th scope="row">QD M 3-15/16</th><td class="num">3-15/16</td><td class="num">1</td><td class="num">1/2</td><td class="num">43.1</td><td class="num">19.6</td></tr>
-            <tr id="QD-M-4" data-units="inch" data-bore="4" data-keywidth="1" data-keydepth="1/2" data-lb="42.4" data-kg="19.2"><th scope="row">QD M 4</th><td class="num">4</td><td class="num">1</td><td class="num">1/2</td><td class="num">42.4</td><td class="num">19.2</td></tr>
-            <tr id="QD-M-4.125" data-units="inch" data-bore="4-1/8" data-keywidth="1" data-keydepth="1/2" data-lb="41.0" data-kg="18.6"><th scope="row">QD M 4-1/8</th><td class="num">4-1/8</td><td class="num">1</td><td class="num">1/2</td><td class="num">41.0</td><td class="num">18.6</td></tr>
-            <tr id="QD-M-4.1875" data-units="inch" data-bore="4-3/16" data-keywidth="1" data-keydepth="1/2" data-lb="40.3" data-kg="18.3"><th scope="row">QD M 4-3/16</th><td class="num">4-3/16</td><td class="num">1</td><td class="num">1/2</td><td class="num">40.3</td><td class="num">18.3</td></tr>
-            <tr id="QD-M-4.25" data-units="inch" data-bore="4-1/4" data-keywidth="1" data-keydepth="1/2" data-lb="39.6" data-kg="18.0"><th scope="row">QD M 4-1/4</th><td class="num">4-1/4</td><td class="num">1</td><td class="num">1/2</td><td class="num">39.6</td><td class="num">18.0</td></tr>
-            <tr id="QD-M-4.375" data-units="inch" data-bore="4-3/8" data-keywidth="1" data-keydepth="1/2" data-lb="38.1" data-kg="17.3"><th scope="row">QD M 4-3/8</th><td class="num">4-3/8</td><td class="num">1</td><td class="num">1/2</td><td class="num">38.1</td><td class="num">17.3</td></tr>
-            <tr id="QD-M-4.4375" data-units="inch" data-bore="4-7/16" data-keywidth="1" data-keydepth="1/2" data-lb="37.4" data-kg="17.0"><th scope="row">QD M 4-7/16</th><td class="num">4-7/16</td><td class="num">1</td><td class="num">1/2</td><td class="num">37.4</td><td class="num">17.0</td></tr>
-            <tr id="QD-M-4.5" data-units="inch" data-bore="4-1/2" data-keywidth="1" data-keydepth="1/2" data-lb="36.6" data-kg="16.6"><th scope="row">QD M 4-1/2</th><td class="num">4-1/2</td><td class="num">1</td><td class="num">1/2</td><td class="num">36.6</td><td class="num">16.6</td></tr>
-            <tr id="QD-M-4.6875" data-units="inch" data-bore="4-11/16" data-keywidth="1-1/4" data-keydepth="5/8" data-lb="33.8" data-kg="15.3"><th scope="row">QD M 4-11/16</th><td class="num">4-11/16</td><td class="num">1-1/4</td><td class="num">5/8</td><td class="num">33.8</td><td class="num">15.3</td></tr>
-            <tr id="QD-M-4.75" data-units="inch" data-bore="4-3/4" data-keywidth="1-1/4" data-keydepth="5/8" data-lb="33.0" data-kg="15.0"><th scope="row">QD M 4-3/4</th><td class="num">4-3/4</td><td class="num">1-1/4</td><td class="num">5/8</td><td class="num">33.0</td><td class="num">15.0</td></tr>
-            <tr id="QD-M-4.875" data-units="inch" data-bore="4-7/8" data-keywidth="1-1/4" data-keydepth="1/4 †" data-lb="32.1" data-kg="14.6"><th scope="row">QD M 4-7/8</th><td class="num">4-7/8</td><td class="num">1-1/4</td><td class="num">1/4 †</td><td class="num">32.1</td><td class="num">14.6</td></tr>
-            <tr id="QD-M-4.9375" data-units="inch" data-bore="4-15/16" data-keywidth="1-1/4" data-keydepth="1/4 †" data-lb="31.3" data-kg="14.2"><th scope="row">QD M 4-15/16</th><td class="num">4-15/16</td><td class="num">1-1/4</td><td class="num">1/4 †</td><td class="num">31.3</td><td class="num">14.2</td></tr>
-            <tr id="QD-M-5" data-units="inch" data-bore="5" data-keywidth="1-1/4" data-keydepth="1/4 †" data-lb="30.4" data-kg="13.8"><th scope="row">QD M 5</th><td class="num">5</td><td class="num">1-1/4</td><td class="num">1/4 †</td><td class="num">30.4</td><td class="num">13.8</td></tr>
-            <tr id="QD-M-5.1875" data-units="inch" data-bore="5-3/16" data-keywidth="1-1/4" data-keydepth="1/4 †" data-lb="27.8" data-kg="12.6"><th scope="row">QD M 5-3/16</th><td class="num">5-3/16</td><td class="num">1-1/4</td><td class="num">1/4 †</td><td class="num">27.8</td><td class="num">12.6</td></tr>
-            <tr id="QD-M-5.25" data-units="inch" data-bore="5-1/4" data-keywidth="1-1/4" data-keydepth="1/4 †" data-lb="26.9" data-kg="12.2"><th scope="row">QD M 5-1/4</th><td class="num">5-1/4</td><td class="num">1-1/4</td><td class="num">1/4 †</td><td class="num">26.9</td><td class="num">12.2</td></tr>
-            <tr id="QD-M-5.4375" data-units="inch" data-bore="5-7/16" data-keywidth="1-1/4" data-keydepth="1/4 †" data-lb="24.2" data-kg="11.0"><th scope="row">QD M 5-7/16</th><td class="num">5-7/16</td><td class="num">1-1/4</td><td class="num">1/4 †</td><td class="num">24.2</td><td class="num">11.0</td></tr>
-            <tr id="QD-M-5.5" data-units="inch" data-bore="5-1/2" data-keywidth="1-1/4" data-keydepth="1/4 †" data-lb="23.2" data-kg="10.5"><th scope="row">QD M 5-1/2</th><td class="num">5-1/2</td><td class="num">1-1/4</td><td class="num">1/4 †</td><td class="num">23.2</td><td class="num">10.5</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-      <section id="how" class="content-block">
-        <h2>How a QD bushing works</h2>
+      </div>
+      </div>
+      <div class="bores-folds">
+      <details id="how" class="fold">
+        <summary><h2>How a QD bushing works</h2></summary>
+        <div class="content-block">
         <p>The bushing is split and has a tapered barrel that fits a matching taper in the hub. Four cap screws go through the hub into the threaded holes of the bushing flange and pull the two together, and the taper closes the bushing onto the shaft with an even grip. To remove it, two of the screws go into the threaded holes of the hub and push against the flange until the taper lets go.</p>
-      </section>
-      <section id="build" class="content-block">
-        <h2>Fitting and removal</h2>
+        </div>
+      </details>
+      <details id="build" class="fold">
+        <summary><h2>Fitting and removal</h2></summary>
+        <div class="content-block">
         <ul class="facts-list">
           <li>Clean the shaft, bore and both tapers. Leave them dry: do not use oil or anti-seize</li>
           <li>Fit the key and slide the bushing and hub into position</li>
@@ -739,9 +777,11 @@ footer{background:#F4F3EF;border-top:2px solid var(--gold);padding:16px 60px;pos
           <li>To remove, take out all four screws, put two of them in the threaded holes of the hub and tighten them evenly</li>
         </ul>
         <p>Isolate and lock out the drive before fitting or removing a bushing.</p>
-      </section>
-      <section id="apps" class="content-block">
-        <h2>Applications</h2>
+        </div>
+      </details>
+      <details id="apps" class="fold">
+        <summary><h2>Applications</h2></summary>
+        <div class="content-block">
         <ul class="facts-list">
           <li>Conveyor head, tail and bend pulleys</li>
           <li>V-belt sheaves and timing pulleys</li>
@@ -749,13 +789,17 @@ footer{background:#F4F3EF;border-top:2px solid var(--gold);padding:16px 60px;pos
           <li>Couplings, fans and mixers</li>
           <li>Any other hub bored for a QD M bushing</li>
         </ul>
-      </section>
-      <section id="support" class="content-block">
-        <h2>Support from Q2 Machines</h2>
+        </div>
+      </details>
+      <details id="support" class="fold">
+        <summary><h2>Support from Q2 Machines</h2></summary>
+        <div class="content-block">
         <p>We machine the bushings in our own workshop, and we can also make or repair the shaft and hub they go with. See our <a href="/services/fabrication-and-machining.html">fabrication and machining service</a>.</p>
-      </section>
-      <section id="faq" class="content-block">
-        <h2>Frequently asked questions</h2>
+        </div>
+      </details>
+      <details id="faq" class="fold">
+        <summary><h2>Frequently asked questions</h2></summary>
+        <div class="content-block">
         <h3>Will these fit my existing QD hub?</h3>
         <p>Yes, if the hub is bored for QD size M. Ours is the standard type and is interchangeable with it.</p>
         <h3>Do you make other QD sizes?</h3>
@@ -764,8 +808,9 @@ footer{background:#F4F3EF;border-top:2px solid var(--gold);padding:16px 60px;pos
         <p>The bushing carries 85,000 lb·in (9,604 N·m) in its hub, before any drive service factor. Send us the shaft size, power and speed and we will check it.</p>
         <h3>How do I order?</h3>
         <p>Send us the bore, key size and any options, such as the hub, or a photo and measurements of the old bushing.</p>
-      </section>
-      <p class="fam-cta"><a class="cta-btn cta-btn-primary" href="/?service=reducers&amp;item=QD%20M%20bushing#contact">Request a quote</a></p>
+        </div>
+      </details>
+      </div>
     </div>
   </div>
 </main>
@@ -867,7 +912,8 @@ document.getElementById('footer-year').textContent = new Date().getFullYear();
    Every value is a toggle button: values in one list add up, lists narrow each other, and values that no longer apply are hidden.
    Order (owner request): bushing, units, type, size class, shaft diameter. Links to the sibling sizes carry the selection;
    a size without a matching row or without a page stays in view but is not clickable.
-   Units (inch / metric) is a single choice: it drops the selections of the other unit's lists, and a section with no matching row is hidden.
+   Units (inch / metric) is a single choice: it drops the selections of the other unit's lists. A size page shows one series
+   at a time, inch unless metric is chosen; inch is not counted as a filter and stays out of the address.
    On a category page (defs.grid) there is no table: the same lists narrow the grid of sizes, type is a list of its own,
    and the tiles carry the selection to the size pages.
    Pure helpers are exported for Node tests (test-products-facets.js). */
@@ -920,6 +966,12 @@ document.getElementById('footer-year').textContent = new Date().getFullYear();
       return (st[col.key] || []).indexOf(o) >= 0 || rows.some(function (r) { return matches(r, next, cols); });
     });
   }
+  // State without the default series (inch)
+  function slim(st) {
+    var out = {};
+    for (var k in st) if (k !== 'units' || st[k][0] !== 'inch') out[k] = st[k];
+    return out;
+  }
   function toggle(st, col, v) {
     var on = st[col.key] || [], out = {};
     for (var k in st) out[k] = st[k];
@@ -932,14 +984,14 @@ document.getElementById('footer-year').textContent = new Date().getFullYear();
     return types.filter(function (t) { return sizes.indexOf(t.label) >= 0 && t.rows && t.rows.some(function (r) { return matches(r, st, cols); }); })[0];
   }
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { firstMatch: firstMatch, parseQuery: parseQuery, withState: withState, matches: matches, available: available, toggle: toggle, choose: choose, reachable: reachable };
+    module.exports = { firstMatch: firstMatch, parseQuery: parseQuery, withState: withState, matches: matches, available: available, toggle: toggle, choose: choose, reachable: reachable, slim: slim };
     return;
   }
 
   function init() {
     var table = document.querySelector('.spec-table'), defsEl = document.getElementById('filter-defs');
     if (!defsEl) return;
-    var D = JSON.parse(defsEl.textContent), S = D.strings, cols = D.columns, st, open = {};
+    var D = JSON.parse(defsEl.textContent), S = D.strings, cols = D.columns, st, link, open = {};   // link: the state as written in addresses
     var grid = D.grid ? document.querySelector('.tiles') : null;
     if (!table && !grid) return;
     // Size pages have no type list: links leave it out
@@ -1028,20 +1080,30 @@ document.getElementById('footer-year').textContent = new Date().getFullYear();
     // Link to a size, with the selection; without a size it stays in view but is not clickable
     function point(a, t) {
       a.setAttribute('class', 'facet-v' + (t ? '' : ' off'));
-      if (t) { a.setAttribute('href', t.href + withState('', st, linkCols)); a.removeAttribute('role'); a.removeAttribute('aria-disabled'); }
+      if (t) { a.setAttribute('href', t.href + withState('', link, linkCols)); a.removeAttribute('role'); a.removeAttribute('aria-disabled'); }
       else { a.removeAttribute('href'); a.setAttribute('role', 'link'); a.setAttribute('aria-disabled', 'true'); }
     }
     function apply(next) {
-      var n = 0, inch = 0, a = Object.keys(next).length;
+      if (!grid) {
+        next = slim(next);
+        if (!next.units) next.units = [next.mbore ? 'metric' : 'inch'];
+      }
       st = next;
-      trs.forEach(function (r, i) { var ok = matches(rows[i], st, cols); r.hidden = !ok; if (ok) { n++; if (mrows.indexOf(r) < 0) inch++; } });
+      link = grid ? st : slim(st);
+      var n = 0, a = Object.keys(link).length;
+      trs.forEach(function (r, i) { var ok = matches(rows[i], st, cols); r.hidden = !ok; if (ok) n++; });
       sized.forEach(function (t, i) {
         if (!tiles[i]) return;
         var ok = !!firstMatch([t.label], D.types, st, cols);
         tiles[i].hidden = !ok;
-        if (ok) { n++; tiles[i].querySelector('a').setAttribute('href', t.href + withState('', st, linkCols)); }
+        if (ok) { n++; tiles[i].querySelector('a').setAttribute('href', t.href + withState('', link, linkCols)); }
       });
-      if (sections[1]) { sections[0].hidden = n > 0 && !inch; sections[1].hidden = n === inch; }
+      if (sections[1]) {   // the message for no match is in the inch table
+        var metric = st.units[0] === 'metric';
+        document.querySelector('.prod-main').setAttribute('data-units', st.units[0]);
+        sections[0].hidden = metric && n > 0;
+        sections[1].hidden = !sections[0].hidden;
+      }
       cols.forEach(function (c, i) {
         var on = st[c.key] || [], can = c.single ? (grid ? reachable(c, rows, st, cols) : c.options) : available(c, i, rows, st, cols), spare = false;
         if (!on.length) open[c.key] = false;
@@ -1055,8 +1117,8 @@ document.getElementById('footer-year').textContent = new Date().getFullYear();
           if (fold && can.indexOf(o) >= 0) spare = true;
         });
         lists[i].more.hidden = !spare;
-        // The grid shows the metric diameters once Metric is chosen
-        lists[i].group.hidden = !can.length || (grid && c.set === 'metric' && !on.length && (st.units || []).join() !== 'metric');
+        // Only the diameters of the series in view: metric ones once Metric is chosen
+        lists[i].group.hidden = !can.length || (!!c.set && !on.length && c.set !== (st.units || ['inch'])[0]);
       });
       D.types.forEach(function (t, i) { if (t.rows) point(links[i], firstMatch([t.label], D.types, st, cols)); });
       (D.groups.type || []).forEach(function (t, i) { if (t.sizes) point(typeLinks[i], firstMatch(t.sizes, D.types, st, cols)); });
@@ -1065,24 +1127,33 @@ document.getElementById('footer-year').textContent = new Date().getFullYear();
       badge.textContent = a ? S.active.replace('{n}', a) : '';
       go.textContent = S.results.replace('{n}', n) + ' \u2193';
       go.setAttribute('class', 'facet-go' + (a ? ' on' : ''));
-      count.textContent = S.count.replace('{n}', n).replace('{total}', total);
-      var q = withState(location.search, st, cols);
+      count.textContent = S.count.replace('{n}', n).replace('{total}', grid ? total : rows.filter(function (r) { return r[0] === st.units[0]; }).length || total);
+      var q = withState(location.search, link, cols);
       if (q !== withState(location.search, parseQuery(location.search, cols), cols)) history.replaceState(history.state, '', location.pathname + q + location.hash);
     }
     function reset() { apply({}); box.open = true; lists[0].btns[0].focus(); }
     clear.addEventListener('click', reset); clear2.addEventListener('click', reset);
 
-    // Desktop (>= 900 px): open, in the rail. Phones: closed disclosure above the table.
+    // Desktop (>= 900 px): open, in the rail. Phones: closed disclosure above the results; its badge counts the filters.
     var rail = document.querySelector('.prod-rail'), slot = document.querySelector('.spec-filter-slot');
     var mq = window.matchMedia('(min-width: 900px)');
     if (sections[1]) sections[0].parentNode.insertBefore(slot, sections[0]);   // stays in view when the inch section is hidden
     function place() { (mq.matches && rail ? rail : slot).appendChild(box); if (mq.matches) box.open = true; }
     if (mq.addEventListener) mq.addEventListener('change', place); else mq.addListener(place);
     apply(parseQuery(location.search, cols));
-    if (Object.keys(st).length) box.open = true;
     place();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>
+<script>
+(function () {
+  var nav = document.getElementById('navbar'), root = document.documentElement;
+  function height() { root.style.setProperty('--nav-h', Math.round(nav.getBoundingClientRect().height) + 'px'); }
+  function unfold() { var d = document.getElementById(location.hash.slice(1)); if (d && d.tagName === 'DETAILS') d.open = true; }
+  height(); unfold();
+  if (window.ResizeObserver) new ResizeObserver(height).observe(nav);
+  window.addEventListener('hashchange', unfold);
 })();
 </script>
 </body></html>
