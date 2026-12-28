@@ -588,7 +588,7 @@ footer{background:#F4F3EF;border-top:2px solid var(--gold);padding:16px 60px;pos
 .products-page .hub-scroll .spec-table a:not(.pdf-line){color:var(--gold);text-underline-offset:3px;}
 .products-page .hub-scroll tbody tr.on>*{background:linear-gradient(var(--gold-dim),var(--gold-dim)),var(--ink);font-weight:700;box-shadow:inset 0 1px var(--gold),inset 0 -1px var(--gold);}
 .products-page .hub-line a{color:var(--gold);font-size:15px;text-underline-offset:3px;}
-.products-page .facet-kind{columns:auto;}
+.products-page .facet-kind{columns:auto;display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;column-gap:6px;}
 @media(max-width:1180px){.products-page .hubs-duo{grid-template-columns:minmax(0,1fr);gap:0;}.products-page .hubs-side{margin:0 0 24px;}}
 .products-page .bores-folds{border-top:1px solid var(--border);}
 .products-page .fold{border-bottom:1px solid var(--border);scroll-margin-top:140px;}
@@ -945,7 +945,7 @@ document.getElementById('footer-year').textContent = new Date().getFullYear();
 </script>
 
 
-<script type="application/json" id="filter-defs">{"pick":true,"strings":{"models":"Modellen filteren","clear":"Filters wissen","bushing":"Klembussen en naven","units":"Eenheden","type":"Type","size":"Maatklasse"},"groups":{"bushing":[{"label":"QD","href":"/nl/products/power-transmission-equipment/shaft-bushings/?kind=qd"},{"label":"Conisch"},{"label":"Naaf","on":true}],"units":[{"label":"Inch","on":true},{"label":"Metrisch"}],"type":[{"label":"Type 1","on":true},{"label":"Type 2"},{"label":"Type 3"}]},"sizes":[{"label":"JA","live":true},{"label":"SH","live":true},{"label":"SDS","live":true},{"label":"SD","live":true},{"label":"SK","live":true},{"label":"SF","live":true},{"label":"E","live":true},{"label":"F","live":true},{"label":"J","live":true},{"label":"M","live":false},{"label":"N","live":false},{"label":"P","live":false},{"label":"W","live":false},{"label":"S","live":false}]}</script>
+<script type="application/json" id="filter-defs">{"pick":true,"strings":{"models":"Modellen filteren","clear":"Filters wissen","bushing":"Klembussen en naven","units":"Eenheden","type":"Type","size":"Maatklasse"},"groups":{"bushing":[{"label":"QD","href":"/nl/products/power-transmission-equipment/shaft-bushings/?kind=qd"},{"label":"Conisch"},{"label":"Naven","on":true}],"units":[{"label":"Inch","on":true},{"label":"Metrisch"}],"type":[{"label":"Type 1","on":true},{"label":"Type 2"},{"label":"Type 3"}]},"sizes":[{"label":"JA","live":true},{"label":"SH","live":true},{"label":"SDS","live":true},{"label":"SD","live":true},{"label":"SK","live":true},{"label":"SF","live":true},{"label":"E","live":true},{"label":"F","live":true},{"label":"J","live":true},{"label":"M","live":false},{"label":"N","live":false},{"label":"P","live":false},{"label":"W","live":false},{"label":"S","live":false}]}</script>
 <script>
 /* List filters (catalogue style) for spec tables, inlined by build-product-pages.js on families with specs.facets; reads script#filter-defs.
    Every value is a toggle button: values in one list add up, lists narrow each other, and values that no longer apply are hidden.
