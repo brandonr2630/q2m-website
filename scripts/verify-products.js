@@ -154,6 +154,7 @@ function boreTables($, file, fam, lang) {
     check($('#metric .bore-warn').text().trim() === m.warning, `${file}: thread warning missing above the metric bores`);
   }
   if (fam.hub) sheet('#hub', fam.hub.sheet);
+  check($('#geometry .dims-duo > div table').length > 0 && $('#geometry .dims-duo').children().last().is('figure.geom-drawing'), `${file}: the drawing must come last, right of the dimensions table (owner request)`);
   for (const id of ['#geometry', '#features']) {
     check($(`${id} .u-inch table`).length === (m ? 1 : 0) && $(`${id} .u-metric table`).length === (m ? 1 : 0) && $(`${id} table`).length === (m ? 2 : 1), `${file}: ${id} needs one table per series`);
   }

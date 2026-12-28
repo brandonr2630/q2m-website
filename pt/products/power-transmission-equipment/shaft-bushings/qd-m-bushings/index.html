@@ -553,8 +553,8 @@ footer{background:#F4F3EF;border-top:2px solid var(--gold);padding:16px 60px;pos
 .products-page .bores-duo .geom-table{font-size:14px;}
 .products-page .bores-duo .geom-table th,.products-page .bores-duo .geom-table td,.products-page .fold .geom-table th,.products-page .fold .geom-table td{padding:3px 10px;line-height:20px;vertical-align:top;}
 .products-page #features .geom-table tbody th{width:32%;color:var(--text-2);}
-.products-page .bores-duo .geom-drawing{padding:8px;margin:0 0 8px;}
-.products-page .bores-duo .geom-drawing img{max-height:290px;object-fit:contain;}
+.products-page .dims-duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start;}
+.products-page .bores-duo .geom-drawing{padding:8px;margin:0;}
 .products-page .content-block .bore-note{max-width:none;margin:8px 0 0;font-size:13px;line-height:1.5;color:var(--text-2);}
 .products-page .content-block .bore-warn{margin:0 0 8px;padding:6px 10px;border:1px solid var(--gold);font-size:14px;line-height:1.4;}
 .products-page [data-units="inch"] .u-metric,.products-page [data-units="metric"] .u-inch{display:none;}
@@ -565,7 +565,9 @@ footer{background:#F4F3EF;border-top:2px solid var(--gold);padding:16px 60px;pos
 .products-page .fold>summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
 .products-page .fold .content-block{margin:4px 0 18px;}
 @media(max-width:1180px){.products-page .bores-duo{grid-template-columns:minmax(0,1fr);gap:8px;}}
+@media(max-width:599px){.products-page .dims-duo{grid-template-columns:minmax(0,1fr);gap:8px;}}
 @media(max-width:899px){.products-page .prod-main:has(.bores-duo) .fam-top{grid-template-columns:minmax(0,1fr) 88px;gap:16px;}.products-page .bores-duo .spec-table th,.products-page .bores-duo .spec-table td{padding:4px 5px;}}
+@media(max-width:374px){.products-page .bores-duo .spec-table thead th{padding:4px 2px;font-size:12px;letter-spacing:0;}}
 </style>
 </head>
 <body>
@@ -706,11 +708,8 @@ footer{background:#F4F3EF;border-top:2px solid var(--gold);padding:16px 60px;pos
       <div class="bores-side">
       <section id="geometry" class="content-block">
         <h2>Dimensões</h2>
-
-          <figure class="geom-drawing">
-            <picture><source type="image/webp" srcset="/assets/products/qd-m-bushings/bushing-drawing.webp"><img src="/assets/products/qd-m-bushings/bushing-drawing.jpg" width="1600" height="977" alt="Desenho da bucha QD Tipo 2 - Tamanho M: vista da extremidade do cone e corte pelos furos, com as cotas A, B, D, E, F, L e BC" decoding="async"></picture>
-            <figcaption>As letras correspondem à tabela de dimensões.</figcaption>
-          </figure>
+        <div class="dims-duo">
+        <div>
         <div class="geom-scroll" tabindex="0" role="region" aria-label="Dimensões">
           <table class="geom-table">
             <thead><tr><th scope="col">Ref.</th><th scope="col">Dimensão</th><th scope="col">in</th></tr></thead>
@@ -724,6 +723,12 @@ footer{background:#F4F3EF;border-top:2px solid var(--gold);padding:16px 60px;pos
             <tr><th scope="row">BC</th><td>Círculo de furos</td><td>7.875</td></tr>
             </tbody>
           </table>
+        </div>
+        </div>
+          <figure class="geom-drawing">
+            <picture><source type="image/webp" srcset="/assets/products/qd-m-bushings/bushing-drawing.webp"><img src="/assets/products/qd-m-bushings/bushing-drawing.jpg" width="1600" height="977" alt="Desenho da bucha QD Tipo 2 - Tamanho M: vista da extremidade do cone e corte pelos furos, com as cotas A, B, D, E, F, L e BC" decoding="async"></picture>
+            <figcaption>As letras correspondem à tabela de dimensões.</figcaption>
+          </figure>
         </div>
         <p class="bore-note">Dimensões para seleção. Confirme as medidas do cubo, do eixo e da chaveta antes de pedir. Decimais com ponto.</p>
         <p class="bore-note">‡ A capacidade de torque é a da bucha no cubo, com cone limpo e seco e parafusos a 225 lb·ft, antes do fator de serviço.</p>
