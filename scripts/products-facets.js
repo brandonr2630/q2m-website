@@ -2,7 +2,8 @@
    Every value is a toggle button: values in one list add up, lists narrow each other, and values that no longer apply are hidden.
    Order (owner request): bushing, units, type, size class, shaft diameter. Links to the sibling sizes carry the selection;
    a size without a matching row or without a page stays in view but is not clickable.
-   Units (inch / metric) is a single choice: it drops the selections of the other unit's lists, and a section with no matching row is hidden.
+   Units (inch / metric) is a single choice: it drops the selections of the other unit's lists. A size page shows one series
+   at a time, inch unless metric is chosen; inch is not counted as a filter and stays out of the address.
    On a category page (defs.grid) there is no table: the same lists narrow the grid of sizes, type is a list of its own,
    and the tiles carry the selection to the size pages.
    Pure helpers are exported for Node tests (test-products-facets.js). */
@@ -55,6 +56,12 @@
       return (st[col.key] || []).indexOf(o) >= 0 || rows.some(function (r) { return matches(r, next, cols); });
     });
   }
+  // State without the default series (inch)
+  function slim(st) {
+    var out = {};
+    for (var k in st) if (k !== 'units' || st[k][0] !== 'inch') out[k] = st[k];
+    return out;
+  }
   function toggle(st, col, v) {
     var on = st[col.key] || [], out = {};
     for (var k in st) out[k] = st[k];
@@ -67,14 +74,14 @@
     return types.filter(function (t) { return sizes.indexOf(t.label) >= 0 && t.rows && t.rows.some(function (r) { return matches(r, st, cols); }); })[0];
   }
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { firstMatch: firstMatch, parseQuery: parseQuery, withState: withState, matches: matches, available: available, toggle: toggle, choose: choose, reachable: reachable };
+    module.exports = { firstMatch: firstMatch, parseQuery: parseQuery, withState: withState, matches: matches, available: available, toggle: toggle, choose: choose, reachable: reachable, slim: slim };
     return;
   }
 
   function init() {
     var table = document.querySelector('.spec-table'), defsEl = document.getElementById('filter-defs');
     if (!defsEl) return;
-    var D = JSON.parse(defsEl.textContent), S = D.strings, cols = D.columns, st, open = {};
+    var D = JSON.parse(defsEl.textContent), S = D.strings, cols = D.columns, st, link, open = {};   // link: the state as written in addresses
     var grid = D.grid ? document.querySelector('.tiles') : null;
     if (!table && !grid) return;
     // Size pages have no type list: links leave it out
@@ -163,20 +170,30 @@
     // Link to a size, with the selection; without a size it stays in view but is not clickable
     function point(a, t) {
       a.setAttribute('class', 'facet-v' + (t ? '' : ' off'));
-      if (t) { a.setAttribute('href', t.href + withState('', st, linkCols)); a.removeAttribute('role'); a.removeAttribute('aria-disabled'); }
+      if (t) { a.setAttribute('href', t.href + withState('', link, linkCols)); a.removeAttribute('role'); a.removeAttribute('aria-disabled'); }
       else { a.removeAttribute('href'); a.setAttribute('role', 'link'); a.setAttribute('aria-disabled', 'true'); }
     }
     function apply(next) {
-      var n = 0, inch = 0, a = Object.keys(next).length;
+      if (!grid) {
+        next = slim(next);
+        if (!next.units) next.units = [next.mbore ? 'metric' : 'inch'];
+      }
       st = next;
-      trs.forEach(function (r, i) { var ok = matches(rows[i], st, cols); r.hidden = !ok; if (ok) { n++; if (mrows.indexOf(r) < 0) inch++; } });
+      link = grid ? st : slim(st);
+      var n = 0, a = Object.keys(link).length;
+      trs.forEach(function (r, i) { var ok = matches(rows[i], st, cols); r.hidden = !ok; if (ok) n++; });
       sized.forEach(function (t, i) {
         if (!tiles[i]) return;
         var ok = !!firstMatch([t.label], D.types, st, cols);
         tiles[i].hidden = !ok;
-        if (ok) { n++; tiles[i].querySelector('a').setAttribute('href', t.href + withState('', st, linkCols)); }
+        if (ok) { n++; tiles[i].querySelector('a').setAttribute('href', t.href + withState('', link, linkCols)); }
       });
-      if (sections[1]) { sections[0].hidden = n > 0 && !inch; sections[1].hidden = n === inch; }
+      if (sections[1]) {   // the message for no match is in the inch table
+        var metric = st.units[0] === 'metric';
+        document.querySelector('.prod-main').setAttribute('data-units', st.units[0]);
+        sections[0].hidden = metric && n > 0;
+        sections[1].hidden = !sections[0].hidden;
+      }
       cols.forEach(function (c, i) {
         var on = st[c.key] || [], can = c.single ? (grid ? reachable(c, rows, st, cols) : c.options) : available(c, i, rows, st, cols), spare = false;
         if (!on.length) open[c.key] = false;
@@ -190,8 +207,8 @@
           if (fold && can.indexOf(o) >= 0) spare = true;
         });
         lists[i].more.hidden = !spare;
-        // The grid shows the metric diameters once Metric is chosen
-        lists[i].group.hidden = !can.length || (grid && c.set === 'metric' && !on.length && (st.units || []).join() !== 'metric');
+        // Only the diameters of the series in view: metric ones once Metric is chosen
+        lists[i].group.hidden = !can.length || (!!c.set && !on.length && c.set !== (st.units || ['inch'])[0]);
       });
       D.types.forEach(function (t, i) { if (t.rows) point(links[i], firstMatch([t.label], D.types, st, cols)); });
       (D.groups.type || []).forEach(function (t, i) { if (t.sizes) point(typeLinks[i], firstMatch(t.sizes, D.types, st, cols)); });
@@ -200,21 +217,20 @@
       badge.textContent = a ? S.active.replace('{n}', a) : '';
       go.textContent = S.results.replace('{n}', n) + ' \u2193';
       go.setAttribute('class', 'facet-go' + (a ? ' on' : ''));
-      count.textContent = S.count.replace('{n}', n).replace('{total}', total);
-      var q = withState(location.search, st, cols);
+      count.textContent = S.count.replace('{n}', n).replace('{total}', grid ? total : rows.filter(function (r) { return r[0] === st.units[0]; }).length || total);
+      var q = withState(location.search, link, cols);
       if (q !== withState(location.search, parseQuery(location.search, cols), cols)) history.replaceState(history.state, '', location.pathname + q + location.hash);
     }
     function reset() { apply({}); box.open = true; lists[0].btns[0].focus(); }
     clear.addEventListener('click', reset); clear2.addEventListener('click', reset);
 
-    // Desktop (>= 900 px): open, in the rail. Phones: closed disclosure above the table.
+    // Desktop (>= 900 px): open, in the rail. Phones: closed disclosure above the results; its badge counts the filters.
     var rail = document.querySelector('.prod-rail'), slot = document.querySelector('.spec-filter-slot');
     var mq = window.matchMedia('(min-width: 900px)');
     if (sections[1]) sections[0].parentNode.insertBefore(slot, sections[0]);   // stays in view when the inch section is hidden
     function place() { (mq.matches && rail ? rail : slot).appendChild(box); if (mq.matches) box.open = true; }
     if (mq.addEventListener) mq.addEventListener('change', place); else mq.addListener(place);
     apply(parseQuery(location.search, cols));
-    if (Object.keys(st).length) box.open = true;
     place();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();

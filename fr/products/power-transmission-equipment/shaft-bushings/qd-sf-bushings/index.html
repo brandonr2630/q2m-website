@@ -393,8 +393,7 @@ footer{background:#F4F3EF;border-top:2px solid var(--gold);padding:16px 60px;pos
 @media (max-width:1100px){.products-page .geom-side .geom-table{font-size:13px;}.products-page .geom-side .geom-table th,.products-page .geom-side .geom-table td{padding:6px;}.products-page .geom-side .geom-table thead th{font-size:12px;letter-spacing:.3px;}}
 .products-page .geom-drawing{margin:0;padding:12px;background:#fff;border:1px solid var(--border);display:flex;flex-direction:column;justify-content:center;}
 .products-page .geom-drawing figcaption{color:#444;font-size:12px;line-height:1.4;margin-top:8px;}
-.products-page .fam-sheet .cta-btn,.products-page .hub-sheet .cta-btn{display:inline-block;}
-.products-page .hub-sheet{margin:20px 0 0;}.products-page #hub .hub-sheet a.cta-btn{color:var(--ink);text-decoration:none;}
+.products-page .fam-sheet .cta-btn{display:inline-block;}
 .products-page .geom-scroll{overflow-x:auto;border:1px solid var(--border);margin:16px 0 0;}
 .products-page .geom-scroll:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
 .products-page .geom-table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums;}
@@ -531,6 +530,42 @@ footer{background:#F4F3EF;border-top:2px solid var(--gold);padding:16px 60px;pos
 }
 @media(max-width:768px){.products-page.page-section{padding-top:140px;}}
 @media(max-width:340px){.products-page .cat-tree-box{padding:4px 12px;}.products-page .cat-tree-root>li>a{font-size:14px;letter-spacing:0;}.products-page .tree-branch>a{padding-right:44px;}}
+/* Bushing size pages (layout 'bores') */
+.products-page .prod-main:has(.bores-duo){max-width:1080px;}
+.products-page .prod-main:has(.bores-duo) .fam-top{grid-template-columns:minmax(0,1fr) 120px;gap:24px;margin:0 0 18px;}
+.products-page .prod-main:has(.bores-duo) .fam-desc{font-size:15px;line-height:1.5;}
+.products-page .bores-duo{display:grid;grid-template-columns:minmax(330px,2fr) minmax(0,3fr);gap:28px;align-items:start;}
+.products-page .bores-main,.products-page .bores-side{min-width:0;}
+.products-page .bores-duo .content-block{margin:0 0 22px;}
+.products-page .bores-duo h2{font-size:19px;margin:0 0 8px;}
+.products-page .bore-scroll{border:1px solid var(--border);}
+.products-page .bore-scroll:focus{outline:none;}
+.products-page .bores-duo .spec-table th,.products-page .bores-duo .spec-table td{padding:2px 8px;line-height:21px;}
+.products-page .bores-duo .spec-table thead th{top:var(--nav-h,102px);padding:5px 6px;letter-spacing:.4px;white-space:normal;}
+.products-page .bores-duo .spec-table .unit{white-space:nowrap;}
+.products-page .bores-duo .spec-table caption{padding:0;border-bottom:1px solid var(--border);}
+.products-page .bores-duo .spec-none td{white-space:normal;padding:12px;}
+.products-page .pdf-line{display:flex;align-items:center;gap:10px;min-height:44px;box-sizing:border-box;padding:5px 8px;color:var(--text);font-size:14px;font-weight:600;text-align:left;text-decoration:none;}
+.products-page .pdf-line img{padding:2px;background:#fff;border-radius:5px;}
+.products-page .pdf-line:hover,.products-page .pdf-line:focus-visible{color:var(--gold);text-decoration:underline;}
+.products-page .pdf-line:focus-visible{outline:2px solid var(--gold);outline-offset:-2px;}
+.products-page .bores-duo .geom-scroll{margin:0;}
+.products-page .bores-duo .geom-table{font-size:14px;}
+.products-page .bores-duo .geom-table th,.products-page .bores-duo .geom-table td,.products-page .fold .geom-table th,.products-page .fold .geom-table td{padding:3px 10px;line-height:20px;vertical-align:top;}
+.products-page #features .geom-table tbody th{width:32%;color:var(--text-2);}
+.products-page .bores-duo .geom-drawing{padding:8px;margin:0 0 8px;}
+.products-page .bores-duo .geom-drawing img{max-height:290px;object-fit:contain;}
+.products-page .content-block .bore-note{max-width:none;margin:8px 0 0;font-size:13px;line-height:1.5;color:var(--text-2);}
+.products-page .content-block .bore-warn{margin:0 0 8px;padding:6px 10px;border:1px solid var(--gold);font-size:14px;line-height:1.4;}
+.products-page [data-units="inch"] .u-metric,.products-page [data-units="metric"] .u-inch{display:none;}
+.products-page .bores-folds{border-top:1px solid var(--border);}
+.products-page .fold{border-bottom:1px solid var(--border);scroll-margin-top:140px;}
+.products-page .fold>summary{cursor:pointer;padding:10px 0;min-height:44px;box-sizing:border-box;color:var(--gold);}
+.products-page .fold>summary h2{display:inline;margin:0;font-size:18px;}
+.products-page .fold>summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
+.products-page .fold .content-block{margin:4px 0 18px;}
+@media(max-width:1180px){.products-page .bores-duo{grid-template-columns:minmax(0,1fr);gap:8px;}}
+@media(max-width:899px){.products-page .prod-main:has(.bores-duo) .fam-top{grid-template-columns:minmax(0,1fr) 88px;gap:16px;}.products-page .bores-duo .spec-table th,.products-page .bores-duo .spec-table td{padding:4px 5px;}}
 </style>
 </head>
 <body>
@@ -612,16 +647,135 @@ footer{background:#F4F3EF;border-top:2px solid var(--gold);padding:16px 60px;pos
         </div>
         <figure><picture><source type="image/webp" srcset="/assets/products/qd-sf-bushings/render.webp"><img src="/assets/products/qd-sf-bushings/render.jpg" width="848" height="928" alt="Moyeu amovible QD Type 1 - Taille SF Q2M avec rainure de clavette, fente, trou de vis de pression et six trous de bride" decoding="async"></picture></figure>
       </div>
-      <section id="facts" class="facts-strip">
-        <div class="fact"><strong>Type 1 - Taille SF</strong><span>taille QD standard</span></div>
-        <div class="fact"><strong>40 alésages</strong><span>de 1/2 à 2-15/16 in et 11 métriques</span></div>
-        <div class="fact"><strong>11 000 lb·in</strong><span>couple de la bague</span></div>
-        <div class="fact"><strong>3/4 in par pied</strong><span>conicité sur le diamètre</span></div>
-        <div class="fact"><strong>3 vis</strong><span>pour monter ou retirer</span></div>
+      <div class="bores-duo">
+      <div class="bores-main">
+      <div class="spec-filter-slot"></div>
+      <section id="specs" class="content-block">
+        <h2 id="specs-h">40 alésages, rainures et poids</h2>
+        <div class="bore-scroll" tabindex="-1" role="region" aria-labelledby="specs-h">
+          <table class="spec-table">
+            <caption><a class="pdf-line" href="/assets/products/qd-sf-bushings/datasheets/Q2M-QD-Bushing-Type-1-SF-size-inch-data-sheet.pdf" download=""><img src="/assets/products/icons/pdf-datasheet.webp" width="28" height="28" alt="" decoding="async"><span>Fiche technique, pouces (PDF, EN)</span></a></caption>
+            <thead><tr><th scope="col"><span class="col-name">Alésage</span> <span class="unit">(in)</span></th><th scope="col"><span class="col-name">Rainure</span> <span class="unit">(in)</span></th><th scope="col"><span class="col-name">Poids</span> <span class="unit">(lb)</span></th><th scope="col"><span class="col-name">Poids</span> <span class="unit">(kg)</span></th></tr></thead>
+            <tbody>
+            <tr id="QD-SF-0.5" data-units="inch" data-bore="1/2" data-keywidth="1/8" data-keydepth="1/16" data-lb="5.0" data-kg="2.3"><th scope="row">1/2</th><td>1/8 × 1/16</td><td>5.0</td><td>2.3</td></tr>
+            <tr id="QD-SF-0.5625" data-units="inch" data-bore="9/16" data-keywidth="1/8" data-keydepth="1/16" data-lb="5.0" data-kg="2.3"><th scope="row">9/16</th><td>1/8 × 1/16</td><td>5.0</td><td>2.3</td></tr>
+            <tr id="QD-SF-0.625" data-units="inch" data-bore="5/8" data-keywidth="3/16" data-keydepth="3/32" data-lb="4.9" data-kg="2.2"><th scope="row">5/8</th><td>3/16 × 3/32</td><td>4.9</td><td>2.2</td></tr>
+            <tr id="QD-SF-0.6875" data-units="inch" data-bore="11/16" data-keywidth="3/16" data-keydepth="3/32" data-lb="4.9" data-kg="2.2"><th scope="row">11/16</th><td>3/16 × 3/32</td><td>4.9</td><td>2.2</td></tr>
+            <tr id="QD-SF-0.75" data-units="inch" data-bore="3/4" data-keywidth="3/16" data-keydepth="3/32" data-lb="4.9" data-kg="2.2"><th scope="row">3/4</th><td>3/16 × 3/32</td><td>4.9</td><td>2.2</td></tr>
+            <tr id="QD-SF-0.8125" data-units="inch" data-bore="13/16" data-keywidth="3/16" data-keydepth="3/32" data-lb="4.8" data-kg="2.2"><th scope="row">13/16</th><td>3/16 × 3/32</td><td>4.8</td><td>2.2</td></tr>
+            <tr id="QD-SF-0.875" data-units="inch" data-bore="7/8" data-keywidth="3/16" data-keydepth="3/32" data-lb="4.8" data-kg="2.2"><th scope="row">7/8</th><td>3/16 × 3/32</td><td>4.8</td><td>2.2</td></tr>
+            <tr id="QD-SF-0.9375" data-units="inch" data-bore="15/16" data-keywidth="1/4" data-keydepth="1/8" data-lb="4.7" data-kg="2.1"><th scope="row">15/16</th><td>1/4 × 1/8</td><td>4.7</td><td>2.1</td></tr>
+            <tr id="QD-SF-1" data-units="inch" data-bore="1" data-keywidth="1/4" data-keydepth="1/8" data-lb="4.7" data-kg="2.1"><th scope="row">1</th><td>1/4 × 1/8</td><td>4.7</td><td>2.1</td></tr>
+            <tr id="QD-SF-1.0625" data-units="inch" data-bore="1-1/16" data-keywidth="1/4" data-keydepth="1/8" data-lb="4.6" data-kg="2.1"><th scope="row">1-1/16</th><td>1/4 × 1/8</td><td>4.6</td><td>2.1</td></tr>
+            <tr id="QD-SF-1.125" data-units="inch" data-bore="1-1/8" data-keywidth="1/4" data-keydepth="1/8" data-lb="4.6" data-kg="2.1"><th scope="row">1-1/8</th><td>1/4 × 1/8</td><td>4.6</td><td>2.1</td></tr>
+            <tr id="QD-SF-1.1875" data-units="inch" data-bore="1-3/16" data-keywidth="1/4" data-keydepth="1/8" data-lb="4.5" data-kg="2.1"><th scope="row">1-3/16</th><td>1/4 × 1/8</td><td>4.5</td><td>2.1</td></tr>
+            <tr id="QD-SF-1.25" data-units="inch" data-bore="1-1/4" data-keywidth="1/4" data-keydepth="1/8" data-lb="4.5" data-kg="2.0"><th scope="row">1-1/4</th><td>1/4 × 1/8</td><td>4.5</td><td>2.0</td></tr>
+            <tr id="QD-SF-1.3125" data-units="inch" data-bore="1-5/16" data-keywidth="5/16" data-keydepth="5/32" data-lb="4.4" data-kg="2.0"><th scope="row">1-5/16</th><td>5/16 × 5/32</td><td>4.4</td><td>2.0</td></tr>
+            <tr id="QD-SF-1.375" data-units="inch" data-bore="1-3/8" data-keywidth="5/16" data-keydepth="5/32" data-lb="4.3" data-kg="2.0"><th scope="row">1-3/8</th><td>5/16 × 5/32</td><td>4.3</td><td>2.0</td></tr>
+            <tr id="QD-SF-1.4375" data-units="inch" data-bore="1-7/16" data-keywidth="3/8" data-keydepth="3/16" data-lb="4.2" data-kg="1.9"><th scope="row">1-7/16</th><td>3/8 × 3/16</td><td>4.2</td><td>1.9</td></tr>
+            <tr id="QD-SF-1.5" data-units="inch" data-bore="1-1/2" data-keywidth="3/8" data-keydepth="3/16" data-lb="4.2" data-kg="1.9"><th scope="row">1-1/2</th><td>3/8 × 3/16</td><td>4.2</td><td>1.9</td></tr>
+            <tr id="QD-SF-1.5625" data-units="inch" data-bore="1-9/16" data-keywidth="3/8" data-keydepth="3/16" data-lb="4.1" data-kg="1.9"><th scope="row">1-9/16</th><td>3/8 × 3/16</td><td>4.1</td><td>1.9</td></tr>
+            <tr id="QD-SF-1.625" data-units="inch" data-bore="1-5/8" data-keywidth="3/8" data-keydepth="3/16" data-lb="4.0" data-kg="1.8"><th scope="row">1-5/8</th><td>3/8 × 3/16</td><td>4.0</td><td>1.8</td></tr>
+            <tr id="QD-SF-1.6875" data-units="inch" data-bore="1-11/16" data-keywidth="3/8" data-keydepth="3/16" data-lb="3.9" data-kg="1.8"><th scope="row">1-11/16</th><td>3/8 × 3/16</td><td>3.9</td><td>1.8</td></tr>
+            <tr id="QD-SF-1.75" data-units="inch" data-bore="1-3/4" data-keywidth="3/8" data-keydepth="3/16" data-lb="3.8" data-kg="1.7"><th scope="row">1-3/4</th><td>3/8 × 3/16</td><td>3.8</td><td>1.7</td></tr>
+            <tr id="QD-SF-1.8125" data-units="inch" data-bore="1-13/16" data-keywidth="1/2" data-keydepth="1/4" data-lb="3.7" data-kg="1.7"><th scope="row">1-13/16</th><td>1/2 × 1/4</td><td>3.7</td><td>1.7</td></tr>
+            <tr id="QD-SF-1.875" data-units="inch" data-bore="1-7/8" data-keywidth="1/2" data-keydepth="1/4" data-lb="3.6" data-kg="1.6"><th scope="row">1-7/8</th><td>1/2 × 1/4</td><td>3.6</td><td>1.6</td></tr>
+            <tr id="QD-SF-1.9375" data-units="inch" data-bore="1-15/16" data-keywidth="1/2" data-keydepth="1/4" data-lb="3.5" data-kg="1.6"><th scope="row">1-15/16</th><td>1/2 × 1/4</td><td>3.5</td><td>1.6</td></tr>
+            <tr id="QD-SF-2" data-units="inch" data-bore="2" data-keywidth="1/2" data-keydepth="1/4" data-lb="3.4" data-kg="1.6"><th scope="row">2</th><td>1/2 × 1/4</td><td>3.4</td><td>1.6</td></tr>
+            <tr id="QD-SF-2.0625" data-units="inch" data-bore="2-1/16" data-keywidth="1/2" data-keydepth="1/4" data-lb="3.3" data-kg="1.5"><th scope="row">2-1/16</th><td>1/2 × 1/4</td><td>3.3</td><td>1.5</td></tr>
+            <tr id="QD-SF-2.125" data-units="inch" data-bore="2-1/8" data-keywidth="1/2" data-keydepth="1/4" data-lb="3.2" data-kg="1.5"><th scope="row">2-1/8</th><td>1/2 × 1/4</td><td>3.2</td><td>1.5</td></tr>
+            <tr id="QD-SF-2.1875" data-units="inch" data-bore="2-3/16" data-keywidth="1/2" data-keydepth="1/4" data-lb="3.1" data-kg="1.4"><th scope="row">2-3/16</th><td>1/2 × 1/4</td><td>3.1</td><td>1.4</td></tr>
+            <tr id="QD-SF-2.25" data-units="inch" data-bore="2-1/4" data-keywidth="1/2" data-keydepth="1/4" data-lb="3.0" data-kg="1.4"><th scope="row">2-1/4</th><td>1/2 × 1/4</td><td>3.0</td><td>1.4</td></tr>
+            <tr id="QD-SF-2.3125" data-units="inch" data-bore="2-5/16" data-keywidth="5/8" data-keydepth="3/16 †" data-lb="2.9" data-kg="1.3"><th scope="row">2-5/16</th><td>5/8 × 3/16 †</td><td>2.9</td><td>1.3</td></tr>
+            <tr id="QD-SF-2.375" data-units="inch" data-bore="2-3/8" data-keywidth="5/8" data-keydepth="3/16 †" data-lb="2.8" data-kg="1.3"><th scope="row">2-3/8</th><td>5/8 × 3/16 †</td><td>2.8</td><td>1.3</td></tr>
+            <tr id="QD-SF-2.4375" data-units="inch" data-bore="2-7/16" data-keywidth="5/8" data-keydepth="3/16 †" data-lb="2.7" data-kg="1.2"><th scope="row">2-7/16</th><td>5/8 × 3/16 †</td><td>2.7</td><td>1.2</td></tr>
+            <tr id="QD-SF-2.5" data-units="inch" data-bore="2-1/2" data-keywidth="5/8" data-keydepth="3/16 †" data-lb="2.5" data-kg="1.2"><th scope="row">2-1/2</th><td>5/8 × 3/16 †</td><td>2.5</td><td>1.2</td></tr>
+            <tr id="QD-SF-2.5625" data-units="inch" data-bore="2-9/16" data-keywidth="5/8" data-keydepth="1/16 †" data-lb="2.4" data-kg="1.1"><th scope="row">2-9/16</th><td>5/8 × 1/16 †</td><td>2.4</td><td>1.1</td></tr>
+            <tr id="QD-SF-2.625" data-units="inch" data-bore="2-5/8" data-keywidth="5/8" data-keydepth="1/16 †" data-lb="2.3" data-kg="1.1"><th scope="row">2-5/8</th><td>5/8 × 1/16 †</td><td>2.3</td><td>1.1</td></tr>
+            <tr id="QD-SF-2.6875" data-units="inch" data-bore="2-11/16" data-keywidth="5/8" data-keydepth="1/16 †" data-lb="2.2" data-kg="1.0"><th scope="row">2-11/16</th><td>5/8 × 1/16 †</td><td>2.2</td><td>1.0</td></tr>
+            <tr id="QD-SF-2.75" data-units="inch" data-bore="2-3/4" data-keywidth="5/8" data-keydepth="1/16 †" data-lb="2.0" data-kg="0.9"><th scope="row">2-3/4</th><td>5/8 × 1/16 †</td><td>2.0</td><td>0.9</td></tr>
+            <tr id="QD-SF-2.8125" data-units="inch" data-bore="2-13/16" data-keywidth="3/4" data-keydepth="1/16 †" data-lb="1.9" data-kg="0.9"><th scope="row">2-13/16</th><td>3/4 × 1/16 †</td><td>1.9</td><td>0.9</td></tr>
+            <tr id="QD-SF-2.875" data-units="inch" data-bore="2-7/8" data-keywidth="3/4" data-keydepth="1/16 †" data-lb="1.8" data-kg="0.8"><th scope="row">2-7/8</th><td>3/4 × 1/16 †</td><td>1.8</td><td>0.8</td></tr>
+            <tr id="QD-SF-2.9375" data-units="inch" data-bore="2-15/16" data-keywidth="3/4" data-keydepth="1/32 †" data-lb="1.6" data-kg="0.7"><th scope="row">2-15/16</th><td>3/4 × 1/32 †</td><td>1.6</td><td>0.7</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="bore-note">Rainure : largeur × profondeur. Largeur de rainure : largeur de la clavette ; profondeur : celle de la rainure dans la bague. † Rainure peu profonde : clavette rectangulaire fournie, pour une rainure d'arbre de profondeur standard. Les clavettes pour rainures standard ne sont pas fournies. Poids pour la fonte ductile, sans visserie ; l'acier est environ 9 % plus lourd. Décimales avec point. Autres alésages sur demande.</p>
+      </section>
+      <section id="metric" class="content-block">
+        <h2 id="metric-h">11 alésages métriques, clavettes et poids</h2>
+        <p class="bore-warn"><strong>Les trous taraudés sont en M10. N'y montez pas de vis de 3/8 in.</strong></p>
+        <div class="bore-scroll" tabindex="-1" role="region" aria-labelledby="metric-h">
+          <table class="spec-table">
+            <caption><a class="pdf-line" href="/assets/products/qd-sf-bushings/datasheets/Q2M-QD-Bushing-Type-1-SF-size-metric-data-sheet.pdf" download=""><img src="/assets/products/icons/pdf-datasheet.webp" width="28" height="28" alt="" decoding="async"><span>Fiche technique, métrique (PDF, EN)</span></a></caption>
+            <thead><tr><th scope="col"><span class="col-name">Alésage</span> <span class="unit">(mm)</span></th><th scope="col"><span class="col-name">Clavette</span> <span class="unit">(mm)</span></th><th scope="col"><span class="col-name">Rainure</span> <span class="unit">(mm)</span></th><th scope="col"><span class="col-name">Poids</span> <span class="unit">(kg)</span></th><th scope="col"><span class="col-name">Poids</span> <span class="unit">(lb)</span></th></tr></thead>
+            <tbody>
+            <tr data-units="metric" data-mbore="28"><th scope="row">28</th><td>8 × 7</td><td>8 × 3.3</td><td>2.1</td><td>4.6</td></tr>
+            <tr data-units="metric" data-mbore="30"><th scope="row">30</th><td>8 × 7</td><td>8 × 3.3</td><td>2.0</td><td>4.5</td></tr>
+            <tr data-units="metric" data-mbore="32"><th scope="row">32</th><td>10 × 8</td><td>10 × 3.3</td><td>2.0</td><td>4.4</td></tr>
+            <tr data-units="metric" data-mbore="35"><th scope="row">35</th><td>10 × 8</td><td>10 × 3.3</td><td>1.9</td><td>4.3</td></tr>
+            <tr data-units="metric" data-mbore="38"><th scope="row">38</th><td>10 × 8</td><td>10 × 3.3</td><td>1.9</td><td>4.2</td></tr>
+            <tr data-units="metric" data-mbore="40"><th scope="row">40</th><td>12 × 8</td><td>12 × 3.3</td><td>1.8</td><td>4.1</td></tr>
+            <tr data-units="metric" data-mbore="42"><th scope="row">42</th><td>12 × 8</td><td>12 × 3.3</td><td>1.8</td><td>4.0</td></tr>
+            <tr data-units="metric" data-mbore="48"><th scope="row">48</th><td>14 × 9</td><td>14 × 3.8</td><td>1.6</td><td>3.6</td></tr>
+            <tr data-units="metric" data-mbore="50"><th scope="row">50</th><td>14 × 9</td><td>14 × 3.8</td><td>1.6</td><td>3.5</td></tr>
+            <tr data-units="metric" data-mbore="55"><th scope="row">55</th><td>16 × 10</td><td>16 × 4.3</td><td>1.4</td><td>3.1</td></tr>
+            <tr data-units="metric" data-mbore="60"><th scope="row">60</th><td>18 × 11</td><td>18 × 4.4</td><td>1.3</td><td>2.8</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="bore-note">Clavette : largeur × hauteur ; rainure : largeur × profondeur depuis l'alésage. Les clavettes ne sont pas incluses. Poids pour la fonte ductile, sans visserie ; l'acier est environ 9 % plus lourd. Décimales avec point. La capacité de couple est celle de la bague dans son moyeu, cône propre et sec et vis à 41 N·m (30 lb·ft), avant tout facteur de service. Autres alésages sur demande.</p>
+      </section>
+      </div>
+      <div class="bores-side">
+      <section id="geometry" class="content-block">
+        <h2>Cotes</h2>
+
+          <figure class="geom-drawing">
+            <picture><source type="image/webp" srcset="/assets/products/qd-sf-bushings/bushing-drawing.webp"><img src="/assets/products/qd-sf-bushings/bushing-drawing.jpg" width="1600" height="1073" alt="Plan du moyeu amovible QD Type 1 - Taille SF : vue de l'extrémité du cône et coupe par les trous, avec les cotes A, B, D, E, F, L et BC" decoding="async"></picture>
+            <figcaption>Les lettres renvoient au tableau des cotes.</figcaption>
+          </figure>
+        <div class="u-inch">
+        <div class="geom-scroll" tabindex="0" role="region" aria-label="Cotes">
+          <table class="geom-table">
+            <thead><tr><th scope="col">Réf.</th><th scope="col">Cote</th><th scope="col">in</th></tr></thead>
+            <tbody>
+            <tr><th scope="row">A</th><td>Épaisseur de la bride</td><td>0.563</td></tr>
+            <tr><th scope="row">B</th><td>Diamètre du cône, à 0.313 in de la bride</td><td>3.125</td></tr>
+            <tr><th scope="row">D</th><td>Diamètre de la bride</td><td>4.625</td></tr>
+            <tr><th scope="row">E</th><td>Longueur derrière la bride</td><td>1.438</td></tr>
+            <tr><th scope="row">F</th><td>Longueur du cône</td><td>1.125</td></tr>
+            <tr><th scope="row">L</th><td>Longueur totale</td><td>2.000</td></tr>
+            <tr><th scope="row">BC</th><td>Cercle de perçage</td><td>3.875</td></tr>
+            </tbody>
+          </table>
+        </div>
+        </div>
+        <div class="u-metric">
+        <div class="geom-scroll" tabindex="0" role="region" aria-label="Cotes métriques">
+          <table class="geom-table">
+            <thead><tr><th scope="col">Réf.</th><th scope="col">Cote</th><th scope="col">mm</th></tr></thead>
+            <tbody>
+            <tr><th scope="row">A</th><td>Épaisseur de la bride</td><td>14.3</td></tr>
+            <tr><th scope="row">B</th><td>Diamètre du cône, à 7.94 mm de la bride</td><td>79.38</td></tr>
+            <tr><th scope="row">D</th><td>Diamètre de la bride</td><td>117.5</td></tr>
+            <tr><th scope="row">E</th><td>Longueur derrière la bride</td><td>36.51</td></tr>
+            <tr><th scope="row">F</th><td>Longueur du cône</td><td>28.57</td></tr>
+            <tr><th scope="row">L</th><td>Longueur totale</td><td>50.80</td></tr>
+            <tr><th scope="row">BC</th><td>Cercle de perçage</td><td>98.43</td></tr>
+            </tbody>
+          </table>
+        </div>
+        </div>
+        <p class="bore-note">Cotes pour la sélection. Vérifiez le moyeu, l'arbre et la clavette avant de commander. Décimales avec point.</p>
+        <div class="u-inch">
+        <p class="bore-note">‡ La capacité de couple est celle de la bague dans son moyeu, cône propre et sec, vis à 30 lb·ft, avant tout facteur de service.</p>
+        </div>
       </section>
       <section id="features" class="content-block">
         <h2>Caractéristiques techniques</h2>
 
+        <div class="u-inch">
         <div class="geom-scroll" tabindex="0" role="region" aria-label="Caractéristiques techniques">
           <table class="geom-table">
             <thead><tr><th scope="col">Caractéristique</th><th scope="col">Spécification</th></tr></thead>
@@ -638,89 +792,9 @@ footer{background:#F4F3EF;border-top:2px solid var(--gold);padding:16px 60px;pos
             </tbody>
           </table>
         </div>
-      </section>
-      <p class="fam-sheet"><a class="cta-btn cta-btn-primary" href="/assets/products/qd-sf-bushings/datasheets/Q2M-QD-Bushing-Type-1-SF-size-inch-data-sheet.pdf" style="margin:0 10px 10px 0" download="">Fiche technique, pouces (PDF, EN)</a> <a class="cta-btn cta-btn-primary" href="/assets/products/qd-sf-bushings/datasheets/Q2M-QD-Bushing-Type-1-SF-size-metric-data-sheet.pdf" style="margin:0 10px 10px 0" download="">Fiche technique, métrique (PDF, EN)</a></p>
-      <section id="geometry" class="content-block">
-        <h2>Cotes</h2>
-        <p>Cotes pour la sélection. Vérifiez le moyeu, l'arbre et la clavette avant de commander. Décimales avec point. ‡ La capacité de couple est celle de la bague dans son moyeu, cône propre et sec, vis à 30 lb·ft, avant tout facteur de service.</p>
-        <div class="geom-side">
-          <figure class="geom-drawing">
-            <picture><source type="image/webp" srcset="/assets/products/qd-sf-bushings/bushing-drawing.webp"><img src="/assets/products/qd-sf-bushings/bushing-drawing.jpg" width="1600" height="1073" alt="Plan du moyeu amovible QD Type 1 - Taille SF : vue de l'extrémité du cône et coupe par les trous, avec les cotes A, B, D, E, F, L et BC" decoding="async"></picture>
-            <figcaption>Les lettres renvoient au tableau des cotes.</figcaption>
-          </figure>
-        <div class="geom-scroll" tabindex="0" role="region" aria-label="Cotes">
-          <table class="geom-table">
-            <thead><tr><th scope="col">Réf.</th><th scope="col">Cote</th><th scope="col">in</th></tr></thead>
-            <tbody>
-            <tr><th scope="row">A</th><td>Épaisseur de la bride</td><td>0.563</td></tr>
-            <tr><th scope="row">B</th><td>Diamètre du cône, à 0.313 in de la bride</td><td>3.125</td></tr>
-            <tr><th scope="row">D</th><td>Diamètre de la bride</td><td>4.625</td></tr>
-            <tr><th scope="row">E</th><td>Longueur derrière la bride</td><td>1.438</td></tr>
-            <tr><th scope="row">F</th><td>Longueur du cône</td><td>1.125</td></tr>
-            <tr><th scope="row">L</th><td>Longueur totale</td><td>2.000</td></tr>
-            <tr><th scope="row">BC</th><td>Cercle de perçage</td><td>3.875</td></tr>
-            </tbody>
-          </table>
         </div>
-        </div>
-      </section>
-      <section id="specs" class="content-block">
-        <h2>40 alésages, rainures et poids</h2>
-        <div class="spec-filter-slot"></div>
-        <div class="spec-scroll" tabindex="0" role="region" aria-labelledby="spec-cap-qd-sf-bushings">
-          <table class="spec-table">
-            <caption id="spec-cap-qd-sf-bushings"><span class="cap-title">Moyeux Amovibles QD, Type 1 - Taille SF: Caractéristiques techniques</span> <span class="cap-note">Largeur de rainure : largeur de la clavette ; profondeur : celle de la rainure dans la bague. † Rainure peu profonde : clavette rectangulaire fournie, pour une rainure d'arbre de profondeur standard. Les clavettes pour rainures standard ne sont pas fournies. Poids pour la fonte ductile, sans visserie ; l'acier est environ 9 % plus lourd. Décimales avec point. Autres alésages sur demande.</span></caption>
-            <thead><tr><th scope="col" class="col-model"><span class="col-name">Modèle</span></th><th scope="col" class="num"><span class="col-name">Alésage</span> <span class="unit">(in)</span></th><th scope="col" class="num"><span class="col-name">Largeur de rainure</span> <span class="unit">(in)</span></th><th scope="col" class="num"><span class="col-name">Profondeur de rainure</span> <span class="unit">(in)</span></th><th scope="col" class="num"><span class="col-name">Poids</span> <span class="unit">(lb)</span></th><th scope="col" class="num"><span class="col-name">Poids</span> <span class="unit">(kg)</span></th></tr></thead>
-            <tbody>
-            <tr id="QD-SF-0.5" data-units="inch" data-bore="1/2" data-keywidth="1/8" data-keydepth="1/16" data-lb="5.0" data-kg="2.3"><th scope="row">QD SF 1/2</th><td class="num">1/2</td><td class="num">1/8</td><td class="num">1/16</td><td class="num">5.0</td><td class="num">2.3</td></tr>
-            <tr id="QD-SF-0.5625" data-units="inch" data-bore="9/16" data-keywidth="1/8" data-keydepth="1/16" data-lb="5.0" data-kg="2.3"><th scope="row">QD SF 9/16</th><td class="num">9/16</td><td class="num">1/8</td><td class="num">1/16</td><td class="num">5.0</td><td class="num">2.3</td></tr>
-            <tr id="QD-SF-0.625" data-units="inch" data-bore="5/8" data-keywidth="3/16" data-keydepth="3/32" data-lb="4.9" data-kg="2.2"><th scope="row">QD SF 5/8</th><td class="num">5/8</td><td class="num">3/16</td><td class="num">3/32</td><td class="num">4.9</td><td class="num">2.2</td></tr>
-            <tr id="QD-SF-0.6875" data-units="inch" data-bore="11/16" data-keywidth="3/16" data-keydepth="3/32" data-lb="4.9" data-kg="2.2"><th scope="row">QD SF 11/16</th><td class="num">11/16</td><td class="num">3/16</td><td class="num">3/32</td><td class="num">4.9</td><td class="num">2.2</td></tr>
-            <tr id="QD-SF-0.75" data-units="inch" data-bore="3/4" data-keywidth="3/16" data-keydepth="3/32" data-lb="4.9" data-kg="2.2"><th scope="row">QD SF 3/4</th><td class="num">3/4</td><td class="num">3/16</td><td class="num">3/32</td><td class="num">4.9</td><td class="num">2.2</td></tr>
-            <tr id="QD-SF-0.8125" data-units="inch" data-bore="13/16" data-keywidth="3/16" data-keydepth="3/32" data-lb="4.8" data-kg="2.2"><th scope="row">QD SF 13/16</th><td class="num">13/16</td><td class="num">3/16</td><td class="num">3/32</td><td class="num">4.8</td><td class="num">2.2</td></tr>
-            <tr id="QD-SF-0.875" data-units="inch" data-bore="7/8" data-keywidth="3/16" data-keydepth="3/32" data-lb="4.8" data-kg="2.2"><th scope="row">QD SF 7/8</th><td class="num">7/8</td><td class="num">3/16</td><td class="num">3/32</td><td class="num">4.8</td><td class="num">2.2</td></tr>
-            <tr id="QD-SF-0.9375" data-units="inch" data-bore="15/16" data-keywidth="1/4" data-keydepth="1/8" data-lb="4.7" data-kg="2.1"><th scope="row">QD SF 15/16</th><td class="num">15/16</td><td class="num">1/4</td><td class="num">1/8</td><td class="num">4.7</td><td class="num">2.1</td></tr>
-            <tr id="QD-SF-1" data-units="inch" data-bore="1" data-keywidth="1/4" data-keydepth="1/8" data-lb="4.7" data-kg="2.1"><th scope="row">QD SF 1</th><td class="num">1</td><td class="num">1/4</td><td class="num">1/8</td><td class="num">4.7</td><td class="num">2.1</td></tr>
-            <tr id="QD-SF-1.0625" data-units="inch" data-bore="1-1/16" data-keywidth="1/4" data-keydepth="1/8" data-lb="4.6" data-kg="2.1"><th scope="row">QD SF 1-1/16</th><td class="num">1-1/16</td><td class="num">1/4</td><td class="num">1/8</td><td class="num">4.6</td><td class="num">2.1</td></tr>
-            <tr id="QD-SF-1.125" data-units="inch" data-bore="1-1/8" data-keywidth="1/4" data-keydepth="1/8" data-lb="4.6" data-kg="2.1"><th scope="row">QD SF 1-1/8</th><td class="num">1-1/8</td><td class="num">1/4</td><td class="num">1/8</td><td class="num">4.6</td><td class="num">2.1</td></tr>
-            <tr id="QD-SF-1.1875" data-units="inch" data-bore="1-3/16" data-keywidth="1/4" data-keydepth="1/8" data-lb="4.5" data-kg="2.1"><th scope="row">QD SF 1-3/16</th><td class="num">1-3/16</td><td class="num">1/4</td><td class="num">1/8</td><td class="num">4.5</td><td class="num">2.1</td></tr>
-            <tr id="QD-SF-1.25" data-units="inch" data-bore="1-1/4" data-keywidth="1/4" data-keydepth="1/8" data-lb="4.5" data-kg="2.0"><th scope="row">QD SF 1-1/4</th><td class="num">1-1/4</td><td class="num">1/4</td><td class="num">1/8</td><td class="num">4.5</td><td class="num">2.0</td></tr>
-            <tr id="QD-SF-1.3125" data-units="inch" data-bore="1-5/16" data-keywidth="5/16" data-keydepth="5/32" data-lb="4.4" data-kg="2.0"><th scope="row">QD SF 1-5/16</th><td class="num">1-5/16</td><td class="num">5/16</td><td class="num">5/32</td><td class="num">4.4</td><td class="num">2.0</td></tr>
-            <tr id="QD-SF-1.375" data-units="inch" data-bore="1-3/8" data-keywidth="5/16" data-keydepth="5/32" data-lb="4.3" data-kg="2.0"><th scope="row">QD SF 1-3/8</th><td class="num">1-3/8</td><td class="num">5/16</td><td class="num">5/32</td><td class="num">4.3</td><td class="num">2.0</td></tr>
-            <tr id="QD-SF-1.4375" data-units="inch" data-bore="1-7/16" data-keywidth="3/8" data-keydepth="3/16" data-lb="4.2" data-kg="1.9"><th scope="row">QD SF 1-7/16</th><td class="num">1-7/16</td><td class="num">3/8</td><td class="num">3/16</td><td class="num">4.2</td><td class="num">1.9</td></tr>
-            <tr id="QD-SF-1.5" data-units="inch" data-bore="1-1/2" data-keywidth="3/8" data-keydepth="3/16" data-lb="4.2" data-kg="1.9"><th scope="row">QD SF 1-1/2</th><td class="num">1-1/2</td><td class="num">3/8</td><td class="num">3/16</td><td class="num">4.2</td><td class="num">1.9</td></tr>
-            <tr id="QD-SF-1.5625" data-units="inch" data-bore="1-9/16" data-keywidth="3/8" data-keydepth="3/16" data-lb="4.1" data-kg="1.9"><th scope="row">QD SF 1-9/16</th><td class="num">1-9/16</td><td class="num">3/8</td><td class="num">3/16</td><td class="num">4.1</td><td class="num">1.9</td></tr>
-            <tr id="QD-SF-1.625" data-units="inch" data-bore="1-5/8" data-keywidth="3/8" data-keydepth="3/16" data-lb="4.0" data-kg="1.8"><th scope="row">QD SF 1-5/8</th><td class="num">1-5/8</td><td class="num">3/8</td><td class="num">3/16</td><td class="num">4.0</td><td class="num">1.8</td></tr>
-            <tr id="QD-SF-1.6875" data-units="inch" data-bore="1-11/16" data-keywidth="3/8" data-keydepth="3/16" data-lb="3.9" data-kg="1.8"><th scope="row">QD SF 1-11/16</th><td class="num">1-11/16</td><td class="num">3/8</td><td class="num">3/16</td><td class="num">3.9</td><td class="num">1.8</td></tr>
-            <tr id="QD-SF-1.75" data-units="inch" data-bore="1-3/4" data-keywidth="3/8" data-keydepth="3/16" data-lb="3.8" data-kg="1.7"><th scope="row">QD SF 1-3/4</th><td class="num">1-3/4</td><td class="num">3/8</td><td class="num">3/16</td><td class="num">3.8</td><td class="num">1.7</td></tr>
-            <tr id="QD-SF-1.8125" data-units="inch" data-bore="1-13/16" data-keywidth="1/2" data-keydepth="1/4" data-lb="3.7" data-kg="1.7"><th scope="row">QD SF 1-13/16</th><td class="num">1-13/16</td><td class="num">1/2</td><td class="num">1/4</td><td class="num">3.7</td><td class="num">1.7</td></tr>
-            <tr id="QD-SF-1.875" data-units="inch" data-bore="1-7/8" data-keywidth="1/2" data-keydepth="1/4" data-lb="3.6" data-kg="1.6"><th scope="row">QD SF 1-7/8</th><td class="num">1-7/8</td><td class="num">1/2</td><td class="num">1/4</td><td class="num">3.6</td><td class="num">1.6</td></tr>
-            <tr id="QD-SF-1.9375" data-units="inch" data-bore="1-15/16" data-keywidth="1/2" data-keydepth="1/4" data-lb="3.5" data-kg="1.6"><th scope="row">QD SF 1-15/16</th><td class="num">1-15/16</td><td class="num">1/2</td><td class="num">1/4</td><td class="num">3.5</td><td class="num">1.6</td></tr>
-            <tr id="QD-SF-2" data-units="inch" data-bore="2" data-keywidth="1/2" data-keydepth="1/4" data-lb="3.4" data-kg="1.6"><th scope="row">QD SF 2</th><td class="num">2</td><td class="num">1/2</td><td class="num">1/4</td><td class="num">3.4</td><td class="num">1.6</td></tr>
-            <tr id="QD-SF-2.0625" data-units="inch" data-bore="2-1/16" data-keywidth="1/2" data-keydepth="1/4" data-lb="3.3" data-kg="1.5"><th scope="row">QD SF 2-1/16</th><td class="num">2-1/16</td><td class="num">1/2</td><td class="num">1/4</td><td class="num">3.3</td><td class="num">1.5</td></tr>
-            <tr id="QD-SF-2.125" data-units="inch" data-bore="2-1/8" data-keywidth="1/2" data-keydepth="1/4" data-lb="3.2" data-kg="1.5"><th scope="row">QD SF 2-1/8</th><td class="num">2-1/8</td><td class="num">1/2</td><td class="num">1/4</td><td class="num">3.2</td><td class="num">1.5</td></tr>
-            <tr id="QD-SF-2.1875" data-units="inch" data-bore="2-3/16" data-keywidth="1/2" data-keydepth="1/4" data-lb="3.1" data-kg="1.4"><th scope="row">QD SF 2-3/16</th><td class="num">2-3/16</td><td class="num">1/2</td><td class="num">1/4</td><td class="num">3.1</td><td class="num">1.4</td></tr>
-            <tr id="QD-SF-2.25" data-units="inch" data-bore="2-1/4" data-keywidth="1/2" data-keydepth="1/4" data-lb="3.0" data-kg="1.4"><th scope="row">QD SF 2-1/4</th><td class="num">2-1/4</td><td class="num">1/2</td><td class="num">1/4</td><td class="num">3.0</td><td class="num">1.4</td></tr>
-            <tr id="QD-SF-2.3125" data-units="inch" data-bore="2-5/16" data-keywidth="5/8" data-keydepth="3/16 †" data-lb="2.9" data-kg="1.3"><th scope="row">QD SF 2-5/16</th><td class="num">2-5/16</td><td class="num">5/8</td><td class="num">3/16 †</td><td class="num">2.9</td><td class="num">1.3</td></tr>
-            <tr id="QD-SF-2.375" data-units="inch" data-bore="2-3/8" data-keywidth="5/8" data-keydepth="3/16 †" data-lb="2.8" data-kg="1.3"><th scope="row">QD SF 2-3/8</th><td class="num">2-3/8</td><td class="num">5/8</td><td class="num">3/16 †</td><td class="num">2.8</td><td class="num">1.3</td></tr>
-            <tr id="QD-SF-2.4375" data-units="inch" data-bore="2-7/16" data-keywidth="5/8" data-keydepth="3/16 †" data-lb="2.7" data-kg="1.2"><th scope="row">QD SF 2-7/16</th><td class="num">2-7/16</td><td class="num">5/8</td><td class="num">3/16 †</td><td class="num">2.7</td><td class="num">1.2</td></tr>
-            <tr id="QD-SF-2.5" data-units="inch" data-bore="2-1/2" data-keywidth="5/8" data-keydepth="3/16 †" data-lb="2.5" data-kg="1.2"><th scope="row">QD SF 2-1/2</th><td class="num">2-1/2</td><td class="num">5/8</td><td class="num">3/16 †</td><td class="num">2.5</td><td class="num">1.2</td></tr>
-            <tr id="QD-SF-2.5625" data-units="inch" data-bore="2-9/16" data-keywidth="5/8" data-keydepth="1/16 †" data-lb="2.4" data-kg="1.1"><th scope="row">QD SF 2-9/16</th><td class="num">2-9/16</td><td class="num">5/8</td><td class="num">1/16 †</td><td class="num">2.4</td><td class="num">1.1</td></tr>
-            <tr id="QD-SF-2.625" data-units="inch" data-bore="2-5/8" data-keywidth="5/8" data-keydepth="1/16 †" data-lb="2.3" data-kg="1.1"><th scope="row">QD SF 2-5/8</th><td class="num">2-5/8</td><td class="num">5/8</td><td class="num">1/16 †</td><td class="num">2.3</td><td class="num">1.1</td></tr>
-            <tr id="QD-SF-2.6875" data-units="inch" data-bore="2-11/16" data-keywidth="5/8" data-keydepth="1/16 †" data-lb="2.2" data-kg="1.0"><th scope="row">QD SF 2-11/16</th><td class="num">2-11/16</td><td class="num">5/8</td><td class="num">1/16 †</td><td class="num">2.2</td><td class="num">1.0</td></tr>
-            <tr id="QD-SF-2.75" data-units="inch" data-bore="2-3/4" data-keywidth="5/8" data-keydepth="1/16 †" data-lb="2.0" data-kg="0.9"><th scope="row">QD SF 2-3/4</th><td class="num">2-3/4</td><td class="num">5/8</td><td class="num">1/16 †</td><td class="num">2.0</td><td class="num">0.9</td></tr>
-            <tr id="QD-SF-2.8125" data-units="inch" data-bore="2-13/16" data-keywidth="3/4" data-keydepth="1/16 †" data-lb="1.9" data-kg="0.9"><th scope="row">QD SF 2-13/16</th><td class="num">2-13/16</td><td class="num">3/4</td><td class="num">1/16 †</td><td class="num">1.9</td><td class="num">0.9</td></tr>
-            <tr id="QD-SF-2.875" data-units="inch" data-bore="2-7/8" data-keywidth="3/4" data-keydepth="1/16 †" data-lb="1.8" data-kg="0.8"><th scope="row">QD SF 2-7/8</th><td class="num">2-7/8</td><td class="num">3/4</td><td class="num">1/16 †</td><td class="num">1.8</td><td class="num">0.8</td></tr>
-            <tr id="QD-SF-2.9375" data-units="inch" data-bore="2-15/16" data-keywidth="3/4" data-keydepth="1/32 †" data-lb="1.6" data-kg="0.7"><th scope="row">QD SF 2-15/16</th><td class="num">2-15/16</td><td class="num">3/4</td><td class="num">1/32 †</td><td class="num">1.6</td><td class="num">0.7</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-      <section id="metric" class="content-block">
-        <h2>Série métrique, alésages de 28 à 60 mm</h2>
-        <p>La bague Type 1 - Taille SF existe aussi en 11 alésages métriques, avec rainures et vis métriques. Les lettres sont celles du plan ci-dessus.</p>
-        <p><strong>Les trous taraudés sont en M10. N'y montez pas de vis de 3/8 in.</strong></p>
-        <div class="geom-scroll" tabindex="0" role="region" aria-label="Série métrique, alésages de 28 à 60 mm">
+        <div class="u-metric">
+        <div class="geom-scroll" tabindex="0" role="region" aria-label="Caractéristiques techniques">
           <table class="geom-table">
             <thead><tr><th scope="col">Caractéristique</th><th scope="col">Spécification</th></tr></thead>
             <tbody>
@@ -736,45 +810,14 @@ footer{background:#F4F3EF;border-top:2px solid var(--gold);padding:16px 60px;pos
             </tbody>
           </table>
         </div>
-        <h3>Cotes métriques</h3>
-        <div class="geom-scroll" tabindex="0" role="region" aria-label="Cotes métriques">
-          <table class="geom-table">
-            <thead><tr><th scope="col">Réf.</th><th scope="col">Cote</th><th scope="col">mm</th></tr></thead>
-            <tbody>
-            <tr><th scope="row">A</th><td>Épaisseur de la bride</td><td>14.3</td></tr>
-            <tr><th scope="row">B</th><td>Diamètre du cône, à 7.94 mm de la bride</td><td>79.38</td></tr>
-            <tr><th scope="row">D</th><td>Diamètre de la bride</td><td>117.5</td></tr>
-            <tr><th scope="row">E</th><td>Longueur derrière la bride</td><td>36.51</td></tr>
-            <tr><th scope="row">F</th><td>Longueur du cône</td><td>28.57</td></tr>
-            <tr><th scope="row">L</th><td>Longueur totale</td><td>50.80</td></tr>
-            <tr><th scope="row">BC</th><td>Cercle de perçage</td><td>98.43</td></tr>
-            </tbody>
-          </table>
         </div>
-        <h3>11 alésages métriques, clavettes et poids</h3>
-        <div class="geom-scroll" tabindex="0" role="region" aria-label="11 alésages métriques, clavettes et poids">
-          <table class="geom-table">
-            <thead><tr><th scope="col">Alésage (mm)</th><th scope="col">Clavette (mm)</th><th scope="col">Rainure (mm)</th><th scope="col">Poids (kg)</th><th scope="col">Poids (lb)</th></tr></thead>
-            <tbody>
-            <tr data-units="metric" data-mbore="28"><th scope="row">28</th><td>8 × 7</td><td>8 × 3.3</td><td>2.1</td><td>4.6</td></tr>
-            <tr data-units="metric" data-mbore="30"><th scope="row">30</th><td>8 × 7</td><td>8 × 3.3</td><td>2.0</td><td>4.5</td></tr>
-            <tr data-units="metric" data-mbore="32"><th scope="row">32</th><td>10 × 8</td><td>10 × 3.3</td><td>2.0</td><td>4.4</td></tr>
-            <tr data-units="metric" data-mbore="35"><th scope="row">35</th><td>10 × 8</td><td>10 × 3.3</td><td>1.9</td><td>4.3</td></tr>
-            <tr data-units="metric" data-mbore="38"><th scope="row">38</th><td>10 × 8</td><td>10 × 3.3</td><td>1.9</td><td>4.2</td></tr>
-            <tr data-units="metric" data-mbore="40"><th scope="row">40</th><td>12 × 8</td><td>12 × 3.3</td><td>1.8</td><td>4.1</td></tr>
-            <tr data-units="metric" data-mbore="42"><th scope="row">42</th><td>12 × 8</td><td>12 × 3.3</td><td>1.8</td><td>4.0</td></tr>
-            <tr data-units="metric" data-mbore="48"><th scope="row">48</th><td>14 × 9</td><td>14 × 3.8</td><td>1.6</td><td>3.6</td></tr>
-            <tr data-units="metric" data-mbore="50"><th scope="row">50</th><td>14 × 9</td><td>14 × 3.8</td><td>1.6</td><td>3.5</td></tr>
-            <tr data-units="metric" data-mbore="55"><th scope="row">55</th><td>16 × 10</td><td>16 × 4.3</td><td>1.4</td><td>3.1</td></tr>
-            <tr data-units="metric" data-mbore="60"><th scope="row">60</th><td>18 × 11</td><td>18 × 4.4</td><td>1.3</td><td>2.8</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p style="margin-top:16px">Clavette : largeur × hauteur ; rainure : largeur × profondeur depuis l'alésage. Les clavettes ne sont pas incluses. Poids pour la fonte ductile, sans visserie ; l'acier est environ 9 % plus lourd. Décimales avec point. La capacité de couple est celle de la bague dans son moyeu, cône propre et sec et vis à 41 N·m (30 lb·ft), avant tout facteur de service. Autres alésages sur demande.</p>
-        <p class="hub-sheet"><a class="cta-btn cta-btn-primary" href="/assets/products/qd-sf-bushings/datasheets/Q2M-QD-Bushing-Type-1-SF-size-metric-data-sheet.pdf" style="color:var(--ink);text-decoration:none" download="">Fiche technique, métrique (PDF, EN)</a></p>
       </section>
-      <section id="hub" class="content-block">
-        <h2>Moyeu à souder assorti</h2>
+      </div>
+      </div>
+      <div class="bores-folds">
+      <details id="hub" class="fold">
+        <summary><h2>Moyeu à souder assorti</h2></summary>
+        <div class="content-block">
         <p>Un moyeu à souder pour bagues Type 1 - Taille SF, pour tambours de convoyeurs et autres pièces fabriquées. Le même moyeu convient au montage standard et inversé, avec trois trous taraudés et trois trous lisses. Le diamètre de centrage se loge dans le flasque, et le cône correspond à celui de la bague.</p>
         <div class="geom-side">
           <figure class="geom-drawing">
@@ -797,7 +840,7 @@ footer{background:#F4F3EF;border-top:2px solid var(--gold);padding:16px 60px;pos
         </div>
         </div>
         <div class="geom-scroll" tabindex="0" role="region" aria-label="Moyeu à souder assorti">
-          <table class="geom-table">
+          <table class="geom-table"><caption><a class="pdf-line" href="/assets/products/qd-hubs/datasheets/Q2M-QD-Hub-Type-1-inch-data-sheet.pdf" download=""><img src="/assets/products/icons/pdf-datasheet.webp" width="28" height="28" alt="" decoding="async"><span>Fiche technique du moyeu (PDF, EN)</span></a></caption>
             <thead><tr><th scope="col">Caractéristique</th><th scope="col">Spécification</th></tr></thead>
             <tbody>
             <tr><th scope="row">Matériau</th><td>Acier, ASTM A36</td></tr>
@@ -816,15 +859,18 @@ footer{background:#F4F3EF;border-top:2px solid var(--gold);padding:16px 60px;pos
             </tbody>
           </table>
         </div>
-        <p style="margin-top:16px">Le jeu de bride se mesure avec la bague posée à la main et sans vis. Il ne doit pas se fermer au serrage. La capacité de couple de la bague ne couvre pas la soudure : dimensionnez la soudure et le flasque selon le tambour. Montez le moyeu dans le flasque avec l'épaulement vers l'extérieur et d'équerre avec l'axe du tambour, et tenez la soudure à l'écart du cône et des trous. Le soudage peut déformer le cône : ensuite, repassez les filetages et vérifiez avec la bague la portée du cône et le jeu de bride. Cotes pour la sélection. Pour commander, indiquez la taille du moyeu, l'alésage de la bague et les options.</p>
-        <p class="hub-sheet"><a class="cta-btn cta-btn-primary" href="/assets/products/qd-hubs/datasheets/Q2M-QD-Hub-Type-1-inch-data-sheet.pdf" download="">Fiche technique du moyeu (PDF, EN)</a></p>
-      </section>
-      <section id="how" class="content-block">
-        <h2>Fonctionnement d’un moyeu QD</h2>
+        <p class="bore-note">Le jeu de bride se mesure avec la bague posée à la main et sans vis. Il ne doit pas se fermer au serrage. La capacité de couple de la bague ne couvre pas la soudure : dimensionnez la soudure et le flasque selon le tambour. Montez le moyeu dans le flasque avec l'épaulement vers l'extérieur et d'équerre avec l'axe du tambour, et tenez la soudure à l'écart du cône et des trous. Le soudage peut déformer le cône : ensuite, repassez les filetages et vérifiez avec la bague la portée du cône et le jeu de bride. Cotes pour la sélection. Pour commander, indiquez la taille du moyeu, l'alésage de la bague et les options.</p>
+        </div>
+      </details>
+      <details id="how" class="fold">
+        <summary><h2>Fonctionnement d’un moyeu QD</h2></summary>
+        <div class="content-block">
         <p>La bague est fendue et son corps conique s'ajuste dans un cône identique du moyeu. Trois vis rapprochent les deux pièces et le cône referme la bague sur l'arbre avec un serrage uniforme. Pour la retirer, les mêmes vis se placent dans les trous taraudés et repoussent le moyeu hors du cône.</p>
-      </section>
-      <section id="build" class="content-block">
-        <h2>Montage et démontage</h2>
+        </div>
+      </details>
+      <details id="build" class="fold">
+        <summary><h2>Montage et démontage</h2></summary>
+        <div class="content-block">
         <ul class="facts-list">
           <li>Nettoyez l'arbre, l'alésage et les deux cônes. Laissez-les secs : ni huile ni antigrippant</li>
           <li>Placez la clavette et glissez la bague et le moyeu en position</li>
@@ -833,9 +879,11 @@ footer{background:#F4F3EF;border-top:2px solid var(--gold);padding:16px 60px;pos
           <li>Pour démonter, placez les vis dans les trous taraudés et serrez-les également</li>
         </ul>
         <p>Isolez et consignez l'entraînement avant de monter ou de retirer une bague.</p>
-      </section>
-      <section id="apps" class="content-block">
-        <h2>Applications</h2>
+        </div>
+      </details>
+      <details id="apps" class="fold">
+        <summary><h2>Applications</h2></summary>
+        <div class="content-block">
         <ul class="facts-list">
           <li>Tambours de tête, de pied et de contrainte de convoyeurs</li>
           <li>Poulies pour courroies trapézoïdales et crantées</li>
@@ -843,13 +891,17 @@ footer{background:#F4F3EF;border-top:2px solid var(--gold);padding:16px 60px;pos
           <li>Accouplements, ventilateurs et mélangeurs</li>
           <li>Tout autre moyeu alésé pour bague QD SF</li>
         </ul>
-      </section>
-      <section id="support" class="content-block">
-        <h2>Le soutien de Q2 Machines</h2>
+        </div>
+      </details>
+      <details id="support" class="fold">
+        <summary><h2>Le soutien de Q2 Machines</h2></summary>
+        <div class="content-block">
         <p>Nous usinons les bagues dans notre propre atelier et pouvons aussi fabriquer ou réparer l'arbre et le moyeu associés. Voir notre <a href="/fr/services/fabrication-and-machining.html">service de fabrication et d'usinage</a>.</p>
-      </section>
-      <section id="faq" class="content-block">
-        <h2>Questions fréquentes</h2>
+        </div>
+      </details>
+      <details id="faq" class="fold">
+        <summary><h2>Questions fréquentes</h2></summary>
+        <div class="content-block">
         <h3>Conviennent-elles à mon moyeu QD actuel ?</h3>
         <p>Oui, si le moyeu est alésé pour la taille QD SF. La nôtre est du type standard et est interchangeable avec lui.</p>
         <h3>Fabriquez-vous d’autres tailles QD ?</h3>
@@ -858,8 +910,9 @@ footer{background:#F4F3EF;border-top:2px solid var(--gold);padding:16px 60px;pos
         <p>La bague transmet 11 000 lb·in (1243 N·m) dans son moyeu, avant tout facteur de service. Envoyez-nous le diamètre d'arbre, la puissance et la vitesse et nous vérifierons.</p>
         <h3>Comment commander ?</h3>
         <p>Envoyez-nous l'alésage, la clavette, le matériau et les options, comme le moyeu, ou une photo et les cotes de l'ancienne bague.</p>
-      </section>
-      <p class="fam-cta"><a class="cta-btn cta-btn-primary" href="/fr/?service=reducers&amp;item=QD%20SF%20bushing#contact">Demander un devis</a></p>
+        </div>
+      </details>
+      </div>
     </div>
   </div>
 </main>
@@ -961,7 +1014,8 @@ document.getElementById('footer-year').textContent = new Date().getFullYear();
    Every value is a toggle button: values in one list add up, lists narrow each other, and values that no longer apply are hidden.
    Order (owner request): bushing, units, type, size class, shaft diameter. Links to the sibling sizes carry the selection;
    a size without a matching row or without a page stays in view but is not clickable.
-   Units (inch / metric) is a single choice: it drops the selections of the other unit's lists, and a section with no matching row is hidden.
+   Units (inch / metric) is a single choice: it drops the selections of the other unit's lists. A size page shows one series
+   at a time, inch unless metric is chosen; inch is not counted as a filter and stays out of the address.
    On a category page (defs.grid) there is no table: the same lists narrow the grid of sizes, type is a list of its own,
    and the tiles carry the selection to the size pages.
    Pure helpers are exported for Node tests (test-products-facets.js). */
@@ -1014,6 +1068,12 @@ document.getElementById('footer-year').textContent = new Date().getFullYear();
       return (st[col.key] || []).indexOf(o) >= 0 || rows.some(function (r) { return matches(r, next, cols); });
     });
   }
+  // State without the default series (inch)
+  function slim(st) {
+    var out = {};
+    for (var k in st) if (k !== 'units' || st[k][0] !== 'inch') out[k] = st[k];
+    return out;
+  }
   function toggle(st, col, v) {
     var on = st[col.key] || [], out = {};
     for (var k in st) out[k] = st[k];
@@ -1026,14 +1086,14 @@ document.getElementById('footer-year').textContent = new Date().getFullYear();
     return types.filter(function (t) { return sizes.indexOf(t.label) >= 0 && t.rows && t.rows.some(function (r) { return matches(r, st, cols); }); })[0];
   }
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { firstMatch: firstMatch, parseQuery: parseQuery, withState: withState, matches: matches, available: available, toggle: toggle, choose: choose, reachable: reachable };
+    module.exports = { firstMatch: firstMatch, parseQuery: parseQuery, withState: withState, matches: matches, available: available, toggle: toggle, choose: choose, reachable: reachable, slim: slim };
     return;
   }
 
   function init() {
     var table = document.querySelector('.spec-table'), defsEl = document.getElementById('filter-defs');
     if (!defsEl) return;
-    var D = JSON.parse(defsEl.textContent), S = D.strings, cols = D.columns, st, open = {};
+    var D = JSON.parse(defsEl.textContent), S = D.strings, cols = D.columns, st, link, open = {};   // link: the state as written in addresses
     var grid = D.grid ? document.querySelector('.tiles') : null;
     if (!table && !grid) return;
     // Size pages have no type list: links leave it out
@@ -1122,20 +1182,30 @@ document.getElementById('footer-year').textContent = new Date().getFullYear();
     // Link to a size, with the selection; without a size it stays in view but is not clickable
     function point(a, t) {
       a.setAttribute('class', 'facet-v' + (t ? '' : ' off'));
-      if (t) { a.setAttribute('href', t.href + withState('', st, linkCols)); a.removeAttribute('role'); a.removeAttribute('aria-disabled'); }
+      if (t) { a.setAttribute('href', t.href + withState('', link, linkCols)); a.removeAttribute('role'); a.removeAttribute('aria-disabled'); }
       else { a.removeAttribute('href'); a.setAttribute('role', 'link'); a.setAttribute('aria-disabled', 'true'); }
     }
     function apply(next) {
-      var n = 0, inch = 0, a = Object.keys(next).length;
+      if (!grid) {
+        next = slim(next);
+        if (!next.units) next.units = [next.mbore ? 'metric' : 'inch'];
+      }
       st = next;
-      trs.forEach(function (r, i) { var ok = matches(rows[i], st, cols); r.hidden = !ok; if (ok) { n++; if (mrows.indexOf(r) < 0) inch++; } });
+      link = grid ? st : slim(st);
+      var n = 0, a = Object.keys(link).length;
+      trs.forEach(function (r, i) { var ok = matches(rows[i], st, cols); r.hidden = !ok; if (ok) n++; });
       sized.forEach(function (t, i) {
         if (!tiles[i]) return;
         var ok = !!firstMatch([t.label], D.types, st, cols);
         tiles[i].hidden = !ok;
-        if (ok) { n++; tiles[i].querySelector('a').setAttribute('href', t.href + withState('', st, linkCols)); }
+        if (ok) { n++; tiles[i].querySelector('a').setAttribute('href', t.href + withState('', link, linkCols)); }
       });
-      if (sections[1]) { sections[0].hidden = n > 0 && !inch; sections[1].hidden = n === inch; }
+      if (sections[1]) {   // the message for no match is in the inch table
+        var metric = st.units[0] === 'metric';
+        document.querySelector('.prod-main').setAttribute('data-units', st.units[0]);
+        sections[0].hidden = metric && n > 0;
+        sections[1].hidden = !sections[0].hidden;
+      }
       cols.forEach(function (c, i) {
         var on = st[c.key] || [], can = c.single ? (grid ? reachable(c, rows, st, cols) : c.options) : available(c, i, rows, st, cols), spare = false;
         if (!on.length) open[c.key] = false;
@@ -1149,8 +1219,8 @@ document.getElementById('footer-year').textContent = new Date().getFullYear();
           if (fold && can.indexOf(o) >= 0) spare = true;
         });
         lists[i].more.hidden = !spare;
-        // The grid shows the metric diameters once Metric is chosen
-        lists[i].group.hidden = !can.length || (grid && c.set === 'metric' && !on.length && (st.units || []).join() !== 'metric');
+        // Only the diameters of the series in view: metric ones once Metric is chosen
+        lists[i].group.hidden = !can.length || (!!c.set && !on.length && c.set !== (st.units || ['inch'])[0]);
       });
       D.types.forEach(function (t, i) { if (t.rows) point(links[i], firstMatch([t.label], D.types, st, cols)); });
       (D.groups.type || []).forEach(function (t, i) { if (t.sizes) point(typeLinks[i], firstMatch(t.sizes, D.types, st, cols)); });
@@ -1159,24 +1229,33 @@ document.getElementById('footer-year').textContent = new Date().getFullYear();
       badge.textContent = a ? S.active.replace('{n}', a) : '';
       go.textContent = S.results.replace('{n}', n) + ' \u2193';
       go.setAttribute('class', 'facet-go' + (a ? ' on' : ''));
-      count.textContent = S.count.replace('{n}', n).replace('{total}', total);
-      var q = withState(location.search, st, cols);
+      count.textContent = S.count.replace('{n}', n).replace('{total}', grid ? total : rows.filter(function (r) { return r[0] === st.units[0]; }).length || total);
+      var q = withState(location.search, link, cols);
       if (q !== withState(location.search, parseQuery(location.search, cols), cols)) history.replaceState(history.state, '', location.pathname + q + location.hash);
     }
     function reset() { apply({}); box.open = true; lists[0].btns[0].focus(); }
     clear.addEventListener('click', reset); clear2.addEventListener('click', reset);
 
-    // Desktop (>= 900 px): open, in the rail. Phones: closed disclosure above the table.
+    // Desktop (>= 900 px): open, in the rail. Phones: closed disclosure above the results; its badge counts the filters.
     var rail = document.querySelector('.prod-rail'), slot = document.querySelector('.spec-filter-slot');
     var mq = window.matchMedia('(min-width: 900px)');
     if (sections[1]) sections[0].parentNode.insertBefore(slot, sections[0]);   // stays in view when the inch section is hidden
     function place() { (mq.matches && rail ? rail : slot).appendChild(box); if (mq.matches) box.open = true; }
     if (mq.addEventListener) mq.addEventListener('change', place); else mq.addListener(place);
     apply(parseQuery(location.search, cols));
-    if (Object.keys(st).length) box.open = true;
     place();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>
+<script>
+(function () {
+  var nav = document.getElementById('navbar'), root = document.documentElement;
+  function height() { root.style.setProperty('--nav-h', Math.round(nav.getBoundingClientRect().height) + 'px'); }
+  function unfold() { var d = document.getElementById(location.hash.slice(1)); if (d && d.tagName === 'DETAILS') d.open = true; }
+  height(); unfold();
+  if (window.ResizeObserver) new ResizeObserver(height).observe(nav);
+  window.addEventListener('hashchange', unfold);
 })();
 </script>
 </body></html>

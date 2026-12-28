@@ -86,4 +86,7 @@ for (const [id, half, two] of [['qd-ja-bushings', 1, 0], ['qd-sh-bushings', 1, 0
   assert.deepStrictEqual(F.reachable(u, rs, { bore: ['2'] }, cs), ['inch', 'metric']);   // Metric drops the inch bore
   assert.deepStrictEqual(F.reachable(u, rs, { units: ['metric'], type: ['2'] }, cs), ['inch', 'metric']);
 }
+// Size pages: inch is the default series, so it is neither counted nor written to the address
+assert.deepStrictEqual(F.slim({ units: ['inch'], bore: ['2'] }), { bore: ['2'] });
+assert.deepStrictEqual(F.slim({ units: ['metric'], mbore: ['50'] }), { units: ['metric'], mbore: ['50'] });
 console.log('products-facets: all tests passed');
