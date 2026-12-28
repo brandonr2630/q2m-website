@@ -21,6 +21,8 @@ const QD_UI = {
   facet_type: l5('Type', 'Tipo', 'Tipo', 'Type', 'Type'),
   facet_class: l5('Size Class', 'Clase de tamaño', 'Classe de tamanho', 'Maatklasse', 'Classe de taille'),
   facet_results: l5('Show results ({n})', 'Ver resultados ({n})', 'Ver resultados ({n})', 'Resultaten tonen ({n})', 'Voir les résultats ({n})'),
+  filter_count_sizes: l5('Showing {n} of {total} sizes', 'Mostrando {n} de {total} tamaños', 'Mostrando {n} de {total} tamanhos', '{n} van {total} maten getoond', '{n} tailles sur {total} affichées'),
+  filter_none_sizes: l5('No sizes match these filters.', 'Ningún tamaño coincide con estos filtros.', 'Nenhum tamanho corresponde a estes filtros.', 'Geen maten voldoen aan deze filters.', 'Aucune taille ne correspond à ces filtres.'),
   facet_more: l5('Select more', 'Seleccionar más', 'Selecionar mais', 'Meer selecteren', 'Sélectionner plus'),
   col_mbore: l5('Bore', 'Agujero', 'Furo', 'Boring', 'Alésage'),
   col_mkey: l5('Key', 'Chaveta', 'Chaveta', 'Spie', 'Clavette'),
@@ -424,7 +426,7 @@ function content(t) {
       faqH: 'Frequently asked questions',
       faq: [
         ['Will these fit my existing QD hub?', `Yes, if the hub is bored for QD size ${t.k}. Ours is the standard type and is interchangeable with it.`],
-        ['Do you make other QD sizes?', `Yes. Sizes ${typeList('and')} are listed under Shaft Bushings. Contact us if you need another size.`],
+        ['Do you make other QD sizes?', `Yes. Sizes ${typeList('and')} are listed under Bushings & Hubs. Contact us if you need another size.`],
         ['What torque can it carry?', `The bushing carries ${torque.en} in its hub, before any drive service factor.${noKeyTq.en} Send us the shaft size, power and speed and we will check it.`],
         ['How do I order?', `Send us the bore, key size${two ? '' : ', material'} and any options, such as the hub, or a photo and measurements of the old bushing.`],
       ],
@@ -457,7 +459,7 @@ function content(t) {
       faqH: 'Preguntas frecuentes',
       faq: [
         ['¿Encajan en mi cubo QD actual?', `Sí, si el cubo está mecanizado para QD tamaño ${t.k}. El nuestro es el tipo estándar y es intercambiable con él.`],
-        ['¿Fabrican otros tamaños QD?', `Sí. Los tamaños ${typeList('y')} figuran en Bujes para Eje. Contáctenos si necesita otro tamaño.`],
+        ['¿Fabrican otros tamaños QD?', `Sí. Los tamaños ${typeList('y')} figuran en Bujes y Cubos. Contáctenos si necesita otro tamaño.`],
         ['¿Qué par soporta?', `El buje transmite ${torque.es} en su cubo, antes de aplicar el factor de servicio.${noKeyTq.es} Envíenos el diámetro del eje, la potencia y la velocidad y lo verificamos.`],
         ['¿Cómo hago un pedido?', `Envíenos el agujero, la chaveta${two ? '' : ', el material'} y las opciones, como el cubo, o una foto y las medidas del buje anterior.`],
       ],
@@ -490,7 +492,7 @@ function content(t) {
       faqH: 'Perguntas frequentes',
       faq: [
         ['Servem no meu cubo QD atual?', `Sim, se o cubo for usinado para QD tamanho ${t.k}. A nossa é do tipo padrão e é intercambiável com ele.`],
-        ['Vocês fabricam outros tamanhos QD?', `Sim. Os tamanhos ${typeList('e')} estão em Buchas para Eixo. Fale conosco se precisar de outro tamanho.`],
+        ['Vocês fabricam outros tamanhos QD?', `Sim. Os tamanhos ${typeList('e')} estão em Buchas e Cubos. Fale conosco se precisar de outro tamanho.`],
         ['Que torque ela suporta?', `A bucha transmite ${torque.pt} no cubo, antes do fator de serviço.${noKeyTq.pt} Envie o diâmetro do eixo, a potência e a rotação e nós verificamos.`],
         ['Como faço o pedido?', `Envie o furo, a chaveta${two ? '' : ', o material'} e as opções, como o cubo, ou uma foto e as medidas da bucha antiga.`],
       ],
@@ -624,8 +626,8 @@ const BUSHING_NODES = [
     parent: 'power-transmission-equipment',
     slug: 'shaft-bushings',
     order: 20,
-    name: l5('Shaft Bushings', 'Bujes para Eje', 'Buchas para Eixo', 'Klembussen', "Moyeux Amovibles pour Arbre"),
-    menu: l5('Shaft Bushings', 'Bujes para Eje', 'Buchas para Eixo', 'Klembussen', 'Moyeux Amovibles'),
+    filterGrid: true,   // the bushing filter in the rail narrows the grid; the side menu does not list the sizes (owner request)
+    name: l5('Bushings & Hubs', 'Bujes y Cubos', 'Buchas e Cubos', 'Klembussen & Naven', 'Bagues & Moyeux'),   // owner's name; the URL keeps shaft-bushings
     description: l5(
       'Bushings that secure pulleys, sprockets and other hubs to a shaft, made by Q2 Machines in Trinidad.',
       'Bujes que fijan poleas, piñones y otros cubos a un eje, fabricados por Q2 Machines en su taller de Trinidad.',

@@ -72,4 +72,18 @@ for (const [id, half, two] of [['qd-ja-bushings', 1, 0], ['qd-sh-bushings', 1, 0
   assert.deepStrictEqual(F.available(m, 2, rs, { bore: ['2'] }, cs), []);
   assert.deepStrictEqual(F.parseQuery('?units=metric&mbore=50', cs), { units: ['metric'], mbore: ['50'] });
 }
+// Grid of sizes: type is a second single choice, which keeps the bore; Type 2 has no metric series, Type 3 no page
+{
+  const u = { key: 'units', options: ['inch', 'metric'] }, t = { key: 'type', options: ['1', '2', '3'] };
+  const b = { key: 'bore', set: 'inch', options: ['2', '7'] }, m = { key: 'mbore', set: 'metric', options: ['50'] };
+  const cs = [u, t, b, m], rs = [['inch', '1', '2', null], ['metric', '1', null, '50'], ['inch', '2', '2', null], ['inch', '2', '7', null]];
+  assert.deepStrictEqual(F.choose({ bore: ['2'] }, t, '1', cs), { bore: ['2'], type: ['1'] });
+  assert.deepStrictEqual(F.choose({ bore: ['2'], type: ['1'] }, u, 'metric', cs), { type: ['1'], units: ['metric'] });
+  assert.deepStrictEqual(F.reachable(t, rs, {}, cs), ['1', '2']);
+  assert.deepStrictEqual(F.reachable(t, rs, { bore: ['7'] }, cs), ['2']);
+  assert.deepStrictEqual(F.reachable(t, rs, { units: ['metric'] }, cs), ['1']);
+  assert.deepStrictEqual(F.reachable(u, rs, { type: ['2'] }, cs), ['inch']);
+  assert.deepStrictEqual(F.reachable(u, rs, { bore: ['2'] }, cs), ['inch', 'metric']);   // Metric drops the inch bore
+  assert.deepStrictEqual(F.reachable(u, rs, { units: ['metric'], type: ['2'] }, cs), ['inch', 'metric']);
+}
 console.log('products-facets: all tests passed');
