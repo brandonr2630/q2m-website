@@ -152,8 +152,9 @@
       scroller.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
       scroller.focus({ preventScroll: true });
     });
+    var io = null;
     if ('IntersectionObserver' in window) {
-      var io = new IntersectionObserver(function (es) {
+      io = new IntersectionObserver(function (es) {
         es.forEach(function (e) { seen[scrollers.indexOf(e.target)] = e.isIntersecting; });
         go.hidden = seen.some(Boolean);
       }, { rootMargin: '-130px 0px -200px' });
@@ -232,6 +233,13 @@
     if (mq.addEventListener) mq.addEventListener('change', place); else mq.addListener(place);
     apply(parseQuery(location.search, cols));
     place();
+    return function () {   // before the content is exchanged (products-swap.js)
+      if (io) io.disconnect();
+      if (mq.removeEventListener) mq.removeEventListener('change', place); else mq.removeListener(place);
+    };
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+  var stop = null;
+  function start() { if (stop) stop(); stop = init() || null; }
+  window.q2mFilter = start;
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

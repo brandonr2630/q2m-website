@@ -447,6 +447,8 @@ if (/<\/script/i.test(FILTERS_JS)) throw new Error('products-filters.js must not
 
 const FACETS_JS = fs.readFileSync(path.join(__dirname, 'products-facets.js'), 'utf-8').replace(/\r\n/g, '\n').trim();
 if (/<\/script/i.test(FACETS_JS)) throw new Error('products-facets.js must not contain "</script"');
+const SWAP_JS = fs.readFileSync(path.join(__dirname, 'products-swap.js'), 'utf-8').replace(/\r\n/g, '\n').trim();
+if (/<\/script/i.test(SWAP_JS)) throw new Error('products-swap.js must not contain "</script"');
 
 const UNITS_JS = fs.readFileSync(path.join(__dirname, 'products-units.js'), 'utf-8').replace(/\r\n/g, '\n').trim();
 if (/<\/script/i.test(UNITS_JS)) throw new Error('products-units.js must not contain "</script"');
@@ -1019,7 +1021,7 @@ const PRODUCTS_CSS = `
 @media(max-width:599px){.products-page .dims-duo{grid-template-columns:minmax(0,1fr);gap:8px;}}
 @media(max-width:899px){.products-page .prod-main:has(.bores-duo) .fam-top{grid-template-columns:minmax(0,1fr) 88px;gap:16px;}.products-page .bores-duo .spec-table th,.products-page .bores-duo .spec-table td{padding:4px 5px;}}
 @media(max-width:374px){.products-page .bores-duo .spec-table thead th{padding:4px 2px;font-size:12px;letter-spacing:0;}}
-/* Side panels on desktop: text one size smaller, tighter spacing (owner request). Phones keep the larger touch targets. */
+/* Side panels on desktop: text one size smaller, the filters two, tighter spacing (owner requests). Phones keep the larger touch targets. */
 @media(min-width:900px){
 .products-page .prod-rail .cat-tree-head{font-size:14px;padding:4px 0 6px;margin-bottom:6px;}
 .products-page .prod-rail .cat-tree a{padding:3px 0;font-size:13px;}
@@ -1027,28 +1029,28 @@ const PRODUCTS_CSS = `
 .products-page .prod-rail .cat-tree ul ul{padding-left:12px;margin:0 0 2px 4px;}
 .products-page .prod-rail .tree-toggle{height:26px;}
 .products-page .prod-rail .filters{padding:2px 12px;}
-.products-page .prod-rail .filters>summary{padding:6px 0;min-height:0;font-size:14px;}
+.products-page .prod-rail .filters>summary{padding:6px 0;min-height:0;font-size:13px;}
 .products-page .prod-rail .filters[open]>summary{margin-bottom:8px;}
 .products-page .prod-rail .filters-body{padding-bottom:8px;}
 .products-page .prod-rail .f-field,.products-page .prod-rail .f-range{margin-bottom:9px;}
-.products-page .prod-rail .f-field>label,.products-page .prod-rail .f-range>legend{margin-bottom:3px;font-size:14px;}
+.products-page .prod-rail .f-field>label,.products-page .prod-rail .f-range>legend{margin-bottom:3px;font-size:13px;}
 .products-page .prod-rail .f-pair{gap:6px;}
 .products-page .prod-rail .f-pair label{margin-bottom:2px;font-size:12px;}
-.products-page .prod-rail .filters select,.products-page .prod-rail .filters input{min-height:34px;padding:4px 8px;font-size:14px;}
+.products-page .prod-rail .filters select,.products-page .prod-rail .filters input{min-height:32px;padding:3px 8px;font-size:13px;}
 .products-page .prod-rail .filters .f-note{font-size:12px;}
-.products-page .prod-rail .filters .filters-count{margin-bottom:6px;font-size:14px;}
-.products-page .prod-rail .filters-clear{min-height:34px;padding:4px 12px;font-size:14px;}
+.products-page .prod-rail .filters .filters-count{margin-bottom:6px;font-size:13px;}
+.products-page .prod-rail .filters-clear{min-height:32px;padding:3px 12px;font-size:13px;}
 .products-page .prod-rail .facets{padding:0 10px;}
 .products-page .prod-rail .facets>summary{padding:5px 0;}
 .products-page .prod-rail .facets[open]>summary{margin-bottom:3px;}
 .products-page .prod-rail .facets .filters-body{padding-bottom:6px;}
 .products-page .prod-rail .facets .filters-count{margin-bottom:2px;}
 .products-page .prod-rail .facet{padding:4px 0;}
-.products-page .prod-rail .facet .facet-h{font-size:15px;line-height:1.25;}
-.products-page .prod-rail .facet-clear,.products-page .prod-rail .facet-v,.products-page .prod-rail .facet-more{min-height:22px;padding-top:0;padding-bottom:0;font-size:14px;}
+.products-page .prod-rail .facet .facet-h{font-size:14px;line-height:1.25;}
+.products-page .prod-rail .facet-clear,.products-page .prod-rail .facet-v,.products-page .prod-rail .facet-more{min-height:22px;padding-top:0;padding-bottom:0;font-size:13px;line-height:22px;}
 .products-page .prod-rail .facet-v{padding-left:16px;}
 .products-page .prod-rail .facet-list{column-gap:8px;}
-.products-page .prod-rail .facet-go{min-height:34px;padding:4px 10px;font-size:15px;}
+.products-page .prod-rail .facet-go{min-height:32px;padding:3px 10px;font-size:14px;}
 }
 `;
 
@@ -1223,13 +1225,14 @@ function build(page, lang) {
   if (withTable || withGrid) {
     $('body').append(`<script type="application/json" id="filter-defs">${withGrid ? gridDefs(lang, page.node) : filterDefs(lang, page.node)}</script>
 <script>
-${withGrid || page.node.specs.facets ? FACETS_JS : FILTERS_JS}
+${withGrid || page.node.specs.facets ? `${FACETS_JS}\n</script>\n<script>\n${SWAP_JS}` : FILTERS_JS}
 </script>
 `);
   }
 
   // Table header under the site header, whose height changes with scrolling; a link to a folded section opens it
-  if (page.node && page.node.layout === 'bores') $('body').append(`<script>
+  // (on the category page too: a size opened from there is exchanged in place, see products-swap.js)
+  if (page.node && (page.node.layout === 'bores' || withGrid)) $('body').append(`<script>
 (function () {
   var nav = document.getElementById('navbar'), root = document.documentElement;
   function height() { root.style.setProperty('--nav-h', Math.round(nav.getBoundingClientRect().height) + 'px'); }
