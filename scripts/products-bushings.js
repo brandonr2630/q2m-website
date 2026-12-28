@@ -2,8 +2,8 @@
 /**
  * Shaft bushings: the "shaft-bushings" category and one family page per QD size, Type 1 (JA to J) and Type 2 (M, N, P) ("qd-bushings" is size E, the others "qd-<size>-bushings").
  * TYPES holds the figures of each size; family() writes the page from them, so the text of all pages stays the same. Everything follows the owner's
- * data sheets: Type 1, inch and metric, and Type 2, inch only, all of 2026-12-28; bores and weights are in products-data/qd/ (import-qd-type1-sheets.py). The hubs follow the
- * combined Type 1 hub sheet of 2026-12-28 (import-qd-hub-sheet.py). Torque capacity is the bushing's own; no shaft or key limit note (owner decision).
+ * data sheets: Type 1, inch and metric, and Type 2, inch only, all of 2026-12-28; bores and weights are in products-data/qd/ (import-qd-type1-sheets.py). The weld-on hubs have
+ * their own page: products-hubs.js. Torque capacity is the bushing's own; no shaft or key limit note (owner decision).
  * The inch series fills the main sections of a page, the metric series (TYPES.x.metric) its section #metric. es, pt, nl and fr need native review.
  */
 const l5 = (en, es, pt, nl, fr) => ({ en, es, pt, nl, fr });
@@ -16,8 +16,6 @@ const QD_UI = {
   facet_units: l5('Units', 'Unidades', 'Unidades', 'Eenheden', 'Unités'),
   facet_inch: l5('Inch', 'Pulgadas', 'Polegadas', 'Inch', 'Pouces'),
   facet_metric: l5('Metric', 'Métrico', 'Métrico', 'Metrisch', 'Métrique'),
-  facet_bushing: l5('Bushing', 'Buje', 'Bucha', 'Klembus', 'Bague'),
-  facet_taper: l5('Taper', 'Cónico', 'Cônica', 'Conisch', 'Conique'),
   facet_type: l5('Type', 'Tipo', 'Tipo', 'Type', 'Type'),
   facet_class: l5('Size Class', 'Clase de tamaño', 'Classe de tamanho', 'Maatklasse', 'Classe de taille'),
   facet_results: l5('Show results ({n})', 'Ver resultados ({n})', 'Ver resultados ({n})', 'Resultaten tonen ({n})', 'Voir les résultats ({n})'),
@@ -46,11 +44,10 @@ const rowsOf = (k, bores) => bores.map(([bore, , keyway, lb, kg]) => {
 // Units (owner rule, 2026-12-28): the inch series and the hubs give dimensions in inches only, the metric series in mm only; weights and torque are in both units.
 // The mm figures in dims are not shown; they serve the size order and the tests.
 // Per size: torque in lb·in and N·m (tq, nm in English format; tqi, nmi in the other languages), cap screw, set screw,
-// tightening torque, and the bushing and hub dimensions as [in, mm]. Without metric the page has no metric section. The weld-on hubs (Type 1) are in products-data/qd/hubs.json.
+// tightening torque, and the bushing and hub dimensions as [in, mm]. Without metric the page has no metric section.
 // gauge: distance from the flange at which B, the taper diameter, is given. metric: the metric series, with its own bores, threads and dimensions.
 // The page order comes from BY_SIZE, not from here.
-const HUBS = require('./products-data/qd/hubs.json');
-const HUB_IMG = 'assets/products/qd-hubs';   // one drawing and one data sheet for all Type 1 hubs
+const { HUB_UI, HUBS, hubNode } = require('./products-hubs');
 const TYPES = {
   JA: {
     k: 'JA', img: 'assets/products/qd-ja-bushings', rows: rowsOf('JA', require('./products-data/qd/ja-bores.json')), min: '3/8', max: '1-1/4',
@@ -316,51 +313,6 @@ function content(t) {
   const dims = (l) => DIMS.map(([ref, name]) => [ref, name[l], t.dims[ref][0]]);
   const features = (l) => FEATURES.map(([k, v]) => [k[l], v[l]]);
 
-  // Matching weld-on hub, Type 1 (combined hub sheet, ASTM A36). The large bore is given at the bushing side.
-  const h = HUBS[t.k];
-  const HUB_DIMS = h && [
-    ['D', l5('Outside diameter', 'Diámetro exterior', 'Diâmetro externo', 'Buitendiameter', 'Diamètre extérieur'), h.D],
-    ['P', l5('Pilot diameter', 'Diámetro de centrado', 'Diâmetro de centragem', 'Centreerdiameter', 'Diamètre de centrage'), h.P],
-    ['—', l5('End disc hole', 'Agujero del disco lateral', 'Furo do disco lateral', 'Gat in de eindschijf', 'Trou du flasque'), h.disc],
-    ['B', l5('Large bore', 'Agujero, extremo mayor', 'Furo, extremidade maior', 'Boring, grootste diameter', 'Alésage, grand diamètre'), h.B],
-    ['W', l5('Width', 'Ancho', 'Largura', 'Breedte', 'Largeur'), h.W],
-    ['S', l5('Shoulder', 'Resalte', 'Ressalto', 'Schouder', 'Épaulement'), h.S],
-    ['BC', DIMS[6][1], h.BC],
-  ];
-  const hubDims = (l) => HUB_DIMS.map(([ref, name, inch]) => [ref, name[l], inch]);
-  const HUB_FEATURES = h && [
-    [FEATURES[1][0], l5('Steel, ASTM A36', 'Acero, ASTM A36', 'Aço, ASTM A36', 'Staal, ASTM A36', 'Acier, ASTM A36')],
-    [FEATURES[2][0], l5('Oiled', 'Aceitado', 'Oleado', 'Geolied', 'Huilé')],
-    [FEATURES[4][0], FEATURES[4][1]],
-    [l5('Holes', 'Agujeros', 'Furos', 'Gaten', 'Trous'), l5(
-      `3 tapped ${h.tap} + 3 clearance ${h.clear} in, 45° from the tapped holes`,
-      `3 roscados ${h.tap} + 3 pasantes de ${h.clear} in, a 45° de los roscados`,
-      `3 roscados ${h.tap} + 3 passantes de ${h.clear} in, a 45° dos roscados`,
-      `3 met draad ${h.tap} + 3 doorlopend ${h.clear} in, op 45° van de draadgaten`,
-      `3 taraudés ${h.tap} + 3 lisses de ${h.clear} in, à 45° des trous taraudés`)],
-    [l5('Cap screws', 'Tornillos', 'Parafusos', 'Bouten', 'Vis'), l5(
-      `${h.screw}, Grade 5, supplied with the bushing, tightened to ${t.wrench}`,
-      `${h.screw}, grado 5, incluidos con el buje, apretados a ${t.wrench}`,
-      `${h.screw}, grau 5, fornecidos com a bucha, apertados a ${t.wrench}`,
-      `${h.screw}, Grade 5, meegeleverd met de bus, aangedraaid tot ${t.wrench}`,
-      `${h.screw}, grade 5, fournies avec la bague, serrées à ${t.wrench}`)],
-    [l5('Flange gap before tightening', 'Separación de la brida antes de apretar', 'Folga do flange antes do aperto', 'Flensspleet vóór het aandraaien', 'Jeu de bride avant serrage'), l5(...['to', 'a', 'a', 'tot', 'à'].map((w) => `${h.gap[0]} ${w} ${h.gap[1]} in`))],
-    [QD_UI.col_kg, l5(...Array(5).fill(`${h.lb} lb (${h.kg} kg)`))],
-    [l5('Standard mounting', 'Montaje estándar', 'Montagem padrão', 'Standaardmontage', 'Montage standard'), l5('Screws through the hub, into the bushing flange', 'Tornillos a través del cubo, en la brida del buje', 'Parafusos através do cubo, no flange da bucha', 'Bouten door de naaf, in de busflens', 'Vis à travers le moyeu, dans la bride de la bague')],
-    [l5('Reverse mounting', 'Montaje invertido', 'Montagem invertida', 'Omgekeerde montage', 'Montage inversé'), l5('Screws through the flange, into the hub (pulleys)', 'Tornillos a través de la brida, en el cubo (poleas)', 'Parafusos através do flange, no cubo (tambores)', 'Bouten door de flens, in de naaf (trommels)', 'Vis à travers la bride, dans le moyeu (tambours)')],
-    [l5('Removal', 'Desmontaje', 'Desmontagem', 'Demontage', 'Démontage'), l5('Screws in the free tapped holes push the parts apart', 'Los tornillos en los agujeros roscados libres separan las piezas', 'Os parafusos nos furos roscados livres separam as peças', 'Bouten in de vrije draadgaten drukken de delen uit elkaar', 'Les vis placées dans les trous taraudés libres écartent les pièces')],
-    [l5('Welding service', 'Servicio de soldadura', 'Serviço de soldagem', 'Lasservice', 'Service de soudage'), l5('Send us your pulley: hub welded in, taper finished true', 'Envíenos su polea: soldamos el cubo y terminamos el cono centrado', 'Envie seu tambor: soldamos o cubo e acabamos o cone centrado', 'Stuur ons uw trommel: wij lassen de naaf in en werken de conus zuiver af', 'Envoyez-nous votre tambour : moyeu soudé, cône fini bien centré')],
-    [l5('Rough taper, optional', 'Cono en bruto, opcional', 'Cone em bruto, opcional', 'Voorbewerkte conus, optioneel', 'Cône ébauché, en option'), l5('0.060 in under size, to finish after welding', '0.060 in por debajo de la medida, para terminar después de soldar', '0.060 in abaixo da medida, para acabar depois de soldar', '0.060 in onder de maat, na het lassen af te werken', '0.060 in sous la cote, à finir après soudage')],
-    [l5('Metric threads, optional', 'Roscas métricas, opcionales', 'Roscas métricas, opcionais', 'Metrische draad, optioneel', 'Filetages métriques, en option'), l5('For metric bushings in reverse mounting', 'Para bujes métricos en montaje invertido', 'Para buchas métricas em montagem invertida', 'Voor metrische bussen in omgekeerde montage', 'Pour bagues métriques en montage inversé')],
-  ];
-  const hubFeatures = (l) => HUB_FEATURES.map(([k, v]) => [k[l], v[l]]);
-  const hubAlt = l5(
-    'Drawing of the weld-on hub for QD Type 1 bushings: view on the bushing side with three tapped and three clearance holes, and section, with dimension letters P, B, D, S, W and BC',
-    'Plano del cubo soldable para bujes QD Tipo 1: vista del lado del buje con tres agujeros roscados y tres pasantes, y sección, con las cotas P, B, D, S, W y BC',
-    'Desenho do cubo soldável para buchas QD Tipo 1: vista do lado da bucha com três furos roscados e três passantes, e corte, com as cotas P, B, D, S, W e BC',
-    'Tekening van de lasnaaf voor QD-klembussen Type 1: aanzicht op de buszijde met drie draadgaten en drie doorlopende gaten, en doorsnede, met maatletters P, B, D, S, W en BC',
-    'Plan du moyeu à souder pour bagues QD Type 1 : vue côté bague avec trois trous taraudés et trois trous lisses, et coupe, avec les cotes P, B, D, S, W et BC');
-
   const renderAlt = l5(
     `Q2M QD ${S.en} bushing with keyway, saw cut, set screw hole and ${two ? 'four threaded' : 'six'} flange holes`,
     `Buje QD ${S.es} de Q2M con chavetero, corte, agujero para prisionero y ${two ? 'cuatro agujeros roscados' : 'seis agujeros'} en la brida`,
@@ -405,7 +357,6 @@ function content(t) {
       geom: dims('en'),
       geomExtraCols: ["Feature", "Specification"],
       geomExtra: features('en'),
-      hub: h && { h: "Matching weld-on hub", text: `A weld-on hub for ${S.en} bushings, for conveyor pulleys and other fabricated parts. One hub serves standard and reverse mounting, with three tapped and three clearance holes. The pilot locates in the end disc, and the taper matches the bushing.`, caption: "Letters refer to the hub table.", button: "Hub data sheet", rows: hubDims('en'), features: hubFeatures('en'), note: "The flange gap is with the bushing seated by hand and the screws out. It must not close when the screws are tightened. The torque capacity of the bushing does not cover the weld: size the weld and the end disc for the pulley. Fit the hub in the end disc with the shoulder to the outside and square to the pulley axis, and keep weld off the taper and holes. Welding can distort the taper: afterwards, chase the threads and check the taper fit and flange gap with the bushing. Dimensions are for selection. To order, give the hub size, bushing bore and any options." },
       howH: 'How a QD bushing works',
       how: two ? HOW_2.en : 'The bushing is split and has a tapered barrel that fits a matching taper in the hub. Three cap screws pull the two together, and the taper closes the bushing onto the shaft with an even grip. To remove it, the same screws go into the threaded holes and push the hub off the taper.',
       buildH: 'Fitting and removal',
@@ -437,7 +388,6 @@ function content(t) {
       geom: dims('es'),
       geomExtraCols: ["Característica", "Especificación"],
       geomExtra: features('es'),
-      hub: h && { h: "Cubo soldable a juego", text: `Un cubo soldable para bujes ${S.es}, para poleas de transportadores y otras piezas fabricadas. El mismo cubo sirve para montaje estándar e invertido, con tres agujeros roscados y tres pasantes. El diámetro de centrado entra en el disco lateral, y el cono coincide con el del buje.`, caption: "Las letras corresponden a la tabla del cubo.", button: "Ficha técnica del cubo", rows: hubDims('es'), features: hubFeatures('es'), note: "La separación de la brida se mide con el buje asentado a mano y sin tornillos. No debe cerrarse al apretar los tornillos. La capacidad de par del buje no cubre la soldadura: dimensione la soldadura y el disco lateral según la polea. Coloque el cubo en el disco lateral con el resalte hacia fuera y a escuadra con el eje de la polea, y mantenga la soldadura lejos del cono y los agujeros. La soldadura puede deformar el cono: después, repase las roscas y compruebe con el buje el ajuste del cono y la separación de la brida. Dimensiones para selección. Para pedir, indique el tamaño del cubo, el agujero del buje y las opciones." },
       howH: 'Cómo funciona un buje QD',
       how: two ? HOW_2.es : 'El buje está partido y tiene un cuerpo cónico que encaja en un cono igual en el cubo. Tres tornillos juntan ambas piezas y el cono cierra el buje sobre el eje con un agarre uniforme. Para retirarlo, los mismos tornillos se colocan en los agujeros roscados y empujan el cubo fuera del cono.',
       buildH: 'Montaje y desmontaje',
@@ -469,7 +419,6 @@ function content(t) {
       geom: dims('pt'),
       geomExtraCols: ["Característica", "Especificação"],
       geomExtra: features('pt'),
-      hub: h && { h: "Cubo soldável correspondente", text: `Um cubo soldável para buchas ${S.pt}, para tambores de transportadores e outras peças fabricadas. O mesmo cubo serve para montagem padrão e invertida, com três furos roscados e três passantes. O diâmetro de centragem entra no disco lateral, e o cone corresponde ao da bucha.`, caption: "As letras correspondem à tabela do cubo.", button: "Ficha técnica do cubo", rows: hubDims('pt'), features: hubFeatures('pt'), note: "A folga do flange é medida com a bucha assentada à mão e sem os parafusos. Ela não deve fechar ao apertar os parafusos. A capacidade de torque da bucha não cobre a solda: dimensione a solda e o disco lateral conforme o tambor. Coloque o cubo no disco lateral com o ressalto para fora e em esquadro com o eixo do tambor, e mantenha a solda longe do cone e dos furos. A soldagem pode deformar o cone: depois, repasse as roscas e verifique com a bucha o ajuste do cone e a folga do flange. Dimensões para seleção. Para pedir, informe o tamanho do cubo, o furo da bucha e as opções." },
       howH: 'Como funciona uma bucha QD',
       how: two ? HOW_2.pt : 'A bucha é bipartida e tem um corpo cônico que se encaixa em um cone igual no cubo. Três parafusos aproximam as duas peças e o cone fecha a bucha sobre o eixo com aperto uniforme. Para retirá-la, os mesmos parafusos vão nos furos roscados e empurram o cubo para fora do cone.',
       buildH: 'Montagem e desmontagem',
@@ -501,7 +450,6 @@ function content(t) {
       geom: dims('nl'),
       geomExtraCols: ["Kenmerk", "Specificatie"],
       geomExtra: features('nl'),
-      hub: h && { h: "Bijpassende lasnaaf", text: `Een lasnaaf voor klembussen ${S.nl}, voor transportbandtrommels en andere constructies. Eén naaf is geschikt voor standaard en omgekeerde montage, met drie draadgaten en drie doorlopende gaten. De centreerdiameter past in de eindschijf, en de conus past bij die van de bus.`, caption: "De letters verwijzen naar de naaftabel.", button: "Datasheet naaf", rows: hubDims('nl'), features: hubFeatures('nl'), note: "De flensspleet geldt met de bus handvast geplaatst en zonder bouten. De spleet mag bij het aandraaien niet dichtgaan. De koppelcapaciteit van de bus geldt niet voor de las: bereken de las en de eindschijf voor de trommel. Plaats de naaf in de eindschijf met de schouder naar buiten en haaks op de trommelas, en houd de las weg van de conus en de gaten. Lassen kan de conus vervormen: tap daarna de draad na en controleer met de bus de passing van de conus en de flensspleet. Maten voor selectie. Geef bij bestelling de naafmaat, de busboring en eventuele opties op." },
       howH: 'Hoe een QD-klembus werkt',
       how: two ? HOW_2.nl : 'De bus is gespleten en heeft een conisch lichaam dat in een gelijke conus in de naaf past. Drie bouten trekken beide delen samen en de conus klemt de bus gelijkmatig op de as. Voor demontage gaan dezelfde bouten in de draadgaten en drukken ze de naaf van de conus.',
       buildH: 'Montage en demontage',
@@ -533,7 +481,6 @@ function content(t) {
       geom: dims('fr'),
       geomExtraCols: ["Caractéristique", "Spécification"],
       geomExtra: features('fr'),
-      hub: h && { h: "Moyeu à souder assorti", text: `Un moyeu à souder pour bagues ${S.fr}, pour tambours de convoyeurs et autres pièces fabriquées. Le même moyeu convient au montage standard et inversé, avec trois trous taraudés et trois trous lisses. Le diamètre de centrage se loge dans le flasque, et le cône correspond à celui de la bague.`, caption: "Les lettres renvoient au tableau du moyeu.", button: "Fiche technique du moyeu", rows: hubDims('fr'), features: hubFeatures('fr'), note: "Le jeu de bride se mesure avec la bague posée à la main et sans vis. Il ne doit pas se fermer au serrage. La capacité de couple de la bague ne couvre pas la soudure : dimensionnez la soudure et le flasque selon le tambour. Montez le moyeu dans le flasque avec l'épaulement vers l'extérieur et d'équerre avec l'axe du tambour, et tenez la soudure à l'écart du cône et des trous. Le soudage peut déformer le cône : ensuite, repassez les filetages et vérifiez avec la bague la portée du cône et le jeu de bride. Cotes pour la sélection. Pour commander, indiquez la taille du moyeu, l'alésage de la bague et les options." },
       howH: 'Fonctionnement d’un moyeu QD',
       how: two ? HOW_2.fr : "La bague est fendue et son corps conique s'ajuste dans un cône identique du moyeu. Trois vis rapprochent les deux pièces et le cône referme la bague sur l'arbre avec un serrage uniforme. Pour la retirer, les mêmes vis se placent dans les trous taraudés et repoussent le moyeu hors du cône.",
       buildH: 'Montage et démontage',
@@ -555,13 +502,13 @@ function content(t) {
 
   if (t.metric) for (const l of Object.keys(copy)) copy[l].metric = metricCopy(t, l, FEATURES, DIMS);
 
-  return { copy, description, renderAlt, drawingAlt, hubAlt };
+  return { copy, description, renderAlt, drawingAlt };
 }
 
 // Family node of one type; all use the same layout
 function family(t) {
   const id = t.img.split('/').pop();   // the page slug is the image folder's name
-  const { copy, description, renderAlt, drawingAlt, hubAlt } = content(t);
+  const { copy, description, renderAlt, drawingAlt } = content(t);
   const sheetFile = (u) => `${t.img}/datasheets/Q2M-QD-Bushing-Type-${typeNo(t.k)}-${t.k}-size-${u}-data-sheet.pdf`;   // the owner's file names
   const sheet = sheetFile('inch');
   const img = (name, [w, h], alt) => ({ file: `${t.img}/${name}.webp`, jpg: `${t.img}/${name}.jpg`, w, h, alt });
@@ -585,8 +532,7 @@ function family(t) {
     sheets: [{ file: sheet, label: SHEET_LABELS.inch }, ...(t.metric ? [{ file: sheetFile('metric'), label: SHEET_LABELS.metric }] : [])],
     metric: t.metric && { sheet: sheetFile('metric'), bores: t.metric.bores },
     rowLinks: false,   // no quote column (owner request); the quote button stays at the foot of the page
-    // Matching weld-on hub section (copy.hub)
-    hub: HUBS[t.k] && { drawing: { file: `${HUB_IMG}/hub-drawing.webp`, jpg: `${HUB_IMG}/hub-drawing.jpg`, w: 1600, h: 886, alt: hubAlt }, sheet: `${HUB_IMG}/datasheets/Q2M-QD-Hub-Type-1-inch-data-sheet.pdf` },
+    hubSize: HUBS[t.k] && t.k,   // line under the specifications, linked to the hub of the same size
     layout: 'bores',   // bore table first, drawing and tables beside it, the rest folded (boresHtml)
     specs: {
       // List filters (products-facets.js), by shaft diameter only: no key or keyway lists (owner request); typeLabel names this family in the bushing type list.
@@ -622,14 +568,15 @@ const BUSHING_NODES = [
       'Klembussen die trommels, kettingwielen en andere naven op een as vastzetten, gemaakt door Q2 Machines in Trinidad.',
       "Bagues qui fixent poulies, pignons et autres moyeux sur un arbre, fabriquées par Q2 Machines à Trinidad."),
     intro: l5(
-      'A shaft bushing secures a hub to a shaft: a conveyor pulley, sheave, sprocket or coupling. It grips evenly, holds without welding or a press fit, and lets you change the shaft size by changing the bushing instead of the hub. Q2 Machines makes them in its own workshop in Trinidad.',
-      'Un buje fija un cubo a un eje: una polea de transportador, una polea de correa, un piñón o un acople. Agarra de manera uniforme, sin soldadura ni ajuste a presión, y permite cambiar el tamaño del eje cambiando el buje y no el cubo. Q2 Machines los fabrica en su propio taller en Trinidad.',
-      'Uma bucha fixa um cubo a um eixo: um tambor de transportador, uma polia, uma roda dentada ou um acoplamento. Prende por igual, sem solda nem montagem por pressão, e permite mudar o tamanho do eixo trocando a bucha e não o cubo. A Q2 Machines as fabrica em sua própria oficina em Trinidad.',
-      'Een klembus zet een naaf op een as vast: een transportbandtrommel, riemschijf, kettingwiel of koppeling. De bus klemt gelijkmatig, zonder lassen of perspassing, en bij een andere asmaat vervangt u de bus in plaats van de naaf. Q2 Machines maakt ze in de eigen werkplaats in Trinidad.',
-      "Une bague de fixation bloque un moyeu sur un arbre : tambour de convoyeur, poulie, pignon ou accouplement. Elle serre uniformément, sans soudure ni emmanchement à la presse, et permet de changer de diamètre d'arbre en changeant la bague et non le moyeu. Q2 Machines les fabrique dans son propre atelier à Trinidad."),
+      'A shaft bushing secures a hub to a shaft: a conveyor pulley, sheave, sprocket or coupling. It grips evenly, holds without welding or a press fit, and lets you change the shaft size by changing the bushing instead of the hub. Q2 Machines makes them in its own workshop in Trinidad, together with weld-on hubs for conveyor pulleys and other fabricated parts.',
+      'Un buje fija un cubo a un eje: una polea de transportador, una polea de correa, un piñón o un acople. Agarra de manera uniforme, sin soldadura ni ajuste a presión, y permite cambiar el tamaño del eje cambiando el buje y no el cubo. Q2 Machines los fabrica en su propio taller en Trinidad, junto con cubos soldables para poleas de transportadores y otras piezas fabricadas.',
+      'Uma bucha fixa um cubo a um eixo: um tambor de transportador, uma polia, uma roda dentada ou um acoplamento. Prende por igual, sem solda nem montagem por pressão, e permite mudar o tamanho do eixo trocando a bucha e não o cubo. A Q2 Machines as fabrica em sua própria oficina em Trinidad, junto com cubos soldáveis para tambores de transportadores e outras peças fabricadas.',
+      'Een klembus zet een naaf op een as vast: een transportbandtrommel, riemschijf, kettingwiel of koppeling. De bus klemt gelijkmatig, zonder lassen of perspassing, en bij een andere asmaat vervangt u de bus in plaats van de naaf. Q2 Machines maakt ze in de eigen werkplaats in Trinidad, samen met lasnaven voor transportbandtrommels en andere constructies.',
+      "Une bague de fixation bloque un moyeu sur un arbre : tambour de convoyeur, poulie, pignon ou accouplement. Elle serre uniformément, sans soudure ni emmanchement à la presse, et permet de changer de diamètre d'arbre en changeant la bague et non le moyeu. Q2 Machines les fabrique dans son propre atelier à Trinidad, avec des moyeux à souder pour tambours de convoyeurs et autres pièces fabriquées."),
     tileImage: { file: `${TYPES.E.img}/tile.webp`, w: 600, h: 600, alt: tileAlt },
   },
   ...BY_SIZE.map(family),
+  hubNode(TYPES, BY_SIZE.map((t) => t.k), QD_CLASSES),
 ];
 
-module.exports = { BUSHING_NODES, QD_UI };
+module.exports = { BUSHING_NODES, QD_UI: { ...QD_UI, ...HUB_UI } };

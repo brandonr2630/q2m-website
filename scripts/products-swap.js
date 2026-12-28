@@ -1,10 +1,10 @@
-/* Bushing filter without page loads: a click on a size or type (or a size tile) fetches that page and exchanges the content in
+/* Bushing filter without page loads: a click on a size or type (or a tile, or a link between a hub and its bushing) fetches that page and exchanges the content in
    one step, so the screen does not flash. The address, title, language links and Back button follow. Inlined after
    products-facets.js by build-product-pages.js. Anything unexpected falls back to a normal page load. */
 (function () {
   'use strict';
   if (!window.fetch || !window.DOMParser || !history.pushState || !window.q2mFilter) return;
-  var LINKS = '.facets a[href], .tiles li[data-size] a[href]';
+  var LINKS = '.facets a[href], .tile-groups a[href], a.swap-link';
   var pages = {}, shown = location.pathname, turn = 0;
 
   function page(path) {
@@ -54,9 +54,10 @@
         rail = next.querySelector('.prod-rail');
         if (rail) rail.scrollTop = at;
         if (push && !stay) window.scrollTo({ top: 0, behavior: 'instant' });
+        if (window.q2mReveal) window.q2mReveal();   // the hub size chosen
         // The link that was used is gone: keyboard and screen reader users go on from the chosen size
-        var current = next.querySelector('.facet-v[aria-current="page"]');
-        if (push && current) { current.setAttribute('tabindex', '-1'); current.focus({ preventScroll: true }); }
+        var current = next.querySelector('.facet-v[aria-current="page"]') || next.querySelector('.facet-v[aria-pressed="true"]') || next.querySelector('.facet-v.on');
+        if (push && current) { if (current.tagName !== 'BUTTON') current.setAttribute('tabindex', '-1'); current.focus({ preventScroll: true }); }
       });
     }).catch(function () { if (mine === turn) { if (push) location.assign(url.href); else location.reload(); } });
   }
