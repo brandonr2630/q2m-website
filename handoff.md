@@ -1,6 +1,6 @@
 # Q2M Website — Handoff
 
-*Last updated: 2026-12-07 · Session 26*
+*Last updated: 2026-12-28 · Session 27*
 
 Sessions 1–19 are condensed into the history table and the lessons below. Per-session detail lives in git history (`git log -- handoff.md`).
 
@@ -149,7 +149,9 @@ The old section (PR #92) was removed 2026-10-14 and replaced by a clean-sheet ca
 **Types F and SK, second issue (2026-12-23, drawings Rev-02):** weights revised, dimension B is now the taper diameter at a set distance from the flange (`gauge`), new "Taper size" row (MPTA-B6i), and both hubs are no longer on application: hub sections and hub data sheets added, from the owner's `HARDWARE/HUBS` folder.
 
 - [x] QD: the first FreeCAD files had twice the standard taper (`Pad002` -3.576 per side; correct is -1.79). The data sheet gives the correct taper; owner reports all drawings corrected (2026-12-22).
-- [ ] QD: add Type F when drawn, metric bores for Type F later (all other types done 2026-12-26), and translated data sheets if wanted. Native review of es, pt, nl and fr.
+- [x] QD: Type F and its metric bores (done 2026-12-27).
+- [ ] QD: native review of es, pt, nl and fr, including the steel, hub and mounting wording of 2026-12-28; translated data sheets if wanted.
+- [ ] QD: waiting on owner's sheets for metric Type 2, size W, Type 3 (S) and a metric hub sheet.
 
 **Weld-on hub (2026-12-22):** section `#hub` on the QD page (`hub` / `copy.hub`), made to order, ASTM A36. Data sheet from `python3 scripts/build-qd-hub-datasheet.py`; drawing from the owner's FreeCAD model `QD-E_HUB` (corrected taper 1.79 per side, 6.25 / 6.00 in, holes tapped through).
 
@@ -410,6 +412,16 @@ Visitors could click a drawing in `#dimensions` on the OCR RP family page (all 5
 - Checked before merge: `verify-products.js` 2208 passed / 0 failed, `test-*.js` pass (OCR facts cross-check skipped: source file not on this machine), desktop and phone layout, quote prefill (local).
 - Checked live: hub, category, the 5 family pages and silo images return 200; sitemap lists the 10 silo URLs. Not checked live: quote form.
 - `npm run build-all` on Windows rewrites 20 language pages with line-ending changes only; restore them before committing.
+
+---
+
+## Session 27 — QD data sheets, hub sheet, units (2026-12-28)
+
+- **#174:** all 21 bushing data sheets reissued by the owner; steel option for Type 1, Type 2 hub on application.
+- **#175:** one combined Type 1 hub sheet (JA to J) replaces four; hub section on all nine Type 1 pages; old PDF addresses redirect.
+- **#176, #177:** dimensions in one unit per series; weights and torque in both.
+- **Old pull requests closed without merging (owner decision), branches deleted:** #87 (`feat/products-page`, hand-made `products.html` draft of October, superseded by the generated Products section) and #1 (`docs/handoff-session-5`, handoff notes of May). Both can be restored from the closed pull request on GitHub. No pull request from before this session is open.
+- Details of the QD work are in Open Items 2.
 
 ---
 
