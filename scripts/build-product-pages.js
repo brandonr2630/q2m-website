@@ -565,7 +565,8 @@ function geometryHtml(c, n, code) {
 }
 
 // ── BUSHING SIZE PAGE (node.layout 'bores') ─────────────────
-// Bore table beside the filter; drawing, dimensions and specifications to its right; the other sections folded.
+// Bore table beside the filter, then the dimensions table with the drawing at the far right (owner request) and the
+// specifications below them; the other sections folded.
 // The inch series and, where there is one, the metric series are both in the HTML: products-facets.js shows one at
 // a time (data-units on .prod-main; .u-inch / .u-metric are the parts that belong to one series).
 const pdfCaption = (file, label, code) => `<caption><a class="pdf-line" href="${attr(asset(file))}" download><img src="${DS_ICON}" width="28" height="28" alt="" decoding="async"><span>${esc(label)} (PDF${code === 'en' ? '' : ', EN'})</span></a></caption>`;
@@ -640,7 +641,10 @@ function boresHtml(lang, page) {
       <div class="bores-main">
       <div class="spec-filter-slot"></div>${inch}${metric}
       </div>
-      <div class="bores-side">${sec('geometry', c.geomH, `${figure(n.drawing, c.heroCaption)}${series(plainTable(c.geomH, c.geomCols, c.geom), m && plainTable(m.dimsH, [c.geomCols[0], c.geomCols[1], 'mm'], m.dims))}
+      <div class="bores-side">${sec('geometry', c.geomH, `        <div class="dims-duo">
+        <div>${series(plainTable(c.geomH, c.geomCols, c.geom), m && plainTable(m.dimsH, [c.geomCols[0], c.geomCols[1], 'mm'], m.dims))}
+        </div>${figure(n.drawing, c.heroCaption)}
+        </div>
         <p class="bore-note">${esc(general)}</p>${series(`
         <p class="bore-note">‡ ${esc(torque)}</p>`, m && m.text && `
         <p class="bore-note">${esc(m.text)}</p>`)}`)}${sec('features', specsH, series(plainTable(specsH, c.geomExtraCols, c.geomExtra), m && plainTable(specsH, c.geomExtraCols, m.features)))}
@@ -1000,8 +1004,8 @@ const PRODUCTS_CSS = `
 .products-page .bores-duo .geom-table{font-size:14px;}
 .products-page .bores-duo .geom-table th,.products-page .bores-duo .geom-table td,.products-page .fold .geom-table th,.products-page .fold .geom-table td{padding:3px 10px;line-height:20px;vertical-align:top;}
 .products-page #features .geom-table tbody th{width:32%;color:var(--text-2);}
-.products-page .bores-duo .geom-drawing{padding:8px;margin:0 0 8px;}
-.products-page .bores-duo .geom-drawing img{max-height:290px;object-fit:contain;}
+.products-page .dims-duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start;}
+.products-page .bores-duo .geom-drawing{padding:8px;margin:0;}
 .products-page .content-block .bore-note{max-width:none;margin:8px 0 0;font-size:13px;line-height:1.5;color:var(--text-2);}
 .products-page .content-block .bore-warn{margin:0 0 8px;padding:6px 10px;border:1px solid var(--gold);font-size:14px;line-height:1.4;}
 .products-page [data-units="inch"] .u-metric,.products-page [data-units="metric"] .u-inch{display:none;}
@@ -1012,7 +1016,9 @@ const PRODUCTS_CSS = `
 .products-page .fold>summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
 .products-page .fold .content-block{margin:4px 0 18px;}
 @media(max-width:1180px){.products-page .bores-duo{grid-template-columns:minmax(0,1fr);gap:8px;}}
+@media(max-width:599px){.products-page .dims-duo{grid-template-columns:minmax(0,1fr);gap:8px;}}
 @media(max-width:899px){.products-page .prod-main:has(.bores-duo) .fam-top{grid-template-columns:minmax(0,1fr) 88px;gap:16px;}.products-page .bores-duo .spec-table th,.products-page .bores-duo .spec-table td{padding:4px 5px;}}
+@media(max-width:374px){.products-page .bores-duo .spec-table thead th{padding:4px 2px;font-size:12px;letter-spacing:0;}}
 `;
 
 const FLAG_SCRIPT = `// ── LANGUAGE FLAGS ────────────────────────────────────────

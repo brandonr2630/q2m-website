@@ -522,8 +522,8 @@ footer{background:#F4F3EF;border-top:2px solid var(--gold);padding:16px 60px;pos
 .products-page .bores-duo .geom-table{font-size:14px;}
 .products-page .bores-duo .geom-table th,.products-page .bores-duo .geom-table td,.products-page .fold .geom-table th,.products-page .fold .geom-table td{padding:3px 10px;line-height:20px;vertical-align:top;}
 .products-page #features .geom-table tbody th{width:32%;color:var(--text-2);}
-.products-page .bores-duo .geom-drawing{padding:8px;margin:0 0 8px;}
-.products-page .bores-duo .geom-drawing img{max-height:290px;object-fit:contain;}
+.products-page .dims-duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start;}
+.products-page .bores-duo .geom-drawing{padding:8px;margin:0;}
 .products-page .content-block .bore-note{max-width:none;margin:8px 0 0;font-size:13px;line-height:1.5;color:var(--text-2);}
 .products-page .content-block .bore-warn{margin:0 0 8px;padding:6px 10px;border:1px solid var(--gold);font-size:14px;line-height:1.4;}
 .products-page [data-units="inch"] .u-metric,.products-page [data-units="metric"] .u-inch{display:none;}
@@ -534,7 +534,9 @@ footer{background:#F4F3EF;border-top:2px solid var(--gold);padding:16px 60px;pos
 .products-page .fold>summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
 .products-page .fold .content-block{margin:4px 0 18px;}
 @media(max-width:1180px){.products-page .bores-duo{grid-template-columns:minmax(0,1fr);gap:8px;}}
+@media(max-width:599px){.products-page .dims-duo{grid-template-columns:minmax(0,1fr);gap:8px;}}
 @media(max-width:899px){.products-page .prod-main:has(.bores-duo) .fam-top{grid-template-columns:minmax(0,1fr) 88px;gap:16px;}.products-page .bores-duo .spec-table th,.products-page .bores-duo .spec-table td{padding:4px 5px;}}
+@media(max-width:374px){.products-page .bores-duo .spec-table thead th{padding:4px 2px;font-size:12px;letter-spacing:0;}}
 </style>
 </head>
 <body>
