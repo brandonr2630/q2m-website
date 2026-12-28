@@ -16,18 +16,25 @@ const TYPES = ['ja', 'sh', 'sds', 'sd', 'sk', 'sf', 'e', 'f', 'j', 'm', 'n', 'p'
 }));
 const WHITE = { r: 255, g: 255, b: 255 };
 
-// Drawing at page size with the logo behind it: grey, so it is not taken for the blue dimension lines; multiplied, so black
-// lines stay black. Strength as on the silo data sheets.
+// Drawing at page size with the logo behind it, in the logo's own blue and gold. The tint is worked out per pixel (each
+// channel only darkens, so black lines stay black): sharp's own blending turns such faint colours grey.
 const LOGO = path.resolve(__dirname, '..', 'assets', 'branding', 'Q2M_Logo_blue.svg');
-const STRENGTH = 0.1;
+const STRENGTH = 0.12;
 async function drawing(file) {
-  const base = await sharp(path.join(SRC, file)).resize({ width: 1600 }).flatten({ background: WHITE }).png().toBuffer();
-  const { height } = await sharp(base).metadata();
-  const { data, info } = await sharp(LOGO, { density: 600 }).resize({ height: Math.round(height * 0.86) }).ensureAlpha().extractChannel(3).raw().toBuffer({ resolveWithObject: true });
-  const logo = Buffer.alloc(info.width * info.height * 4);   // black, the logo's own transparency scaled down
-  for (let i = 0; i < info.width * info.height; i++) logo[4 * i + 3] = Math.round(data[i] * STRENGTH);
-  const mark = await sharp(logo, { raw: { width: info.width, height: info.height, channels: 4 } }).png().toBuffer();
-  return sharp(await sharp(base).composite([{ input: mark, gravity: 'centre', blend: 'multiply' }]).png().toBuffer());
+  const { data: px, info } = await sharp(path.join(SRC, file)).resize({ width: 1600 }).flatten({ background: WHITE })
+    .toColourspace('srgb').removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  if (info.channels !== 3) throw new Error(`${file}: ${info.channels} channels, expected 3`);
+  const { data: logo, info: l } = await sharp(LOGO, { density: 600 }).resize({ height: Math.round(info.height * 0.86) })
+    .ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  const left = Math.round((info.width - l.width) / 2), top = Math.round((info.height - l.height) / 2);
+  for (let y = 0; y < l.height; y++) {
+    for (let x = 0; x < l.width; x++) {
+      const from = 4 * (y * l.width + x), to = 3 * ((y + top) * info.width + x + left);
+      const strength = logo[from + 3] / 255 * STRENGTH;
+      for (let k = 0; k < 3; k++) px[to + k] = Math.round(px[to + k] * (1 - strength * (1 - logo[from + k] / 255)));
+    }
+  }
+  return sharp(px, { raw: info });
 }
 
 async function save(img, dir, name) {
