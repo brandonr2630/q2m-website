@@ -16,7 +16,7 @@ assert.doesNotThrow(() => T.validate(NODES));
 
 // published set
 assert.deepStrictEqual([...T.published(NODES)].sort(), ['bulk-material-handling', 'cement-silos', 'dynamic-cone-penetrometer', 'gear-reducers',
-  'geotechnical-testing-equipment', 'ocr-rp-series', 'power-transmission-equipment', 'qd-bushings', 'qd-f-bushings', 'qd-j-bushings', 'qd-ja-bushings', 'qd-m-bushings', 'qd-n-bushings', 'qd-p-bushings', 'qd-sd-bushings', 'qd-sds-bushings', 'qd-sf-bushings', 'qd-sh-bushings', 'qd-sk-bushings', 'shaft-bushings', 'silos']);
+  'geotechnical-testing-equipment', 'ocr-rp-series', 'power-transmission-equipment', 'qd-bushings', 'qd-f-bushings', 'qd-hubs', 'qd-j-bushings', 'qd-ja-bushings', 'qd-m-bushings', 'qd-n-bushings', 'qd-p-bushings', 'qd-sd-bushings', 'qd-sds-bushings', 'qd-sf-bushings', 'qd-sh-bushings', 'qd-sk-bushings', 'shaft-bushings', 'silos']);
 
 // DCP: same requirement rows in every language, and the quote link reaches the geotechnical form option
 const dcp = NODES.find((n) => n.id === 'dynamic-cone-penetrometer');
@@ -35,7 +35,9 @@ assert.ok(silo.specs.rows.every((r) => r.legs === 4 && r.pcd > r.diameter));
 assert.strictEqual(silo.serviceParam, 'concrete');
 
 // QD types run from the smallest taper to the largest
-const qdKids = T.childrenOf(NODES, 'shaft-bushings');
+const allKids = T.childrenOf(NODES, 'shaft-bushings');
+const qdKids = allKids.filter((n) => !n.hubs);
+assert.strictEqual(allKids[allKids.length - 1].id, 'qd-hubs');   // after the bushings
 // millimetres: the last column of the dimensions table
 const taper = (n) => Number(n.copy.en.geom.find((r) => r[0] === 'B').slice(-1)[0]);
 assert.deepStrictEqual(qdKids.map((n) => n.specs.facets.typeLabel), ['JA', 'SH', 'SDS', 'SD', 'SK', 'SF', 'E', 'F', 'J', 'M', 'N', 'P']);
@@ -45,6 +47,7 @@ qdKids.forEach((n, i, all) => assert.ok(!i || taper(n) >= taper(all[i - 1]), `${
 // E + A = L, the metric dimensions equal the inch ones, and the data sheets exist.
 const LANGS5 = ['en', 'es', 'pt', 'nl', 'fr'];
 const QD_COUNTS = { JA: [15, 5], SH: [20, 6], SDS: [25, 9], SD: [25, 9], SK: [35, 12], SF: [40, 11], E: [41, 11], F: [43, 10], J: [44, 11], M: [40, 0], N: [30, 0], P: [35, 0] };
+const HUBS = require('./products-data/qd/hubs.json');
 const QD_TYPE2 = ['M', 'N', 'P'];
 const QD_HUBS = ['JA', 'SH', 'SDS', 'SD', 'SK', 'SF', 'E', 'F', 'J'];   // all of Type 1, from the combined hub sheet
 const lengths = (dims, id, tol) => {
@@ -66,17 +69,17 @@ for (const [k, [count, mcount]] of Object.entries(QD_COUNTS)) {
     if (i) assert.ok(inch > Number(all[i - 1].id.replace(`QD-${k}-`, '')) && (Number(r.lb) <= Number(all[i - 1].lb) || shallower), `${r.id}: order`);
   });
   assert.deepStrictEqual(qd.sheets.map((d) => path.basename(d.file)), (mcount ? ['inch', 'metric'] : ['inch']).map((u) => `Q2M-QD-Bushing-Type-${two ? 2 : 1}-${k}-size-${u}-data-sheet.pdf`));
-  for (const d of [...qd.sheets.map((x) => x.file), qd.sheet, ...(qd.metric ? [qd.metric.sheet] : []), ...(qd.hub ? [qd.hub.sheet] : [])]) assert.ok(fs.existsSync(path.join(ROOT, d)), d);
-  assert.strictEqual(!!qd.hub, QD_HUBS.includes(k));
+  for (const d of [...qd.sheets.map((x) => x.file), qd.sheet, ...(qd.metric ? [qd.metric.sheet] : [])]) assert.ok(fs.existsSync(path.join(ROOT, d)), d);
+  assert.strictEqual(qd.hubSize, QD_HUBS.includes(k) ? k : undefined);
   const plain = qd.specs.rows.filter((r) => r.keywidth === '—').map((r) => r.bore);
   for (const l of LANGS5) {
     const c = qd.copy[l], m = c.metric;
     // Owner rule: no converted units. Dimensions of the inch series and hub in inches only, of the metric section in mm only (its thread warning names the inch screw); weights and torque in both units
     assert.deepStrictEqual(c.geomCols.slice(2), ['in'], `${k} ${l}: dimension columns`);
-    assert.ok([...c.geom, ...(c.hub ? c.hub.rows : [])].every((g) => g.length === 3) && !qd.specs.columns.some((x) => x.unit === 'mm'), `${k} ${l}: mm column`);
-    assert.ok(!/\d mm\b/.test(JSON.stringify([c.geom, c.geomExtra, c.geomNote, c.specNote, c.hub])), `${k} ${l}: mm in the inch text`);
+    assert.ok(c.geom.every((g) => g.length === 3) && !qd.specs.columns.some((x) => x.unit === 'mm'), `${k} ${l}: mm column`);
+    assert.ok(!/\d mm\b/.test(JSON.stringify([c.geom, c.geomExtra, c.geomNote, c.specNote])), `${k} ${l}: mm in the inch text`);
     if (m) assert.ok(!/\d in\b/.test(JSON.stringify({ ...m, warning: '' })), `${k} ${l}: inches in the metric text`);
-    for (const x of [c.build[2], c.faq[2][1], c.geomExtra[3][1], ...(c.hub ? [c.hub.features[4][1]] : []), ...(m ? [m.features[3][1], m.note] : [])]) assert.ok(/lb·(ft|in)/.test(x) && x.includes('N·m'), `${k} ${l}: ${x}`);
+    for (const x of [c.build[2], c.faq[2][1], c.geomExtra[3][1], ...(m ? [m.features[3][1], m.note] : [])]) assert.ok(/lb·(ft|in)/.test(x) && x.includes('N·m'), `${k} ${l}: ${x}`);
     if (k === 'F') assert.ok(c.build[2].includes('75 lb·ft (102 N·m)') && c.build[2].includes('149 N·m (110 lb·ft)'), `F ${l}: tightening torque`);
     assert.deepStrictEqual(qd.specs.columns.slice(-2).map((x) => x.unit), ['lb', 'kg']);
     lengths(c.geom, k, 0.002);
@@ -87,11 +90,10 @@ for (const [k, [count, mcount]] of Object.entries(QD_COUNTS)) {
     assert.ok(steel(c.geomExtra) === !two && (!m || steel(m.features)) && /9\s?%/.test(c.specNote) === !two && (!m || /9\s?%/.test(m.note)), `${k} ${l}: material`);
     assert.ok(c.geomExtra.length === (two ? 10 : 9) && c.geomExtra[8][1].includes('A36') === !two, `${k} ${l}: hub option`);
     // hub: same bolt circle, cap screws and tightening torque as the bushing; pilot < end disc hole < outside; large bore just under the taper diameter
-    if (c.hub) {
-      const hd = Object.fromEntries(c.hub.rows.map((g) => [g[0], Number(g[2])])), gd = Object.fromEntries(c.geom.map((g) => [g[0], Number(g[2])]));
-      assert.ok(hd.BC === gd.BC && hd.P < hd['—'] && hd['—'] < hd.D && hd.B < gd.B + 0.001 && gd.B - hd.B < 0.01 && hd.S < hd.W, `${k} ${l}: hub dimensions`);
-      const [thread, len] = c.hub.features[4][1].split(' in, ')[0].split(' × ');
-      assert.ok(c.geomExtra[7][1].includes(`${thread} × ${len} in`) && c.hub.features[3][1].includes(thread) && c.geomExtra[6][1].includes(thread) && c.build[2].includes(c.hub.features[4][1].match(/\d+ lb·ft/)[0]), `${k} ${l}: hub screws`);
+    if (qd.hubSize) {
+      const h = HUBS[k], gd = Object.fromEntries(c.geom.map((g) => [g[0], Number(g[2])]));
+      assert.ok(Number(h.BC) === gd.BC && +h.P < +h.disc && +h.disc < +h.D && +h.B < gd.B + 0.001 && gd.B - h.B < 0.01 && +h.S < +h.W, `${k} ${l}: hub dimensions`);
+      assert.ok(c.geomExtra[7][1].includes(h.screw) && h.screw.startsWith(h.tap) && c.geomExtra[6][1].includes(h.tap) && c.build[2].includes(`${h.torque} lb·ft`), `${k} ${l}: hub screws`);
     }
     assert.strictEqual(!!m, mcount > 0, `${k} ${l}: metric series`);
     if (m) lengths(m.dims, `${k} metric`, 0.06);
@@ -115,6 +117,21 @@ const bushings = NODES.filter((n) => n.tileLabel);
 assert.strictEqual(bushings.length, 12);
 for (const n of bushings) for (const [l, [product, type, size]] of Object.entries(HEADERS)) {
   assert.strictEqual(n.copy[l].h1Html, `${product}\u00a0| <span>${type} ${QD_TYPE2.includes(n.specs.facets.typeLabel) ? 2 : 1} - ${size} ${n.specs.facets.typeLabel}</span>`);
+}
+
+// Hub page: all sizes, the same lists and text in every language, no mm, a size is never called a type
+{
+  const hub = NODES.find((n) => n.id === 'qd-hubs');
+  assert.deepStrictEqual(hub.hubs.rows.map((r) => r.size), QD_HUBS);
+  assert.ok(fs.existsSync(path.join(ROOT, hub.sheet)) && fs.existsSync(path.join(ROOT, hub.drawing.jpg)));
+  assert.strictEqual(hub.hubs.tileLabel('E', 'en'), 'QD-HUB1-E SIZE');
+  for (const l of LANGS5) {
+    const c = hub.copy[l];
+    assert.deepStrictEqual(Object.keys(c), Object.keys(hub.copy.en), l);
+    for (const k of ['legend', 'features', 'build', 'apps', 'faq']) assert.strictEqual(c[k].length, hub.copy.en[k].length, `${k} ${l}`);
+    assert.ok(!/undefined|\[object|\d mm\b/.test(JSON.stringify(c)), l);
+    assert.ok(!/\b([Tt]ype|[Tt]ipo) (JA|S[HDKF]|SDS|[EFJMNP])\b/.test(JSON.stringify(c)), `hub ${l}: size called a type`);
+  }
 }
 
 const family = NODES.find((n) => n.id === 'ocr-rp-series');

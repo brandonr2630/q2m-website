@@ -99,6 +99,7 @@ https://www.q2m.io/projects.html
       - QD Bushings, Type 2 - Size M: https://www.q2m.io/products/power-transmission-equipment/shaft-bushings/qd-m-bushings/ (Q2M QD Type 2 - Size M bushings: 40 inch bores, 1-15/16 to 5-1/2 in, ductile iron, 85,000 lb·in. Made in Trinidad.)
       - QD Bushings, Type 2 - Size N: https://www.q2m.io/products/power-transmission-equipment/shaft-bushings/qd-n-bushings/ (Q2M QD Type 2 - Size N bushings: 30 inch bores, 2-7/16 to 6 in, ductile iron, 150,000 lb·in. Made in Trinidad.)
       - QD Bushings, Type 2 - Size P: https://www.q2m.io/products/power-transmission-equipment/shaft-bushings/qd-p-bushings/ (Q2M QD Type 2 - Size P bushings: 35 inch bores, 2-15/16 to 7 in, ductile iron, 250,000 lb·in. Made in Trinidad.)
+      - QD Weld-on Hubs: https://www.q2m.io/products/power-transmission-equipment/shaft-bushings/qd-hubs/ (Q2M weld-on hubs for QD Type 1 bushings: nine sizes, JA to J, steel ASTM A36, for standard or reverse mounting. Dimensions, holes and bolt torque.)
   - Geotechnical Testing Equipment: https://www.q2m.io/products/geotechnical-testing-equipment/ (Field and laboratory equipment for testing soils and pavement layers, supplied, calibrated and supported by Q2 Machines from Trinidad.)
     - Dynamic Cone Penetrometer: https://www.q2m.io/products/geotechnical-testing-equipment/dynamic-cone-penetrometer/ (Dynamic cone penetrometers (DCP) for in-situ CBR estimates of subgrade and base layers. Supply, calibration, training and spares from Trinidad.)
 # products:end

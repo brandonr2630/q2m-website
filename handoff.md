@@ -34,9 +34,9 @@ npm run build-all    # build-lang-pages + build-depot-langs + build-projects-lan
 
 ---
 
-## Where Things Stand (2026-12-07)
+## Where Things Stand (2026-12-28)
 
-**Live and healthy:** multilingual site (en/es/pt/nl/fr) with pre-rendered language pages for home, depot and projects; hreflang, canonicals, schema, sitemap (85 URLs); every page passes mobile LCP (home 1.1 s, depot 2.3 s, projects 2.0 s, CLS 0 — lab, Fast 3G, 4× CPU). Lighthouse on home: SEO 100, Best Practices 100, Accessibility 96.
+**Live and healthy:** multilingual site (en/es/pt/nl/fr) with pre-rendered language pages for home, depot, projects, about, privacy, services and products; hreflang, canonicals, schema, sitemap (175 URLs: 115 products, 35 services, 25 others). Speed, measured in October before the Products pages: every page passes mobile LCP (home 1.1 s, depot 2.3 s, projects 2.0 s, CLS 0 — lab, Fast 3G, 4× CPU). Lighthouse on home: SEO 100, Best Practices 100, Accessibility 96.
 
 **The real problem is visibility, not speed** (Search Console, 3 months to 2026-10-10):
 
@@ -47,7 +47,9 @@ npm run build-all    # build-lang-pages + build-depot-langs + build-projects-lan
 - Dutch pages rank for generic used-equipment queries (`gebruikte industriële apparatuur` pos 5.9, `verkoop van tweedehands industriële apparatuur` pos 9.1) with no clicks — the translated-page strategy can rank.
 - Mobile position is better than desktop (6.1 vs 13.4); 7 of 9 clicks were mobile.
 
-**Work in progress:** the redesigned Products catalogue is **merged to `master` and deployed** (PR #97 on 2026-11-05, polish PRs #98-#102 the same day; Sessions 23-25). Session 25 (2026-11-07, PRs #104-#106) added a new gear-reducers intro, `lang="la" translate="no"` on the Latin footer line, and 40 OCR RP data sheet PDFs (8 sizes x 5 languages) in place of the on-page dimension drawings. See Open Items 2 and Session 25. The About page rework (#88, #90) shipped 2026-10-13. The old Products section (PR #92) was removed 2026-10-14 (Session 22); the new catalogue replaced it, so the live site has Products pages, a nav link and a footer link again.
+**Products catalogue:** live, 23 pages in each of 5 languages (Open Items 2; the hub page is not deployed yet): gear reducers (OCR RP), cement silos, 12 QD bushing sizes and the QD weld-on hubs under Bushings & Hubs, and the dynamic cone penetrometer. The latest work is Session 27 (PRs #174-#186), all merged and deployed 2026-12-28. No pull request was open at that point.
+
+**Waiting on the owner:** the Search Console follow-up (overdue, Open Items 1), the Business Profile and backlinks, native review of the translations, and the product inputs listed in Open Items 2.
 
 ---
 
@@ -56,12 +58,12 @@ npm run build-all    # build-lang-pages + build-depot-langs + build-projects-lan
 ### 1. Indexing & visibility (highest value)
 
 - [x] **Indexing requested 2026-10-12** (URL Inspection → Request indexing) for `/depot.html`, `/pt/depot.html`, `/fr/depot.html`, `/nl/projects.html` and the other depot pages. `es/depot.html` was already indexed.
-- [ ] **Follow up in 2–4 weeks:** Search Console → Pages: confirm "Discovered – currently not indexed" drops from 4 (footer language links live since PR #54). Re-inspect the depot pages (Test live URL): the **Product snippets / Merchant listings "7 invalid items"** errors came from the removed `Product`/`Offer` markup (PR #56). Google's *stored* copy still shows them until it recrawls — the live pages are clean (verified: no `Product`/`Offer` in any of the 5 depot pages). If Test live URL still reports errors, something else on the page triggers them.
+- [ ] **Follow up (was due by 2026-11-09, overdue):** Search Console → Pages: confirm "Discovered – currently not indexed" drops from 4 (footer language links live since PR #54). Re-inspect the depot pages (Test live URL): the **Product snippets / Merchant listings "7 invalid items"** errors came from the removed `Product`/`Offer` markup (PR #56). Google's *stored* copy still shows them until it recrawls — the live pages are clean (verified: no `Product`/`Offer` in any of the 5 depot pages). If Test live URL still reports errors, something else on the page triggers them.
 - [ ] **Google Business Profile** — the Maps place ("Q2 Machines", linked in the schema `sameAs`) is **already claimed by the business**. Public view on 2026-10-12: category "Machine shop" only, 71 Warren Road, Bejucal, Cunupia, hours close 5 pm, phone (868) 230-9702 (all match the site), 19 photos, **no reviews/rating**, last owner post 2026-04-29, website link is bare `q2m.io`. Owner-only tasks (needs the Google login; cannot be done from the repo): add secondary categories (e.g. conveyor system supplier, industrial equipment supplier, steel fabricator, concrete plant), fill the services list and description, set the website to `https://www.q2m.io`, ask customers for reviews, post updates every few weeks. Site-side address match is done (PR #58).
 - [ ] **Backlinks / directories** — regional trade directories and association listings (e.g. Caribbean Manufacturers Association). Low-authority domain; this is the biggest lever and no code change replaces it.
 - [x] **Service pages (2026-10-12):** six pages x 5 languages live: `/services/conveyor-systems.html`, `concrete-plants.html`, `pumps-and-drives.html` (pumps + motors + gear reducers), `fabrication-and-machining.html` (machine shop + fabrication & welding), `structural-steel.html`, `geotechnical-equipment.html` (+ es/pt/nl/fr). Built by `scripts/build-service-pages.js` from `scripts/service-pages-content.js` (pages 1-2) and `service-pages-content-more.js` (pages 3-6); shell, nav and footer come from `about.html`, language pages have no client-side translation, part of `npm run build-all`. Pages 3-6 take their bullet lists from the homepage service-card strings (`supplyKeys`/`doKeys`, e.g. `c4_p1`), so they match the cards in every language (Title Case; pages 1-2 use sentence case, harmonise later if wanted). Optional page fields: `supplyNote(Html)`, `house` or `where`, `project`. To add a page: add a `PAGES` entry (all 5 languages), its URLs to `sitemap.xml`, a `svcp_*` link on the homepage row, `llms*.txt`, and its `serviceParam` to the `?service=` map in `index.html`. Content uses only site facts (no capacities, standards beyond those already on the site, or client names). nl/fr wording needs a native check. The **`/services/` hub** (`services/index.html`, `/es/services/` etc.) is built by the same script from `scripts/service-hub-content.js`: cards come from the six pages (name = heading, text = meta description) and the "how we work"/"where we work" blocks reuse `about.html` strings, so a new page appears on the hub automatically. Service pages' breadcrumbs are Home > Services > page, the hero label links to the hub, and the nav/footer "Services" link on these pages opens the hub. **Products pages:** see Open Items §2.
-- [ ] **Search Console housekeeping** — confirm the Domain property is verified (DNS TXT) and `sitemap.xml` is submitted and shows 85 discovered URLs (the 10 Products URLs were removed from the sitemap on 2026-10-14; resubmit it so Search Console drops them).
-- [ ] **Re-pull the Search results export** in ~4 weeks (Performance + Pages) and compare with the baseline above. Most queries are anonymised in exports.
+- [ ] **Search Console housekeeping** — confirm the Domain property is verified (DNS TXT) and `sitemap.xml` is submitted and shows 175 discovered URLs (resubmit it: 90 more since 2026-12-07).
+- [ ] **Re-pull the Search results export** (was due about 2026-11-09, overdue; Performance + Pages) and compare with the baseline above. Most queries are anonymised in exports.
 - [x] **"Q2 Machining"** (16 impressions, the #1 query): owner confirmed 2026-10-12 it is an acceptable name if it helps searchers find the business. Added as `alternateName` on the `Organization`/`LocalBusiness`/`WebSite` nodes, to the first FAQ answer in all 5 languages (visible + `FAQPage` schema, kept identical) and to the `llms.txt`/`llms-full.txt` intro. It is **not** in titles or headings. Re-check the query in the next Search Console export.
 
 **Company name (2026-12-22):** written **Q2 Machines** everywhere (site, meta tags, schema, llms files, all 76 data sheets), not Q² Machines, by owner decision. The logo artwork keeps its raised 2. Older notes in this file and in `docs/` still say Q².
@@ -69,18 +71,18 @@ npm run build-all    # build-lang-pages + build-depot-langs + build-projects-lan
 - [x] Silo data sheets rebuilt from the current script on 2026-12-22 (page 2 wind and seismic blocks, Eurocode 8 leg selection sentence; no design values changed). Rebuild with `python3 scripts/build-silo-datasheets.py` (needs the Liberation Sans Narrow font).
 - [x] Eurocode 8 sentence on page 2 approved by the owner (2026-12-22), with "Type 1 spectrum" added. The download column on the silo page is on again.
 
-### 2. Products catalogue (Sessions 23-26)
+### 2. Products catalogue (Sessions 23-27)
 
 The old section (PR #92) was removed 2026-10-14 and replaced by a clean-sheet catalogue (spec `docs/superpowers/specs/2026-10-14-products-catalogue-design.md`, plan `docs/superpowers/plans/2026-11-04-products-catalogue-stage-1-3.md`). Stages 1-3 are built; search (stage 2 of the spec's roadmap) is not.
 
-**What exists (5 languages each, 25 pages: gear reducers below, silos further down):**
+**What exists (23 pages in each of 5 languages, 115 in all; gear reducers first, the other lines further down):**
 
 - Three levels: hub `/products/` (tile grid of top-level categories), category `/products/gear-reducers/` (breadcrumb, intro, tile grid of children), family `/products/gear-reducers/ocr-rp-series/`. Same URLs under `/es/ /pt/ /nl/ /fr/`.
 - A Categories tree in a 240 px left rail on desktop (on family pages with a table the tree sits in `#specs` and the rail holds the filters); stacked above the content on phones.
 - OCR RP Series family page: summary, facts strip, hero image, a **280-row rating table** (model, size, ratio, n2, n1, kW, torque; sticky header and sticky model column), client-side filters (size select; ratio, kW and torque min/max; Clear; state kept in the URL, other query params preserved), a "Download data sheet" link per model row, pointing at the language-matched PDF in `assets/products/ocr-rp/datasheets/` (the PDFs are the dimension source; the on-page drawings and lightbox were removed 2026-11-07), the migrated OCR copy (how it works, build, applications, support, FAQ with matching `FAQPage` schema), CTA.
 - Every row has a **Request quote** link `/<lang>/?service=reducers&item=<row id>#contact`: the home page selects "Mechanical Power Transmission Equipment" and starts the message with `quote_prefill` (`Enquiry about RP85-3.64-110: `). Nothing is submitted.
 - Products nav item (desktop + mobile menu) and footer link on every page; `nav_products` key in all 5 languages.
-- `sitemap.xml` has a generated block between `<!-- products:start -->` and `<!-- products:end -->` (25 URLs, sitemap total 85). `llms.txt` and `llms-full.txt` have a generated block between `# products:start` and `# products:end`. Both are rewritten by `build-product-pages.js`; do not hand-edit inside the markers.
+- `sitemap.xml` has a generated block between `<!-- products:start -->` and `<!-- products:end -->` (115 URLs, sitemap total 175). `llms.txt` and `llms-full.txt` have a generated block between `# products:start` and `# products:end`. Both are rewritten by `build-product-pages.js`; do not hand-edit inside the markers.
 - No `Product`/`Offer` schema (prices are on request); `BreadcrumbList`, `FAQPage` where there is a FAQ.
 
 **Where things live (`scripts/`):**
@@ -93,7 +95,7 @@ The old section (PR #92) was removed 2026-10-14 and replaced by a clean-sheet ca
 | `products-data/ocr-rp-rows.js` | Generated rows (do not edit by hand) |
 | `import-spec-table.js` | CSV → rows module |
 | `build-product-images.js` | Builds `assets/products/ocr-rp/` (tile, hero) from the source folder; run by hand |
-| `build-product-pages.js` | Generates the 25 pages, the sitemap and llms blocks; part of `npm run build-all` |
+| `build-product-pages.js` | Generates the 115 pages (and the small redirect pages at old addresses), the sitemap and llms blocks; part of `npm run build-all` |
 | `products-filters.js` | Client filter script, inlined into family pages at build time (no extra request) |
 | `verify-products.js` | Offline checks (structure, table, nav, tree, breadcrumbs, i18n, sitemap, llms, tracking, contrast, assets); must report `0 failed` |
 | `test-*.js` | Unit tests for the data, tree, importer and filters (`node test-products-data.js` etc.) |
@@ -115,6 +117,8 @@ The old section (PR #92) was removed 2026-10-14 and replaced by a clean-sheet ca
 **Listing pages** (hub and categories) show the tiles first, then the heading and text (owner request, 2026-12-22). **Categories follow the landing page (2026-12-22):** top-level Products categories use the landing page service card names in every language (`card` field, checked by `verify-products.js`): Bulk Material Handling Systems > Silos > Cement Silos, Mechanical Power Transmission Equipment > Gear Reducers > OCR RP (landing page card and quote form option renamed to match, 2026-12-22), and Geotechnical Testing Equipment. The two new parents are in `scripts/products-categories.js`; add a category there only when it has a product. The side panel uses the short `menu` label where a node has one, so every item stays on one line (owner request); headings, tiles and breadcrumbs keep the full `name`. Paths elsewhere in this file that start `/products/silos/` or `/products/gear-reducers/` are the old ones. Old URLs 301 in `.htaccess` and also hold small generated redirect pages (`MOVED`). **Never move a page by deleting the old file:** the deploy uses `git diff --diff-filter=ACM`, which skips renames, so the new page would not be uploaded; deleted files also stay on the server.
 
 **Shaft Bushings line (2026-12-22):** Mechanical Power Transmission Equipment > Shaft Bushings > QD Bushings, Type E (Type SF: see below). The page follows the owner's data sheet, which is also its download (`assets/products/qd-bushings/datasheets/`, English only). Content in `scripts/products-bushings.js`, the 39 bores in `products-data/qd/e-bores.json`, images from the sheet's own artwork via `node build-qd-images.js`. Family options used: `compact` (small image beside the title), `drawing` (drawing beside the dimensions table, owner request: both must fit on one screen; specifications and download go above the drawing, the bore table directly below), `sheet` (download button), `geomFirst`, `copy.geomExtra`, `copy.specH`. The bore table has no quote column (`rowLinks: false`, owner request). Sheet of 2026-12-23: ductile iron A536 65-45-12 only (no steel), black oxide, 20,000 lb·in all bores, tolerances, hardware included. No note about shaft or key torque limits on the page or sheet: owner decision, shaft and key selection is the client's responsibility. Page drawing (`bushing-drawing`, renamed so browsers drop the old picture): F is above E, owner request, in the PDF too. The PDF is the owner's with two edits, "Q²" to "Q2" in the subtitle and F above E: check both when a new issue arrives. `calc-qd-torque.js` is a separate working estimate. **Open:** the sheet's taper tolerance (±2' per side) is tighter than the draft drawings' end diameters (±.002) allow. The conveyor service page links here.
+
+**QD hubs as their own product (2026-12-28, owner request):** page `/products/power-transmission-equipment/shaft-bushings/qd-hubs/`, all nine Type 1 sizes in two tables; `?size=E` marks a row. Content in `scripts/products-hubs.js`, figures in `products-data/qd/hubs.json`, layout `hubsHtml()` in `build-product-pages.js`. The first filter list is headed "Bushings and Hubs" with the rows QD, Taper and Hub (owner's wording); Hub leaves only Inch, Type 1 and sizes JA to J, without shaft diameter. The category grid has two headed groups, 12 bushings and 9 hubs (`QD-HUB1-E SIZE`); all hub tiles open the one page. The nine Type 1 bushing pages link to the hub of the same size in place of their former `#hub` section; Type 2 hubs stay on application. The 3D picture is computed from the size E figures by `python scripts/render-qd-hub.py`, then `node build-qd-images.js`; a render from the owner's CAD model can replace `products-data/qd/type-1-hub-render.png`. Design: `docs/superpowers/specs/2026-12-28-qd-hubs-page-design.md`. This replaces the notes below on `#hub` sections. es, pt, nl and fr need native review.
 
 **Bushings & Hubs filter (2026-12-28, owner request):** the category "Shaft Bushings" is now named "Bushings & Hubs" (es Bujes y Cubos, pt Buchas e Cubos, nl Klembussen & Naven, fr Bagues & Moyeux; nl and fr need native review); its URL stays `/shaft-bushings/`. The side menu no longer lists the sizes, and on the category page the bushing filter takes the place of the menu and narrows the grid (units, type, shaft diameter); tiles and size classes carry the selection to the size pages. Switched on by `filterGrid: true` on the category node: `gridDefs()` in `build-product-pages.js`, grid mode in `products-facets.js`, checks under "filter grid" in `verify-products.js`. Notes below that mention "Shaft Bushings" mean this category.
 
@@ -173,25 +177,25 @@ The old section (PR #92) was removed 2026-10-14 and replaced by a clean-sheet ca
 - [ ] **DCP: replace the generic content with the Q2M unit** (owner is preparing drawings). All figures on the page are ASTM D6951/D6951M requirements, attributed to the standard; nothing claims our unit conforms. Needed: drawing or photo (tile + hero), overall dimensions, materials, assembled mass, kit contents, whether the 4.6 kg hammer, disposable cones and extraction jack are offered, and confirmation of conformity.
 - [ ] DCP and geotechnical category text: native review of es, pt, nl and fr.
 - [x] Silo data sheets linked from the table since 2026-12-22 (one sheet per size, both leg versions, in the page language).
-- [ ] Before publishing data sheets: their "40 ft flat rack" wording does not match the shipping widths (2.76 to 3.88 m, over-width). The web page omits it.
+- [x] The "40 ft flat rack" wording, which did not match the shipping widths (2.76 to 3.88 m, over-width), is in none of the 35 published silo data sheets (checked 2026-12-28).
 - [ ] Confirm the claim "compliant with US and European design and safety standards" (published); native review of silo es/pt/nl/fr text.
-- [ ] Search Console: resubmit `sitemap.xml` (85 URLs) and request indexing for the silo pages.
+- [ ] Search Console: request indexing for the silo, bushing and geotechnical pages (sitemap: see Open Items 1).
 - [ ] The hub text says equipment comes "from manufacturers it represents"; silos are Q²M's own.
 
 **OWNER TODO (Products):**
 
 - [ ] Native review of nl and fr (and es, pt) strings: the `UI` keys in `scripts/products-data.js` (`products`, `all_categories`, `categories`, `crumb_home`, `request_quote`, `filter_models`, `filter_all`, `filter_clear`, `filter_count`, `filter_none`, `filter_min`, `filter_max`, `filter_active`, `col_*`, `spec_caption`, `crumbs_label`, `specs_heading`, `dims_heading`, `dims_weight`, `enquire_cta`, `brand_link`), the `HUB` and category texts, `nav_products` and `quote_prefill` in `index.html` translations. Terms to check in particular: **gear reducer**, **shaft-mounted**, **torque arm**, **rated power**.
 - [ ] Native review (nl, fr) of the data sheet text in `scripts/datasheet_strings.py` and the `datasheet_download` label (see Session 25).
-- [ ] After merge and deploy: Search Console → URL Inspection → Request indexing for the 5 hubs, the category and the family pages; resubmit `sitemap.xml` (85 URLs).
+- [ ] Search Console → URL Inspection → Request indexing for the 5 hubs and the gear reducer category and family pages.
 - [ ] Search across the catalogue (spec stage 2) is **not built**.
-- [ ] Delete stale files from the server by hand in cPanel File Manager (older copies of `docs/`, `handoff.md`, `CLAUDE.md` from earlier deploys). The deploy uses `--diff-filter=ACM`, so deleted or renamed files are never removed on the server, and these are still live.
+- [ ] Delete stale files from the server by hand in cPanel File Manager (older copies of `docs/`, `handoff.md`, `CLAUDE.md` from earlier deploys). The deploy uses `--diff-filter=ACM`, so deleted or renamed files are never removed on the server, and these are still live (checked 2026-12-28: `/handoff.md`, the May version, `/CLAUDE.md`, `/README.md` and `/docs/superpowers/plans/2026-10-13-products-ocr-reducers.md` all answer 200).
 - [x] Quote-link scroll (found Session 23) fixed in 0f3ebc6, which removed the `setSelectionRange()` call from `prefillQuoteMessage()` in `index.html`. The 0f3ebc6 implementer could not reproduce the original mis-landing in its own hidden pane; the final reviewer measured `#contact` landing at the top in Chrome; re-check on the live site after deploy. Original symptom: on `/?service=reducers&item=…#contact` the page does not end at the contact form (measured: form top 1450-2300 px below the viewport top after load, vs 0 px for `?service=pumps#contact`). Cause: `msg.setSelectionRange()` in `prefillQuoteMessage()` in `index.html` stops Chrome's fragment scroll; with that call stubbed out the page lands on the form. The prefill itself works.
 
 **Pre-existing issues found during the build (not Products code):**
 
 - `index.html` ends without `</body></html>` and has an unterminated `<!-- Scroll ` comment (same on `origin/master`).
 - The hamburger button is partly off-screen at 320 px (measured 310-342 px on a 320 px viewport on depot and Products pages), so the menu cannot be opened on 320 px phones.
-- Some image paths 404 on the language projects pages.
+- (Fixed 2026-12-28, #185.) Photos on the language projects and depot pages returned 404.
 - The language auto-redirect drops `?service=&item=` on the first view of an English URL for non-English browsers (language pages' own quote links are already prefixed, so the normal path is unaffected).
 - Footer contrast fails Lighthouse on every page (`.footer-name` #c49b00 on #f4f3ef 2.35:1; the "Gloria Patri" line #999 on #f4f3ef 2.56:1); this is why Accessibility is 96-97, not 100.
 - `llms.txt` fails Lighthouse's agentic `llms-txt` audit (several `#` comment lines at the top instead of one Markdown H1).
@@ -203,7 +207,7 @@ The old section (PR #92) was removed 2026-10-14 and replaced by a clean-sheet ca
 - [ ] **Unique `og:image` per page** — depot and projects reuse the homepage `og_banner.jpg`.
 - [x] **Slideshow photos (2026-10-14, Session 22):** the 20 About slides are now real `<picture><source type="image/webp"><img alt width height>` elements with per-language alt text (`scripts/slide-alts.json`, 5 languages; **nl/fr alts need a native check**, es/pt too ideally). `src`/`srcset` are held in `data-src`/`data-srcset` and set by the slideshow script for the current + next slide only once the section is near the viewport (same behaviour as before: 0 slide requests at the top, photo1+2 on scroll). Native `loading="lazy"` was tried first and **fetched all 20 images at page load** (also with `display:none`), so it was dropped. Trade-off: the raw HTML has no `src` on slides, so image search depends on Google rendering the page; if image-search impressions stay at zero, add `<image:image>` entries to the sitemap. `npm run verify-slides` checks the alts/paths on all 5 pages.
 - [ ] **JS-only inventory** — `/depot.html` loads listings client-side. Use URL Inspection → "View crawled page" to confirm Googlebot sees the listings; if not, add a static fallback. (Projects data is already inline via `window.__PROJECTS__`.)
-- [ ] `og:image:alt` on the generated language pages is still English.
+- [x] `og:image:alt` is in the language of each page since #185 (2026-12-28).
 
 ### 4. AI search / structured data
 
@@ -211,7 +215,7 @@ The old section (PR #92) was removed 2026-10-14 and replaced by a clean-sheet ca
 - [ ] **Privacy policy: owner review (partly done).** The wording is a plain factual draft, not legal advice. Done 2026-10-12: the host is no longer named, the sentence now says "Our hosting provider may keep standard server logs…" (#72). **Still to confirm:** "we do not sell your information" / not used for advertising; "we keep enquiry emails as long as needed to respond and for our business records" (no fixed period stated); and the promise that visitors can ask what we hold, and have it corrected or deleted, by contacting us. If a tracker, analytics tool or new third-party script is ever added, **update `privacy.html` first** (an offline check fails if one appears).
 - [x] **Indexing requested 2026-10-12** for `https://www.q2m.io/about.html` and `https://www.q2m.io/privacy.html`. Check back in ~2 weeks (Pages report) that both, and their es/pt/nl/fr versions, are indexed.
 - [ ] **About page content is deliberately short** (confirmed facts only: since 2013, services, markets, two projects, depot). Add a company story, key people, certifications or client names only when the owner supplies them.
-- [ ] **Non-visible text is still English on language pages:** `aria-label="Menu"` on the hamburger button, image `alt` text, tooltips (`title`). The translation checks only cover visible text.
+- [ ] **Button labels for screen readers are still English on language pages:** `aria-label` on the menu, close, slide and carousel arrows, WhatsApp, scroll-to-top and map buttons (checked on `es/index.html`, 2026-12-28). Image `alt` text is done (#185); the only `title` tooltips found are the language names, which are correct as they are.
 - [ ] **Small wording items for native review:** Spanish "Tell us your needs" is "Cuéntenos su Necesidad" on the homepage but "Cuéntenos sus Necesidades" on the About page. Dutch/French wording written in Session 20 (e.g. Dutch hero "Techniek & Productie", "precisietechnische oplossingen") needs a native check. "Reverse Engineering" and "Turnarounds" are kept in Dutch on purpose (standard industry terms; "Turnarounds" is also kept in es/pt/fr).
 - [ ] **Hero line on phones:** fixed in #71 for the homepage; the other pages' heading areas were measured and already fit. Re-measure whenever hero text or the tagline animation changes.
 - [ ] **Keep `llms-full.txt` in sync** when `listings.json` (depot stock) or `projects.json` change; it lists the 7 depot items and both projects by hand. Consider generating it from the JSON in `build-all`.
@@ -237,7 +241,7 @@ The old section (PR #92) was removed 2026-10-14 and replaced by a clean-sheet ca
 ### 7. Housekeeping
 
 - [ ] Contact form uses EmailJS (client-side). Decide whether that is the long-term answer or a server-side backend is wanted.
-- [ ] `pumpcurveshandoff.md` — decide whether to keep, move into `docs/`, or drop.
+- [ ] `pumpcurveshandoff.md` (untracked, in the main checkout only) — decide whether to keep, move into `docs/`, or drop.
 - [ ] **About page rework** — merged and deployed 2026-10-13 (#88). New hero intro, "Who are we?", "What do we offer?" (Manufacturing / Engineering Services / Equipment Sales), "Industries we serve"; "What guides us" removed; "Our work" is a one-line lead-in plus projects link. Source copy: `docs/q2_machines_company_profile.md` (untracked). **Still to do:** native check of the new es/pt/nl/fr strings (nl/fr first). `<meta>` description and JSON-LD left on the old summary on purpose (new intro too long for a snippet). `Quarryquip Ltd` now only in `<meta name="author">`. `llms.txt`/`llms-full.txt` still say "Imagination, Ideas & Innovation" — decide whether to keep. Homepage/services hub not reviewed against the new three-group offer wording. **Photos (feature/about-photos):** 9 shop/site photos from `about-pics/` (untracked originals) processed to WebP in `assets/about/` (900x1200 portrait for before/after pairs, 1000x750 landscape otherwise). Alt text and captions are translated per language via `data-i18n-alt` / `data-i18n` (build-static-langs.js now handles `data-i18n-alt`, so crawlers see translated alt in the static HTML). Not used: `6IN Cylinder Mold-01.jpg` (CAD screenshot), `Hardware.jpg` (people in background), `motor-rep-03.jpg`. Photos shipped in #90 (click-to-enlarge was tried in #91 and rejected by the owner; closed unmerged).
 
 ### 8. Infrastructure & visibility review (2026-10-12)
@@ -252,7 +256,7 @@ The old section (PR #92) was removed 2026-10-14 and replaced by a clean-sheet ca
 - Repo: ≈190 MB of tracked images (originals up to 5 MB, e.g. `assets/images/photo5.jpg`, and a duplicate copy under `ARCHIVES/`); not served, but heavy to clone.
 
 **To do, in order of expected impact:**
-- [ ] **Service pages — one URL per service** (conveyors, concrete plants, motors & pumps, gear reducers, machine shop, fabrication & welding, structural, geotechnical). The main ranking lever for "conveyor systems Trinidad"-type searches. Needs owner content; start with a short brief per page, build with the same generated-language pattern as About/Privacy, no `Product`/`Offer` schema (prices on request).
+- [x] **Service pages — one URL per service:** live since 2026-10-12, six pages and a hub in 5 languages (see §1).
 - [ ] **Business Profile + backlinks** (owner): see §1.
 - [~] **Bing Webmaster Tools:** site added by the owner and `https://www.q2m.io/` shows "Indexed successfully" in Bing URL Inspection. **IndexNow:** key file `/46fcb51183dfc278668a0f5f6ef8573e.txt` (the file contains the key; it is public by design). Submit changed URLs with `POST https://api.indexnow.org/indexnow` (`host`, `key`, `keyLocation`, `urlList`) after each deploy that changes pages. **Still to do:** check Bing shows the sitemap.
 - [~] **Homepage image weight**: cause found and fixed in the `perf/homepage-image-weight` PR: a second `<link rel="preload" as="image" href="photo1.jpg">` fetched the JPG on every browser (removed both preloads; the slideshow is below the fold, not the LCP), and the slideshow timer ran from page load so photos 2–4 downloaded unseen (now starts/pauses via `IntersectionObserver`, 100px margin). Verified locally: 0 slideshow images at the top, loads on scroll to About, stops after leaving. Slides now served from `assets/images/slides/` (max 1280px, generated by `scripts/build-slide-images.js`; WebP set 6.1 MB → 2.7 MB, JPG fallbacks 5 MB → ≤260 KB). Originals in `assets/images/` are no longer referenced. **Still to do:** re-measure live; consider 1-year `max-age` only with versioned filenames; consider removing originals/`ARCHIVES/` from the repo.
@@ -431,7 +435,16 @@ Visitors could click a drawing in `#dimensions` on the OCR RP family page (all 5
 - **#175:** one combined Type 1 hub sheet (JA to J) replaces four; hub section on all nine Type 1 pages; old PDF addresses redirect.
 - **#176, #177:** dimensions in one unit per series; weights and torque in both.
 - **Old pull requests closed without merging (owner decision), branches deleted:** #87 (`feat/products-page`, hand-made `products.html` draft of October, superseded by the generated Products section) and #1 (`docs/handoff-session-5`, handoff notes of May). Both can be restored from the closed pull request on GitHub. No pull request from before this session is open.
-- Details of the QD work are in Open Items 2.
+- **#178:** handoff update for #174 to #177.
+- **#179:** "Shaft Bushings" renamed "Bushings & Hubs"; the side menu link opens the category page, where the bushing filter narrows the grid.
+- **#180, #181:** bushing size pages open with the bore table; dimensions table next, drawing at the far right.
+- **#182, #183:** faint Q2M watermark on the 12 bushing drawings and the hub drawing, then lighter and in the logo's own colours.
+- **#184:** more compact side panels on all product pages; changing bushing size no longer loads a new page.
+- **#185:** alt text in the language of every page; broken photos on the translated Projects and Depot pages fixed.
+- **#186:** Depot and Projects stay in the visitor's language; the depot New/Used filter works again.
+- Checked after #186 (2026-12-28): `verify-products.js` 9222 passed, 0 failed; all `test-*.js` and `verify-slides.js` pass (the OCR facts cross-check is skipped: its source file is not on this machine). Live home, depot and products hub match the repo; the live sitemap has 170 URLs.
+- **QD hubs page** (after #186, not merged when this was written): hubs moved off the bushing pages to their own page, with tiles and a filter row; 175 URLs. See Open Items 2.
+- Details are in Open Items 2.
 
 ---
 
@@ -480,6 +493,7 @@ Visitors could click a drawing in `#dimensions` on the OCR RP family page (all 5
 | 24 | 2026-11-05 | Click-to-enlarge lightbox for the 8 dimension drawings (PR #102); removed again in Session 25. |
 | 25 | 2026-11-07 | New gear-reducers intro, OCR authorised-agent sentence dropped (#104); Latin footer line `lang="la" translate="no"` (#105); 40 OCR RP data sheet PDFs, drawings and lightbox removed (#106). |
 | 26 | 2026-12-07 | Cement silo category and product pages in 5 languages, to-scale size comparison, quote links; data sheets not linked (PR #119). |
+| 27 | 2026-12-28 | QD bushing sheets reissued, combined Type 1 hub sheet, one unit per series; Bushings & Hubs filter, bores-first size pages, drawing watermark, alt text in 5 languages, depot and projects language fixes (PRs #174–#186). |
 
 ---
 

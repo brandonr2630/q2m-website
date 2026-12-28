@@ -70,7 +70,6 @@ function checkImages() {
   const need = (f, where) => { if (!f || !fs.existsSync(path.join(ROOT, f))) missing.push(`${where}: ${f}`); };
   for (const n of PNODES) {
     if (n.tileImage) need(n.tileImage.file, `${n.id}.tileImage.file`);
-    if (n.hub) { need(n.hub.drawing.file, `${n.id}.hub.drawing.file`); need(n.hub.drawing.jpg, `${n.id}.hub.drawing.jpg`); need(n.hub.sheet, `${n.id}.hub.sheet`); }
     (n.sheets || (n.sheet ? [{ file: n.sheet }] : [])).forEach((d) => need(d.file, `${n.id}.sheet`));
     if (n.drawing) { need(n.drawing.file, `${n.id}.drawing.file`); need(n.drawing.jpg, `${n.id}.drawing.jpg`); }
     (n.images || []).forEach((im, i) => { need(im.file, `${n.id}.images[${i}].file`); if (im.jpg) need(im.jpg, `${n.id}.images[${i}].jpg`); });
@@ -228,10 +227,30 @@ ${level(null, 6)}
 }
 
 // ── TILES ───────────────────────────────────────────────────
-function tilesHtml(lang, parent) {
+// Grid with a filter: the bushing sizes and, under their own heading, one tile per hub size (all lead to the hub page)
+const hubPage = (n) => kids(n.id).find((x) => x.hubs);
+const hubHref = (hub, code, size) => `${T.nodeUrl(PNODES, hub.id, code)}${size ? `?size=${size}` : ''}`;
+function groupsHtml(lang, n) {
+  const code = lang.code;
+  const hub = hubPage(n);
+  const im = hub.tileImage;
+  const group = (id, heading, list) => `
+      <div class="tile-group">
+        <p class="tile-group-h" id="${id}">${esc(heading)}</p>${list}
+      </div>`;
+  const hubs = hub.hubs.rows.map((r) => `        <li data-hub="${attr(r.size)}"><a class="tile" href="${attr(hubHref(hub, code, r.size))}"><span class="tile-img tile-img-sm"><img src="${attr(asset(im.file))}" width="${im.w}" height="${im.h}" alt="${attr(im.alt[code])}" loading="lazy" decoding="async"><span class="tile-size" aria-hidden="true">${esc(r.size)}</span></span><span class="tile-name">${esc(hub.hubs.tileLabel(r.size, code))}</span></a></li>`);
+  return `
+      <div class="tile-groups">${group('tiles-qd', UI.group_qd[code], tilesHtml(lang, n.id, 'tiles-qd'))}${group('tiles-hubs', UI.group_hubs[code], `
+      <ul class="tiles" aria-labelledby="tiles-hubs">
+${hubs.join('\n')}
+      </ul>`)}
+      </div>`;
+}
+
+function tilesHtml(lang, parent, labelledBy) {
   const code = lang.code;
   const { filterGrid } = (parent != null && nodeById.get(parent)) || {};
-  const items = kids(parent).map((n, i) => {
+  const items = kids(parent).filter((n) => !n.hubs).map((n, i) => {
     const href = attr(T.nodeUrl(PNODES, n.id, code));
     const name = `<span class="tile-name">${esc((n.tileLabel || n.name)[code])}</span>`;
     if (!n.tileImage) return `        <li><a class="tile tile-text" href="${href}">${name}</a></li>`;
@@ -242,7 +261,7 @@ function tilesHtml(lang, parent) {
     return `        <li${filterGrid ? ` data-size="${attr(n.specs.facets.typeLabel)}"` : ''}><a class="tile" href="${href}"><span class="tile-img${n.tileLabel ? ' tile-img-sm' : ''}${im.fill ? ' tile-img-fill' : ''}"><img src="${attr(asset(im.file))}" width="${im.w}" height="${im.h}" alt="${attr(im.alt[code])}"${lazy} decoding="async">${size}</span>${name}</a></li>`;
   });
   return `
-      <ul class="tiles" aria-label="${attr(parent == null ? UI.all_categories[code] : nodeById.get(parent).name[code])}">
+      <ul class="tiles" ${labelledBy ? `aria-labelledby="${labelledBy}"` : `aria-label="${attr(parent == null ? UI.all_categories[code] : nodeById.get(parent).name[code])}"`}>
 ${items.join('\n')}
       </ul>`;
 }
@@ -387,7 +406,7 @@ function filterDefs(lang, n) {
   // A type with pages (sizes) links to its smallest size that has a match
   const { classes, typeLabel } = n.specs.facets;
   const groups = {
-    bushing: [{ label: 'QD', on: true }, { label: UI.facet_taper[code] }],
+    bushing: [{ label: UI.facet_qd[code], on: true }, { label: UI.facet_taper[code] }, { label: UI.facet_hubs[code], href: hubHref(hubPage(nodeById.get(n.parent)), code, n.hubSize) }],
     type: Object.keys(classes).map((k) => {
       const sizes = classes[k].filter((c) => siblings.some((s) => s.specs.facets.typeLabel === c));
       return { label: `${UI.facet_type[code]} ${k}`, ...(classes[k].includes(typeLabel) ? { on: true } : sizes.length && { sizes }) };
@@ -412,30 +431,49 @@ const boreValue = (b) => {
 };
 function gridDefs(lang, n) {
   const code = lang.code;
-  const sizes = kids(n.id);
+  const sizes = kids(n.id).filter((s) => s.specs && s.specs.facets);
+  const hub = hubPage(n);
   const { classes } = sizes[0].specs.facets;
   const typeOf = (s) => Object.keys(classes).find((k) => classes[k].includes(s.specs.facets.typeLabel));
   const lost = sizes.filter((s) => !typeOf(s));
   if (lost.length) throw new Error(`${lost.map((s) => s.id)}: size class missing from the filter`);
-  const tuples = (s) => [...s.specs.rows.map((r) => [s.specs.facets.units, typeOf(s), r.bore, null]),
-    ...((s.metric && s.metric.bores) || []).map((r) => ['metric', typeOf(s), null, String(r[0])])];
+  const tuples = (s) => [...s.specs.rows.map((r) => ['qd', s.specs.facets.units, typeOf(s), r.bore, null]),
+    ...((s.metric && s.metric.bores) || []).map((r) => ['qd', 'metric', typeOf(s), null, String(r[0])])];
   const all = sizes.flatMap(tuples);
   const bores = (i) => [...new Set(all.map((r) => r[i]).filter((v) => v !== null))].sort((a, b) => boreValue(a) - boreValue(b));
   const columns = [
+    { key: 'kind', type: 'enum', label: UI.facet_bushing[code], unit: null, single: true, options: ['qd', 'taper', 'hubs'], names: { qd: UI.facet_qd[code], taper: UI.facet_taper[code], hubs: UI.facet_hubs[code] } },
     { key: 'units', type: 'enum', label: UI.facet_units[code], unit: null, single: true, options: ['inch', 'metric'], names: { inch: UI.facet_inch[code], metric: UI.facet_metric[code] } },
     { key: 'type', type: 'enum', label: UI.facet_type[code], unit: null, single: true, options: Object.keys(classes), names: Object.fromEntries(Object.keys(classes).map((k) => [k, `${UI.facet_type[code]} ${k}`])) },
-    { key: 'bore', type: 'enum', label: UI.facet_bore[code], unit: 'in', set: 'inch', options: bores(2) },
-    { key: 'mbore', type: 'enum', label: UI.facet_bore[code], unit: 'mm', set: 'metric', options: bores(3) },
+    { key: 'bore', type: 'enum', label: UI.facet_bore[code], unit: 'in', set: 'inch', options: bores(3) },
+    { key: 'mbore', type: 'enum', label: UI.facet_bore[code], unit: 'mm', set: 'metric', options: bores(4) },
   ];
   const strings = {
     models: UI.filter_models[code], clear: UI.filter_clear[code], count: UI.filter_count_sizes[code], none: UI.filter_none_sizes[code], active: UI.filter_active[code],
-    bushing: UI.facet_bushing[code], type: UI.facet_type[code], size: UI.facet_class[code], more: UI.facet_more[code], results: UI.facet_results[code],
+    type: UI.facet_type[code], size: UI.facet_class[code], more: UI.facet_more[code], results: UI.facet_results[code],
   };
   const types = Object.values(classes).flat().map((label) => {
     const s = sizes.find((x) => x.specs.facets.typeLabel === label);
     return s ? { label, href: T.nodeUrl(PNODES, s.id, code), rows: tuples(s) } : { label };
   });
-  return JSON.stringify({ grid: true, columns, strings, groups: { bushing: [{ label: 'QD', on: true }, { label: UI.facet_taper[code] }] }, types }).replace(/</g, '\\u003c');
+  // The hubs are in inches, for Type 1, and have no shaft diameter: that belongs to the bushing
+  const hubs = hub.hubs.rows.map((r) => ({ label: r.size, href: hubHref(hub, code, r.size), rows: [['hubs', 'inch', '1', null, null]] }));
+  return JSON.stringify({ grid: true, columns, strings, groups: {}, types, hubs }).replace(/</g, '\\u003c');
+}
+// Hub page: the same lists, of which only the size is a choice; it marks the row in the tables
+function hubDefs(lang, n) {
+  const code = lang.code;
+  const { rows, classes } = n.hubs;
+  return JSON.stringify({
+    pick: true,
+    strings: { models: UI.filter_models[code], clear: UI.filter_clear[code], bushing: UI.facet_bushing[code], units: UI.facet_units[code], type: UI.facet_type[code], size: UI.facet_class[code] },
+    groups: {
+      bushing: [{ label: UI.facet_qd[code], href: `${T.nodeUrl(PNODES, n.parent, code)}?kind=qd` }, { label: UI.facet_taper[code] }, { label: UI.facet_hubs[code], on: true }],
+      units: [{ label: UI.facet_inch[code], on: true }, { label: UI.facet_metric[code] }],
+      type: Object.keys(classes).map((k) => ({ label: `${UI.facet_type[code]} ${k}`, ...(k === '1' && { on: true }) })),
+    },
+    sizes: Object.values(classes).flat().map((label) => ({ label, live: rows.some((r) => r.size === label) })),
+  }).replace(/</g, '\\u003c');
 }
 
 const { GEARBOX } = require('./products-gear-intro');
@@ -631,7 +669,6 @@ function boresHtml(lang, page) {
           </figure>`;
   const para = (t) => `        <p>${esc(t)}</p>`;
   const list = (a) => `        <ul class="facts-list">\n${li(a)}\n        </ul>`;
-  const h = n.hub && c.hub;
   return `${crumbsHtml(lang, page)}
       <div class="fam-top fam-top-sm">
         <div>
@@ -650,13 +687,67 @@ function boresHtml(lang, page) {
         </div>
         <p class="bore-note">${esc(general)}</p>${series(`
         <p class="bore-note">‡ ${esc(torque)}</p>`, m && m.text && `
-        <p class="bore-note">${esc(m.text)}</p>`)}`)}${sec('features', specsH, series(plainTable(specsH, c.geomExtraCols, c.geomExtra), m && plainTable(specsH, c.geomExtraCols, m.features)))}
+        <p class="bore-note">${esc(m.text)}</p>`)}`)}${sec('features', specsH, series(plainTable(specsH, c.geomExtraCols, c.geomExtra), m && plainTable(specsH, c.geomExtraCols, m.features)) + (n.hubSize ? `
+        <p class="bore-note hub-line"><a class="swap-link" href="${attr(hubHref(hubPage(nodeById.get(n.parent)), code, n.hubSize))}">${esc(UI.hub_match[code].replace('{size}', n.hubSize))}</a></p>` : ''))}
       </div>
       </div>
-      <div class="bores-folds">${!h ? '' : foldHtml('hub', h.h, `${para(h.text)}
-        <div class="geom-side">${figure(n.hub.drawing, h.caption)}${plainTable(h.h, c.geomCols, h.rows)}
-        </div>${plainTable(h.h, c.geomExtraCols, h.features, undefined, pdfCaption(n.hub.sheet, h.button, code))}
-        <p class="bore-note">${esc(h.note)}</p>`)}${foldHtml('how', c.howH, para(c.how))}${foldHtml('build', c.buildH, `${list(c.build)}\n${para(c.buildNote)}`)}${foldHtml('apps', c.appH, list(c.apps))}${foldHtml('support', c.supportH, `        <p>${c.supportHtml}</p>`)}${foldHtml('faq', c.faqH, c.faq.map(([q, a]) => `        <h3>${esc(q)}</h3>\n${para(a)}`).join('\n'))}
+      <div class="bores-folds">${foldHtml('how', c.howH, para(c.how))}${foldHtml('build', c.buildH, `${list(c.build)}\n${para(c.buildNote)}`)}${foldHtml('apps', c.appH, list(c.apps))}${foldHtml('support', c.supportH, `        <p>${c.supportHtml}</p>`)}${foldHtml('faq', c.faqH, c.faq.map(([q, a]) => `        <h3>${esc(q)}</h3>\n${para(a)}`).join('\n'))}
+      </div>`;
+}
+
+// ── HUB PAGE (node.layout 'hubs') ───────────────────────────
+// All hub sizes in two tables, one row per size; ?size= marks a row (products-facets.js). Drawing and its letters at the right.
+function hubsHtml(lang, page) {
+  const code = lang.code;
+  const n = page.node;
+  const c = n.copy[code];
+  const { rows } = n.hubs;
+  const th = (label, unit, title) => `<th scope="col"${title ? ` title="${attr(title)}"` : ''}><span class="col-name">${esc(label)}</span>${unit ? ` <span class="unit">(${esc(unit)})</span>` : ''}</th>`;
+  const letter = Object.fromEntries(c.legend);
+  const table = (id, heading, caption, head, cells, note) => `
+      <section id="${id}" class="content-block">
+        <h2 id="${id}-h">${esc(heading)}</h2>
+        <div class="hub-scroll" tabindex="0" role="region" aria-labelledby="${id}-h">
+          <table class="spec-table">${caption}
+            <thead><tr>${th(UI.hub_size[code])}${head}</tr></thead>
+            <tbody>
+${rows.map((r) => `            <tr data-size="${attr(r.size)}"${id === 'dims' ? ` id="HUB-${attr(r.size)}"` : ''}><th scope="row">${esc(r.size)}</th>${cells(r).map((v) => `<td>${v}</td>`).join('')}</tr>`).join('\n')}
+            </tbody>
+          </table>
+        </div>
+        <p class="bore-note">${esc(note)}</p>
+      </section>`;
+  const para = (t) => `        <p>${esc(t)}</p>`;
+  const list = (a) => `        <ul class="facts-list">\n${li(a)}\n        </ul>`;
+  const refs = ['D', 'P', 'disc', 'B', 'W', 'S', 'BC'];
+  const p = pageText(page, code);
+  const quote = (r) => `/?service=${n.serviceParam}&item=${encodeURIComponent(`QD hub size ${r.size}`)}#contact`;
+  return `${crumbsHtml(lang, page)}
+      <div class="fam-top fam-top-sm">
+        <div>
+          <h1>${p.h1Html}</h1>
+          <p class="fam-desc">${esc(p.lead)}</p>
+        </div>
+        <figure>${pictureHtml(n.images[0], code)}</figure>
+      </div>
+      <div class="spec-filter-slot"></div>
+      <div class="hubs-duo">
+      <div class="hubs-main">${table('dims', c.dimsH, pdfCaption(n.sheet, c.button, code),
+    refs.map((k) => (k === 'disc' ? th(UI.hub_disc[code], 'in') : th(k, 'in', letter[k]))).join('') + th(UI.col_lb[code], 'lb') + th(UI.col_kg[code], 'kg'),
+    (r) => [...refs, 'lb', 'kg'].map((k) => esc(r[k])), c.dimsNote)}
+      </div>
+      <div class="hubs-side">
+          <figure class="geom-drawing">
+            ${pictureHtml(n.drawing, code)}
+            <figcaption>${esc(c.caption)}</figcaption>
+          </figure>${plainTable(c.dimsH, c.legendCols, c.legend)}
+      </div>
+      </div>${table('holes', c.holesH, '',
+    th(UI.hub_tap[code]) + th(UI.hub_clear[code], 'in') + th(UI.hub_screw[code]) + th(UI.hub_torque[code]) + th(UI.hub_gap[code], 'in') + th(UI.hub_fits[code]) + th(UI.hub_quote[code]),
+    (r) => [esc(r.tap), esc(r.clear), esc(r.screw), esc(r.wrench), esc(r.gap.join(' – ')),
+      `<a class="swap-link" href="${attr(T.nodeUrl(PNODES, r.bushing, code))}">QD ${esc(r.size)}</a>`,
+      `<a href="${attr(quote(r))}">${esc(UI.request_quote[code])}<span class="vh"> QD ${esc(r.size)}</span></a>`], c.holesNote)}${sec('features', c.featuresH, plainTable(c.featuresH, c.featureCols, c.features))}
+      <div class="bores-folds">${foldHtml('build', c.buildH, `${list(c.build)}\n${para(c.buildNote)}`)}${foldHtml('how', c.howH, para(c.how))}${foldHtml('apps', c.appH, list(c.apps))}${foldHtml('support', c.supportH, `        <p>${c.supportHtml}</p>`)}${foldHtml('faq', c.faqH, c.faq.map(([q, a]) => `        <h3>${esc(q)}</h3>\n${para(a)}`).join('\n'))}
       </div>`;
 }
 
@@ -740,7 +831,7 @@ function listingHtml(lang, page) {
   // The tiles come first on every listing page, above the heading and text (owner request)
   parts.push(`
       <div class="tiles-first">${page.node && page.node.filterGrid ? `
-      <div class="spec-filter-slot"></div>` : ''}${tilesHtml(lang, nodeId(page))}
+      <div class="spec-filter-slot"></div>${groupsHtml(lang, page.node)}` : tilesHtml(lang, nodeId(page))}
       </div>`);
   parts.push(`
       <h1>${p.h1Html}</h1>
@@ -785,7 +876,9 @@ const PRODUCTS_CSS = `
 .products-page .tile-text .tile-name{flex:1;}
 .products-page .cat-narr{margin:0 0 18px;}
 .products-page .tiles-first{margin:0 0 36px;}
-.products-page .tiles:focus{outline:none;}
+.products-page .tile-groups:focus{outline:none;}
+.products-page .tile-group-h{margin:0 0 10px;font-family:'Oswald',sans-serif;font-size:19px;font-weight:700;line-height:1.3;color:var(--text);}
+.products-page .tile-group[hidden]{display:none;}
 .products-page .tiles-none{padding:16px 0;font-size:16px;color:var(--text);}
 .products-page .tiles-none[hidden]{display:none;}
 .products-page .cat-wide,.products-page .cat-narr,.products-page .cat-ratio,.products-page .cat-svc,.products-page .cat-topic,.products-page .cat-sizing{max-width:860px;}
@@ -1012,6 +1105,28 @@ const PRODUCTS_CSS = `
 .products-page .content-block .bore-note{max-width:none;margin:8px 0 0;font-size:13px;line-height:1.5;color:var(--text-2);}
 .products-page .content-block .bore-warn{margin:0 0 8px;padding:6px 10px;border:1px solid var(--gold);font-size:14px;line-height:1.4;}
 .products-page [data-units="inch"] .u-metric,.products-page [data-units="metric"] .u-inch{display:none;}
+.products-page .prod-main:has(.hubs-duo){max-width:1080px;}
+.products-page .prod-main:has(.hubs-duo) .fam-top{grid-template-columns:minmax(0,1fr) 120px;gap:24px;margin:0 0 18px;}
+.products-page .prod-main:has(.hubs-duo) .fam-desc{font-size:15px;line-height:1.5;}
+@media(max-width:899px){.products-page .prod-main:has(.hubs-duo) .fam-top{grid-template-columns:minmax(0,1fr) 88px;gap:16px;}}
+.products-page .hubs-duo{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:28px;align-items:start;}
+.products-page .hubs-main,.products-page .hubs-side{min-width:0;}
+.products-page .hubs-side .geom-table th,.products-page .hubs-side .geom-table td,.products-page #features .geom-table th,.products-page #features .geom-table td{padding:3px 10px;line-height:20px;font-size:14px;}
+.products-page .prod-main:has(.hubs-duo) .content-block{margin:0 0 24px;}
+.products-page .prod-main:has(.hubs-duo) .content-block h2{font-size:19px;margin:0 0 8px;}
+.products-page .hub-scroll{position:relative;overflow-x:auto;border:1px solid var(--border);background:var(--ink);}
+.products-page .hub-scroll:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
+.products-page .hub-scroll .spec-table th,.products-page .hub-scroll .spec-table td{padding:5px 8px;}
+.products-page .hubs-main .spec-table th,.products-page .hubs-main .spec-table td{padding-left:6px;padding-right:6px;}
+.products-page .hub-scroll .spec-table thead th{white-space:normal;letter-spacing:.4px;}
+.products-page .hub-scroll .spec-table thead th:first-child{left:0;z-index:3;}
+.products-page .hub-scroll .spec-table .unit{white-space:nowrap;}
+.products-page .hub-scroll .spec-table caption{padding:0;border-bottom:1px solid var(--border);}
+.products-page .hub-scroll .spec-table a:not(.pdf-line){color:var(--gold);text-underline-offset:3px;}
+.products-page .hub-scroll tbody tr.on>*{background:linear-gradient(var(--gold-dim),var(--gold-dim)),var(--ink);font-weight:700;box-shadow:inset 0 1px var(--gold),inset 0 -1px var(--gold);}
+.products-page .hub-line a{color:var(--gold);font-size:15px;text-underline-offset:3px;}
+.products-page .facet-kind{columns:auto;}
+@media(max-width:1180px){.products-page .hubs-duo{grid-template-columns:minmax(0,1fr);gap:0;}.products-page .hubs-side{margin:0 0 24px;}}
 .products-page .bores-folds{border-top:1px solid var(--border);}
 .products-page .fold{border-bottom:1px solid var(--border);scroll-margin-top:140px;}
 .products-page .fold>summary{cursor:pointer;padding:10px 0;min-height:44px;box-sizing:border-box;color:var(--gold);}
@@ -1089,7 +1204,7 @@ function checkPage(page, lang) {
     for (const k of texts) {
       if (typeof c[k] !== 'string' || c[k].trim() === '') throw new Error(`${label}: copy.${k} missing or empty`);
     }
-    for (const k of silo ? ['facts', 'equip', 'build', 'delivery', 'apps'] : [...(page.node.layout === 'bores' ? [] : ['facts']), 'build', 'apps', 'faq']) {
+    for (const k of silo ? ['facts', 'equip', 'build', 'delivery', 'apps'] : [...(['bores', 'hubs'].includes(page.node.layout) ? [] : ['facts']), 'build', 'apps', 'faq']) {
       if (!Array.isArray(c[k]) || !c[k].length) throw new Error(`${label}: copy.${k} missing or empty`);
     }
   }
@@ -1159,11 +1274,12 @@ function build(page, lang) {
   hero.next('.gold-divider').remove();
   hero.remove();
   const main = page.kind !== 'family' ? listingHtml(lang, page)
-    : page.node.layout === 'silo' ? siloHtml(lang, page) : page.node.layout === 'bores' ? boresHtml(lang, page) : familyHtml(lang, page);
+    : page.node.layout === 'silo' ? siloHtml(lang, page) : page.node.layout === 'bores' ? boresHtml(lang, page) : page.node.layout === 'hubs' ? hubsHtml(lang, page) : familyHtml(lang, page);
   // Family or category with filters: the rail is left empty for them (breadcrumbs carry the navigation); otherwise the tree.
   const withTable = page.kind === 'family' && hasFilters(page.node);
   const withGrid = !!(page.node && page.node.filterGrid);
-  const rail = withTable || withGrid ? '<div class="prod-rail"></div>' : `<div class="prod-rail">${treeHtml(lang, page)}
+  const withHubs = !!(page.node && page.node.hubs);
+  const rail = withTable || withGrid || withHubs ? '<div class="prod-rail"></div>' : `<div class="prod-rail">${treeHtml(lang, page)}
     </div>`;
   content.replaceWith(`<main class="page-section products-page">
   <div class="prod-layout">
@@ -1224,17 +1340,17 @@ function build(page, lang) {
   if (patched !== 1) throw new Error(`about.html: expected one script with the i18n and REVEAL markers, found ${patched}`);
 
   // Spec-table filters: definitions + strings as inline JSON, then the client script, at the end of <body>
-  if (withTable || withGrid) {
-    $('body').append(`<script type="application/json" id="filter-defs">${withGrid ? gridDefs(lang, page.node) : filterDefs(lang, page.node)}</script>
+  if (withTable || withGrid || withHubs) {
+    $('body').append(`<script type="application/json" id="filter-defs">${withGrid ? gridDefs(lang, page.node) : withHubs ? hubDefs(lang, page.node) : filterDefs(lang, page.node)}</script>
 <script>
-${withGrid || page.node.specs.facets ? `${FACETS_JS}\n</script>\n<script>\n${SWAP_JS}` : FILTERS_JS}
+${withGrid || withHubs || page.node.specs.facets ? `${FACETS_JS}\n</script>\n<script>\n${SWAP_JS}` : FILTERS_JS}
 </script>
 `);
   }
 
   // Table header under the site header, whose height changes with scrolling; a link to a folded section opens it
   // (on the category page too: a size opened from there is exchanged in place, see products-swap.js)
-  if (page.node && (page.node.layout === 'bores' || withGrid)) $('body').append(`<script>
+  if (page.node && (page.node.layout === 'bores' || withGrid || withHubs)) $('body').append(`<script>
 (function () {
   var nav = document.getElementById('navbar'), root = document.documentElement;
   function height() { root.style.setProperty('--nav-h', Math.round(nav.getBoundingClientRect().height) + 'px'); }

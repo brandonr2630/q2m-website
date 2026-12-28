@@ -86,6 +86,21 @@ for (const [id, half, two] of [['qd-ja-bushings', 1, 0], ['qd-sh-bushings', 1, 0
   assert.deepStrictEqual(F.reachable(u, rs, { bore: ['2'] }, cs), ['inch', 'metric']);   // Metric drops the inch bore
   assert.deepStrictEqual(F.reachable(u, rs, { units: ['metric'], type: ['2'] }, cs), ['inch', 'metric']);
 }
+// Product list: the hubs have no bore and no metric size, so choosing them drops the other selections; bores then hide the hubs
+{
+  const k = { key: 'kind', options: ['qd', 'taper', 'hubs'] }, u = { key: 'units', options: ['inch', 'metric'] }, t = { key: 'type', options: ['1', '2'] };
+  const b = { key: 'bore', set: 'inch', options: ['2'] }, m = { key: 'mbore', set: 'metric', options: ['50'] };
+  const cs = [k, u, t, b, m], rs = [['qd', 'inch', '1', '2', null], ['qd', 'metric', '1', null, '50'], ['qd', 'inch', '2', '2', null], ['hubs', 'inch', '1', null, null]];
+  assert.deepStrictEqual(F.reachable(k, rs, {}, cs), ['qd', 'hubs']);
+  assert.deepStrictEqual(F.choose({ units: ['metric'], type: ['2'], bore: ['2'] }, k, 'hubs', cs), { kind: ['hubs'] });
+  assert.deepStrictEqual(F.choose({ kind: ['hubs'] }, k, 'hubs', cs), {});
+  assert.deepStrictEqual(F.choose({ kind: ['hubs'], type: ['1'] }, k, 'qd', cs), { kind: ['qd'], type: ['1'] });
+  assert.deepStrictEqual(F.reachable(k, rs, { units: ['metric'], mbore: ['50'] }, cs), ['qd', 'hubs']);
+  assert.deepStrictEqual([F.reachable(u, rs, { kind: ['hubs'] }, cs), F.reachable(t, rs, { kind: ['hubs'] }, cs)], [['inch'], ['1']]);
+  assert.deepStrictEqual(F.available(b, 3, rs, { kind: ['hubs'] }, cs), []);
+  assert.strictEqual(rs.filter((r) => F.matches(r, { bore: ['2'] }, cs)).some((r) => r[0] === 'hubs'), false);
+  assert.deepStrictEqual(F.parseQuery('?kind=hubs', cs), { kind: ['hubs'] });
+}
 // Size pages: inch is the default series, so it is neither counted nor written to the address
 assert.deepStrictEqual(F.slim({ units: ['inch'], bore: ['2'] }), { bore: ['2'] });
 assert.deepStrictEqual(F.slim({ units: ['metric'], mbore: ['50'] }), { units: ['metric'], mbore: ['50'] });

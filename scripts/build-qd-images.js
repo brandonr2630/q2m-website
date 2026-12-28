@@ -44,6 +44,10 @@ async function save(img, dir, name) {
 async function main() {
   // One drawing for all Type 1 weld-on hubs (import-qd-hub-sheet.py)
   await save(await drawing('type-1-hub-drawing.png'), path.join(ASSETS, 'qd-hubs'), 'hub-drawing');
+  // Isometric picture of the hub, the same for all sizes (render-qd-hub.py)
+  const hub = path.join(SRC, 'type-1-hub-render.png');
+  await save(sharp(hub), path.join(ASSETS, 'qd-hubs'), 'render');
+  await sharp(hub).resize({ width: 600, height: 600 }).webp({ quality: 86 }).toFile(path.join(ASSETS, 'qd-hubs', 'tile.webp'));
   for (const t of TYPES) {
     const dir = path.join(ASSETS, t.out);
     const render = path.join(SRC, t.render);

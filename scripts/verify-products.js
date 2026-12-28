@@ -35,12 +35,13 @@ const PAGES = ['products/index.html', 'products/power-transmission-equipment/ind
   'products/power-transmission-equipment/shaft-bushings/qd-sf-bushings/index.html',
   'products/power-transmission-equipment/shaft-bushings/qd-sk-bushings/index.html',
   ...['ja', 'sh', 'sds', 'sd', 'j', 'm', 'n', 'p'].map((k) => `products/power-transmission-equipment/shaft-bushings/qd-${k}-bushings/index.html`),
+  'products/power-transmission-equipment/shaft-bushings/qd-hubs/index.html',
   'products/geotechnical-testing-equipment/index.html', 'products/geotechnical-testing-equipment/dynamic-cone-penetrometer/index.html'];
 
 // Spec §7: facts strip directly after the one-line description, above the hero.
 const FAMILY_ORDER = 'crumbs h1 fam-desc #facts fam-hero #specs #how #build #apps #support #faq fam-cta';
 const QD_ORDER = 'crumbs fam-top bores-duo bores-folds';
-const QD_SECTIONS = '#specs #metric #geometry #features #hub #how #build #apps #support #faq';   // M, N and P have no metric series and no hub sheet
+const QD_SECTIONS = '#specs #metric #geometry #features #how #build #apps #support #faq';   // M, N and P have no metric series
 const DCP_ORDER = 'crumbs fam-top #facts #geometry #how #build #apps #support #faq fam-cta';
 const SILO_ORDER = 'crumbs silo-top #specs #equipment #build #delivery #apps fam-cta';
 
@@ -98,7 +99,7 @@ for (const lang of LANGS) {
       check(order === wantOrder, `${file}: family section order is "${order}", expected "${wantOrder}"`);
       if (wantOrder === QD_ORDER) {
         const ids = $('.bores-duo section, .bores-folds > details').map((_, el) => `#${$(el).attr('id')}`).get().join(' ');
-        const want = /\/qd-[mnp]-/.test(rel) ? QD_SECTIONS.replace(' #metric', '').replace(' #hub', '') : QD_SECTIONS;
+        const want = /\/qd-[mnp]-/.test(rel) ? QD_SECTIONS.replace(' #metric', '') : QD_SECTIONS;
         check(ids === want, `${file}: bushing sections are "${ids}", expected "${want}"`);
         check($('.bores-folds > details[open]').length === 0 && $('.bores-folds > details > summary > h2').length === $('.bores-folds > details').length, `${file}: folded sections must be closed and headed`);
         check($('.prod-main .cta-btn').length === 0, `${file}: button in a bushing page (owner request: none)`);
@@ -161,7 +162,10 @@ function boreTables($, file, fam, lang) {
     check(m.bores.every((r, i) => cells(mtr.eq(i)) === r.join('|')), `${file}: metric bore rows differ from the data`);
     check($('#metric .bore-warn').text().trim() === m.warning, `${file}: thread warning missing above the metric bores`);
   }
-  if (fam.hub) sheet('#hub', fam.hub.sheet);
+  // Hubs have their own page: Type 1 sizes link to the hub of the same size, Type 2 have none
+  const line = $('#features .hub-line a');
+  const hubUrl = T.nodeUrl(PN, 'qd-hubs', lang);
+  check($('#hub').length === 0 && line.length === (fam.hubSize ? 1 : 0) && (!fam.hubSize || (line.attr('href') === `${hubUrl}?size=${fam.hubSize}` && line.text() === UI.hub_match[lang].replace('{size}', fam.hubSize))), `${file}: link to the matching hub missing or wrong`);
   check($('#geometry .dims-duo > div table').length > 0 && $('#geometry .dims-duo').children().last().is('figure.geom-drawing'), `${file}: the drawing must come last, right of the dimensions table (owner request)`);
   for (const id of ['#geometry', '#features']) {
     check($(`${id} .u-inch table`).length === (m ? 1 : 0) && $(`${id} .u-metric table`).length === (m ? 1 : 0) && $(`${id} table`).length === (m ? 2 : 1), `${file}: ${id} needs one table per series`);
@@ -297,7 +301,7 @@ for (const fam of PN.filter((n) => n.specs && n.specs.rows && n.specs.rows.lengt
       if (fam.specs.facets) {
         check(defs.strings.bushing === UI.facet_bushing[lang] && defs.strings.type === UI.facet_type[lang] && defs.strings.size === UI.facet_class[lang] && defs.strings.more === UI.facet_more[lang] && defs.strings.results === UI.facet_results[lang], `${file}: list filter strings not translated`);
         const sib = PN.filter((x) => x.parent === fam.parent && x.specs && x.specs.facets);
-        check(JSON.stringify(defs.groups) === JSON.stringify({ bushing: [{ label: 'QD', on: true }, { label: UI.facet_taper[lang] }], type: [['JA', 'SH', 'SDS', 'SD', 'SK', 'SF', 'E', 'F', 'J'], ['M', 'N', 'P'], []].map((sizes, i) => ({ label: `${UI.facet_type[lang]} ${i + 1}`, ...(sizes.includes(fam.specs.facets.typeLabel) ? { on: true } : sizes.length && { sizes }) })) }), `${file}: filter groups wrong`);
+        check(JSON.stringify(defs.groups) === JSON.stringify({ bushing: [{ label: UI.facet_qd[lang], on: true }, { label: UI.facet_taper[lang] }, { label: UI.facet_hubs[lang], href: `${T.nodeUrl(PN, 'qd-hubs', lang)}${fam.hubSize ? `?size=${fam.hubSize}` : ''}` }], type: [['JA', 'SH', 'SDS', 'SD', 'SK', 'SF', 'E', 'F', 'J'], ['M', 'N', 'P'], []].map((sizes, i) => ({ label: `${UI.facet_type[lang]} ${i + 1}`, ...(sizes.includes(fam.specs.facets.typeLabel) ? { on: true } : sizes.length && { sizes }) })) }), `${file}: filter groups wrong`);
         check(defs.types.map((t) => t.label).join() === 'JA,SH,SDS,SD,SK,SF,E,F,J,M,N,P,W,S' && defs.types.filter((t) => t.rows || t.on).length === sib.length && sib.every((s) => defs.types.some((t) => t.label === s.specs.facets.typeLabel
           && (s.id === fam.id ? t.on && !t.rows : t.href === T.nodeUrl(PN, s.id, lang) && t.rows.length === s.specs.rows.length + ((s.metric && s.metric.bores) || []).length))), `${file}: list filter types do not match the sibling families`);
       }
@@ -493,27 +497,67 @@ for (const e of EXPECTED) {
 // ── FILTER GRID (category whose filter narrows the grid of sizes) ──
 SECTION = 'filter grid';
 for (const cat of PL.pn.filter((n) => n.filterGrid)) {
-  const sizes = PL.pn.filter((n) => n.parent === cat.id).sort((a, b) => a.order - b.order);
+  const sizes = PL.pn.filter((n) => n.parent === cat.id && !n.hubs).sort((a, b) => a.order - b.order);
+  const hub = PL.pn.find((n) => n.parent === cat.id && n.hubs);
   for (const e of EXPECTED.filter((x) => x.url === urlOf(cat.id, x.lang))) {
     const { $ } = LOADED.get(e.file) || {};
     if (!$) { check(false, `${e.file}: missing`); continue; }
     let d = null;
     try { d = JSON.parse($('script#filter-defs').html()); } catch (err) { /* reported below */ }
-    check(!!d && d.grid === true && d.columns.map((c) => c.key).join() === 'units,type,bore,mbore', `${e.file}: grid filter definitions missing or wrong`);
+    check(!!d && d.grid === true && d.columns.map((c) => c.key).join() === 'kind,units,type,bore,mbore', `${e.file}: grid filter definitions missing or wrong`);
     if (!d) continue;
     check($('.prod-rail').children().length === 0 && $('.tiles-first > .spec-filter-slot').length === 1, `${e.file}: the rail must be empty and the grid needs one .spec-filter-slot`);
     check($('script:not([type])').filter((_, el) => ($(el).html() || '').replace(/\r\n/g, '\n').trim() === FACET_SRC).length === 1, `${e.file}: filter script not inlined once`);
     check(swaps($), `${e.file}: products-swap.js missing or before the filter`);
     const label = (n) => n.specs.facets.typeLabel;
-    const tiles = $('.tiles > li').map((_, el) => `${$(el).attr('data-size')} ${$(el).find('a').attr('href')}`).get();
+    const tiles = $('.tiles > li[data-size]').map((_, el) => `${$(el).attr('data-size')} ${$(el).find('a').attr('href')}`).get();
     check(tiles.join() === sizes.map((n) => `${label(n)} ${urlOf(n.id, e.lang)}`).join(), `${e.file}: grid tiles do not match the sizes`);
     for (const n of sizes) {
       const t = d.types.find((x) => x.label === label(n));
-      const inch = t && t.rows ? t.rows.filter((r) => r[0] === 'inch').map((r) => r[2]).join() : '';
-      const mm = t && t.rows ? t.rows.filter((r) => r[0] === 'metric').map((r) => r[3]).join() : '';
+      const inch = t && t.rows ? t.rows.filter((r) => r[1] === 'inch').map((r) => r[3]).join() : '';
+      const mm = t && t.rows ? t.rows.filter((r) => r[1] === 'metric').map((r) => r[4]).join() : '';
       check(!!t && t.href === urlOf(n.id, e.lang) && inch === n.specs.rows.map((r) => r.bore).join() && mm === ((n.metric && n.metric.bores) || []).map((r) => r[0]).join(), `${e.file}: filter rows of size ${label(n)} differ from its page`);
     }
+    // Hub tiles: one per size, in their own group, each opening the hub page at its size
+    const want = hub.hubs.rows.map((r) => `${r.size} ${urlOf(hub.id, e.lang)}?size=${r.size} ${hub.hubs.tileLabel(r.size, e.lang)}`).join();
+    check($('.tiles > li[data-hub]').map((_, el) => `${$(el).attr('data-hub')} ${$(el).find('a').attr('href')} ${$(el).find('.tile-name').text()}`).get().join() === want, `${e.file}: hub tiles do not match the hub sizes`);
+    check(d.hubs.map((h) => `${h.label} ${h.href}`).join() === hub.hubs.rows.map((r) => `${r.size} ${urlOf(hub.id, e.lang)}?size=${r.size}`).join() && d.hubs.every((h) => JSON.stringify(h.rows) === '[["hubs","inch","1",null,null]]'), `${e.file}: hub entries of the filter`);
+    check($('.tile-group').length === 2 && $('.tile-group').eq(0).find('li[data-hub]').length === 0 && $('.tile-group').eq(1).find('li[data-size]').length === 0
+      && $('.tile-group-h').map((_, el) => $(el).text()).get().join('|') === `${UI.group_qd[e.lang]}|${UI.group_hubs[e.lang]}`, `${e.file}: tiles must be in two headed groups`);
+    check(JSON.stringify(d.columns[0].names) === JSON.stringify({ qd: UI.facet_qd[e.lang], taper: UI.facet_taper[e.lang], hubs: UI.facet_hubs[e.lang] }) && d.columns[0].label === UI.facet_bushing[e.lang], `${e.file}: first filter list`);
     check(d.strings.count === UI.filter_count_sizes[e.lang] && d.strings.none === UI.filter_none_sizes[e.lang], `${e.file}: grid filter strings`);
+  }
+}
+
+// ── HUB PAGE (all hub sizes in one place) ───────────────────
+SECTION = 'hub page';
+const HUB_DATA = require('./products-data/qd/hubs.json');
+for (const hub of PL.pn.filter((n) => n.hubs)) {
+  for (const e of EXPECTED.filter((x) => x.url === urlOf(hub.id, x.lang))) {
+    const { $ } = LOADED.get(e.file) || {};
+    if (!$) { check(false, `${e.file}: missing`); continue; }
+    const cells = (tr) => $(tr).children().map((_, el) => $(el).text().trim()).get();
+    const sizes = Object.keys(HUB_DATA);
+    const dims = $('#dims tbody tr'), holes = $('#holes tbody tr');
+    check(dims.length === sizes.length && holes.length === sizes.length, `${e.file}: a row per hub size is missing`);
+    sizes.forEach((k, i) => {
+      const h = HUB_DATA[k], a = cells(dims.eq(i)), b = cells(holes.eq(i));
+      check(a.join('|') === [k, h.D, h.P, h.disc, h.B, h.W, h.S, h.BC, h.lb, h.kg].join('|') && dims.eq(i).attr('data-size') === k, `${e.file}: dimensions of hub ${k} are ${a.join('|')}`);
+      check(b.slice(0, 4).join('|') === [k, h.tap, h.clear, h.screw].join('|') && b[4].startsWith(`${h.torque} lb·ft (`) && b[5] === h.gap.join(' – ') && holes.eq(i).attr('data-size') === k, `${e.file}: holes of hub ${k} are ${b.join('|')}`);
+      const links = holes.eq(i).find('a').map((_, el) => $(el).attr('href')).get();
+      const bushing = PL.pn.find((n) => n.hubSize === k);
+      check(links.join() === `${urlOf(bushing.id, e.lang)},${e.lang === 'en' ? '' : `/${e.lang}`}/?service=reducers&item=${encodeURIComponent(`QD hub size ${k}`)}#contact`, `${e.file}: links of hub ${k}: ${links.join()}`);
+    });
+    for (const t of ['#dims', '#holes']) check($(`${t} thead th[scope="col"]`).length === $(`${t} tbody tr`).first().children().length, `${e.file}: ${t} headers and cells differ`);
+    const pdf = $('#dims caption a.pdf-line');
+    check(pdf.length === 1 && pdf.attr('href') === `/${hub.sheet}` && fs.existsSync(path.join(ROOT, hub.sheet)), `${e.file}: data sheet line`);
+    check($('.hubs-side figure.geom-drawing').length === 1 && $('.hubs-side tbody th').map((_, el) => $(el).text()).get().join() === 'D,P,B,W,S,BC', `${e.file}: drawing with its letters`);
+    check(!/\d mm\b/.test($('.prod-main').text()), `${e.file}: hub dimensions are in inches only (owner rule)`);
+    let d = null;
+    try { d = JSON.parse($('script#filter-defs').html()); } catch (err) { /* reported below */ }
+    check(!!d && d.pick === true && d.sizes.filter((s) => s.live).map((s) => s.label).join() === sizes.join() && d.sizes.length === 14, `${e.file}: size list of the filter`);
+    check(!!d && JSON.stringify(d.groups.bushing) === JSON.stringify([{ label: UI.facet_qd[e.lang], href: `${urlOf(hub.parent, e.lang)}?kind=qd` }, { label: UI.facet_taper[e.lang] }, { label: UI.facet_hubs[e.lang], on: true }]), `${e.file}: first filter list`);
+    check(swaps($) && $('.prod-rail').children().length === 0 && $('.spec-filter-slot').length === 1, `${e.file}: filter scripts or their places`);
   }
 }
 
