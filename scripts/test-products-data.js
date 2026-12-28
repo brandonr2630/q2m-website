@@ -59,7 +59,6 @@ for (const [k, [count, mcount]] of Object.entries(QD_COUNTS)) {
   assert.strictEqual(qd.specs.rows.length, count, k);
   qd.specs.rows.forEach((r, i, all) => {
     const inch = Number(r.id.replace(`QD-${k}-`, ''));
-    assert.ok(Math.abs(inch * 25.4 - Number(r.boremm)) < 0.06, `${r.id}: ${r.boremm} mm`);
     assert.ok(Math.abs(Number(r.lb) * 0.4536 - Number(r.kg)) < tol, `${r.id}: weight`);
     assert.strictEqual(r.keywidth === '—', r.keydepth === '—', r.id);
     // the first shallow keyway removes less metal, so that bore can weigh more than the one before
@@ -72,7 +71,13 @@ for (const [k, [count, mcount]] of Object.entries(QD_COUNTS)) {
   const plain = qd.specs.rows.filter((r) => r.keywidth === '—').map((r) => r.bore);
   for (const l of LANGS5) {
     const c = qd.copy[l], m = c.metric;
-    for (const [ref, , inch, mm] of [...c.geom, ...(c.hub ? c.hub.rows : [])]) assert.ok(Math.abs(inch * 25.4 - mm) < 0.06, `${k} ${ref}`);
+    // Owner rule: no converted units. Inch tables and hub in inch units only, metric section in metric only (its thread warning names the inch screw), weights in both
+    assert.deepStrictEqual(c.geomCols.slice(2), ['in'], `${k} ${l}: dimension columns`);
+    assert.ok([...c.geom, ...(c.hub ? c.hub.rows : [])].every((g) => g.length === 3) && !qd.specs.columns.some((x) => x.unit === 'mm'), `${k} ${l}: mm column`);
+    assert.ok(!/\d mm\b|N·m/.test(JSON.stringify([c.geom, c.geomExtra, c.geomNote, c.specNote, c.hub])), `${k} ${l}: metric units in the inch text`);
+    if (m) assert.ok(!/lb·|\d in\b/.test(JSON.stringify({ ...m, warning: '' })), `${k} ${l}: inch units in the metric text`);
+    for (const x of [c.build[2], c.faq[2][1]]) assert.ok(/lb·(ft|in)/.test(x) && x.includes('N·m') === !!m, `${k} ${l}: ${x}`);
+    assert.deepStrictEqual(qd.specs.columns.slice(-2).map((x) => x.unit), ['lb', 'kg']);
     lengths(c.geom, k, 0.002);
     // Type 2: four screws into the bushing flange, removed from the hub side; Type 1: three
     assert.ok(c.facts[4][0].startsWith(two ? '4 ' : '3 ') && c.geomExtra[6][1].startsWith(two ? '4 ' : '3 ') && c.geomExtra[7][1].startsWith(two ? '4 ' : '3 '), `${k} ${l}: screws`);
@@ -85,7 +90,7 @@ for (const [k, [count, mcount]] of Object.entries(QD_COUNTS)) {
       const hd = Object.fromEntries(c.hub.rows.map((g) => [g[0], Number(g[2])])), gd = Object.fromEntries(c.geom.map((g) => [g[0], Number(g[2])]));
       assert.ok(hd.BC === gd.BC && hd.P < hd['—'] && hd['—'] < hd.D && hd.B < gd.B + 0.001 && gd.B - hd.B < 0.01 && hd.S < hd.W, `${k} ${l}: hub dimensions`);
       const [thread, len] = c.hub.features[4][1].split(' in, ')[0].split(' × ');
-      assert.ok(c.geomExtra[7][1].includes(`${thread} × ${len} in`) && c.hub.features[3][1].includes(thread) && c.geomExtra[6][1].includes(thread) && c.build[2].includes(c.hub.features[4][1].match(/\d+ lb·ft \(\d+ N·m\)/)[0]), `${k} ${l}: hub screws`);
+      assert.ok(c.geomExtra[7][1].includes(`${thread} × ${len} in`) && c.hub.features[3][1].includes(thread) && c.geomExtra[6][1].includes(thread) && c.build[2].includes(c.hub.features[4][1].match(/\d+ lb·ft/)[0]), `${k} ${l}: hub screws`);
     }
     assert.strictEqual(!!m, mcount > 0, `${k} ${l}: metric series`);
     if (m) lengths(m.dims, `${k} metric`, 0.06);
