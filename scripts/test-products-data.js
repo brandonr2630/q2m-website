@@ -46,7 +46,7 @@ qdKids.forEach((n, i, all) => assert.ok(!i || taper(n) >= taper(all[i - 1]), `${
 const LANGS5 = ['en', 'es', 'pt', 'nl', 'fr'];
 const QD_COUNTS = { JA: [15, 5], SH: [20, 6], SDS: [25, 9], SD: [25, 9], SK: [35, 12], SF: [40, 11], E: [41, 11], F: [43, 10], J: [44, 11], M: [40, 0], N: [30, 0], P: [35, 0] };
 const QD_TYPE2 = ['M', 'N', 'P'];
-const QD_HUBS = ['SK', 'SF', 'E', 'F'];
+const QD_HUBS = ['JA', 'SH', 'SDS', 'SD', 'SK', 'SF', 'E', 'F', 'J'];   // all of Type 1, from the combined hub sheet
 const lengths = (dims, id, tol) => {
   const d = Object.fromEntries(dims.map((g) => [g[0], Number(g[2])]));
   assert.ok(Math.abs(d.E + d.A - d.L) < tol && d.F < d.E && d.B < d.BC && d.BC < d.D, `${id}: dimensions`);
@@ -80,6 +80,13 @@ for (const [k, [count, mcount]] of Object.entries(QD_COUNTS)) {
     const steel = (x) => JSON.stringify(x).includes('AISI 1045');
     assert.ok(steel(c.geomExtra) === !two && (!m || steel(m.features)) && /9\s?%/.test(c.specNote) === !two && (!m || /9\s?%/.test(m.note)), `${k} ${l}: material`);
     assert.ok(c.geomExtra.length === (two ? 10 : 9) && c.geomExtra[8][1].includes('A36') === !two, `${k} ${l}: hub option`);
+    // hub: same bolt circle, cap screws and tightening torque as the bushing; pilot < end disc hole < outside; large bore just under the taper diameter
+    if (c.hub) {
+      const hd = Object.fromEntries(c.hub.rows.map((g) => [g[0], Number(g[2])])), gd = Object.fromEntries(c.geom.map((g) => [g[0], Number(g[2])]));
+      assert.ok(hd.BC === gd.BC && hd.P < hd['—'] && hd['—'] < hd.D && hd.B < gd.B + 0.001 && gd.B - hd.B < 0.01 && hd.S < hd.W, `${k} ${l}: hub dimensions`);
+      const [thread, len] = c.hub.features[4][1].split(' in, ')[0].split(' × ');
+      assert.ok(c.geomExtra[7][1].includes(`${thread} × ${len} in`) && c.hub.features[3][1].includes(thread) && c.geomExtra[6][1].includes(thread) && c.build[2].includes(c.hub.features[4][1].match(/\d+ lb·ft \(\d+ N·m\)/)[0]), `${k} ${l}: hub screws`);
+    }
     assert.strictEqual(!!m, mcount > 0, `${k} ${l}: metric series`);
     if (m) lengths(m.dims, `${k} metric`, 0.06);
     if (m) for (const [ref, , mm] of m.dims) assert.ok(Math.abs(mm - c.geom.find((g) => g[0] === ref)[2] * 25.4) <= 0.15, `${k} ${ref}: metric and inch differ`);
