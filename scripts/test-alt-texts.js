@@ -35,7 +35,8 @@ for (const [f, list] of alts) {
 assert.ok(compared > 400, `only ${compared} texts compared`);
 
 const translated = (item, key, what) => LANGS.forEach((l) => assert.ok(item[`${key}_${l}`] && item[`${key}_${l}`] !== item[key], `${what}: ${key}_${l}`));
-JSON.parse(read('listings.json')).filter((x) => x.photo).forEach((x) => translated(x, 'alt', `listing ${x.id}`));
+JSON.parse(read('listings.json')).filter((x) => x.photo).forEach((x) => ['alt', 'title', 'description'].forEach((k) => translated(x, k, `listing ${x.id}`)));
+JSON.parse(read('listings.json')).forEach((x) => assert.ok(['new', 'used', 'refurbished'].includes(String(x.condition).toLowerCase()), `listing ${x.id}: no filter button for "${x.condition}"`));
 const projects = JSON.parse(read('projects.json'));
 const page = read('projects.html');
 for (const p of projects.projects || projects) {
@@ -50,6 +51,8 @@ for (const p of projects.projects || projects) {
 for (const l of LANGS) for (const f of ['projects.html', 'depot.html']) {
   const html = read(`${l}/${f}`);
   assert.ok(html.includes(`let currentLang = '${l}';`), `${l}/${f}: starts in another language`);
+  const $ = cheerio.load(html);
+  $('a[href^="/"]').not('.footer-langs a').each((_, el) => assert.ok($(el).attr('href').startsWith(`/${l}/`), `${l}/${f}: link to the English site: ${$(el).attr('href')}`));
   assert.ok(html.includes('fromRoot('), `${l}/${f}: photo addresses are relative, so they break under /${l}/`);
 }
 for (const src of [...(projects.projects || projects).flatMap((p) => p.images), ...JSON.parse(read('listings.json')).flatMap((x) => x.photo || [])]) {
