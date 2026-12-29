@@ -202,8 +202,9 @@ The old section (PR #92) was removed 2026-10-14 and replaced by a clean-sheet ca
 - (Fixed 2026-12-28, #185.) Photos on the language projects and depot pages returned 404.
 - The language auto-redirect drops `?service=&item=` on the first view of an English URL for non-English browsers (language pages' own quote links are already prefixed, so the normal path is unaffected).
 - Footer contrast fails Lighthouse on every page (`.footer-name` #c49b00 on #f4f3ef 2.35:1; the "Gloria Patri" line #999 on #f4f3ef 2.56:1); this is why Accessibility is 96-97, not 100.
-- `llms.txt` fails Lighthouse's agentic `llms-txt` audit (several `#` comment lines at the top instead of one Markdown H1).
-- Web-font swap shifts layout on load (CLS 0.17 on the home page locally under the same throttling; see Session 23).
+- (Fixed 2026-12-29, #201.) `llms.txt` failed Lighthouse's `llms-txt` audit because it had no Markdown links.
+- (Fixed 2026-12-29.) The web-font swap shifted the layout on load. `assets/fonts.css` now holds stand-ins (Arial, Roboto) scaled to each web font; a new font needs its own stand-in there and in the font-family lists.
+- `projects.html` downloads over 8 MB of photos when left open (measured 2026-12-29); the depot photos were resized, these were not.
 - Git on the Z: drive can read stale file sizes: run `git update-index --really-refresh` before `git add`.
 
 ### 3. Technical SEO / performance
