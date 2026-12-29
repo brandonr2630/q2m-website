@@ -518,6 +518,7 @@ for (const cat of PL.pn.filter((n) => n.filterGrid)) {
     const lost = parts.filter((t) => !said.includes(plain(t)));
     check($('.prod-main h1').text() === art.h1 && lost.length === 0, `${e.file}: article text missing: ${lost.slice(0, 2).join(' / ')}`);
     check($('.art-fig img').map((_, el) => $(el).attr('src')).get().join() === ['assembly', 'parts'].map((k) => `/assets/products/shaft-bushings/bushing-${k}${e.lang === 'en' ? '' : `-${e.lang}`}.svg`).join(), `${e.file}: article drawings`);
+    check($('.art-fig[data-close]').length === 2 && $('script:not([type])').filter((_, el) => ($(el).html() || '').includes('.art-fig a')).length === 1, `${e.file}: Close button of the enlarged drawings`);
     const label = (n) => n.specs.facets.typeLabel;
     const tiles = $('.tiles > li[data-size]').map((_, el) => `${$(el).attr('data-size')} ${$(el).find('a').attr('href')}`).get();
     check(tiles.join() === sizes.map((n) => `${label(n)} ${urlOf(n.id, e.lang)}`).join(), `${e.file}: grid tiles do not match the sizes`);

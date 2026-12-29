@@ -397,6 +397,15 @@ footer{padding:10px 24px 8px;}
 .products-page .art-fig a:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
 .products-page .art-fig img{display:block;width:100%;height:auto;}
 .products-page .art-fig figcaption{color:#444;font-size:13px;line-height:1.45;margin-top:10px;}
+.products-page .art-box{box-sizing:border-box;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:12px;border:0;background:rgba(15,28,64,.88);}
+.products-page .art-box[open]{display:flex;align-items:center;justify-content:center;}
+.products-page .art-box::backdrop{background:transparent;}
+.products-page .art-frame{position:relative;display:flex;width:min(100%,(100vh - 24px)*var(--ratio));max-height:100%;background:#fff;}
+.products-page .art-view{flex:1;min-width:0;overflow:auto;overscroll-behavior:contain;}
+.products-page .art-view img{display:block;width:100%;height:auto;}
+.products-page .art-close{position:absolute;z-index:1;top:10px;right:10px;min-height:44px;padding:8px 16px;border:1px solid var(--ink);border-radius:2px;background:var(--gold);color:var(--ink);font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:700;letter-spacing:1px;cursor:pointer;}
+.products-page .art-close:focus-visible{outline:3px solid var(--ink);outline-offset:2px;}
+@media(max-width:599px){.products-page .art-frame{width:100%;}.products-page .art-view img{width:760px;max-width:none;}}
 .products-page .art-zoom{white-space:nowrap;color:#1C4286;}
 .products-page .art-table td{white-space:nowrap;}
 @media(max-width:599px){.products-page .art-fig{padding:10px;}.products-page .geom-table.art-table{font-size:14px;}.products-page .geom-table.art-table th,.products-page .geom-table.art-table td{padding:8px;}}
@@ -808,9 +817,9 @@ footer{padding:10px 24px 8px;}
         <h2>Como funciona uma bucha</h2>
         <p class="cat-intro cat-narr">Ao contrário de um mancal de deslizamento, que permite que o eixo gire dentro dele, uma bucha fixa o eixo ao cubo para que os dois girem juntos. Qualquer rotação do eixo em relação ao cubo é chamada de escorregamento. A bucha o evita apertando o eixo e mobilizando o atrito nas superfícies de contato. Esse atrito produz um torque resistente, e a bucha segura enquanto sua capacidade de torque for maior que o torque aplicado pelo eixo. Uma chaveta entre o eixo e a bucha fornece ainda um arraste positivo.</p>
         <p class="cat-intro cat-narr">O mesmo aperto controla os outros três. Ele elimina a folga que permite o atrito e o desgaste das peças. O cone centra o componente no eixo, o que limita o desalinhamento e o desbalanceamento causado pelo giro fora de centro.</p>
-        <figure class="art-fig" style="max-width:454px">
-          <a href="/assets/products/shaft-bushings/bushing-assembly-pt.svg" target="_blank" rel="noopener"><img src="/assets/products/shaft-bushings/bushing-assembly-pt.svg" width="1600" height="1060" alt="Corte de uma bucha QD em um cubo soldável de tambor e de uma bucha cônica em seu cubo, com as peças identificadas" loading="lazy" decoding="async"></a>
-          <figcaption>Figura 1. Bucha QD em um cubo soldável, com montagem invertida, e bucha cônica em seu cubo. <a class="art-zoom" href="/assets/products/shaft-bushings/bushing-assembly-pt.svg" target="_blank" rel="noopener">Clique para ampliar</a></figcaption>
+        <figure class="art-fig" style="max-width:454px" data-close="Fechar">
+          <a href="/assets/products/shaft-bushings/bushing-assembly-pt.svg"><img src="/assets/products/shaft-bushings/bushing-assembly-pt.svg" width="1600" height="1060" alt="Corte de uma bucha QD em um cubo soldável de tambor e de uma bucha cônica em seu cubo, com as peças identificadas" loading="lazy" decoding="async"></a>
+          <figcaption>Figura 1. Bucha QD em um cubo soldável, com montagem invertida, e bucha cônica em seu cubo. <a class="art-zoom" href="/assets/products/shaft-bushings/bushing-assembly-pt.svg">Clique para ampliar</a></figcaption>
         </figure>
       </section>
       <section class="content-block cat-topic">
@@ -821,9 +830,9 @@ footer{padding:10px 24px 8px;}
           <li><strong>As buchas cônicas</strong> não têm flange e ficam quase rentes ao cubo. Os parafusos ficam em furos formados metade na bucha e metade no cubo.</li>
         </ul>
         <p class="cat-intro cat-narr">Os dois tipos não são intercambiáveis, porque seus cones e a disposição dos parafusos são diferentes.</p>
-        <figure class="art-fig" style="max-width:364px">
-          <a href="/assets/products/shaft-bushings/bushing-parts-pt.svg" target="_blank" rel="noopener"><img src="/assets/products/shaft-bushings/bushing-parts-pt.svg" width="1600" height="1960" alt="Partes identificadas de uma bucha QD, uma bucha cônica e um cubo soldável, cada uma em vista frontal e em corte" loading="lazy" decoding="async"></a>
-          <figcaption>Figura 2. Partes de uma bucha QD, uma bucha cônica e um cubo soldável. <a class="art-zoom" href="/assets/products/shaft-bushings/bushing-parts-pt.svg" target="_blank" rel="noopener">Clique para ampliar</a></figcaption>
+        <figure class="art-fig" style="max-width:364px" data-close="Fechar">
+          <a href="/assets/products/shaft-bushings/bushing-parts-pt.svg"><img src="/assets/products/shaft-bushings/bushing-parts-pt.svg" width="1600" height="1960" alt="Partes identificadas de uma bucha QD, uma bucha cônica e um cubo soldável, cada uma em vista frontal e em corte" loading="lazy" decoding="async"></a>
+          <figcaption>Figura 2. Partes de uma bucha QD, uma bucha cônica e um cubo soldável. <a class="art-zoom" href="/assets/products/shaft-bushings/bushing-parts-pt.svg">Clique para ampliar</a></figcaption>
         </figure>
       </section>
       <section class="content-block cat-topic">
@@ -1359,6 +1368,48 @@ document.getElementById('footer-year').textContent = new Date().getFullYear();
   height(); unfold();
   if (window.ResizeObserver) new ResizeObserver(height).observe(nav);
   window.addEventListener('hashchange', unfold);
+})();
+</script>
+<script>
+/* Enlarged drawing of the Bushings & Hubs article: opens over the page; Close, Esc or a click beside the drawing leads back to it.
+   Inlined by build-product-pages.js, also on the size pages, since the article page can be opened from there without a page load
+   (products-swap.js). Without this script the links open the drawing itself. */
+(function () {
+  'use strict';
+  if (!window.HTMLDialogElement) return;
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('.art-fig a');
+    if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    var fig = a.closest('.art-fig'), pic = fig.querySelector('img'), root = document.documentElement;
+    var box = document.createElement('dialog'), close = document.createElement('button'), frame = document.createElement('div'), view = document.createElement('div'), img = document.createElement('img');
+    box.className = 'art-box';
+    box.setAttribute('aria-label', pic.alt);
+    close.type = 'button';
+    close.className = 'art-close';
+    close.textContent = fig.getAttribute('data-close') + ' \u00d7';
+    frame.className = 'art-frame';
+    view.className = 'art-view';
+    img.src = pic.getAttribute('src');
+    img.alt = pic.alt;
+    img.width = pic.getAttribute('width');
+    img.height = pic.getAttribute('height');
+    frame.style.setProperty('--ratio', img.getAttribute('width') / img.getAttribute('height'));
+    view.appendChild(img);
+    frame.appendChild(close);   // on the picture, top right, also while the picture is moved on a phone
+    frame.appendChild(view);
+    box.appendChild(frame);
+    fig.parentNode.appendChild(box);
+    close.addEventListener('click', function () { box.close(); });
+    box.addEventListener('click', function (ev) { if (ev.target === box) box.close(); });
+    box.addEventListener('close', function () {
+      root.style.overflow = '';
+      box.remove();
+      a.focus({ preventScroll: true });
+    });
+    root.style.overflow = 'hidden';   // the page behind stays where it is
+    box.showModal();
+  });
 })();
 </script>
 </body></html>
