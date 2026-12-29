@@ -1,18 +1,20 @@
 'use strict';
 // Bushings & Hubs category page: the article under the tiles.
 // English is the owner's text (shaft-bushings-narrative.md, 2026-12-28), word for word. es/pt/nl/fr are translations: native review needed.
+// The heading (h1) was changed later by the owner.
 // h1 and p1 (also the category intro) come first, then `body`: strings are paragraphs, { h } a heading, { ul } a list,
 // { fig } a drawing of FIGURES, { table } rows with the header first. **bold** and *italic* work in all of them.
 // The drawings in the other languages are made from the English ones by build-bushing-figures.js.
 
+// show: width on the page in px, at most (owner request: not too large)
 const FIGURES = {
-  assembly: { file: 'bushing-assembly', w: 1600, h: 1060 },
-  parts: { file: 'bushing-parts', w: 1600, h: 1960 },
+  assembly: { file: 'bushing-assembly', w: 1600, h: 1060, show: 600 },
+  parts: { file: 'bushing-parts', w: 1600, h: 1960, show: 520 },
 };
 
 const ARTICLE = {
   en: {
-    h1: 'Shaft Bushings and Hubs',
+    h1: 'Bushings and Hubs',
     p1: 'Rotating equipment typically consists of a shaft connected to a driving or driven component, such as a pulley, sheave, sprocket or coupling. These parts can be welded directly to the shaft, but welding is not suited to every application, particularly where the component or shaft will need to be replaced. In these cases, a bushing and hub are used instead.',
     body: [
       'The bushing clamps firmly onto the shaft and seats in the hub, holding the component true and transmitting torque, while still allowing the assembly to be taken apart for maintenance. The performance of the assembly depends on how well the bushing controls four things: slip, wear, misalignment and imbalance.',
@@ -50,7 +52,7 @@ const ARTICLE = {
     ],
   },
   es: {
-    h1: 'Bujes y cubos para ejes',
+    h1: 'Bujes y cubos',
     p1: 'Un equipo rotativo consta normalmente de un eje conectado a un componente motriz o accionado, como una polea de transportador, una polea de correa, un piñón o un acople. Estas piezas pueden soldarse directamente al eje, pero la soldadura no conviene en todas las aplicaciones, sobre todo cuando habrá que reemplazar el componente o el eje. En esos casos se usan un buje y un cubo.',
     body: [
       'El buje se cierra con firmeza sobre el eje y asienta en el cubo: mantiene el componente centrado y transmite el par, y a la vez permite desmontar el conjunto para mantenimiento. El rendimiento del conjunto depende de lo bien que el buje controle cuatro cosas: el deslizamiento, el desgaste, la desalineación y el desequilibrio.',
@@ -88,7 +90,7 @@ const ARTICLE = {
     ],
   },
   pt: {
-    h1: 'Buchas e cubos para eixos',
+    h1: 'Buchas e cubos',
     p1: 'Um equipamento rotativo consiste normalmente em um eixo ligado a um componente motor ou acionado, como um tambor de transportador, uma polia, uma roda dentada ou um acoplamento. Essas peças podem ser soldadas diretamente ao eixo, mas a solda não serve para toda aplicação, sobretudo quando o componente ou o eixo precisará ser substituído. Nesses casos, usam-se uma bucha e um cubo.',
     body: [
       'A bucha se fecha com firmeza sobre o eixo e assenta no cubo: mantém o componente centrado e transmite o torque, e ainda permite desmontar o conjunto para manutenção. O desempenho do conjunto depende de quão bem a bucha controla quatro coisas: escorregamento, desgaste, desalinhamento e desbalanceamento.',
@@ -126,7 +128,7 @@ const ARTICLE = {
     ],
   },
   nl: {
-    h1: 'Klembussen en naven voor assen',
+    h1: 'Klembussen en naven',
     p1: 'Een draaiende machine bestaat doorgaans uit een as die verbonden is met een aandrijvend of aangedreven onderdeel, zoals een transportbandtrommel, riemschijf, kettingwiel of koppeling. Deze delen kunnen rechtstreeks op de as worden gelast, maar lassen is niet voor elke toepassing geschikt, vooral niet als het onderdeel of de as later vervangen moet worden. In die gevallen gebruikt men een klembus en een naaf.',
     body: [
       'De bus klemt stevig op de as en zit in de naaf. Zo houdt hij het onderdeel zuiver gecentreerd en brengt hij het koppel over, terwijl het geheel voor onderhoud uit elkaar kan. Hoe goed het geheel presteert, hangt af van hoe goed de bus vier dingen beheerst: slip, slijtage, uitlijnfouten en onbalans.',
@@ -164,7 +166,7 @@ const ARTICLE = {
     ],
   },
   fr: {
-    h1: "Bagues et moyeux pour arbres",
+    h1: 'Bagues et moyeux',
     p1: "Une machine tournante se compose généralement d'un arbre relié à un organe menant ou mené, comme un tambour de convoyeur, une poulie, un pignon ou un accouplement. Ces pièces peuvent être soudées directement sur l'arbre, mais le soudage ne convient pas à toutes les applications, surtout lorsque l'organe ou l'arbre devra être remplacé. Dans ces cas, on utilise une bague et un moyeu.",
     body: [
       "La bague se serre fermement sur l'arbre et se loge dans le moyeu : elle maintient l'organe bien centré et transmet le couple, tout en permettant de démonter l'ensemble pour l'entretien. La tenue de l'ensemble dépend de la façon dont la bague maîtrise quatre choses : le glissement, l'usure, le désalignement et le balourd.",

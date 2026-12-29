@@ -853,7 +853,7 @@ function articleHtml(code, art) {
         </table>`;
     const f = FIGURES[b.fig];
     return `
-        <figure class="art-fig">
+        <figure class="art-fig" style="max-width:${f.show + 34}px">
           <div class="art-scroll" tabindex="0" role="region" aria-label="${attr(b.caption)}"><img src="/assets/products/shaft-bushings/${f.file}${code === 'en' ? '' : `-${code}`}.svg" width="${f.w}" height="${f.h}" alt="${attr(b.alt)}" loading="lazy" decoding="async"></div>
           <figcaption>${esc(b.caption)}</figcaption>
         </figure>`;
@@ -936,7 +936,7 @@ const PRODUCTS_CSS = `
 .products-page .art-fig img{display:block;width:100%;height:auto;}
 .products-page .art-fig figcaption{color:#444;font-size:13px;line-height:1.45;margin-top:10px;}
 .products-page .art-table td{white-space:nowrap;}
-@media(max-width:599px){.products-page .art-fig{padding:10px;}.products-page .art-fig img{min-width:640px;}.products-page .geom-table.art-table{font-size:14px;}.products-page .geom-table.art-table th,.products-page .geom-table.art-table td{padding:8px;}}
+@media(max-width:599px){.products-page .art-fig{padding:10px;}.products-page .art-fig img{min-width:520px;}.products-page .geom-table.art-table{font-size:14px;}.products-page .geom-table.art-table th,.products-page .geom-table.art-table td{padding:8px;}}
 .products-page .gbx{margin:28px 0 36px;padding:12px;background:var(--ink-3);border:1px solid var(--border);border-radius:2px;max-width:860px;}
 .products-page .gbx[hidden]{display:none;}
 .products-page .gbx-stage{position:relative;height:440px;overflow:hidden;border:1px solid var(--border);background:radial-gradient(ellipse at 50% 35%,#1c4286,#0f2650);touch-action:pan-y;}
