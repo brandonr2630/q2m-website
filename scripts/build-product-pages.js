@@ -477,7 +477,7 @@ function hubDefs(lang, n) {
   }).replace(/</g, '\\u003c');
 }
 
-const { FIGURES } = require('./products-bushings-intro');
+const { FIGURES, ENLARGE } = require('./products-bushings-intro');
 const { GEARBOX } = require('./products-gear-intro');
 const GEARBOX_JS = fs.readFileSync(path.join(__dirname, 'products-gearbox.js'), 'utf-8').replace(/\r\n/g, '\n').trim();
 if (/<\/script/i.test(GEARBOX_JS)) throw new Error('products-gearbox.js must not contain "</script"');
@@ -852,10 +852,11 @@ function articleHtml(code, art) {
           </tbody>
         </table>`;
     const f = FIGURES[b.fig];
+    const src = `/assets/products/shaft-bushings/${f.file}${code === 'en' ? '' : `-${code}`}.svg`;
     return `
         <figure class="art-fig" style="max-width:${f.show + 34}px">
-          <div class="art-scroll" tabindex="0" role="region" aria-label="${attr(b.caption)}"><img src="/assets/products/shaft-bushings/${f.file}${code === 'en' ? '' : `-${code}`}.svg" width="${f.w}" height="${f.h}" alt="${attr(b.alt)}" loading="lazy" decoding="async"></div>
-          <figcaption>${esc(b.caption)}</figcaption>
+          <a href="${src}" target="_blank" rel="noopener"><img src="${src}" width="${f.w}" height="${f.h}" alt="${attr(b.alt)}" loading="lazy" decoding="async"></a>
+          <figcaption>${esc(b.caption)} <a class="art-zoom" href="${src}" target="_blank" rel="noopener">${esc(ENLARGE[code])}</a></figcaption>
         </figure>`;
   }).join('');
   return html + (open ? `
@@ -931,12 +932,13 @@ const PRODUCTS_CSS = `
 .products-page .art-list strong,.products-page .cat-narr strong{color:var(--text);}
 .products-page .art-table{max-width:560px;margin:0 0 18px;border:1px solid var(--border);}
 .products-page .art-fig{margin:24px 0 28px;padding:16px;background:#fff;border:1px solid var(--border);}
-.products-page .art-scroll{overflow-x:auto;}
-.products-page .art-scroll:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
+.products-page .art-fig>a{display:block;cursor:zoom-in;}
+.products-page .art-fig a:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
 .products-page .art-fig img{display:block;width:100%;height:auto;}
 .products-page .art-fig figcaption{color:#444;font-size:13px;line-height:1.45;margin-top:10px;}
+.products-page .art-zoom{white-space:nowrap;color:#1C4286;}
 .products-page .art-table td{white-space:nowrap;}
-@media(max-width:599px){.products-page .art-fig{padding:10px;}.products-page .art-fig img{min-width:520px;}.products-page .geom-table.art-table{font-size:14px;}.products-page .geom-table.art-table th,.products-page .geom-table.art-table td{padding:8px;}}
+@media(max-width:599px){.products-page .art-fig{padding:10px;}.products-page .geom-table.art-table{font-size:14px;}.products-page .geom-table.art-table th,.products-page .geom-table.art-table td{padding:8px;}}
 .products-page .gbx{margin:28px 0 36px;padding:12px;background:var(--ink-3);border:1px solid var(--border);border-radius:2px;max-width:860px;}
 .products-page .gbx[hidden]{display:none;}
 .products-page .gbx-stage{position:relative;height:440px;overflow:hidden;border:1px solid var(--border);background:radial-gradient(ellipse at 50% 35%,#1c4286,#0f2650);touch-action:pan-y;}
