@@ -1,6 +1,6 @@
 # Q2M Website — Handoff
 
-*Last updated: 2026-12-28 · Session 27*
+*Last updated: 2026-12-29 · Session 28*
 
 Sessions 1–19 are condensed into the history table and the lessons below. Per-session detail lives in git history (`git log -- handoff.md`).
 
@@ -34,9 +34,9 @@ npm run build-all    # build-lang-pages + build-depot-langs + build-projects-lan
 
 ---
 
-## Where Things Stand (2026-12-28)
+## Where Things Stand (2026-12-29)
 
-**Live and healthy:** multilingual site (en/es/pt/nl/fr) with pre-rendered language pages for home, depot, projects, about, privacy, services and products; hreflang, canonicals, schema, sitemap (175 URLs: 115 products, 35 services, 25 others). Speed, measured in October before the Products pages: every page passes mobile LCP (home 1.1 s, depot 2.3 s, projects 2.0 s, CLS 0 — lab, Fast 3G, 4× CPU). Lighthouse on home: SEO 100, Best Practices 100, Accessibility 96.
+**Live and healthy:** multilingual site (en/es/pt/nl/fr) with pre-rendered language pages for home, depot, projects, about, privacy, services and products; hreflang, canonicals, schema, sitemap (190 URLs: 130 products, 35 services, 25 others). Speed, measured in October before the Products pages: every page passes mobile LCP (home 1.1 s, depot 2.3 s, projects 2.0 s, CLS 0 — lab, Fast 3G, 4× CPU). Lighthouse on home: SEO 100, Best Practices 100, Accessibility 96.
 
 **The real problem is visibility, not speed** (Search Console, 3 months to 2026-10-10):
 
@@ -47,7 +47,7 @@ npm run build-all    # build-lang-pages + build-depot-langs + build-projects-lan
 - Dutch pages rank for generic used-equipment queries (`gebruikte industriële apparatuur` pos 5.9, `verkoop van tweedehands industriële apparatuur` pos 9.1) with no clicks — the translated-page strategy can rank.
 - Mobile position is better than desktop (6.1 vs 13.4); 7 of 9 clicks were mobile.
 
-**Products catalogue:** live, 23 pages in each of 5 languages (Open Items 2): gear reducers (OCR RP), cement silos, 12 QD bushing sizes and the QD weld-on hubs under Bushings & Hubs, and the dynamic cone penetrometer. The latest work is Session 27 (PRs #174-#198), all merged and deployed 2026-12-28. No pull request was open at that point.
+**Products catalogue:** live, 26 pages in each of 5 languages (Open Items 2): gear reducers (OCR RP), cement silos, conveyor take-up assemblies, 12 QD bushing sizes and the QD weld-on hubs under Bushings & Hubs, and the dynamic cone penetrometer. The latest work is Session 28 (PRs #199-#206), all merged and deployed 2026-12-29. No pull request was open at that point.
 
 **Waiting on the owner:** the Search Console follow-up (overdue, Open Items 1), the Business Profile and backlinks, native review of the translations, and the product inputs listed in Open Items 2.
 
@@ -75,7 +75,7 @@ npm run build-all    # build-lang-pages + build-depot-langs + build-projects-lan
 
 The old section (PR #92) was removed 2026-10-14 and replaced by a clean-sheet catalogue (spec `docs/superpowers/specs/2026-10-14-products-catalogue-design.md`, plan `docs/superpowers/plans/2026-11-04-products-catalogue-stage-1-3.md`). Stages 1-3 are built; search (stage 2 of the spec's roadmap) is not.
 
-**What exists (23 pages in each of 5 languages, 115 in all; gear reducers first, the other lines further down):**
+**What exists (26 pages in each of 5 languages, 130 in all; gear reducers first, the other lines further down):**
 
 - Three levels: hub `/products/` (tile grid of top-level categories), category `/products/gear-reducers/` (breadcrumb, intro, tile grid of children), family `/products/gear-reducers/ocr-rp-series/`. Same URLs under `/es/ /pt/ /nl/ /fr/`.
 - A Categories tree in a 240 px left rail on desktop (on family pages with a table the tree sits in `#specs` and the rail holds the filters); stacked above the content on phones.
@@ -114,11 +114,11 @@ The old section (PR #92) was removed 2026-10-14 and replaced by a clean-sheet ca
 
 **Silos line (live since 2026-12-07, PR #119):** `/products/silos/` and `/products/silos/cement-silos/` in 5 languages. Content is in `scripts/products-silos.js`, sizes in `scripts/products-data/silos.json`, images from `node build-silo-images.js`. Nodes with `layout: 'silo'` use their own layout (render, facts, to-scale elevations, 7-row table with filters for capacity, diameter and height, a capacity unit selector (t, cement bbl of 376 lb, imperial ton), a technical overview with an animated 3D cutaway on the Silos category page (`products-silo-intro.js`, `products-silo-cutaway.js`; mesh from the 6010 CAD parts via `export-silo-mesh.py`), equipment, construction, delivery, applications); quote links use `?service=concrete`. Spec: `docs/superpowers/specs/2026-12-07-silo-page-design.md`.
 
-**Take-up assemblies (2026-12-29, owner request):** `/products/bulk-material-handling/conveyors/components-hardware/take-up-assemblies/`, with the new categories Conveyors and Components & Hardware. One page for the frames TU207 to TU215, 11 inch and 11 metric models. Content in `scripts/products-takeup.js`, layout `takeupHtml()` in `build-product-pages.js`. Filter (owner's order): Inch / Metric, Shaft Size, Travel, in `scripts/products-takeup-filter.js`; the shaft size is matched to the bearing bore, so a metric model then names only the bearing that fits (45 mm: UCT209). Address: `?units=metric&shaft=45&travel=450`. Figures come from the owner's eight data sheets, which are also the downloads (English only). New issue: `python scripts/import-takeup-sheets.py "<TAKE-UP ASSEMBLIES/Product Data Sheets>"`, then `node build-takeup-images.js`, `npm run build-all`, `node test-products-takeup.js` and `node verify-products.js`.
+**Take-up assemblies (2026-12-29, owner request):** `/products/bulk-material-handling/conveyors/components-hardware/take-up-assemblies/`, with the new categories Conveyors and Components & Hardware. One page for the frames TU207 to TU215, 11 inch and 11 metric models. Content in `scripts/products-takeup.js`, layout `takeupHtml()` in `build-product-pages.js`. The table has a data sheet link per model and no quote column (owner request). Filter (owner's order): Inch / Metric, Shaft Size, Travel, in `scripts/products-takeup-filter.js`; Clear All shows only while something is chosen (owner: leave it so); the shaft size is matched to the bearing bore, so a metric model then names only the bearing that fits (45 mm: UCT209). Address: `?units=metric&shaft=45&travel=450`. Figures come from the owner's eight data sheets, which are also the downloads (English only). New issue: `python scripts/import-takeup-sheets.py "<TAKE-UP ASSEMBLIES/Product Data Sheets>"`, then `node build-takeup-images.js`, `npm run build-all`, `node test-products-takeup.js` and `node verify-products.js`.
 
-- [ ] Take-up assemblies: native review of es, pt, nl and fr; rated pull is "on application" until the owner has a figure.
+- [ ] Take-up assemblies: owner check of the applications list and FAQ, which go a little beyond the sheets; native review of es, pt, nl and fr; rated pull is "on application" until the owner has a figure.
 
-**No flash between catalogue pages (2026-12-29, owner request):** every Products page holds its first paint until the end of the page is parsed (`rel="expect"`, `#page-end`, which must stay the last element in `<body>`), then cross-fades from the old page; tiles and menu links load the page ahead on hover (`STEADY_HEAD` and `AHEAD` in `build-product-pages.js`). Browsers without these features load pages as before. The bushing grid keeps its own exchange (`products-swap.js`).
+**No flash between catalogue pages (2026-12-29, owner request):** every Products page holds its first paint until the end of the page is parsed (`rel="expect"`, `#page-end`, which must stay the last element in `<body>`), then cross-fades from the old page; tiles and menu links load the page ahead on hover (`STEADY_HEAD` and `AHEAD` in `build-product-pages.js`). Tested in Chrome only. Browsers without these features load pages as before. The bushing grid keeps its own exchange (`products-swap.js`).
 
 **Listing pages** (hub and categories) show the tiles first, then the heading and text (owner request, 2026-12-22). **Categories follow the landing page (2026-12-22):** top-level Products categories use the landing page service card names in every language (`card` field, checked by `verify-products.js`): Bulk Material Handling Systems > Silos > Cement Silos, Mechanical Power Transmission Equipment > Gear Reducers > OCR RP (landing page card and quote form option renamed to match, 2026-12-22), and Geotechnical Testing Equipment. The two new parents are in `scripts/products-categories.js`; add a category there only when it has a product. The side panel uses the short `menu` label where a node has one, so every item stays on one line (owner request); headings, tiles and breadcrumbs keep the full `name`. Paths elsewhere in this file that start `/products/silos/` or `/products/gear-reducers/` are the old ones. Old URLs 301 in `.htaccess` and also hold small generated redirect pages (`MOVED`). **Never move a page by deleting the old file:** the deploy uses `git diff --diff-filter=ACM`, which skips renames, so the new page would not be uploaded; deleted files also stay on the server.
 
@@ -189,7 +189,7 @@ The old section (PR #92) was removed 2026-10-14 and replaced by a clean-sheet ca
 - [x] Silo data sheets linked from the table since 2026-12-22 (one sheet per size, both leg versions, in the page language).
 - [x] The "40 ft flat rack" wording, which did not match the shipping widths (2.76 to 3.88 m, over-width), is in none of the 35 published silo data sheets (checked 2026-12-28).
 - [ ] Confirm the claim "compliant with US and European design and safety standards" (published); native review of silo es/pt/nl/fr text.
-- [ ] Search Console: request indexing for the silo, bushing and geotechnical pages (sitemap: see Open Items 1).
+- [ ] Search Console: request indexing for the silo, take-up assembly, bushing and geotechnical pages (sitemap: see Open Items 1).
 - [ ] The hub text says equipment comes "from manufacturers it represents"; silos are Q²M's own.
 
 **OWNER TODO (Products):**
@@ -471,6 +471,20 @@ Visitors could click a drawing in `#dimensions` on the OCR RP family page (all 5
 
 ---
 
+## Session 28 — Speed and SEO fixes, take-up assemblies (2026-12-29)
+
+- **#199:** handoff update for #193 to #198.
+- **#200:** depot and project listings are in the page HTML in 5 languages (`build-listings.js`, `verify-listings.js`). The audit behind #200 and #201 is `docs/seo-audit-2026-12-29.md`.
+- **#201:** service pages link to products; shorter titles; links in the llms files. The new es, pt, nl and fr sentences and titles need a native check.
+- **#202, #203:** stand-in fonts stop the text from jumping; small WebP copies of the depot and project photos. The Projects page downloads about 0.3 MB on opening (was 15.5 MB).
+- **#204:** internal files answer 410 on the live site and the old gear reducer pages redirect (`.htaccess`).
+- **#205:** Take-Up Assemblies page with the new Conveyors and Components & Hardware categories; 190 URLs. See Open Items 2.
+- **#206:** no flash between product pages. Frame captures in Chrome found one blank frame on the live site before the fix and none after. See Open Items 2.
+- Checked after #206: `verify-products.js` 11313 passed, `verify-listings.js` 891 passed, 0 failed; all `test-*.js` pass (OCR facts cross-check skipped: its source file is not on this machine). Live: the take-up page loads in 5 languages; its 8 data sheets were checked after #205.
+- For captures and other browser tests, do not use `python -m http.server`: picture requests hung on it and looked like a fault of the page. A small Node server worked.
+
+---
+
 ## Key Lessons (carried forward)
 
 1. **`$('head').append(canonical)` adds a second canonical** (Google uses the first). Replace in place: `$('link[rel="canonical"]').attr('href', url)`. This once kept all language pages out of the index.
@@ -517,6 +531,7 @@ Visitors could click a drawing in `#dimensions` on the OCR RP family page (all 5
 | 25 | 2026-11-07 | New gear-reducers intro, OCR authorised-agent sentence dropped (#104); Latin footer line `lang="la" translate="no"` (#105); 40 OCR RP data sheet PDFs, drawings and lightbox removed (#106). |
 | 26 | 2026-12-07 | Cement silo category and product pages in 5 languages, to-scale size comparison, quote links; data sheets not linked (PR #119). |
 | 27 | 2026-12-28 | QD bushing sheets reissued, combined Type 1 hub sheet, one unit per series; Bushings & Hubs filter, bores-first size pages, drawing watermark, alt text in 5 languages, depot and projects language fixes, QD hubs page, compact footer, Filter By / Clear All, Bushings and Hubs article with drawings (PRs #174–#198). |
+| 28 | 2026-12-29 | Listings in the page HTML, SEO quick fixes, layout shift and photo weight, internal files blocked, take-up assemblies page with shaft size filter, no flash between product pages (PRs #199–#206). |
 
 ---
 
