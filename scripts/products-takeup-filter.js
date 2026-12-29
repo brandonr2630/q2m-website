@@ -1,4 +1,4 @@
-/* Take-up assembly filter, inlined on that page by build-product-pages.js; reads script#filter-defs.
+/* Filter of the take-up assembly and UCT bearing pages (the bearings have no travel list), inlined there by build-product-pages.js; reads script#filter-defs.
    Order (owner request): inch or metric, shaft size, travel. The shaft size picks the bearing bore: it leaves the models whose
    frame takes that bearing, names only the matching bearing in their rows, and marks the frame's column in the other tables.
    Each list is a single choice; a value without a model under the other choice stays in view but is not clickable.
@@ -79,6 +79,7 @@
     body.appendChild(list('units', null, S.units, D.units));
     KEYS.forEach(function (k) {
       ['inch', 'metric'].forEach(function (u) {
+        if (!D.lists[u][k].length) return;
         body.appendChild(list(k, u, S[k] + ' (' + (u === 'inch' ? 'in' : 'mm') + ')', D.lists[u][k].map(function (v) { return { v: v, label: v }; })));
       });
     });
