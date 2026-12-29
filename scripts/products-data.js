@@ -13,6 +13,7 @@ const { GEOTECH_NODES } = require('./products-geotech');
 const { CATEGORY_NODES } = require('./products-categories');
 const { BUSHING_NODES, QD_UI } = require('./products-bushings');
 const { TAKEUP_NODES, TAKEUP_UI } = require('./products-takeup');
+const { UCT_NODES, UCT_UI } = require('./products-uct');
 
 // UI strings used by the catalogue page build. {n}, {total}, {kg}, {model} are placeholders.
 // native review: all nl and fr strings in UI are new
@@ -20,6 +21,7 @@ const UI = {
   ...SILO_UI,
   ...QD_UI,
   ...TAKEUP_UI,
+  ...UCT_UI,
   products: { en: 'Products', es: 'Productos', pt: 'Produtos', nl: 'Producten', fr: 'Produits' },
   all_categories: { en: 'All categories', es: 'Todas las categorías', pt: 'Todas as categorias', nl: 'Alle categorieën', fr: 'Toutes les catégories' },
   categories: { en: 'Categories', es: 'Categorías', pt: 'Categorias', nl: 'Categorieën', fr: 'Catégories' },
@@ -497,6 +499,7 @@ const NODES = [
   },
   ...SILO_NODES,
   ...TAKEUP_NODES,
+  ...UCT_NODES,
   ...GEOTECH_NODES,
   ...BUSHING_NODES,
 ];

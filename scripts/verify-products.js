@@ -30,7 +30,7 @@ const LANGS = ['en', 'es', 'pt', 'nl', 'fr'];
 const PAGES = ['products/index.html', 'products/power-transmission-equipment/index.html', 'products/power-transmission-equipment/gear-reducers/index.html',
   'products/power-transmission-equipment/gear-reducers/ocr-rp-series/index.html', 'products/bulk-material-handling/index.html',
   'products/bulk-material-handling/silos/index.html', 'products/bulk-material-handling/silos/cement-silos/index.html',
-  ...['', 'components-hardware/', 'components-hardware/take-up-assemblies/'].map((p) => `products/bulk-material-handling/conveyors/${p}index.html`),
+  ...['', 'components-hardware/', 'components-hardware/take-up-assemblies/', 'components-hardware/bearings/', 'components-hardware/bearings/uct-take-up-bearings/'].map((p) => `products/bulk-material-handling/conveyors/${p}index.html`),
   'products/power-transmission-equipment/shaft-bushings/index.html', 'products/power-transmission-equipment/shaft-bushings/qd-bushings/index.html',
   'products/power-transmission-equipment/shaft-bushings/qd-f-bushings/index.html',
   'products/power-transmission-equipment/shaft-bushings/qd-sf-bushings/index.html',
@@ -609,6 +609,43 @@ for (const fam of PL.pn.filter((n) => n.takeup)) {
       if (u === 'inch') check(!/\d mm\b/.test($('.u-inch').text()), `${e.file}: millimetres in the inch series (owner rule)`);
       else check(!/\d in\b/.test($('.u-metric table').text()), `${e.file}: inches in the metric tables (owner rule)`);
     }
+  }
+}
+
+// ── UCT BEARING PAGE (same filter as the take-up page) ──────
+SECTION = 'uct page';
+const UCT_DATA = require('./products-data/uct/uct.json');
+for (const fam of PL.pn.filter((n) => n.uct)) {
+  for (const e of EXPECTED.filter((x) => x.url === urlOf(fam.id, x.lang))) {
+    const { $ } = LOADED.get(e.file) || {};
+    if (!$) { check(false, `${e.file}: missing`); continue; }
+    const order = $('.prod-main').children().map((_, el) => ($(el).attr('id') ? `#${$(el).attr('id')}` : $(el).attr('class').split(' ')[0])).get().join(' ');
+    check(order === 'crumbs fam-top spec-filter-slot #sizes #dims bores-folds', `${e.file}: section order is "${order}"`);
+    let d = null;
+    try { d = JSON.parse($('script#filter-defs').html()); } catch (err) { /* reported below */ }
+    check(!!d && d.strings.shaft === UI.facet_shaft[e.lang] && !d.lists.inch.travel.length && !d.lists.metric.travel.length, `${e.file}: filter lists`);
+    check($('script:not([type])').filter((_, el) => ($(el).html() || '').replace(/\r\n/g, '\n').trim() === TAKEUP_SRC).length === 1 && $('.prod-rail').children().length === 0, `${e.file}: filter script or its place`);
+    check($('.uct-top .art-fig a img').length === 1 && $('script:not([type])').filter((_, el) => ($(el).html() || '').includes('.art-fig a')).length === 1, `${e.file}: enlarged picture`);
+    check($('.uct-key dt').map((_, el) => $(el).text()).get().join() === ['d', ...Object.keys(UCT_DATA.housings[0].metric.dims)].join(), `${e.file}: key to the drawing letters`);
+    const frames = urlOf('take-up-assemblies', e.lang);
+    for (const u of ['inch', 'metric']) {
+      const units = u === 'inch' ? UCT_DATA.inch : UCT_DATA.housings.map((h) => ({ unit: h.unit, shaft: h.d }));
+      const trs = $(`#sizes .u-${u} tbody tr`);
+      check(trs.length === units.length, `${e.file}: ${trs.length} ${u} units, data has ${units.length}`);
+      units.forEach((r, i) => {
+        const h = UCT_DATA.housings.find((x) => x.unit === r.unit.slice(0, 6)), tr = trs.eq(i);
+        const got = tr.children().map((_, el) => $(el).text().trim()).get().join('|');
+        const want = [r.shaft + (r.two ? ' *' : ''), r.unit, h[u].weight, h[u].C, h[u].C0, h.frame || '—'].join('|');
+        check(got === want && tr.attr('id') === r.unit && tr.attr('data-units') === u && tr.attr('data-frame') === h.unit && tr.attr('data-shaft') === r.shaft && !!d && d.lists[u].shaft.includes(r.shaft), `${e.file}: unit row is ${got}, expected ${want}`);
+        const a = tr.find('a');
+        check(a.length === (h.frame ? 1 : 0) && (!h.frame || a.attr('href').split('?')[0] === frames), `${e.file}: ${r.unit}: frame link`);
+      });
+      const dims = $(`#dims .u-${u} tbody tr`).map((_, el) => $(el).children().map((__, c) => $(c).text()).get().join('|')).get().join('\n');
+      check(dims === UCT_DATA.housings.map((h) => [h.unit, ...Object.values(h[u].dims)].join('|')).join('\n'), `${e.file}: ${u} dimensions differ from the data`);
+      const pdf = $(`#sizes .u-${u} a.pdf-line`).attr('href') || '';
+      check(pdf.endsWith(`/${UCT_DATA.sheet}`) && fs.existsSync(path.join(ROOT, pdf)), `${e.file}: data sheet ${pdf}`);
+    }
+    check(!/\d mm\b/.test($('.u-inch').text()) && !/\d in\b/.test($('.u-metric').text()), `${e.file}: units mixed in a series (owner rule)`);
   }
 }
 

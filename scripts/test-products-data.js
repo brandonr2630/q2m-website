@@ -15,8 +15,8 @@ const FACTS = process.env.FACTS_FILE ||
 assert.doesNotThrow(() => T.validate(NODES));
 
 // published set
-assert.deepStrictEqual([...T.published(NODES)].sort(), ['bulk-material-handling', 'cement-silos', 'conveyor-components', 'conveyors', 'dynamic-cone-penetrometer', 'gear-reducers',
-  'geotechnical-testing-equipment', 'ocr-rp-series', 'power-transmission-equipment', 'qd-bushings', 'qd-f-bushings', 'qd-hubs', 'qd-j-bushings', 'qd-ja-bushings', 'qd-m-bushings', 'qd-n-bushings', 'qd-p-bushings', 'qd-sd-bushings', 'qd-sds-bushings', 'qd-sf-bushings', 'qd-sh-bushings', 'qd-sk-bushings', 'shaft-bushings', 'silos', 'take-up-assemblies']);
+assert.deepStrictEqual([...T.published(NODES)].sort(), ['bulk-material-handling', 'cement-silos', 'conveyor-bearings', 'conveyor-components', 'conveyors', 'dynamic-cone-penetrometer', 'gear-reducers',
+  'geotechnical-testing-equipment', 'ocr-rp-series', 'power-transmission-equipment', 'qd-bushings', 'qd-f-bushings', 'qd-hubs', 'qd-j-bushings', 'qd-ja-bushings', 'qd-m-bushings', 'qd-n-bushings', 'qd-p-bushings', 'qd-sd-bushings', 'qd-sds-bushings', 'qd-sf-bushings', 'qd-sh-bushings', 'qd-sk-bushings', 'shaft-bushings', 'silos', 'take-up-assemblies', 'uct-bearings']);
 
 // DCP: same requirement rows in every language, and the quote link reaches the geotechnical form option
 const dcp = NODES.find((n) => n.id === 'dynamic-cone-penetrometer');

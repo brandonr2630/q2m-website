@@ -837,12 +837,74 @@ ${common.map(([name, value]) => `              <tr><th scope="row" class="tu-nam
       </div>`;
 }
 
-// Filter lists in the owner's order: units, shaft size (bearing bore), travel
+// ── UCT BEARING PAGE (node.layout 'uct') ────────────────────
+// Built like the take-up page and with its filter: a shaft size leaves its unit numbers and marks their housing in the dimensions.
+function uctHtml(lang, page) {
+  const code = lang.code;
+  const n = page.node;
+  const c = n.copy[code];
+  const { series, dims, dimNames, frames } = n.uct;
+  const p = pageText(page, code);
+  const both = (fn) => ['inch', 'metric'].map((u) => `
+        <div class="u-${u}">
+        <h3>${esc(UI[`tu_${u}`][code])}</h3>${fn(u, series[u])}
+        </div>`).join('');
+  const table = (label, caption, head, rows) => `
+        <div class="hub-scroll" tabindex="0" role="region" aria-label="${attr(label)}">
+          <table class="spec-table tu-table">${caption}
+            <thead><tr>${head}</tr></thead>
+            <tbody>
+${rows.join('\n')}
+            </tbody>
+          </table>
+        </div>`;
+  const th = (label, unit, title) => `<th scope="col"${title ? ` title="${attr(title)}"` : ''}><span class="col-name">${esc(label)}</span>${unit ? ` <span class="unit">(${esc(unit)})</span>` : ''}</th>`;
+  const note = (t) => `
+        <p class="bore-note">${esc(t)}</p>`;
+  const framesUrl = `${code === 'en' ? '' : `/${code}`}${frames}`;
+  const sizes = both((u, s) => table(`${c.sizesH}, ${UI[`tu_${u}`][code]}`, pdfCaption(n.sheet, UI.datasheet_download[code], code),
+    th(UI.uct_shaft[code], s.unit) + th(UI.uct_unit[code]) + th(UI.uct_weight[code], s.mass) + th(UI.uct_dynamic[code], s.force) + th(UI.uct_static[code], s.force) + th(UI.uct_frame[code]),
+    s.rows.map((r) => `              <tr id="${attr(r.unit)}" data-units="${u}" data-frame="${r.housing}" data-shaft="${attr(r.shaft)}"><th scope="row">${esc(r.shaft)}${r.two ? ' *' : ''}</th><td><strong>${esc(r.unit)}</strong></td>${[r.weight, r.C, r.C0].map((v) => `<td>${esc(v)}</td>`).join('')}<td>${r.frame ? `<a href="${attr(framesUrl + r.frameQuery)}">${esc(r.frame)}</a>` : '—'}</td></tr>`))
+    + note(c.sizesNote[u]));
+  const dimTables = both((u, s) => table(`${c.dimsH}, ${UI[`tu_${u}`][code]}`, '',
+    th(UI.uct_housing[code], s.unit) + dims.map((k) => th(k, '', dimNames[k][code])).join(''),
+    s.dims.map(([unit, vals]) => `              <tr><th scope="row" data-frame="${unit}">${unit}</th>${vals.map((v) => `<td data-frame="${unit}">${esc(v)}</td>`).join('')}</tr>`)));
+  const para = (t) => `        <p>${esc(t)}</p>`;
+  const list = (a) => `        <ul class="facts-list">\n${li(a)}\n        </ul>`;
+  return `${crumbsHtml(lang, page)}
+      <div class="fam-top fam-top-sm tu-top uct-top">
+        <div>
+          <h1>${p.h1Html}</h1>
+          <p class="fam-desc">${esc(p.lead)}</p>
+        </div>
+        <figure class="art-fig" data-close="${attr(CLOSE[code])}"><a href="${attr(asset(n.images[0].jpg))}" title="${attr(ENLARGE[code])}">${pictureHtml(n.images[0], code)}</a></figure>
+      </div>
+      <div class="spec-filter-slot"></div>
+      <section id="sizes" class="content-block">
+        <h2>${esc(c.sizesH)}</h2>${sizes}
+      </section>
+      <section id="dims" class="content-block">
+        <h2>${esc(c.dimsH)}</h2>
+        <div class="tu-duo">
+          <figure class="geom-drawing">
+            ${pictureHtml(n.drawing, code)}
+            <figcaption>${esc(c.caption)}</figcaption>
+          </figure>
+          <dl class="uct-key">
+${['d', ...dims].map((k) => `            <div><dt>${k}</dt><dd>${esc(dimNames[k][code])}</dd></div>`).join('\n')}
+          </dl>
+        </div>${dimTables}${note(c.dimsNote)}
+      </section>
+      <div class="bores-folds">${foldHtml('build', c.buildH, `${list(c.build)}\n${para(c.buildNote)}`)}${foldHtml('how', c.howH, para(c.how))}${foldHtml('apps', c.appH, list(c.apps))}${foldHtml('support', c.supportH, `        <p>${c.supportHtml}</p>`)}${foldHtml('faq', c.faqH, c.faq.map(([q, a]) => `        <h3>${esc(q)}</h3>\n${para(a)}`).join('\n'))}
+      </div>`;
+}
+
+// Filter lists in the owner's order: units, shaft size (bearing bore), travel (take-up assemblies only)
 function takeupDefs(lang, n) {
   const code = lang.code;
   const uniq = (a) => [...new Set(a)];
-  const lists = Object.fromEntries(Object.entries(n.takeup.series).map(([u, s]) => [u, {
-    shaft: uniq(s.rows.flatMap((r) => r.fits.map((f) => f[0]))), travel: uniq(s.rows.map((r) => r.T)).sort((a, b) => a - b),
+  const lists = Object.fromEntries(Object.entries((n.takeup || n.uct).series).map(([u, s]) => [u, {
+    shaft: uniq(s.rows.flatMap((r) => r.fits.map((f) => f[0]))), travel: uniq(s.rows.map((r) => r.T).filter(Boolean)).sort((a, b) => a - b),
   }]));
   return JSON.stringify({
     units: [{ v: 'inch', label: UI.facet_inch[code] }, { v: 'metric', label: UI.facet_metric[code] }],
@@ -1309,8 +1371,18 @@ const PRODUCTS_CSS = `
 .products-page .tu-fit[hidden]{display:none;}
 .products-page .tu-s{display:block;}
 .products-page .tu-table [data-frame].on:not(tr){background:linear-gradient(var(--gold-dim),var(--gold-dim)),var(--ink);font-weight:700;}
+/* UCT bearings (layout 'uct'): larger picture, opens enlarged; key to the letters beside the drawing */
+.products-page .prod-main .uct-top{grid-template-columns:minmax(0,1fr) 320px;}
+.products-page .uct-top .art-fig{margin:0;padding:10px;}
+.products-page #dims>.tu-duo{margin:0 0 20px;}
+.products-page #dims>.tu-duo .geom-drawing{margin:0;}
+.products-page .uct-key{margin:0;columns:2;column-gap:20px;font-size:13px;line-height:1.35;}
+.products-page .uct-key div{display:flex;gap:8px;padding:4px 0;break-inside:avoid;}
+.products-page .uct-key dt{flex:0 0 24px;font-weight:700;color:var(--gold);}
+.products-page .uct-key dd{margin:0;color:var(--text-2);}
 @media(max-width:1280px){.products-page .tu-duo{grid-template-columns:minmax(0,1fr);gap:16px;}.products-page .tu-duo .geom-drawing{margin:0;max-width:620px;}}
 @media(max-width:899px){.products-page .prod-main .tu-top{grid-template-columns:minmax(0,1fr) 110px;gap:16px;}}
+@media(max-width:599px){.products-page .prod-main .uct-top{grid-template-columns:minmax(0,1fr);}}
 .products-page .bores-folds{border-top:1px solid var(--border);}
 .products-page .fold{border-bottom:1px solid var(--border);scroll-margin-top:140px;}
 .products-page .fold>summary{cursor:pointer;padding:10px 0;min-height:44px;box-sizing:border-box;color:var(--gold);}
@@ -1399,7 +1471,7 @@ function checkPage(page, lang) {
     for (const k of texts) {
       if (typeof c[k] !== 'string' || c[k].trim() === '') throw new Error(`${label}: copy.${k} missing or empty`);
     }
-    for (const k of silo ? ['facts', 'equip', 'build', 'delivery', 'apps'] : [...(['bores', 'hubs', 'takeup'].includes(page.node.layout) ? [] : ['facts']), 'build', 'apps', 'faq']) {
+    for (const k of silo ? ['facts', 'equip', 'build', 'delivery', 'apps'] : [...(['bores', 'hubs', 'takeup', 'uct'].includes(page.node.layout) ? [] : ['facts']), 'build', 'apps', 'faq']) {
       if (!Array.isArray(c[k]) || !c[k].length) throw new Error(`${label}: copy.${k} missing or empty`);
     }
   }
@@ -1469,12 +1541,12 @@ function build(page, lang) {
   hero.next('.gold-divider').remove();
   hero.remove();
   const main = page.kind !== 'family' ? listingHtml(lang, page)
-    : page.node.layout === 'silo' ? siloHtml(lang, page) : page.node.layout === 'bores' ? boresHtml(lang, page) : page.node.layout === 'hubs' ? hubsHtml(lang, page) : page.node.layout === 'takeup' ? takeupHtml(lang, page) : familyHtml(lang, page);
+    : page.node.layout === 'silo' ? siloHtml(lang, page) : page.node.layout === 'bores' ? boresHtml(lang, page) : page.node.layout === 'hubs' ? hubsHtml(lang, page) : page.node.layout === 'takeup' ? takeupHtml(lang, page) : page.node.layout === 'uct' ? uctHtml(lang, page) : familyHtml(lang, page);
   // Family or category with filters: the rail is left empty for them (breadcrumbs carry the navigation); otherwise the tree.
   const withTable = page.kind === 'family' && hasFilters(page.node);
   const withGrid = !!(page.node && page.node.filterGrid);
   const withHubs = !!(page.node && page.node.hubs);
-  const withTakeup = !!(page.node && page.node.takeup);
+  const withTakeup = !!(page.node && (page.node.takeup || page.node.uct));
   const rail = withTable || withGrid || withHubs || withTakeup ? '<div class="prod-rail"></div>' : `<div class="prod-rail">${treeHtml(lang, page)}
     </div>`;
   content.replaceWith(`<main class="page-section products-page">

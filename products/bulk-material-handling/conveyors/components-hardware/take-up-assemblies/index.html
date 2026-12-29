@@ -661,8 +661,18 @@ footer{padding:10px 24px 8px;}
 .products-page .tu-fit[hidden]{display:none;}
 .products-page .tu-s{display:block;}
 .products-page .tu-table [data-frame].on:not(tr){background:linear-gradient(var(--gold-dim),var(--gold-dim)),var(--ink);font-weight:700;}
+/* UCT bearings (layout 'uct'): larger picture, opens enlarged; key to the letters beside the drawing */
+.products-page .prod-main .uct-top{grid-template-columns:minmax(0,1fr) 320px;}
+.products-page .uct-top .art-fig{margin:0;padding:10px;}
+.products-page #dims>.tu-duo{margin:0 0 20px;}
+.products-page #dims>.tu-duo .geom-drawing{margin:0;}
+.products-page .uct-key{margin:0;columns:2;column-gap:20px;font-size:13px;line-height:1.35;}
+.products-page .uct-key div{display:flex;gap:8px;padding:4px 0;break-inside:avoid;}
+.products-page .uct-key dt{flex:0 0 24px;font-weight:700;color:var(--gold);}
+.products-page .uct-key dd{margin:0;color:var(--text-2);}
 @media(max-width:1280px){.products-page .tu-duo{grid-template-columns:minmax(0,1fr);gap:16px;}.products-page .tu-duo .geom-drawing{margin:0;max-width:620px;}}
 @media(max-width:899px){.products-page .prod-main .tu-top{grid-template-columns:minmax(0,1fr) 110px;gap:16px;}}
+@media(max-width:599px){.products-page .prod-main .uct-top{grid-template-columns:minmax(0,1fr);}}
 .products-page .bores-folds{border-top:1px solid var(--border);}
 .products-page .fold{border-bottom:1px solid var(--border);scroll-margin-top:140px;}
 .products-page .fold>summary{cursor:pointer;padding:10px 0;min-height:44px;box-sizing:border-box;color:var(--gold);}
@@ -978,7 +988,7 @@ footer{padding:10px 24px 8px;}
       <details id="support" class="fold">
         <summary><h2>Support from Q2 Machines</h2></summary>
         <div class="content-block">
-        <p>We design and build complete conveyors, make pulley shafts and <a href="/products/power-transmission-equipment/shaft-bushings/">QD bushings and hubs</a>, and repair existing equipment. See our <a href="/services/conveyor-systems.html">conveyor systems service</a>.</p>
+        <p>We design and build complete conveyors, make pulley shafts and <a href="/products/power-transmission-equipment/shaft-bushings/">QD bushings and hubs</a>, and repair existing equipment. For a bearing alone, see our <a href="/products/bulk-material-handling/conveyors/components-hardware/bearings/uct-take-up-bearings/">UCT take-up bearings</a>. See also our <a href="/services/conveyor-systems.html">conveyor systems service</a>.</p>
         </div>
       </details>
       <details id="faq" class="fold">
@@ -1096,7 +1106,7 @@ document.getElementById('footer-year').textContent = new Date().getFullYear();
 
 <script type="application/json" id="filter-defs">{"units":[{"v":"inch","label":"Inch"},{"v":"metric","label":"Metric"}],"lists":{"inch":{"shaft":["1-7/16","1-15/16","2-7/16","2-15/16"],"travel":["12","18","24"]},"metric":{"shaft":["30","35","40","45","50","55","60","65","70","75"],"travel":["300","450","600"]}},"strings":{"models":"Filter By","clear":"Clear All","count":"Showing {n} of {total} models","active":"active: {n}","units":"Units","shaft":"Shaft Size","travel":"Travel"}}</script>
 <script>
-/* Take-up assembly filter, inlined on that page by build-product-pages.js; reads script#filter-defs.
+/* Filter of the take-up assembly and UCT bearing pages (the bearings have no travel list), inlined there by build-product-pages.js; reads script#filter-defs.
    Order (owner request): inch or metric, shaft size, travel. The shaft size picks the bearing bore: it leaves the models whose
    frame takes that bearing, names only the matching bearing in their rows, and marks the frame's column in the other tables.
    Each list is a single choice; a value without a model under the other choice stays in view but is not clickable.
@@ -1177,6 +1187,7 @@ document.getElementById('footer-year').textContent = new Date().getFullYear();
     body.appendChild(list('units', null, S.units, D.units));
     KEYS.forEach(function (k) {
       ['inch', 'metric'].forEach(function (u) {
+        if (!D.lists[u][k].length) return;
         body.appendChild(list(k, u, S[k] + ' (' + (u === 'inch' ? 'in' : 'mm') + ')', D.lists[u][k].map(function (v) { return { v: v, label: v }; })));
       });
     });

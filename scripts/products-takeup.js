@@ -13,6 +13,7 @@ const l5 = (en, es, pt, nl, fr) => ({ en, es, pt, nl, fr });
 const IMG = 'assets/products/take-up-assemblies';
 const FRAMES = Object.keys(SHEETS.inch);
 const SERVICE = '/services/conveyor-systems.html';
+const BEARINGS = '/products/bulk-material-handling/conveyors/components-hardware/bearings/uct-take-up-bearings/';
 
 // ── FIGURES ─────────────────────────────────────────────────
 const x = (s) => s.replace(/ x /g, ' × ');
@@ -148,7 +149,7 @@ const COPY = {
     buildNote: 'Dimensions are for selection. Confirm shaft size, travel and hole layout before ordering.',
     appH: 'Applications', apps: ['Tail pulleys of belt conveyors', 'Belt feeders and short conveyors', 'Other shafts that need screw adjustment'],
     supportH: 'Support from Q2 Machines',
-    supportHtml: `We design and build complete conveyors, make pulley shafts and <a href="/products/power-transmission-equipment/shaft-bushings/">QD bushings and hubs</a>, and repair existing equipment. See our <a href="${SERVICE}">conveyor systems service</a>.`,
+    supportHtml: `We design and build complete conveyors, make pulley shafts and <a href="/products/power-transmission-equipment/shaft-bushings/">QD bushings and hubs</a>, and repair existing equipment. For a bearing alone, see our <a href="${BEARINGS}">UCT take-up bearings</a>. See also our <a href="${SERVICE}">conveyor systems service</a>.`,
     faqH: 'Frequently asked questions',
     faq: [
       ['Which take-up do I need?', 'Start with the shaft diameter at the bearing: it decides the bearing and the frame. Then choose the travel.'],
@@ -184,7 +185,7 @@ const COPY = {
     buildNote: 'Dimensiones para selección. Confirme el tamaño del eje, el recorrido y la disposición de agujeros antes de pedir.',
     appH: 'Aplicaciones', apps: ['Poleas de cola de transportadores de banda', 'Alimentadores de banda y transportadores cortos', 'Otros ejes que requieren ajuste por tornillo'],
     supportH: 'Soporte de Q2 Machines',
-    supportHtml: `Diseñamos y fabricamos transportadores completos, fabricamos ejes de polea y <a href="/products/power-transmission-equipment/shaft-bushings/">bujes y cubos QD</a>, y reparamos equipos existentes. Consulte nuestro <a href="${SERVICE}">servicio de sistemas de transporte</a>.`,
+    supportHtml: `Diseñamos y fabricamos transportadores completos, fabricamos ejes de polea y <a href="/products/power-transmission-equipment/shaft-bushings/">bujes y cubos QD</a>, y reparamos equipos existentes. Si solo necesita el rodamiento, vea nuestros <a href="${BEARINGS}">rodamientos tensores UCT</a>. Consulte también nuestro <a href="${SERVICE}">servicio de sistemas de transporte</a>.`,
     faqH: 'Preguntas frecuentes',
     faq: [
       ['¿Qué tensor necesito?', 'Empiece por el diámetro del eje en el rodamiento: determina el rodamiento y el bastidor. Después elija el recorrido.'],
@@ -220,7 +221,7 @@ const COPY = {
     buildNote: 'Dimensões para seleção. Confirme o tamanho do eixo, o curso e a disposição dos furos antes de pedir.',
     appH: 'Aplicações', apps: ['Tambores de retorno de transportadores de correia', 'Alimentadores de correia e transportadores curtos', 'Outros eixos que precisam de ajuste por parafuso'],
     supportH: 'Suporte da Q2 Machines',
-    supportHtml: `Projetamos e fabricamos transportadores completos, fabricamos eixos de tambor e <a href="/products/power-transmission-equipment/shaft-bushings/">buchas e cubos QD</a>, e reparamos equipamentos existentes. Veja nosso <a href="${SERVICE}">serviço de sistemas de transporte</a>.`,
+    supportHtml: `Projetamos e fabricamos transportadores completos, fabricamos eixos de tambor e <a href="/products/power-transmission-equipment/shaft-bushings/">buchas e cubos QD</a>, e reparamos equipamentos existentes. Se precisa só do mancal, veja nossos <a href="${BEARINGS}">mancais esticadores UCT</a>. Veja também nosso <a href="${SERVICE}">serviço de sistemas de transporte</a>.`,
     faqH: 'Perguntas frequentes',
     faq: [
       ['De qual esticador eu preciso?', 'Comece pelo diâmetro do eixo no mancal: ele define o mancal e a estrutura. Depois escolha o curso.'],
@@ -256,7 +257,7 @@ const COPY = {
     buildNote: 'Maten voor selectie. Controleer asmaat, slag en gatenpatroon voordat u bestelt.',
     appH: 'Toepassingen', apps: ['Keertrommels van transportbanden', 'Doseerbanden en korte transportbanden', 'Andere assen die met een schroef worden versteld'],
     supportH: 'Ondersteuning door Q2 Machines',
-    supportHtml: `Wij ontwerpen en bouwen complete transportbanden, maken trommelassen en <a href="/products/power-transmission-equipment/shaft-bushings/">QD-klembussen en naven</a>, en repareren bestaande installaties. Bekijk onze <a href="${SERVICE}">dienst transportsystemen</a>.`,
+    supportHtml: `Wij ontwerpen en bouwen complete transportbanden, maken trommelassen en <a href="/products/power-transmission-equipment/shaft-bushings/">QD-klembussen en naven</a>, en repareren bestaande installaties. Hebt u alleen het lager nodig, bekijk dan onze <a href="${BEARINGS}">UCT-spanlagers</a>. Bekijk ook onze <a href="${SERVICE}">dienst transportsystemen</a>.`,
     faqH: 'Veelgestelde vragen',
     faq: [
       ['Welke spaninrichting heb ik nodig?', 'Begin met de asdiameter bij het lager: die bepaalt het lager en het frame. Kies daarna de slag.'],
@@ -292,7 +293,7 @@ const COPY = {
     buildNote: "Cotes pour la sélection. Vérifiez la taille d'arbre, la course et la disposition des trous avant de commander.",
     appH: 'Applications', apps: ['Tambours de pied de convoyeurs à bande', 'Extracteurs à bande et convoyeurs courts', 'Autres arbres à réglage par vis'],
     supportH: 'Le soutien de Q2 Machines',
-    supportHtml: `Nous concevons et fabriquons des convoyeurs complets, des arbres de tambour et des <a href="/products/power-transmission-equipment/shaft-bushings/">bagues et moyeux QD</a>, et réparons les équipements existants. Voir notre <a href="${SERVICE}">service de systèmes de convoyage</a>.`,
+    supportHtml: `Nous concevons et fabriquons des convoyeurs complets, des arbres de tambour et des <a href="/products/power-transmission-equipment/shaft-bushings/">bagues et moyeux QD</a>, et réparons les équipements existants. Pour le palier seul, voir nos <a href="${BEARINGS}">paliers tendeurs UCT</a>. Voir aussi notre <a href="${SERVICE}">service de systèmes de convoyage</a>.`,
     faqH: 'Questions fréquentes',
     faq: [
       ['Quel tendeur me faut-il ?', "Commencez par le diamètre de l'arbre au palier : il détermine le palier et le châssis. Choisissez ensuite la course."],
@@ -347,11 +348,11 @@ const TAKEUP_NODES = [
     order: 10,
     name: l5('Components & Hardware', 'Componentes y Herrajes', 'Componentes e Ferragens', 'Componenten & Toebehoren', 'Composants & Accessoires'),
     description: l5(
-      'Hardware for belt conveyors made by Q2 Machines: take-up assemblies in inch and metric sizes.',
-      'Herrajes para transportadores de banda fabricados por Q2 Machines: conjuntos tensores en pulgadas y métricos.',
-      'Ferragens para transportadores de correia fabricadas pela Q2 Machines: conjuntos esticadores em polegadas e métricos.',
-      'Toebehoren voor transportbanden van Q2 Machines: spaninrichtingen in inch- en metrische maten.',
-      'Accessoires pour convoyeurs à bande fabriqués par Q2 Machines : ensembles tendeurs en pouces et métriques.'),
+      'Hardware for belt conveyors from Q2 Machines: take-up assemblies and UCT bearings in inch and metric sizes.',
+      'Herrajes para transportadores de banda de Q2 Machines: conjuntos tensores y rodamientos UCT en pulgadas y métricos.',
+      'Ferragens para transportadores de correia da Q2 Machines: conjuntos esticadores e mancais UCT em polegadas e métricos.',
+      'Toebehoren voor transportbanden van Q2 Machines: spaninrichtingen en UCT-lagers in inch- en metrische maten.',
+      'Accessoires pour convoyeurs à bande de Q2 Machines : ensembles tendeurs et paliers UCT en pouces et métriques.'),
     intro: l5(
       'Hardware for new conveyors and for repairs, in inch and metric sizes. Each product has its dimensions, weights and data sheets on its page.',
       'Herrajes para transportadores nuevos y reparaciones, en pulgadas y métricos. Cada producto tiene en su página dimensiones, pesos y fichas técnicas.',
