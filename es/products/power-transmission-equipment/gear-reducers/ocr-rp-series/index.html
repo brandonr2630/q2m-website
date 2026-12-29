@@ -456,19 +456,21 @@ footer{padding:10px 24px 8px;}
 .products-page .filters select:focus-visible,.products-page .filters input:focus-visible{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold);}
 .products-page .filters .filters-count{font-size:15px;line-height:1.4;color:var(--gold);margin:0 0 10px;min-height:1.4em;font-variant-numeric:tabular-nums;}
 .products-page .filters-clear{min-height:44px;padding:8px 14px;background:transparent;border:1px solid var(--gold);border-radius:2px;color:var(--gold);font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:700;letter-spacing:1px;text-transform:uppercase;cursor:pointer;}
-.products-page .filters-clear:hover:not(:disabled){background:var(--gold-dim);}
+.products-page .filters-clear:hover{background:var(--gold-dim);}
 .products-page .filters-clear:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
-.products-page .filters-clear:disabled{border-color:var(--border);color:var(--text-2);cursor:default;}
+.products-page a.filters-clear{display:inline-block;box-sizing:border-box;text-decoration:none;}
+.products-page .filters-box{position:relative;}
+.products-page .filters-all{position:absolute;z-index:1;top:5px;right:10px;padding:0 10px;border-color:transparent;line-height:42px;}
+.products-page .filters-all[hidden],.products-page .filters[open] .filters-n{display:none;}
 .products-page .facets{padding:0 14px;}
 .products-page .facets>summary{padding:8px 0;min-height:0;}
 .products-page .facets[open]>summary{margin-bottom:6px;}
 .products-page .facets .filters-body{padding-bottom:10px;}
 .products-page .facets .filters-count{margin:0 0 4px;line-height:1.3;}
-.products-page .facet-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;}
-.products-page .facet-clear,.products-page .facet-v,.products-page .facet-more{appearance:none;background:none;border:0;margin:0;padding:1px 0;min-height:24px;font:inherit;font-size:15px;line-height:1.4;text-align:left;text-decoration:none;color:var(--text-2);cursor:pointer;}
-.products-page .facet-clear,.products-page .facet-more{color:var(--gold);white-space:nowrap;}
-.products-page .facet-clear:disabled{visibility:hidden;}
+.products-page .facet-v,.products-page .facet-more{appearance:none;background:none;border:0;margin:0;padding:1px 0;min-height:24px;font:inherit;font-size:15px;line-height:1.4;text-align:left;text-decoration:none;color:var(--text-2);cursor:pointer;}
+.products-page .facet-more{color:var(--gold);white-space:nowrap;}
 .products-page .facet{border-top:1px solid var(--border);padding:6px 0;}
+.products-page .facet:first-child{border-top:0;}
 .products-page .facet .facet-h{margin:0;font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;letter-spacing:.5px;line-height:1.3;color:var(--text);}
 .products-page .facet-list{columns:2;column-gap:12px;}
 .products-page .facet-v{display:block;box-sizing:border-box;width:100%;padding-left:18px;position:relative;break-inside:avoid;font-variant-numeric:tabular-nums;}
@@ -478,7 +480,7 @@ footer{padding:10px 24px 8px;}
 .products-page span.facet-v{cursor:default;}
 .products-page .facet-v.off,.products-page a.facet-v.off:hover{opacity:.45;cursor:default;color:inherit;text-decoration:none;}
 .products-page .facet-v.on::before{content:'\2713';position:absolute;left:0;color:var(--gold);}
-.products-page a.facet-v:hover,.products-page button.facet-v:hover,.products-page .facet-more:hover,.products-page .facet-clear:hover{color:var(--gold);text-decoration:underline;}
+.products-page a.facet-v:hover,.products-page button.facet-v:hover,.products-page .facet-more:hover{color:var(--gold);text-decoration:underline;}
 .products-page .facet-go{position:sticky;bottom:0;z-index:1;display:block;width:100%;min-height:40px;margin:4px 0 0;padding:6px 12px;border:1px solid var(--gold);border-radius:2px;background:var(--ink);color:var(--gold);font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;letter-spacing:1px;cursor:pointer;}
 .products-page .facet-go.on,.products-page .facet-go:hover{background:var(--gold);color:var(--ink);}
 .products-page .facet-go[hidden]{display:none;}
@@ -487,7 +489,7 @@ footer{padding:10px 24px 8px;}
 .products-page #specs .spec-scroll{scroll-margin-top:140px;}
 @media(min-width:900px){.products-page .prod-rail:has(.facets){max-height:calc(100vh - 220px);}}
 .products-page .facets a:focus-visible,.products-page .facets button:focus-visible{outline:2px solid var(--gold);outline-offset:1px;}
-@media(max-width:899px){.products-page .facet-clear,.products-page .facet-v,.products-page .facet-more{min-height:36px;padding-top:6px;padding-bottom:6px;}.products-page .facets>summary{padding:12px 0;}.products-page .facet-list{columns:3;}}
+@media(max-width:899px){.products-page .facet-v,.products-page .facet-more{min-height:36px;padding-top:6px;padding-bottom:6px;}.products-page .facets>summary{padding:12px 0;}.products-page .facet-list{columns:3;}}
 .products-page .spec-scroll{position:relative;overflow:auto;max-height:75vh;border:1px solid var(--border);background:var(--ink);}
 .products-page .spec-scroll:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
 .products-page .spec-table{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;font-variant-numeric:tabular-nums;}
@@ -623,7 +625,8 @@ footer{padding:10px 24px 8px;}
 .products-page .prod-rail .filters select,.products-page .prod-rail .filters input{min-height:32px;padding:3px 8px;font-size:13px;}
 .products-page .prod-rail .filters .f-note{font-size:12px;}
 .products-page .prod-rail .filters .filters-count{margin-bottom:6px;font-size:13px;}
-.products-page .prod-rail .filters-clear{min-height:32px;padding:3px 12px;font-size:13px;}
+.products-page .prod-rail .filters-clear{min-height:28px;padding:0 6px;font-size:13px;line-height:26px;}
+.products-page .prod-rail .filters-all{top:3px;right:6px;}
 .products-page .prod-rail .facets{padding:0 10px;}
 .products-page .prod-rail .facets>summary{padding:5px 0;}
 .products-page .prod-rail .facets[open]>summary{margin-bottom:3px;}
@@ -631,7 +634,7 @@ footer{padding:10px 24px 8px;}
 .products-page .prod-rail .facets .filters-count{margin-bottom:2px;}
 .products-page .prod-rail .facet{padding:4px 0;}
 .products-page .prod-rail .facet .facet-h{font-size:14px;line-height:1.25;}
-.products-page .prod-rail .facet-clear,.products-page .prod-rail .facet-v,.products-page .prod-rail .facet-more{min-height:22px;padding-top:0;padding-bottom:0;font-size:13px;line-height:22px;}
+.products-page .prod-rail .facet-v,.products-page .prod-rail .facet-more{min-height:22px;padding-top:0;padding-bottom:0;font-size:13px;line-height:22px;}
 .products-page .prod-rail .facet-v{padding-left:16px;}
 .products-page .prod-rail .facet-list{column-gap:8px;}
 .products-page .prod-rail .facet-kind{--gap:8px;--qd:calc(16px + 1.2em);font-size:13px;}
@@ -1153,7 +1156,7 @@ document.getElementById('footer-year').textContent = new Date().getFullYear();
 </script>
 
 
-<script type="application/json" id="filter-defs">{"columns":[{"key":"size","type":"enum","label":"Tamaño","unit":null,"options":["85","105","125","150","165","180","210","250"]},{"key":"ratio","type":"range","label":"Relación","unit":null,"min":3.21,"max":25.3},{"key":"kw","type":"range","label":"Potencia","unit":"kW","min":0.6,"max":155},{"key":"torque","type":"range","label":"Par de salida","unit":"Nm","min":160,"max":11280}],"strings":{"models":"Filtrar modelos","all":"Todos","clear":"Borrar filtros","count":"Mostrando {n} de {total} modelos","none":"Ningún modelo coincide con estos filtros.","min":"Mín.","max":"Máx.","active":"activos: {n}"}}</script>
+<script type="application/json" id="filter-defs">{"columns":[{"key":"size","type":"enum","label":"Tamaño","unit":null,"options":["85","105","125","150","165","180","210","250"]},{"key":"ratio","type":"range","label":"Relación","unit":null,"min":3.21,"max":25.3},{"key":"kw","type":"range","label":"Potencia","unit":"kW","min":0.6,"max":155},{"key":"torque","type":"range","label":"Par de salida","unit":"Nm","min":160,"max":11280}],"strings":{"models":"Filtrar por","all":"Todos","clear":"Borrar todo","count":"Mostrando {n} de {total} modelos","none":"Ningún modelo coincide con estos filtros.","min":"Mín.","max":"Máx.","active":"activos: {n}"}}</script>
 <script>
 /* Products spec-table filters, inlined on family pages by build-product-pages.js; reads script#filter-defs.
    Pure helpers are exported for Node tests (test-products-filters*.js); no browser globals. */
@@ -1237,10 +1240,10 @@ document.getElementById('footer-year').textContent = new Date().getFullYear();
       body.appendChild(el('fieldset', { class: 'f-range' }, [el('legend', { text: name }), pair]));
     });
     var count = el('p', { class: 'filters-count', role: 'status', 'aria-live': 'polite' });
-    var clear = el('button', { type: 'button', class: 'filters-clear', text: S.clear });
+    var clear = el('button', { type: 'button', class: 'filters-clear filters-all', text: S.clear });
     var badge = el('span', { class: 'filters-n' });
-    body.appendChild(count); body.appendChild(clear);
-    var box = el('details', { class: 'filters' }, [el('summary', {}, [document.createTextNode(S.models + ' '), badge]), body]);
+    body.appendChild(count);
+    var box = el('details', { class: 'filters' }, [el('summary', {}, [document.createTextNode(S.models + ' '), badge]), body]), wrap = el('div', { class: 'filters-box' }, [clear, box]);
     var clear2 = el('button', { type: 'button', class: 'filters-clear', text: S.clear });
     var none = el('tr', { class: 'spec-none', hidden: '' }, [el('td', { colspan: String(table.tHead.rows[0].cells.length) }, [el('span', { text: S.none + ' ' }), clear2])]);
     table.appendChild(el('tbody', { class: 'spec-none-body' }, [none]));
@@ -1257,7 +1260,7 @@ document.getElementById('footer-year').textContent = new Date().getFullYear();
       var n = 0, a = activeCount(st, cols);
       rows.forEach(function (r) { var ok = matches(function (k) { return r.getAttribute('data-' + k); }, st, cols); r.hidden = !ok; if (ok) n++; });
       none.hidden = n > 0;
-      clear.disabled = !a;
+      clear.hidden = !a;
       badge.textContent = a ? fill(S.active, { n: a }) : '';
       var q = toQuery(st, cols); // URL rewritten only on change
       if (q !== last) { last = q; history.replaceState(history.state, '', location.pathname + withQuery(location.search, q, cols) + location.hash); }
@@ -1273,7 +1276,7 @@ document.getElementById('footer-year').textContent = new Date().getFullYear();
     // Desktop (>= 900 px): open, in the rail. Phones: closed disclosure above the table.
     var rail = document.querySelector('.prod-rail'), slot = document.querySelector('.spec-filter-slot');
     var mq = window.matchMedia('(min-width: 900px)');
-    function place() { (mq.matches && rail ? rail : slot).appendChild(box); if (mq.matches) box.open = true; }
+    function place() { (mq.matches && rail ? rail : slot).appendChild(wrap); if (mq.matches) box.open = true; }
     if (mq.addEventListener) mq.addEventListener('change', place); else mq.addListener(place);
 
     var st = parseQuery(location.search, cols), last = toQuery(st, cols);
