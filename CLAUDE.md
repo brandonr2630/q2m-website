@@ -9,7 +9,7 @@ Static HTML/CSS/JS site. No build system or bundler — files are deployed as-is
 - **`index.html`** — main landing page
 - **`depot.html`** — equipment depot listings page
 - **`projects.html`** — projects showcase page
-- **`listings.json`** — equipment data consumed by `depot.html`. The depot and project cards are also written into the HTML of all 5 languages by `scripts/build-listings.js`: after changing `listings.json` or the project data, run `cd scripts && npm run build-all && node verify-listings.js` (0 failed). The build also makes the small WebP copies of the depot photos in `assets/products/cards/`; commit them with the change.
+- **`listings.json`** — equipment data consumed by `depot.html`. The depot and project cards are also written into the HTML of all 5 languages by `scripts/build-listings.js`: after changing `listings.json` or the project data, run `cd scripts && npm run build-all && node verify-listings.js` (0 failed). The build also makes the small WebP copies of the depot photos (`assets/products/cards/`) and project photos (`assets/projects/<project>/cards/`); commit them with the change.
 - **`assets/fonts.css`** — system-font stand-ins, sized like the web fonts so the text does not move when they load. Every font-family list names them.
 - **`assets/`** — branding and images
 - **`archives/`** — old versions; never edit, never deploy

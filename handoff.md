@@ -204,7 +204,7 @@ The old section (PR #92) was removed 2026-10-14 and replaced by a clean-sheet ca
 - Footer contrast fails Lighthouse on every page (`.footer-name` #c49b00 on #f4f3ef 2.35:1; the "Gloria Patri" line #999 on #f4f3ef 2.56:1); this is why Accessibility is 96-97, not 100.
 - (Fixed 2026-12-29, #201.) `llms.txt` failed Lighthouse's `llms-txt` audit because it had no Markdown links.
 - (Fixed 2026-12-29.) The web-font swap shifted the layout on load. `assets/fonts.css` now holds stand-ins (Arial, Roboto) scaled to each web font; a new font needs its own stand-in there and in the font-family lists.
-- `projects.html` downloads over 8 MB of photos when left open (measured 2026-12-29); the depot photos were resized, these were not.
+- (Fixed 2026-12-29.) `projects.html` downloaded all 62 slides at full size on opening (15.5 MB). It now loads small copies, and only the slide in view and its neighbours (hidden slides are `display:none`, so lazy loading skips them).
 - Git on the Z: drive can read stale file sizes: run `git update-index --really-refresh` before `git add`.
 
 ### 3. Technical SEO / performance

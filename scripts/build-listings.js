@@ -12,7 +12,8 @@
  * the "cards:start" and "cards:end" comments. The es/pt/nl/fr builders call
  * renderCards() for their own language. Run it before them (see build-all).
  *
- * It also makes the card copies of the depot photos (assets/products/cards/, WebP)
+ * It also makes the small WebP card copies of the depot photos (assets/products/cards/)
+ * and of the project photos (assets/projects/<project>/cards/)
  * that are missing or whose photo changed.
  */
 
@@ -36,6 +37,7 @@ const PAGES = {
     data:    () => JSON.parse(fs.readFileSync(path.join(ROOT, 'listings.json'), 'utf-8')),
     html:    'listingsHtml(allListings)',
     count:   'countText(allListings)',
+    copyBox: width => ({ width }),
   },
   projects: {
     file:    'projects.html',
@@ -44,6 +46,7 @@ const PAGES = {
     data:    () => null,
     html:    'projectsHtml(allProjects)',
     count:   'countText(allProjects)',
+    copyBox: width => ({ width, height: Math.round(width * 0.87), fit: 'inside' }),   // the carousel is 552 x 480 px
   },
 };
 
@@ -94,14 +97,14 @@ function buildEnglish(pageName) {
   console.log(`${out === raw ? '=' : '✓'}  ${PAGES[pageName].file} (${count})`);
 }
 
-/** Every card copy the depot page asks for: [{ photo, copy, width }], paths from the site root */
+/** Every card copy the two pages ask for: [{ photo, copy, box }], paths from the site root (photo = the onerror fallback) */
 function cardCopies() {
-  const { html } = renderCards('depot', 'en');
-  return [...html.matchAll(/openLightbox\('([^']+)'[\s\S]*?srcset="([^"]+)"/g)].flatMap(([, photo, srcset]) =>
-    srcset.split(', ').map(entry => {
-      const [copy, width] = entry.split(' ');
-      return { photo, copy, width: parseInt(width, 10) };
-    }));
+  return Object.keys(PAGES).flatMap(name =>
+    [...renderCards(name, 'en').html.matchAll(/srcset="([^"]+)"[^>]*this\.src='([^']+)'/g)].flatMap(([, srcset, photo]) =>
+      srcset.split(', ').map(entry => {
+        const [copy, width] = entry.split(' ');
+        return { photo, copy, box: PAGES[name].copyBox(parseInt(width, 10)) };
+      })));
 }
 
 /** Makes the copies that are missing or whose photo changed (by hash: git does not keep file dates) */
@@ -109,12 +112,12 @@ async function buildCardCopies() {
   const hashOf = file => crypto.createHash('sha1').update(fs.readFileSync(file)).digest('hex');
   const known  = fs.existsSync(COPIES_LOG) ? JSON.parse(fs.readFileSync(COPIES_LOG, 'utf-8')) : {};
   const log    = {};
-  for (const { photo, copy, width } of cardCopies()) {
+  for (const { photo, copy, box } of cardCopies()) {
     const from = path.join(ROOT, photo), to = path.join(ROOT, copy);
     log[photo] = log[photo] || hashOf(from);
     if (fs.existsSync(to) && known[photo] === log[photo]) continue;
     fs.mkdirSync(path.dirname(to), { recursive: true });
-    await sharp(from).rotate().resize({ width, withoutEnlargement: true }).webp({ quality: 78 }).toFile(to);
+    await sharp(from).rotate().resize({ ...box, withoutEnlargement: true }).webp({ quality: 78 }).toFile(to);
     console.log(`✓  ${copy}`);
   }
   fs.writeFileSync(COPIES_LOG, JSON.stringify(log, null, 2) + '\n', 'utf-8');
