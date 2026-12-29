@@ -47,7 +47,7 @@ npm run build-all    # build-lang-pages + build-depot-langs + build-projects-lan
 - Dutch pages rank for generic used-equipment queries (`gebruikte industriële apparatuur` pos 5.9, `verkoop van tweedehands industriële apparatuur` pos 9.1) with no clicks — the translated-page strategy can rank.
 - Mobile position is better than desktop (6.1 vs 13.4); 7 of 9 clicks were mobile.
 
-**Products catalogue:** live, 28 pages in each of 5 languages (Open Items 2): gear reducers (OCR RP), cement silos, conveyor take-up assemblies, UCT bearings (built, not yet deployed), 12 QD bushing sizes and the QD weld-on hubs under Bushings & Hubs, and the dynamic cone penetrometer. The latest work is Session 28 (PRs #199-#206), all merged and deployed 2026-12-29. No pull request was open at that point.
+**Products catalogue:** live, 28 pages in each of 5 languages (Open Items 2): gear reducers (OCR RP), cement silos, conveyor take-up assemblies, UCT bearings, 12 QD bushing sizes and the QD weld-on hubs under Bushings & Hubs, and the dynamic cone penetrometer. The latest work is Session 28 (PRs #199-#206), all merged and deployed 2026-12-29. No pull request was open at that point.
 
 **Waiting on the owner:** the Search Console follow-up (overdue, Open Items 1), the Business Profile and backlinks, native review of the translations, and the product inputs listed in Open Items 2.
 
