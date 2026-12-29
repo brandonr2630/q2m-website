@@ -11,6 +11,9 @@
  * Run directly it updates ../depot.html and ../projects.html (English), between
  * the "cards:start" and "cards:end" comments. The es/pt/nl/fr builders call
  * renderCards() for their own language. Run it before them (see build-all).
+ *
+ * It also makes the card copies of the depot photos (assets/products/cards/, WebP)
+ * that are missing or whose photo changed.
  */
 
 'use strict';
@@ -18,8 +21,12 @@
 const fs   = require('fs');
 const path = require('path');
 const vm   = require('vm');
+const crypto = require('crypto');
+const sharp = require('sharp');
 
 const ROOT = path.resolve(__dirname, '..');
+
+const COPIES_LOG = path.join(__dirname, 'card-photos.json');   // photo -> sha1 its copies were made from
 
 const PAGES = {
   depot: {
@@ -87,6 +94,35 @@ function buildEnglish(pageName) {
   console.log(`${out === raw ? '=' : '✓'}  ${PAGES[pageName].file} (${count})`);
 }
 
-module.exports = { renderCards };
+/** Every card copy the depot page asks for: [{ photo, copy, width }], paths from the site root */
+function cardCopies() {
+  const { html } = renderCards('depot', 'en');
+  return [...html.matchAll(/openLightbox\('([^']+)'[\s\S]*?srcset="([^"]+)"/g)].flatMap(([, photo, srcset]) =>
+    srcset.split(', ').map(entry => {
+      const [copy, width] = entry.split(' ');
+      return { photo, copy, width: parseInt(width, 10) };
+    }));
+}
 
-if (require.main === module) Object.keys(PAGES).forEach(buildEnglish);
+/** Makes the copies that are missing or whose photo changed (by hash: git does not keep file dates) */
+async function buildCardCopies() {
+  const hashOf = file => crypto.createHash('sha1').update(fs.readFileSync(file)).digest('hex');
+  const known  = fs.existsSync(COPIES_LOG) ? JSON.parse(fs.readFileSync(COPIES_LOG, 'utf-8')) : {};
+  const log    = {};
+  for (const { photo, copy, width } of cardCopies()) {
+    const from = path.join(ROOT, photo), to = path.join(ROOT, copy);
+    log[photo] = log[photo] || hashOf(from);
+    if (fs.existsSync(to) && known[photo] === log[photo]) continue;
+    fs.mkdirSync(path.dirname(to), { recursive: true });
+    await sharp(from).rotate().resize({ width, withoutEnlargement: true }).webp({ quality: 78 }).toFile(to);
+    console.log(`✓  ${copy}`);
+  }
+  fs.writeFileSync(COPIES_LOG, JSON.stringify(log, null, 2) + '\n', 'utf-8');
+}
+
+module.exports = { renderCards, cardCopies, COPIES_LOG };
+
+if (require.main === module) {
+  Object.keys(PAGES).forEach(buildEnglish);
+  buildCardCopies().catch(e => { console.error(e); process.exit(1); });
+}

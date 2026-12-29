@@ -39,6 +39,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin="">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="/assets/fonts.css">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&amp;family=Barlow+Condensed:ital,wght@0,300;0,400;0,600;0,700;0,800;0,900;1,700&amp;family=Barlow:wght@300;400;500;600&amp;family=Share+Tech+Mono&amp;display=swap">
 <noscript>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Barlow+Condensed:ital,wght@0,300;0,400;0,600;0,700;0,800;0,900;1,700&family=Barlow:wght@300;400;500;600&family=Share+Tech+Mono&display=swap">
@@ -87,7 +88,7 @@ document.addEventListener('DOMContentLoaded', function() {
 }
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
 html{scroll-behavior:smooth;overscroll-behavior-y:none;}
-body{background:var(--ink);color:var(--text);font-family:'Barlow',sans-serif;font-size:15px;overflow-x:hidden;overscroll-behavior-y:none;}
+body{background:var(--ink);color:var(--text);font-family:'Barlow','Barlow Arial','Barlow Roboto',sans-serif;font-size:15px;overflow-x:hidden;overscroll-behavior-y:none;}
 body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:0;opacity:0.4;}
 ::-webkit-scrollbar{width:4px;}::-webkit-scrollbar-track{background:var(--ink-2);}::-webkit-scrollbar-thumb{background:var(--gold-dark);}
 
@@ -117,11 +118,11 @@ nav.scrolled .nav-logo-mark,nav.scrolled .nav-logo-name{transition:all .3s;}
 .nav-logo-mark svg{width:100%;height:100%;mix-blend-mode:multiply;}
 .nav-logo-img{width:100%;height:100%;mix-blend-mode:multiply;}
 .nav-logo-text-wrap{display:flex;flex-direction:column;gap:10px;justify-content:space-between;align-self:flex-end;height:150px;}
-.nav-logo-name{font-family:'Oswald','Barlow Condensed',sans-serif;font-size:64px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);-webkit-text-stroke:1.5px var(--ink);paint-order:stroke fill;line-height:1;display:block;position:relative;}
+.nav-logo-name{font-family:'Oswald','Oswald Arial','Oswald Roboto',sans-serif;font-size:64px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);-webkit-text-stroke:1.5px var(--ink);paint-order:stroke fill;line-height:1;display:block;position:relative;}
 .nav-logo-name sup{font-size:0.65em;vertical-align:top;line-height:1;-webkit-text-stroke:1px var(--ink);position:relative;top:0;}
-.nav-logo-slogan{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--ink);opacity:.85;line-height:1;display:block;align-self:flex-end;margin-top:auto;}
+.nav-logo-slogan{font-family:'Barlow Condensed','Barlow Condensed Arial','Barlow Condensed Roboto',sans-serif;font-size:16px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--ink);opacity:.85;line-height:1;display:block;align-self:flex-end;margin-top:auto;}
 .nav-links{display:flex;align-items:center;gap:20px;list-style:none;flex-shrink:0;}
-.nav-links a{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--ink);text-decoration:none;transition:color .2s;position:relative;}
+.nav-links a{font-family:'Barlow Condensed','Barlow Condensed Arial','Barlow Condensed Roboto',sans-serif;font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--ink);text-decoration:none;transition:color .2s;position:relative;}
 .nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--gold);transition:width .2s;}
 .nav-links a:hover{color:var(--gold-dark);}
 .nav-links a:hover::after{width:100%;}
@@ -137,7 +138,7 @@ nav.scrolled .nav-logo-mark,nav.scrolled .nav-logo-name{transition:all .3s;}
 .lang-flag .fi{width:24px;height:18px;border-radius:2px;display:block;}
 .lang-flag:hover{transform:scale(1.2);opacity:1;}
 .lang-flag.active{opacity:1;outline:2px solid var(--gold-dark);border-radius:3px;}
-.lang-flag[data-abbr]::after{content:attr(data-abbr);position:absolute;top:-20px;left:50%;transform:translateX(-50%);font-family:'Share Tech Mono',monospace;font-size:9px;font-weight:700;color:var(--ink);letter-spacing:1px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .15s;}
+.lang-flag[data-abbr]::after{content:attr(data-abbr);position:absolute;top:-20px;left:50%;transform:translateX(-50%);font-family:'Share Tech Mono','Share Tech Mono System',monospace;font-size:9px;font-weight:700;color:var(--ink);letter-spacing:1px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .15s;}
 .lang-flag:hover[data-abbr]::after{opacity:1;}
 .mobile-lang-flags{display:flex;gap:16px;margin-top:8px;}
 .mobile-lang-flags .lang-flag{opacity:0.7;}
@@ -149,7 +150,7 @@ nav.scrolled .nav-logo-mark,nav.scrolled .nav-logo-name{transition:all .3s;}
 /* ── MOBILE MENU ── */
 .mobile-menu{display:none;position:fixed;inset:0;background:rgba(28,66,134,0.98);z-index:1001;flex-direction:column;align-items:center;justify-content:center;justify-content:safe center;gap:32px;overflow-y:auto;padding:64px 0 32px;}
 .mobile-menu.open{display:flex;}
-.mobile-menu a{font-family:'Barlow Condensed',sans-serif;font-size:36px;font-weight:800;letter-spacing:4px;text-transform:uppercase;color:var(--text-2);text-decoration:none;transition:color .2s;}
+.mobile-menu a{font-family:'Barlow Condensed','Barlow Condensed Arial','Barlow Condensed Roboto',sans-serif;font-size:36px;font-weight:800;letter-spacing:4px;text-transform:uppercase;color:var(--text-2);text-decoration:none;transition:color .2s;}
 .mobile-menu a:hover{color:var(--gold);}
 .mobile-close{position:fixed;top:20px;right:24px;z-index:1;background:none;border:none;color:var(--text-2);font-size:28px;cursor:pointer;padding:8px;}
 
@@ -158,11 +159,11 @@ nav.scrolled .nav-logo-mark,nav.scrolled .nav-logo-name{transition:all .3s;}
 
 /* ── PAGE HERO ── */
 .page-hero{padding:220px 60px 80px;position:relative;overflow:hidden;}
-.page-hero::after{content:'DEPOT';position:absolute;bottom:-30px;right:-10px;font-family:'Oswald',sans-serif;font-size:clamp(100px,18vw,220px);font-weight:700;letter-spacing:-4px;color:var(--gold);opacity:0.04;line-height:1;pointer-events:none;user-select:none;}
+.page-hero::after{content:'DEPOT';position:absolute;bottom:-30px;right:-10px;font-family:'Oswald','Oswald Arial','Oswald Roboto',sans-serif;font-size:clamp(100px,18vw,220px);font-weight:700;letter-spacing:-4px;color:var(--gold);opacity:0.04;line-height:1;pointer-events:none;user-select:none;}
 .page-hero-inner{max-width:1200px;margin:0 auto;position:relative;z-index:1;}
-.section-label{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:16px;display:flex;align-items:center;gap:10px;}
+.section-label{font-family:'Barlow Condensed','Barlow Condensed Arial','Barlow Condensed Roboto',sans-serif;font-size:11px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:16px;display:flex;align-items:center;gap:10px;}
 .section-label::before{content:'';width:30px;height:1px;background:var(--gold);}
-.page-hero h1{font-family:'Oswald',sans-serif;font-size:clamp(44px,7vw,80px);font-weight:700;letter-spacing:-1px;line-height:1.0;text-wrap:balance;margin-bottom:20px;}
+.page-hero h1{font-family:'Oswald','Oswald Arial','Oswald Roboto',sans-serif;font-size:clamp(44px,7vw,80px);font-weight:700;letter-spacing:-1px;line-height:1.0;text-wrap:balance;margin-bottom:20px;}
 .page-hero h1 span{color:var(--gold);}
 .page-hero p{font-size:17px;color:var(--text-2);max-width:620px;line-height:1.7;}
 
@@ -178,11 +179,11 @@ nav.scrolled .nav-logo-mark,nav.scrolled .nav-logo-name{transition:all .3s;}
 .listings-inner{max-width:1200px;margin:0 auto;}
 .listings-intro{font-size:15px;color:var(--text-2);max-width:760px;line-height:1.7;margin-bottom:40px;}
 .filter-bar{display:flex;align-items:center;gap:12px;margin-bottom:48px;flex-wrap:wrap;}
-.filter-label{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--ivory-buff);margin-right:4px;}
-.filter-btn{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:8px 20px;border:1px solid var(--text-3);color:var(--text-2);background:none;border-radius:2px;cursor:pointer;transition:all .2s;}
+.filter-label{font-family:'Barlow Condensed','Barlow Condensed Arial','Barlow Condensed Roboto',sans-serif;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--ivory-buff);margin-right:4px;}
+.filter-btn{font-family:'Barlow Condensed','Barlow Condensed Arial','Barlow Condensed Roboto',sans-serif;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:8px 20px;border:1px solid var(--text-3);color:var(--text-2);background:none;border-radius:2px;cursor:pointer;transition:all .2s;}
 .filter-btn:hover{border-color:var(--gold);color:var(--gold);}
 .filter-btn.active{background:var(--gold);border-color:var(--gold);color:var(--ink);}
-.filter-count{font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--ivory-buff);margin-left:auto;}
+.filter-count{font-family:'Share Tech Mono','Share Tech Mono System',monospace;font-size:11px;color:var(--ivory-buff);margin-left:auto;}
 .listings-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:28px;}
 
 /* ── CARD ── */
@@ -195,38 +196,38 @@ nav.scrolled .nav-logo-mark,nav.scrolled .nav-logo-name{transition:all .3s;}
 .listing-photo-placeholder{width:100%;aspect-ratio:1/1;background:var(--ink-3);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
 .listing-body{padding:22px 24px 24px;flex:1;display:flex;flex-direction:column;gap:10px;}
 .listing-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
-.condition-badge{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:4px 10px;border-radius:2px;}
+.condition-badge{font-family:'Barlow Condensed','Barlow Condensed Arial','Barlow Condensed Roboto',sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:4px 10px;border-radius:2px;}
 .condition-badge.new{background:rgba(21,101,192,0.12);color:#64B5F6;border:1px solid rgba(21,101,192,0.25);}
 .condition-badge.used{background:rgba(230,81,0,0.12);color:#FF8A50;border:1px solid rgba(230,81,0,0.25);}
 .condition-badge.refurbished{background:rgba(46,125,50,0.12);color:#66BB6A;border:1px solid rgba(46,125,50,0.25);}
-.listing-ref{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--ivory-buff);}
-.listing-title{font-family:'Barlow Condensed',sans-serif;font-size:21px;font-weight:700;letter-spacing:0.3px;color:var(--text);line-height:1.2;}
+.listing-ref{font-family:'Share Tech Mono','Share Tech Mono System',monospace;font-size:10px;color:var(--ivory-buff);}
+.listing-title{font-family:'Barlow Condensed','Barlow Condensed Arial','Barlow Condensed Roboto',sans-serif;font-size:21px;font-weight:700;letter-spacing:0.3px;color:var(--text);line-height:1.2;}
 .listing-desc{font-size:14px;color:var(--text-2);line-height:1.65;flex:1;}
-.listing-enquire{margin-top:14px;font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:13px 20px;background:none;border:1px solid var(--gold);color:var(--gold);border-radius:2px;cursor:pointer;transition:all .2s;text-align:center;width:100%;}
+.listing-enquire{margin-top:14px;font-family:'Barlow Condensed','Barlow Condensed Arial','Barlow Condensed Roboto',sans-serif;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:13px 20px;background:none;border:1px solid var(--gold);color:var(--gold);border-radius:2px;cursor:pointer;transition:all .2s;text-align:center;width:100%;}
 .listing-enquire:hover{background:var(--gold);color:var(--ink);}
 
 /* ── STATES ── */
 .state-wrap{grid-column:1/-1;text-align:center;padding:80px 40px;}
 .state-wrap.bordered{border:1px dashed var(--text-3);border-radius:3px;}
 .state-icon{opacity:0.2;margin-bottom:24px;}
-.state-wrap h3{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:700;letter-spacing:1px;color:var(--text-2);margin-bottom:12px;}
+.state-wrap h3{font-family:'Barlow Condensed','Barlow Condensed Arial','Barlow Condensed Roboto',sans-serif;font-size:22px;font-weight:700;letter-spacing:1px;color:var(--text-2);margin-bottom:12px;}
 .state-wrap p{font-size:14px;color:var(--ivory-buff);line-height:1.6;}
 
 /* ── ENQUIRY ── */
 .enquiry-section{background:var(--ink-2);border-top:1px solid var(--border);padding:80px 60px 90px;position:relative;z-index:1;}
 .enquiry-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;}
-.enquiry-headline{font-family:'Oswald',sans-serif;font-size:clamp(32px,4vw,52px);font-weight:700;letter-spacing:-0.5px;line-height:1.1;text-wrap:balance;margin-bottom:16px;}
+.enquiry-headline{font-family:'Oswald','Oswald Arial','Oswald Roboto',sans-serif;font-size:clamp(32px,4vw,52px);font-weight:700;letter-spacing:-0.5px;line-height:1.1;text-wrap:balance;margin-bottom:16px;}
 .enquiry-headline span{color:var(--gold);}
 .enquiry-sub{font-size:15px;color:var(--text-2);line-height:1.7;max-width:420px;}
-.form-title{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:24px;}
+.form-title{font-family:'Barlow Condensed','Barlow Condensed Arial','Barlow Condensed Roboto',sans-serif;font-size:11px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:24px;}
 .form-group{margin-bottom:16px;}
-.form-label{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--ivory-buff);display:block;margin-bottom:6px;}
-.form-input{width:100%;padding:12px 14px;background:var(--ink-3);border:1px solid var(--text-3);color:var(--text);font-family:'Barlow',sans-serif;font-size:15px;border-radius:2px;transition:border-color .2s;outline:none;}
+.form-label{font-family:'Barlow Condensed','Barlow Condensed Arial','Barlow Condensed Roboto',sans-serif;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--ivory-buff);display:block;margin-bottom:6px;}
+.form-input{width:100%;padding:12px 14px;background:var(--ink-3);border:1px solid var(--text-3);color:var(--text);font-family:'Barlow','Barlow Arial','Barlow Roboto',sans-serif;font-size:15px;border-radius:2px;transition:border-color .2s;outline:none;}
 .form-input:focus{border-color:var(--gold);}
 .form-input::placeholder{color:var(--ivory-buff);opacity:.65;}
 textarea.form-input{resize:vertical;min-height:120px;}
 .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
-.form-submit{width:100%;padding:15px;background:var(--gold);border:none;font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--ink);border-radius:2px;cursor:pointer;transition:background .2s;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:8px;}
+.form-submit{width:100%;padding:15px;background:var(--gold);border:none;font-family:'Barlow Condensed','Barlow Condensed Arial','Barlow Condensed Roboto',sans-serif;font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--ink);border-radius:2px;cursor:pointer;transition:background .2s;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:8px;}
 .form-submit:hover{background:var(--gold-dark);}
 .form-privacy { font-size: 12px; color: var(--text-2); line-height: 1.6; margin-top: 14px; }
 .form-privacy a { color: var(--gold-dark); text-decoration: underline; text-underline-offset: 2px; }
@@ -250,14 +251,14 @@ footer {
 .footer-logo-mark { width: 120px; height: 120px; background: transparent; border-radius: 3px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 .footer-logo-mark img { width: 100%; height: 100%; object-fit: contain; }
 .footer-logo-mark svg { width: 100%; height: 100%; mix-blend-mode: multiply; }
-.footer-name { font-family: 'Oswald','Barlow Condensed',sans-serif; font-size: 16px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--gold-dark); line-height: 1; }
-.footer-slogan { font-family: 'Barlow Condensed',sans-serif; font-size: 9px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--ink); opacity: .8; margin-top: 3px; }
-.footer-copy { font-size: 12px; color: #555555; font-family: 'Share Tech Mono',monospace; }
+.footer-name { font-family: 'Oswald','Oswald Arial','Oswald Roboto',sans-serif; font-size: 16px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--gold-dark); line-height: 1; }
+.footer-slogan { font-family: 'Barlow Condensed','Barlow Condensed Arial','Barlow Condensed Roboto',sans-serif; font-size: 9px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--ink); opacity: .8; margin-top: 3px; }
+.footer-copy { font-size: 12px; color: #555555; font-family: 'Share Tech Mono','Share Tech Mono System',monospace; }
 .footer-links { display: flex; gap: 24px; list-style: none; flex-wrap: wrap; justify-content: center; }
-.footer-links a { font-size: 12px; color: var(--ink); text-decoration: none; font-family: 'Barlow Condensed',sans-serif; letter-spacing: 1.5px; text-transform: uppercase; transition: color .2s; }
+.footer-links a { font-size: 12px; color: var(--ink); text-decoration: none; font-family: 'Barlow Condensed','Barlow Condensed Arial','Barlow Condensed Roboto',sans-serif; letter-spacing: 1.5px; text-transform: uppercase; transition: color .2s; }
 .footer-links a:hover { color: var(--gold-dark); }
 .footer-langs { display:flex; gap:10px; flex-wrap:wrap; justify-content:center; align-items:center; font-size:12px; color:#999; }
-.footer-langs a { color:#555555; text-decoration:none; font-family:'Barlow Condensed',sans-serif; letter-spacing:1px; }
+.footer-langs a { color:#555555; text-decoration:none; font-family:'Barlow Condensed','Barlow Condensed Arial','Barlow Condensed Roboto',sans-serif; letter-spacing:1px; }
 .footer-langs a:hover { color:var(--gold-dark); }
 
 /* ── LIGHTBOX ── */
@@ -518,7 +519,7 @@ footer{padding:10px 24px 8px;}
     <!-- cards:start (written by scripts/build-listings.js) -->
     <div class="listings-grid" id="listings-grid">
     <div class="listing-card" style="animation-delay:0s">
-      <div class="listing-photo-wrap" onclick="openLightbox('/assets/products/03 MK-TRK.jpg',this.querySelector('img').alt)"><img class="listing-photo" src="/assets/products/03 MK-TRK.jpg" alt="Camion-benne Mack Granite neuf avec volant à droite, moteur MP8 Euro3 de 360 ch, 2 unités disponibles" loading="lazy"></div>
+      <div class="listing-photo-wrap" onclick="openLightbox('/assets/products/03 MK-TRK.jpg',this.querySelector('img').alt)"><img class="listing-photo" src="/assets/products/cards/03-mk-trk-800.webp" srcset="/assets/products/cards/03-mk-trk-480.webp 480w, /assets/products/cards/03-mk-trk-800.webp 800w, /assets/products/cards/03-mk-trk-1200.webp 1200w" sizes="(max-width:767px) calc(100vw - 48px), (max-width:1100px) 46vw, 382px" width="800" height="800" alt="Camion-benne Mack Granite neuf avec volant à droite, moteur MP8 Euro3 de 360 ch, 2 unités disponibles" loading="lazy" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/assets/products/03 MK-TRK.jpg'"></div>
       <div class="listing-body">
         <div class="listing-meta">
           <span class="condition-badge new">Neuf</span>
@@ -530,7 +531,7 @@ footer{padding:10px 24px 8px;}
       </div>
     </div>
     <div class="listing-card" style="animation-delay:0.06s">
-      <div class="listing-photo-wrap" onclick="openLightbox('/assets/products/Impact-Crusher.jpg',this.querySelector('img').alt)"><img class="listing-photo" src="/assets/products/Impact-Crusher.jpg" alt="Concasseur à impact neuf, alimentation jusqu'à 125 mm, 100–150 TPH, prêt à installer — Trinité" loading="lazy"></div>
+      <div class="listing-photo-wrap" onclick="openLightbox('/assets/products/Impact-Crusher.jpg',this.querySelector('img').alt)"><img class="listing-photo" src="/assets/products/cards/impact-crusher-800.webp" srcset="/assets/products/cards/impact-crusher-480.webp 480w, /assets/products/cards/impact-crusher-800.webp 800w, /assets/products/cards/impact-crusher-1200.webp 1200w" sizes="(max-width:767px) calc(100vw - 48px), (max-width:1100px) 46vw, 382px" width="800" height="800" alt="Concasseur à impact neuf, alimentation jusqu'à 125 mm, 100–150 TPH, prêt à installer — Trinité" loading="lazy" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/assets/products/Impact-Crusher.jpg'"></div>
       <div class="listing-body">
         <div class="listing-meta">
           <span class="condition-badge new">Neuf</span>
@@ -542,7 +543,7 @@ footer{padding:10px 24px 8px;}
       </div>
     </div>
     <div class="listing-card" style="animation-delay:0.12s">
-      <div class="listing-photo-wrap" onclick="openLightbox('/assets/products/Jaw-crusher.jpg',this.querySelector('img').alt)"><img class="listing-photo" src="/assets/products/Jaw-crusher.jpg" alt="Concasseur à mâchoires 90-60 neuf, alimentation jusqu'à 800 mm, 25–240 TPH, prêt à installer — Trinité" loading="lazy"></div>
+      <div class="listing-photo-wrap" onclick="openLightbox('/assets/products/Jaw-crusher.jpg',this.querySelector('img').alt)"><img class="listing-photo" src="/assets/products/cards/jaw-crusher-800.webp" srcset="/assets/products/cards/jaw-crusher-480.webp 480w, /assets/products/cards/jaw-crusher-800.webp 800w, /assets/products/cards/jaw-crusher-1200.webp 1200w" sizes="(max-width:767px) calc(100vw - 48px), (max-width:1100px) 46vw, 382px" width="800" height="800" alt="Concasseur à mâchoires 90-60 neuf, alimentation jusqu'à 800 mm, 25–240 TPH, prêt à installer — Trinité" loading="lazy" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/assets/products/Jaw-crusher.jpg'"></div>
       <div class="listing-body">
         <div class="listing-meta">
           <span class="condition-badge new">Neuf</span>
@@ -554,7 +555,7 @@ footer{padding:10px 24px 8px;}
       </div>
     </div>
     <div class="listing-card" style="animation-delay:0.18s">
-      <div class="listing-photo-wrap" onclick="openLightbox('/assets/products/Twin-shaft-mixer250.jpg',this.querySelector('img').alt)"><img class="listing-photo" src="/assets/products/Twin-shaft-mixer250.jpg" alt="Malaxeur à béton continu à double arbre neuf, 250 TPH, prêt à installer" loading="lazy"></div>
+      <div class="listing-photo-wrap" onclick="openLightbox('/assets/products/Twin-shaft-mixer250.jpg',this.querySelector('img').alt)"><img class="listing-photo" src="/assets/products/cards/twin-shaft-mixer250-800.webp" srcset="/assets/products/cards/twin-shaft-mixer250-480.webp 480w, /assets/products/cards/twin-shaft-mixer250-800.webp 800w, /assets/products/cards/twin-shaft-mixer250-1200.webp 1200w" sizes="(max-width:767px) calc(100vw - 48px), (max-width:1100px) 46vw, 382px" width="800" height="800" alt="Malaxeur à béton continu à double arbre neuf, 250 TPH, prêt à installer" loading="lazy" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/assets/products/Twin-shaft-mixer250.jpg'"></div>
       <div class="listing-body">
         <div class="listing-meta">
           <span class="condition-badge new">Neuf</span>
@@ -566,7 +567,7 @@ footer{padding:10px 24px 8px;}
       </div>
     </div>
     <div class="listing-card" style="animation-delay:0.24s">
-      <div class="listing-photo-wrap" onclick="openLightbox('/assets/products/3-Deck Rinsing Screen.jpg',this.querySelector('img').alt)"><img class="listing-photo" src="/assets/products/3-Deck Rinsing Screen.jpg" alt="Crible vibrant de rinçage neuf à 3 étages avec rampes de pulvérisation, collecteur, moteur et châssis — 2024" loading="lazy"></div>
+      <div class="listing-photo-wrap" onclick="openLightbox('/assets/products/3-Deck Rinsing Screen.jpg',this.querySelector('img').alt)"><img class="listing-photo" src="/assets/products/cards/3-deck-rinsing-screen-800.webp" srcset="/assets/products/cards/3-deck-rinsing-screen-480.webp 480w, /assets/products/cards/3-deck-rinsing-screen-800.webp 800w, /assets/products/cards/3-deck-rinsing-screen-1200.webp 1200w" sizes="(max-width:767px) calc(100vw - 48px), (max-width:1100px) 46vw, 382px" width="800" height="800" alt="Crible vibrant de rinçage neuf à 3 étages avec rampes de pulvérisation, collecteur, moteur et châssis — 2024" loading="lazy" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/assets/products/3-Deck Rinsing Screen.jpg'"></div>
       <div class="listing-body">
         <div class="listing-meta">
           <span class="condition-badge new">Neuf</span>
@@ -578,7 +579,7 @@ footer{padding:10px 24px 8px;}
       </div>
     </div>
     <div class="listing-card" style="animation-delay:0.3s">
-      <div class="listing-photo-wrap" onclick="openLightbox('/assets/products/200SX-CPump.jpg',this.querySelector('img').alt)"><img class="listing-photo" src="/assets/products/200SX-CPump.jpg" alt="Pompe centrifuge 200SX à corps divisé et double aspiration, neuve, 300 m³/h, 150 m de hauteur, 2025 — Trinité" loading="lazy"></div>
+      <div class="listing-photo-wrap" onclick="openLightbox('/assets/products/200SX-CPump.jpg',this.querySelector('img').alt)"><img class="listing-photo" src="/assets/products/cards/200sx-cpump-800.webp" srcset="/assets/products/cards/200sx-cpump-480.webp 480w, /assets/products/cards/200sx-cpump-800.webp 800w, /assets/products/cards/200sx-cpump-1200.webp 1200w" sizes="(max-width:767px) calc(100vw - 48px), (max-width:1100px) 46vw, 382px" width="800" height="800" alt="Pompe centrifuge 200SX à corps divisé et double aspiration, neuve, 300 m³/h, 150 m de hauteur, 2025 — Trinité" loading="lazy" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/assets/products/200SX-CPump.jpg'"></div>
       <div class="listing-body">
         <div class="listing-meta">
           <span class="condition-badge new">Neuf</span>
@@ -590,7 +591,7 @@ footer{padding:10px 24px 8px;}
       </div>
     </div>
     <div class="listing-card" style="animation-delay:0.36s">
-      <div class="listing-photo-wrap" onclick="openLightbox('/assets/products/250SX-CPump.jpg',this.querySelector('img').alt)"><img class="listing-photo" src="/assets/products/250SX-CPump.jpg" alt="Pompe centrifuge 250SX à corps divisé et double aspiration, neuve, 460 m³/h, 15 m de hauteur, 2024 — Trinité" loading="lazy"></div>
+      <div class="listing-photo-wrap" onclick="openLightbox('/assets/products/250SX-CPump.jpg',this.querySelector('img').alt)"><img class="listing-photo" src="/assets/products/cards/250sx-cpump-800.webp" srcset="/assets/products/cards/250sx-cpump-480.webp 480w, /assets/products/cards/250sx-cpump-800.webp 800w, /assets/products/cards/250sx-cpump-1200.webp 1200w" sizes="(max-width:767px) calc(100vw - 48px), (max-width:1100px) 46vw, 382px" width="800" height="800" alt="Pompe centrifuge 250SX à corps divisé et double aspiration, neuve, 460 m³/h, 15 m de hauteur, 2024 — Trinité" loading="lazy" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/assets/products/250SX-CPump.jpg'"></div>
       <div class="listing-body">
         <div class="listing-meta">
           <span class="condition-badge new">Neuf</span>
@@ -688,12 +689,12 @@ footer{padding:10px 24px 8px;}
       <span aria-hidden="true">·</span>
       <a href="/fr/depot.html" lang="fr" hreflang="fr">Français</a></div>
     <div style="display:flex;gap:24px;align-items:center;flex-wrap:wrap;justify-content:center;">
-      <a href="tel:+18682309702" style="font-family:'Share Tech Mono',monospace;font-size:12px;color:#555;text-decoration:none;">(868) 230-9702</a>
+      <a href="tel:+18682309702" style="font-family:'Share Tech Mono','Share Tech Mono System',monospace;font-size:12px;color:#555;text-decoration:none;">(868) 230-9702</a>
       <span style="color:#ccc;">·</span>
-      <a href="#" id="email-link-footer" style="font-family:'Share Tech Mono',monospace;font-size:12px;color:#555;text-decoration:none;">qhub@q2m.io</a>
+      <a href="#" id="email-link-footer" style="font-family:'Share Tech Mono','Share Tech Mono System',monospace;font-size:12px;color:#555;text-decoration:none;">qhub@q2m.io</a>
     </div>
     <div class="footer-copy">© <span id="footer-year"></span> Q2 Machines. <span data-i18n="footer_rights">Tous droits réservés.</span></div>
-    <div lang="la" translate="no" style="font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;color:#999;letter-spacing:.5px;font-style:italic;">Gloria Patri, et Filio, et Spiritui Sancto. Amen</div>
+    <div lang="la" translate="no" style="font-family:'Barlow Condensed','Barlow Condensed Arial','Barlow Condensed Roboto',sans-serif;font-size:12px;font-weight:700;color:#999;letter-spacing:.5px;font-style:italic;">Gloria Patri, et Filio, et Spiritui Sancto. Amen</div>
   </div>
 </footer>
 
@@ -874,6 +875,8 @@ let currentFilter = 'all';
 
 // Photo addresses from the site root, so that they also work on /es/, /pt/, /nl/ and /fr/
 const fromRoot = (src) => (/^(\/|https?:)/.test(src) ? src : '/' + src);
+// Small WebP copies of a photo, made by scripts/build-listings.js; the enlarged view uses the original
+const cardPhoto = (src, width) => '/assets/products/cards/' + src.split('/').pop().replace(/\.\w+$/, '').toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-' + width + '.webp';
 function prepareListings(data) {
   return (Array.isArray(data) ? [...data].reverse() : []).map(item => ({
     ...item,
@@ -940,7 +943,7 @@ function listingsHtml(items) {
   return items.map((item, i) => `
     <div class="listing-card" style="animation-delay:${i * 0.06}s">
       ${item.photo
-        ? `<div class="listing-photo-wrap" onclick="openLightbox('${esc(item.photo)}',this.querySelector('img').alt)"><img class="listing-photo" src="${esc(item.photo)}" alt="${esc(local(item, 'alt') || local(item, 'title'))}" loading="lazy"></div>`
+        ? `<div class="listing-photo-wrap" onclick="openLightbox('${esc(item.photo)}',this.querySelector('img').alt)"><img class="listing-photo" src="${cardPhoto(item.photo, 800)}" srcset="${[480, 800, 1200].map(w => cardPhoto(item.photo, w) + ' ' + w + 'w').join(', ')}" sizes="(max-width:767px) calc(100vw - 48px), (max-width:1100px) 46vw, 382px" width="800" height="800" alt="${esc(local(item, 'alt') || local(item, 'title'))}" loading="lazy" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='${esc(item.photo)}'"></div>`
         : `<div class="listing-photo-placeholder"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#505050" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div>`}
       <div class="listing-body">
         <div class="listing-meta">

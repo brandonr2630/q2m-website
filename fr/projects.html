@@ -39,6 +39,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin="">
+<link rel="stylesheet" href="/assets/fonts.css">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&amp;family=Barlow+Condensed:ital,wght@0,300;0,400;0,600;0,700;0,800;0,900;1,700&amp;family=Barlow:wght@300;400;500;600&amp;family=Share+Tech+Mono&amp;display=swap">
 <noscript>
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Barlow+Condensed:ital,wght@0,300;0,400;0,600;0,700;0,800;0,900;1,700&family=Barlow:wght@300;400;500;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
@@ -220,7 +221,7 @@
 }
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
 html{scroll-behavior:smooth;overscroll-behavior-y:none;}
-body{background:var(--ink);color:var(--text);font-family:'Barlow',sans-serif;font-size:15px;overflow-x:hidden;overscroll-behavior-y:none;}
+body{background:var(--ink);color:var(--text);font-family:'Barlow','Barlow Arial','Barlow Roboto',sans-serif;font-size:15px;overflow-x:hidden;overscroll-behavior-y:none;}
 body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:0;opacity:0.4;}
 ::-webkit-scrollbar{width:4px;}::-webkit-scrollbar-track{background:var(--ink-2);}::-webkit-scrollbar-thumb{background:var(--gold-dark);}
 
@@ -249,11 +250,11 @@ nav.scrolled .nav-logo-mark,nav.scrolled .nav-logo-name{transition:all .3s;}
 .nav-logo-mark img{width:100%;height:100%;object-fit:contain;}
 .nav-logo-img{width:100%;height:100%;mix-blend-mode:multiply;}
 .nav-logo-text-wrap{display:flex;flex-direction:column;gap:10px;justify-content:space-between;align-self:flex-end;height:150px;}
-.nav-logo-name{font-family:'Oswald','Barlow Condensed',sans-serif;font-size:64px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);-webkit-text-stroke:1.5px var(--ink);paint-order:stroke fill;line-height:1;display:block;position:relative;}
+.nav-logo-name{font-family:'Oswald','Oswald Arial','Oswald Roboto',sans-serif;font-size:64px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);-webkit-text-stroke:1.5px var(--ink);paint-order:stroke fill;line-height:1;display:block;position:relative;}
 .nav-logo-name sup{font-size:0.65em;vertical-align:top;line-height:1;-webkit-text-stroke:1px var(--ink);position:relative;top:0;}
-.nav-logo-slogan{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--ink);opacity:.85;line-height:1;display:block;align-self:flex-end;margin-top:auto;}
+.nav-logo-slogan{font-family:'Barlow Condensed','Barlow Condensed Arial','Barlow Condensed Roboto',sans-serif;font-size:16px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--ink);opacity:.85;line-height:1;display:block;align-self:flex-end;margin-top:auto;}
 .nav-links{display:flex;align-items:center;gap:20px;list-style:none;flex-shrink:0;}
-.nav-links a{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--ink);text-decoration:none;transition:color .2s;position:relative;}
+.nav-links a{font-family:'Barlow Condensed','Barlow Condensed Arial','Barlow Condensed Roboto',sans-serif;font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--ink);text-decoration:none;transition:color .2s;position:relative;}
 .nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--gold);transition:width .2s;}
 .nav-links a:hover{color:var(--gold-dark);}
 .nav-links a:hover::after{width:100%;}
@@ -269,7 +270,7 @@ nav.scrolled .nav-logo-mark,nav.scrolled .nav-logo-name{transition:all .3s;}
 .lang-flag .fi{width:24px;height:18px;border-radius:2px;display:block;}
 .lang-flag:hover{transform:scale(1.2);opacity:1;}
 .lang-flag.active{opacity:1;outline:2px solid var(--gold-dark);border-radius:3px;}
-.lang-flag[data-abbr]::after{content:attr(data-abbr);position:absolute;top:-20px;left:50%;transform:translateX(-50%);font-family:'Share Tech Mono',monospace;font-size:9px;font-weight:700;color:var(--ink);letter-spacing:1px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .15s;}
+.lang-flag[data-abbr]::after{content:attr(data-abbr);position:absolute;top:-20px;left:50%;transform:translateX(-50%);font-family:'Share Tech Mono','Share Tech Mono System',monospace;font-size:9px;font-weight:700;color:var(--ink);letter-spacing:1px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .15s;}
 .lang-flag:hover[data-abbr]::after{opacity:1;}
 .mobile-lang-flags{display:flex;gap:16px;margin-top:8px;}
 .mobile-lang-flags .lang-flag{opacity:0.7;}
@@ -281,7 +282,7 @@ nav.scrolled .nav-logo-mark,nav.scrolled .nav-logo-name{transition:all .3s;}
 /* ── MOBILE MENU ── */
 .mobile-menu{display:none;position:fixed;inset:0;background:rgba(28,66,134,0.98);z-index:1001;flex-direction:column;align-items:center;justify-content:center;justify-content:safe center;gap:32px;overflow-y:auto;padding:64px 0 32px;}
 .mobile-menu.open{display:flex;}
-.mobile-menu a{font-family:'Barlow Condensed',sans-serif;font-size:36px;font-weight:800;letter-spacing:4px;text-transform:uppercase;color:var(--text-2);text-decoration:none;transition:color .2s;}
+.mobile-menu a{font-family:'Barlow Condensed','Barlow Condensed Arial','Barlow Condensed Roboto',sans-serif;font-size:36px;font-weight:800;letter-spacing:4px;text-transform:uppercase;color:var(--text-2);text-decoration:none;transition:color .2s;}
 .mobile-menu a:hover{color:var(--gold);}
 .mobile-close{position:fixed;top:20px;right:24px;z-index:1;background:none;border:none;color:var(--text-2);font-size:28px;cursor:pointer;padding:8px;}
 
@@ -290,11 +291,11 @@ nav.scrolled .nav-logo-mark,nav.scrolled .nav-logo-name{transition:all .3s;}
 
 /* ── PAGE HERO ── */
 .page-hero{padding:220px 60px 80px;position:relative;overflow:hidden;}
-.page-hero::after{content:'PROJECTS';position:absolute;bottom:-30px;right:-10px;font-family:'Oswald',sans-serif;font-size:clamp(100px,18vw,220px);font-weight:700;letter-spacing:-4px;color:var(--gold);opacity:0.04;line-height:1;pointer-events:none;user-select:none;}
+.page-hero::after{content:'PROJECTS';position:absolute;bottom:-30px;right:-10px;font-family:'Oswald','Oswald Arial','Oswald Roboto',sans-serif;font-size:clamp(100px,18vw,220px);font-weight:700;letter-spacing:-4px;color:var(--gold);opacity:0.04;line-height:1;pointer-events:none;user-select:none;}
 .page-hero-inner{max-width:1200px;margin:0 auto;position:relative;z-index:1;}
-.section-label{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:16px;display:flex;align-items:center;gap:10px;}
+.section-label{font-family:'Barlow Condensed','Barlow Condensed Arial','Barlow Condensed Roboto',sans-serif;font-size:11px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:16px;display:flex;align-items:center;gap:10px;}
 .section-label::before{content:'';width:30px;height:1px;background:var(--gold);}
-.page-hero h1{font-family:'Oswald',sans-serif;font-size:clamp(44px,7vw,80px);font-weight:700;letter-spacing:-1px;line-height:1.0;text-wrap:balance;margin-bottom:20px;}
+.page-hero h1{font-family:'Oswald','Oswald Arial','Oswald Roboto',sans-serif;font-size:clamp(44px,7vw,80px);font-weight:700;letter-spacing:-1px;line-height:1.0;text-wrap:balance;margin-bottom:20px;}
 .page-hero h1 span{color:var(--gold);}
 .page-hero p{font-size:17px;color:var(--text-2);max-width:620px;line-height:1.7;}
 
@@ -310,11 +311,11 @@ nav.scrolled .nav-logo-mark,nav.scrolled .nav-logo-name{transition:all .3s;}
 .projects-inner{max-width:1200px;margin:0 auto;}
 .proj-intro{font-size:15px;color:var(--text-2);max-width:760px;line-height:1.7;margin-bottom:40px;}
 .filter-bar{display:flex;align-items:center;gap:12px;margin-bottom:48px;flex-wrap:wrap;}
-.filter-label{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--ivory-buff);margin-right:4px;}
-.filter-btn{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:8px 20px;border:1px solid var(--text-3);color:var(--text-2);background:none;border-radius:2px;cursor:pointer;transition:all .2s;}
+.filter-label{font-family:'Barlow Condensed','Barlow Condensed Arial','Barlow Condensed Roboto',sans-serif;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--ivory-buff);margin-right:4px;}
+.filter-btn{font-family:'Barlow Condensed','Barlow Condensed Arial','Barlow Condensed Roboto',sans-serif;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:8px 20px;border:1px solid var(--text-3);color:var(--text-2);background:none;border-radius:2px;cursor:pointer;transition:all .2s;}
 .filter-btn:hover{border-color:var(--gold);color:var(--gold);}
 .filter-btn.active{background:var(--gold);border-color:var(--gold);color:var(--ink);}
-.filter-count{font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--ivory-buff);margin-left:auto;}
+.filter-count{font-family:'Share Tech Mono','Share Tech Mono System',monospace;font-size:11px;color:var(--ivory-buff);margin-left:auto;}
 .projects-grid{display:flex;flex-direction:column;gap:40px;}
 
 /* ── PROJECT CARD ── */
@@ -331,33 +332,33 @@ nav.scrolled .nav-logo-mark,nav.scrolled .nav-logo-name{transition:all .3s;}
 .card-carousel-slide{position:absolute;inset:0;opacity:0;transition:opacity .6s ease;pointer-events:none;}
 .card-carousel-slide.active{opacity:1;pointer-events:auto;}
 .card-carousel-slide img{width:100%;height:100%;object-fit:contain;display:block;}
-.slide-label{position:absolute;top:14px;right:16px;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:700;font-size:26px;letter-spacing:0.5px;color:var(--gold);text-shadow:0 1px 8px rgba(0,0,0,0.9);pointer-events:none;z-index:5;}
+.slide-label{position:absolute;top:14px;right:16px;font-family:'Barlow Condensed','Barlow Condensed Arial','Barlow Condensed Roboto',sans-serif;font-style:italic;font-weight:700;font-size:26px;letter-spacing:0.5px;color:var(--gold);text-shadow:0 1px 8px rgba(0,0,0,0.9);pointer-events:none;z-index:5;}
 .card-carousel-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:10;background:rgba(28,66,134,0.7);border:1px solid rgba(245,197,0,0.3);color:var(--text);font-size:18px;width:36px;height:36px;border-radius:2px;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;transition:all .2s ease;}
 .card-carousel:hover .card-carousel-arrow{opacity:0.8;}
 .card-carousel-arrow:hover{background:var(--gold);border-color:var(--gold);color:var(--ink);transform:translateY(-50%) scale(1.1);box-shadow:0 4px 12px rgba(245,197,0,0.3);}
 .card-carousel-arrow.prev{left:10px;}
 .card-carousel-arrow.next{right:10px;}
-.card-carousel-counter{position:absolute;bottom:10px;right:12px;font-family:'Share Tech Mono',monospace;font-size:11px;font-weight:600;color:var(--text-2);background:rgba(28,66,134,0.75);padding:6px 12px;border-radius:2px;z-index:10;pointer-events:none;letter-spacing:0.5px;opacity:0;transition:opacity .3s;}
+.card-carousel-counter{position:absolute;bottom:10px;right:12px;font-family:'Share Tech Mono','Share Tech Mono System',monospace;font-size:11px;font-weight:600;color:var(--text-2);background:rgba(28,66,134,0.75);padding:6px 12px;border-radius:2px;z-index:10;pointer-events:none;letter-spacing:0.5px;opacity:0;transition:opacity .3s;}
 .card-carousel:hover .card-carousel-counter{opacity:1;}
 .project-body{padding:40px 48px;flex:1;display:flex;flex-direction:column;justify-content:center;gap:0;}
 .project-specialisms{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;}
-.project-specialism-tag{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:4px 10px;border-radius:2px;}
+.project-specialism-tag{font-family:'Barlow Condensed','Barlow Condensed Arial','Barlow Condensed Roboto',sans-serif;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:4px 10px;border-radius:2px;}
 .project-specialisms.tier-1 .project-specialism-tag{font-size:13px;color:var(--gold);border:1px solid rgba(245,197,0,0.5);background:rgba(245,197,0,0.15);}
 .project-specialisms.tier-2 .project-specialism-tag{font-size:11px;color:#FFFFFF;border:1px solid rgba(255,255,255,0.3);background:rgba(255,255,255,0.08);}
 .project-specialisms.tier-3{gap:4px;margin-bottom:0;}
 .project-specialisms.tier-3 .project-specialism-tag{font-size:10px;color:var(--ivory-buff);border:1px solid rgba(128,128,128,0.3);background:rgba(128,128,128,0.1);padding:2px 6px;letter-spacing:1px;}
-.project-title{font-family:'Barlow Condensed',sans-serif;font-size:clamp(28px,3vw,40px);font-weight:700;letter-spacing:-0.3px;color:var(--text);line-height:1.1;text-wrap:balance;margin:20px 0 10px;}
-.project-location{font-family:'Share Tech Mono',monospace;font-size:12px;color:var(--ivory-buff);letter-spacing:1px;display:flex;align-items:center;gap:8px;margin-bottom:20px;}
+.project-title{font-family:'Barlow Condensed','Barlow Condensed Arial','Barlow Condensed Roboto',sans-serif;font-size:clamp(28px,3vw,40px);font-weight:700;letter-spacing:-0.3px;color:var(--text);line-height:1.1;text-wrap:balance;margin:20px 0 10px;}
+.project-location{font-family:'Share Tech Mono','Share Tech Mono System',monospace;font-size:12px;color:var(--ivory-buff);letter-spacing:1px;display:flex;align-items:center;gap:8px;margin-bottom:20px;}
 .project-location::before{content:'↳';color:var(--gold);font-size:14px;font-family:sans-serif;}
 .project-summary{font-size:14px;color:var(--text-2);line-height:1.7;flex:1;}
-.project-view-btn{margin-top:28px;font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:13px 20px;background:none;border:1px solid var(--gold);color:var(--gold);border-radius:2px;cursor:pointer;transition:all .2s;text-align:center;align-self:flex-start;min-width:200px;}
+.project-view-btn{margin-top:28px;font-family:'Barlow Condensed','Barlow Condensed Arial','Barlow Condensed Roboto',sans-serif;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:13px 20px;background:none;border:1px solid var(--gold);color:var(--gold);border-radius:2px;cursor:pointer;transition:all .2s;text-align:center;align-self:flex-start;min-width:200px;}
 .project-view-btn:hover{background:var(--gold);color:var(--ink);}
 
 /* ── STATES ── */
 .state-wrap{text-align:center;padding:80px 40px;}
 .state-wrap.bordered{border:1px dashed var(--text-3);border-radius:3px;}
 .state-icon{opacity:0.2;margin-bottom:24px;}
-.state-wrap h3{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:700;letter-spacing:1px;color:var(--text-2);margin-bottom:12px;}
+.state-wrap h3{font-family:'Barlow Condensed','Barlow Condensed Arial','Barlow Condensed Roboto',sans-serif;font-size:22px;font-weight:700;letter-spacing:1px;color:var(--text-2);margin-bottom:12px;}
 .state-wrap p{font-size:14px;color:var(--ivory-buff);line-height:1.6;}
 
 /* ── LIGHTBOX ── */
@@ -368,21 +369,21 @@ nav.scrolled .nav-logo-mark,nav.scrolled .nav-logo-name{transition:all .3s;}
 .lightbox-close{position:absolute;top:24px;right:28px;background:none;border:none;font-size:32px;color:var(--text-2);cursor:pointer;transition:color .2s;line-height:1;}
 .lightbox-close:hover{color:var(--gold);}
 .lightbox-caption{padding:0 40px 32px;text-align:center;}
-.lightbox-caption h3{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:700;letter-spacing:1px;color:var(--text);text-wrap:balance;margin-bottom:6px;}
+.lightbox-caption h3{font-family:'Barlow Condensed','Barlow Condensed Arial','Barlow Condensed Roboto',sans-serif;font-size:20px;font-weight:700;letter-spacing:1px;color:var(--text);text-wrap:balance;margin-bottom:6px;}
 .lightbox-caption p{font-size:13px;color:var(--text-2);line-height:1.6;max-width:640px;margin:0 auto;}
 .lightbox-nav{display:flex;gap:12px;justify-content:center;padding-bottom:8px;}
 .lightbox-nav-btn{background:none;border:1px solid var(--text-3);color:var(--text-2);font-size:20px;width:44px;height:44px;border-radius:2px;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;}
 .lightbox-nav-btn:hover{border-color:var(--gold);color:var(--gold);}
-.lightbox-counter{font-family:'Share Tech Mono',monospace;font-size:12px;font-weight:600;color:var(--text-2);align-self:center;min-width:60px;text-align:center;padding:4px 10px;background:rgba(28,66,134,0.6);border-radius:2px;letter-spacing:0.5px;}
+.lightbox-counter{font-family:'Share Tech Mono','Share Tech Mono System',monospace;font-size:12px;font-weight:600;color:var(--text-2);align-self:center;min-width:60px;text-align:center;padding:4px 10px;background:rgba(28,66,134,0.6);border-radius:2px;letter-spacing:0.5px;}
 
 /* ── CTA SECTION ── */
 .cta-section{background:var(--ink-2);border-top:1px solid var(--border);padding:80px 60px 90px;position:relative;z-index:1;}
 .cta-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
-.cta-headline{font-family:'Oswald',sans-serif;font-size:clamp(32px,4vw,52px);font-weight:700;letter-spacing:-0.5px;line-height:1.1;text-wrap:balance;margin-bottom:16px;}
+.cta-headline{font-family:'Oswald','Oswald Arial','Oswald Roboto',sans-serif;font-size:clamp(32px,4vw,52px);font-weight:700;letter-spacing:-0.5px;line-height:1.1;text-wrap:balance;margin-bottom:16px;}
 .cta-headline span{color:var(--gold);}
 .cta-sub{font-size:15px;color:var(--text-2);line-height:1.7;max-width:460px;}
 .cta-actions{display:flex;flex-direction:column;gap:16px;align-items:flex-start;}
-.cta-btn{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:16px 32px;border-radius:2px;cursor:pointer;transition:all .2s;text-decoration:none;display:inline-flex;align-items:center;gap:10px;}
+.cta-btn{font-family:'Barlow Condensed','Barlow Condensed Arial','Barlow Condensed Roboto',sans-serif;font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:16px 32px;border-radius:2px;cursor:pointer;transition:all .2s;text-decoration:none;display:inline-flex;align-items:center;gap:10px;}
 .cta-btn-primary{background:var(--gold);color:var(--ink);border:none;}
 .cta-btn-primary:hover{background:var(--gold-dark);}
 .cta-btn-secondary{background:none;color:var(--text-2);border:1px solid var(--text-3);}
@@ -395,13 +396,13 @@ footer{background:#F4F3EF;border-top:2px solid var(--gold);padding:16px 60px;pos
 .footer-logo-mark{width:120px;height:120px;background:transparent;border-radius:3px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
 .footer-logo-mark img{width:100%;height:100%;object-fit:contain;}
 .footer-logo-mark svg{width:100%;height:100%;mix-blend-mode:multiply;}
-.footer-name{font-family:'Oswald','Barlow Condensed',sans-serif;font-size:16px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gold-dark);line-height:1;}
-.footer-slogan{font-family:'Barlow Condensed',sans-serif;font-size:9px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--ink);opacity:.8;margin-top:3px;}
-.footer-copy{font-size:12px;color:#555555;font-family:'Share Tech Mono',monospace;}
+.footer-name{font-family:'Oswald','Oswald Arial','Oswald Roboto',sans-serif;font-size:16px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gold-dark);line-height:1;}
+.footer-slogan{font-family:'Barlow Condensed','Barlow Condensed Arial','Barlow Condensed Roboto',sans-serif;font-size:9px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--ink);opacity:.8;margin-top:3px;}
+.footer-copy{font-size:12px;color:#555555;font-family:'Share Tech Mono','Share Tech Mono System',monospace;}
 .footer-links{display:flex;gap:24px;list-style:none;flex-wrap:wrap;justify-content:center;}
-.footer-links a{font-size:12px;color:var(--ink);text-decoration:none;font-family:'Barlow Condensed',sans-serif;letter-spacing:1.5px;text-transform:uppercase;transition:color .2s;}
+.footer-links a{font-size:12px;color:var(--ink);text-decoration:none;font-family:'Barlow Condensed','Barlow Condensed Arial','Barlow Condensed Roboto',sans-serif;letter-spacing:1.5px;text-transform:uppercase;transition:color .2s;}
 .footer-langs { display:flex; gap:10px; flex-wrap:wrap; justify-content:center; align-items:center; font-size:12px; color:#999; }
-.footer-langs a { color:#555555; text-decoration:none; font-family:'Barlow Condensed',sans-serif; letter-spacing:1px; }
+.footer-langs a { color:#555555; text-decoration:none; font-family:'Barlow Condensed','Barlow Condensed Arial','Barlow Condensed Roboto',sans-serif; letter-spacing:1px; }
 .footer-langs a:hover { color:var(--gold-dark); }
 .footer-links a:hover{color:var(--gold-dark);}
 
@@ -587,12 +588,12 @@ footer{padding:10px 24px 8px;}
       <span aria-hidden="true">·</span>
       <a href="/fr/projects.html" lang="fr" hreflang="fr">Français</a></div>
     <div style="display:flex;gap:24px;align-items:center;flex-wrap:wrap;justify-content:center;">
-      <a href="tel:+18682309702" style="font-family:'Share Tech Mono',monospace;font-size:12px;color:#555;text-decoration:none;">(868) 230-9702</a>
+      <a href="tel:+18682309702" style="font-family:'Share Tech Mono','Share Tech Mono System',monospace;font-size:12px;color:#555;text-decoration:none;">(868) 230-9702</a>
       <span style="color:#ccc;">·</span>
-      <a href="mailto:qhub@q2m.io" style="font-family:'Share Tech Mono',monospace;font-size:12px;color:#555;text-decoration:none;">qhub@q2m.io</a>
+      <a href="mailto:qhub@q2m.io" style="font-family:'Share Tech Mono','Share Tech Mono System',monospace;font-size:12px;color:#555;text-decoration:none;">qhub@q2m.io</a>
     </div>
     <div class="footer-copy">© <span id="footer-year"></span> Q2 Machines. <span data-i18n="footer_rights">Tous droits réservés.</span></div>
-    <div lang="la" translate="no" style="font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;color:#999;letter-spacing:.5px;font-style:italic;">Gloria Patri, et Filio, et Spiritui Sancto. Amen</div>
+    <div lang="la" translate="no" style="font-family:'Barlow Condensed','Barlow Condensed Arial','Barlow Condensed Roboto',sans-serif;font-size:12px;font-weight:700;color:#999;letter-spacing:.5px;font-style:italic;">Gloria Patri, et Filio, et Spiritui Sancto. Amen</div>
   </div>
 </footer>
 

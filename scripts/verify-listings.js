@@ -12,7 +12,8 @@
 const fs      = require('fs');
 const path    = require('path');
 const cheerio = require('cheerio');
-const { renderCards } = require('./build-listings');
+const crypto  = require('crypto');
+const { renderCards, cardCopies, COPIES_LOG } = require('./build-listings');
 
 const ROOT     = path.resolve(__dirname, '..');
 const listings = require('../listings.json');
@@ -46,6 +47,15 @@ for (const [name, page] of Object.entries(PAGES)) {
     check(`${file}: cards are up to date`, $('#' + fresh.grid).html() === cheerio.load(`<div id="x">${fresh.html}</div>`)('#x').html());
     check(`${file}: count is up to date`, $('#filter-count').text() === fresh.count);
   }
+}
+
+const madeFrom = JSON.parse(fs.readFileSync(COPIES_LOG, 'utf-8'));
+const copies   = cardCopies();
+check('3 card copies per depot photo', copies.length === listings.filter(item => item.photo).length * 3);
+check('card copies have different names', new Set(copies.map(c => c.copy)).size === new Set(copies.map(c => c.photo + c.width)).size);
+for (const { photo, copy } of copies) {
+  check(`${copy} exists`, fs.existsSync(path.join(ROOT, copy)));
+  check(`${copy} is up to date`, madeFrom[photo] === crypto.createHash('sha1').update(fs.readFileSync(path.join(ROOT, photo))).digest('hex'));
 }
 
 console.log(`${passed} passed, ${failed} failed`);
