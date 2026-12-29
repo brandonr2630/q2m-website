@@ -100,7 +100,7 @@ function pageText(page, code) {
   return {
     title: `${n.name[code]} — ${UI.products[code]} | Q2 Machines`,
     description: n.description[code],
-    h1Html: esc(n.name[code]),
+    h1Html: esc(n.article ? n.article[code].h1 : n.name[code]),
     lead: n.intro ? n.intro[code] : n.description[code],
   };
 }
@@ -477,6 +477,7 @@ function hubDefs(lang, n) {
   }).replace(/</g, '\\u003c');
 }
 
+const { FIGURES } = require('./products-bushings-intro');
 const { GEARBOX } = require('./products-gear-intro');
 const GEARBOX_JS = fs.readFileSync(path.join(__dirname, 'products-gearbox.js'), 'utf-8').replace(/\r\n/g, '\n').trim();
 if (/<\/script/i.test(GEARBOX_JS)) throw new Error('products-gearbox.js must not contain "</script"');
@@ -824,6 +825,43 @@ function narrativeHtml(code, nar, node) {
       </section>`;
 }
 
+// Category article (Bushings & Hubs): the parts of products-bushings-intro.js in order; each heading opens a section
+function articleHtml(code, art) {
+  const rich = (t) => esc(t).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\*(.+?)\*/g, '<em>$1</em>');
+  let open = false;
+  const html = art.body.map((b) => {
+    if (typeof b === 'string') return `
+        <p class="cat-intro cat-narr">${rich(b)}</p>`;
+    if (b.h) {
+      const end = open ? `
+      </section>` : '';
+      open = true;
+      return `${end}
+      <section class="content-block cat-topic">
+        <h2>${esc(b.h)}</h2>`;
+    }
+    if (b.ul) return `
+        <ul class="size-list art-list">${b.ul.map((t) => `
+          <li>${rich(t)}</li>`).join('')}
+        </ul>`;
+    if (b.table) return `
+        <table class="geom-table art-table">
+          <thead><tr>${b.table[0].map((t) => `<th scope="col">${esc(t)}</th>`).join('')}</tr></thead>
+          <tbody>${b.table.slice(1).map(([a, ...r]) => `
+            <tr><th scope="row">${esc(a)}</th>${r.map((t) => `<td>${esc(t)}</td>`).join('')}</tr>`).join('')}
+          </tbody>
+        </table>`;
+    const f = FIGURES[b.fig];
+    return `
+        <figure class="art-fig">
+          <div class="art-scroll" tabindex="0" role="region" aria-label="${attr(b.caption)}"><img src="/assets/products/shaft-bushings/${f.file}${code === 'en' ? '' : `-${code}`}.svg" width="${f.w}" height="${f.h}" alt="${attr(b.alt)}" loading="lazy" decoding="async"></div>
+          <figcaption>${esc(b.caption)}</figcaption>
+        </figure>`;
+  }).join('');
+  return html + (open ? `
+      </section>` : '');
+}
+
 function listingHtml(lang, page) {
   const code = lang.code;
   const p = pageText(page, code);
@@ -834,10 +872,12 @@ function listingHtml(lang, page) {
       <div class="tiles-first">${page.node && page.node.filterGrid ? `
       <div class="spec-filter-slot"></div>${groupsHtml(lang, page.node)}` : tilesHtml(lang, nodeId(page))}
       </div>`);
+  const art = page.node && page.node.article && page.node.article[code];
   parts.push(`
       <h1>${p.h1Html}</h1>
-      <p class="cat-intro${nar ? ' cat-wide' : ''}">${esc(p.lead)}</p>`);
+      <p class="cat-intro${nar || art ? ' cat-wide' : ''}">${esc(p.lead)}</p>`);
   if (nar) parts.push(narrativeHtml(code, nar, page.node));
+  if (art) parts.push(articleHtml(code, art));
   if (page.kind === 'hub') parts.push(`
       <div class="cat-note">
         <p>${esc(HUB[code].moreLine)}</p>
@@ -887,6 +927,16 @@ const PRODUCTS_CSS = `
 .products-page .cat-ratio h2,.products-page .cat-svc h2,.products-page .cat-topic h2,.products-page .cat-sizing h2{margin-top:36px;}
 .products-page .size-list{margin:0 0 32px;padding-left:20px;color:var(--text-2);font-size:15px;line-height:1.7;}
 .products-page .size-list li{margin-bottom:4px;}
+.products-page .art-list{margin:0 0 18px;font-size:16px;}
+.products-page .art-list strong,.products-page .cat-narr strong{color:var(--text);}
+.products-page .art-table{max-width:560px;margin:0 0 18px;border:1px solid var(--border);}
+.products-page .art-fig{margin:24px 0 28px;padding:16px;background:#fff;border:1px solid var(--border);}
+.products-page .art-scroll{overflow-x:auto;}
+.products-page .art-scroll:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
+.products-page .art-fig img{display:block;width:100%;height:auto;min-width:640px;}
+.products-page .art-fig figcaption{color:#444;font-size:13px;line-height:1.45;margin-top:10px;}
+.products-page .art-table td{white-space:nowrap;}
+@media(max-width:599px){.products-page .art-fig{padding:10px;}.products-page .geom-table.art-table{font-size:14px;}.products-page .geom-table.art-table th,.products-page .geom-table.art-table td{padding:8px;}}
 .products-page .gbx{margin:28px 0 36px;padding:12px;background:var(--ink-3);border:1px solid var(--border);border-radius:2px;max-width:860px;}
 .products-page .gbx[hidden]{display:none;}
 .products-page .gbx-stage{position:relative;height:440px;overflow:hidden;border:1px solid var(--border);background:radial-gradient(ellipse at 50% 35%,#1c4286,#0f2650);touch-action:pan-y;}

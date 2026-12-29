@@ -510,6 +510,14 @@ for (const cat of PL.pn.filter((n) => n.filterGrid)) {
     check($('.prod-rail').children().length === 0 && $('.tiles-first > .spec-filter-slot').length === 1, `${e.file}: the rail must be empty and the grid needs one .spec-filter-slot`);
     check($('script:not([type])').filter((_, el) => ($(el).html() || '').replace(/\r\n/g, '\n').trim() === FACET_SRC).length === 1, `${e.file}: filter script not inlined once`);
     check(swaps($), `${e.file}: products-swap.js missing or before the filter`);
+    // The article under the tiles, complete, with the drawings of this language
+    const art = cat.article[e.lang];
+    const plain = (t) => t.replace(/\*/g, '');
+    const said = $('.prod-main').text();
+    const parts = art.body.flatMap((b) => (typeof b === 'string' ? [b] : b.h ? [b.h] : b.ul || (b.table ? b.table.flat() : [b.caption]))).concat(art.p1);
+    const lost = parts.filter((t) => !said.includes(plain(t)));
+    check($('.prod-main h1').text() === art.h1 && lost.length === 0, `${e.file}: article text missing: ${lost.slice(0, 2).join(' / ')}`);
+    check($('.art-fig img').map((_, el) => $(el).attr('src')).get().join() === ['assembly', 'parts'].map((k) => `/assets/products/shaft-bushings/bushing-${k}${e.lang === 'en' ? '' : `-${e.lang}`}.svg`).join(), `${e.file}: article drawings`);
     const label = (n) => n.specs.facets.typeLabel;
     const tiles = $('.tiles > li[data-size]').map((_, el) => `${$(el).attr('data-size')} ${$(el).find('a').attr('href')}`).get();
     check(tiles.join() === sizes.map((n) => `${label(n)} ${urlOf(n.id, e.lang)}`).join(), `${e.file}: grid tiles do not match the sizes`);
@@ -699,7 +707,7 @@ SECTION = 'i18n';
     const body = $('body').clone();
     body.find('script, style, noscript, .footer-langs').remove();
     const attrs = $('[alt],[aria-label],[title],[placeholder]').map((_, el) => ['alt', 'aria-label', 'title', 'placeholder'].map((a) => $(el).attr(a) || '').join(' | ')).get().join(' | ');
-    const text = `${body.text().replace(/\s+/g, ' ')} | ${attrs} | ${$('title').text()} | ${$('meta[name="description"]').attr('content') || ''}`;
+    const text = `${body.text().replace(/\s+/g, ' ')} | ${attrs} | ${$('title').text()} | ${$('meta[name="description"]').attr('content') || ''}`.replace(/Taper-Lock/g, '');   // trade name, the same in every language
     const hits = [];
     for (const { key, m } of strings) {
       const en = m.en;
