@@ -24,9 +24,9 @@ const UI = {
   crumb_home: { en: 'Home', es: 'Inicio', pt: 'Início', nl: 'Home', fr: 'Accueil' },
   request_quote: { en: 'Request a quote', es: 'Solicitar cotización', pt: 'Solicitar orçamento', nl: 'Offerte aanvragen', fr: 'Demander un devis' },
   datasheet_download: { en: 'Download data sheet', es: 'Descargar ficha técnica', pt: 'Baixar ficha técnica', nl: 'Datasheet downloaden', fr: 'Télécharger la fiche technique' }, // native review (nl, fr)
-  filter_models: { en: 'Filter models', es: 'Filtrar modelos', pt: 'Filtrar modelos', nl: 'Modellen filteren', fr: 'Filtrer les modèles' },
+  filter_models: { en: 'Filter By', es: 'Filtrar por', pt: 'Filtrar por', nl: 'Filteren op', fr: 'Filtrer par' }, // native review (nl, fr)
   filter_all: { en: 'All', es: 'Todos', pt: 'Todos', nl: 'Alle', fr: 'Tous' },
-  filter_clear: { en: 'Clear filters', es: 'Borrar filtros', pt: 'Limpar filtros', nl: 'Filters wissen', fr: 'Effacer les filtres' },
+  filter_clear: { en: 'Clear All', es: 'Borrar todo', pt: 'Limpar tudo', nl: 'Alles wissen', fr: 'Tout effacer' }, // native review (nl, fr)
   filter_count: { en: 'Showing {n} of {total} models', es: 'Mostrando {n} de {total} modelos', pt: 'Mostrando {n} de {total} modelos', nl: '{n} van {total} modellen getoond', fr: '{n} modèles sur {total} affichés' },
   filter_none: { en: 'No models match these filters.', es: 'Ningún modelo coincide con estos filtros.', pt: 'Nenhum modelo corresponde a estes filtros.', nl: 'Geen modellen voldoen aan deze filters.', fr: 'Aucun modèle ne correspond à ces filtres.' },
   col_datasheet: { en: 'Product Data Sheet', es: 'Ficha técnica del producto', pt: 'Ficha técnica do produto', nl: 'Productdatasheet', fr: 'Fiche technique du produit' }, // native review
@@ -49,7 +49,7 @@ const UI = {
   // new for Task 5: heading of the spec-table section (#specs)
   specs_heading: { en: 'Specifications', es: 'Especificaciones', pt: 'Especificações', nl: 'Specificaties', fr: 'Caractéristiques techniques' },
   // new for Task 6: visible labels of the min/max number inputs, and the active-filter count in the
-  // "Filter models" summary (written as "label: n" to avoid plural forms)
+  // "Filter By" summary (written as "label: n" to avoid plural forms)
   filter_min: { en: 'Min', es: 'Mín.', pt: 'Mín.', nl: 'Min.', fr: 'Min.' }, // native review (nl, fr)
   filter_max: { en: 'Max', es: 'Máx.', pt: 'Máx.', nl: 'Max.', fr: 'Max.' }, // native review (nl, fr)
   filter_active: { en: 'active: {n}', es: 'activos: {n}', pt: 'ativos: {n}', nl: 'actief: {n}', fr: 'actifs : {n}' }, // native review (nl, fr)

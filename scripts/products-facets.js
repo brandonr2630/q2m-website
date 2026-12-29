@@ -97,11 +97,20 @@
     return el('span', t.on ? { class: 'facet-v on', 'aria-current': current, text: t.label } : { class: 'facet-v off', role: 'link', 'aria-disabled': 'true', text: t.label });
   }
   function group(id, title, items, cls) { return facet(id, title, [el('div', { class: 'facet-list ' + (cls || 'facet-types facet-wide') }, items.map(function (t) { return fixed(t, 'true'); }))]); }
+  // Clear All: shown in the heading row while a filter is on. A size page or the hub page is itself a choice (home: the address
+  // of the page where the filter starts), so there it always shows and leads back to that page.
+  function clearer(D, cls, reset) {
+    var c = el(D.home ? 'a' : 'button', { class: 'filters-clear' + cls, text: D.strings.clear });
+    if (D.home) c.setAttribute('href', D.home);
+    else { c.setAttribute('type', 'button'); c.addEventListener('click', reset); }
+    return c;
+  }
   // Desktop (>= 900 px): open, in the rail. Phones: closed disclosure above the results; its badge counts the filters.
-  function mount(box) {
+  function mount(box, clear) {
+    var wrap = el('div', { class: 'filters-box' }, [clear, box]);
     var rail = document.querySelector('.prod-rail'), slot = document.querySelector('.spec-filter-slot');
     var mq = window.matchMedia('(min-width: 900px)');
-    function place() { (mq.matches && rail ? rail : slot).appendChild(box); if (mq.matches) box.open = true; }
+    function place() { (mq.matches && rail ? rail : slot).appendChild(wrap); if (mq.matches) box.open = true; }
     if (mq.addEventListener) mq.addEventListener('change', place); else mq.addListener(place);
     place();
     return function () { if (mq.removeEventListener) mq.removeEventListener('change', place); else mq.removeListener(place); };
@@ -111,7 +120,7 @@
   function pick(D) {
     var S = D.strings, col = { key: 'size', options: D.sizes.filter(function (s) { return s.live; }).map(function (s) { return s.label; }) }, cols = [col];
     var trs = [].slice.call(document.querySelectorAll('.hub-scroll tr[data-size]')), st;
-    var clear = el('button', { type: 'button', class: 'facet-clear', text: S.clear }), badge = el('span', { class: 'filters-n' }), btns = [];
+    var badge = el('span', { class: 'filters-n' }), btns = [];
     var sizes = D.sizes.map(function (s) {
       if (!s.live) return fixed(s);
       var b = el('button', { type: 'button', class: 'facet-v', text: s.label });
@@ -132,17 +141,14 @@
         b.setAttribute('aria-pressed', String(sel));
         b.setAttribute('class', 'facet-v' + (sel ? ' on' : ''));
       });
-      clear.disabled = !on;
       badge.textContent = on || '';
       var q = withState(location.search, st, cols);
       if (q !== location.search) history.replaceState(history.state, '', location.pathname + q + location.hash);
     }
-    clear.addEventListener('click', function () { apply({}); btns[0].focus(); });
     var stop = mount(el('details', { class: 'filters facets' }, [el('summary', {}, [document.createTextNode(S.models + ' '), badge]), el('div', { class: 'filters-body' }, [
-      el('div', { class: 'facet-top' }, [el('span'), clear]),
       group('fc-bushing', S.bushing, D.groups.bushing, 'facet-kind'), group('fc-units', S.units, D.groups.units), group('fc-type', S.type, D.groups.type),
       facet('fc-size', S.size, [el('div', { class: 'facet-list facet-types' }, sizes)])
-    ])]));
+    ])]), clearer(D, ' filters-all'));
     apply(parseQuery(location.search, cols));
     window.q2mReveal = reveal;
     reveal();
@@ -170,9 +176,9 @@
       : trs.map(function (r) { return cols.map(function (c) { return r.getAttribute('data-' + c.key); }); });
     var total = grid ? shown.length : rows.length;
     var count = el('p', { class: 'filters-count', role: 'status', 'aria-live': 'polite' });
-    var clear = el('button', { type: 'button', class: 'facet-clear', text: S.clear });
+    var clear = clearer(D, ' filters-all', reset);
     var badge = el('span', { class: 'filters-n' });
-    var body = el('div', { class: 'filters-body' }, [el('div', { class: 'facet-top' }, [count, clear])]);
+    var body = el('div', { class: 'filters-body' }, [count]);
     var links = D.types.map(function (t) {
       return t.rows ? el('a', { class: 'facet-v', href: t.href, text: t.label }) : fixed(t, 'page');
     });
@@ -220,7 +226,7 @@
       scrollers.forEach(function (s) { io.observe(s); });
     }
     var box = el('details', { class: 'filters facets' }, [el('summary', {}, [document.createTextNode(S.models + ' '), badge]), body]);
-    var clear2 = el('button', { type: 'button', class: 'filters-clear', text: S.clear });
+    var clear2 = clearer(D, '', reset);
     var msg = [el('span', { text: S.none + ' ' }), clear2];
     var none = grid ? el('div', { class: 'tiles-none', hidden: '' }, msg)
       : el('tr', { class: 'spec-none', hidden: '' }, [el('td', { colspan: String(table.tHead.rows[0].cells.length) }, msg)]);
@@ -278,7 +284,7 @@
       D.types.forEach(function (t, i) { if (t.rows) point(links[i], firstMatch([t.label], (st.kind || [])[0] === 'hubs' ? hubs : D.types, st, cols)); });
       (D.groups.type || []).forEach(function (t, i) { if (t.sizes) point(typeLinks[i], firstMatch(t.sizes, D.types, st, cols)); });
       none.hidden = n > 0;
-      clear.disabled = !a;
+      clear.hidden = !a && !D.home;
       badge.textContent = a ? S.active.replace('{n}', a) : '';
       go.textContent = S.results.replace('{n}', n) + ' \u2193';
       go.setAttribute('class', 'facet-go' + (a ? ' on' : ''));
@@ -287,11 +293,10 @@
       if (q !== withState(location.search, parseQuery(location.search, cols), cols)) history.replaceState(history.state, '', location.pathname + q + location.hash);
     }
     function reset() { apply({}); box.open = true; lists[0].btns[0].focus(); }
-    clear.addEventListener('click', reset); clear2.addEventListener('click', reset);
 
     if (sections[1]) sections[0].parentNode.insertBefore(document.querySelector('.spec-filter-slot'), sections[0]);   // stays in view when the inch section is hidden
     apply(parseQuery(location.search, cols));
-    var unmount = mount(box);
+    var unmount = mount(box, clear);
     return function () {   // before the content is exchanged (products-swap.js)
       if (io) io.disconnect();
       unmount();

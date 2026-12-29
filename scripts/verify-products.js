@@ -299,6 +299,7 @@ for (const fam of PN.filter((n) => n.specs && n.specs.rows && n.specs.rows.lengt
         check(d.label === label, `${file}: filter label for ${d.key} is "${d.label}", expected "${label}"`);
       });
       if (fam.specs.facets) {
+        check(defs.home === T.nodeUrl(PN, fam.parent, lang), `${file}: Clear All must lead to the page where the filter starts`);
         check(defs.strings.bushing === UI.facet_bushing[lang] && defs.strings.type === UI.facet_type[lang] && defs.strings.size === UI.facet_class[lang] && defs.strings.more === UI.facet_more[lang] && defs.strings.results === UI.facet_results[lang], `${file}: list filter strings not translated`);
         const sib = PN.filter((x) => x.parent === fam.parent && x.specs && x.specs.facets);
         check(JSON.stringify(defs.groups) === JSON.stringify({ bushing: [{ label: UI.facet_qd[lang], on: true }, { label: UI.facet_taper[lang] }, { label: UI.facet_hubs[lang], href: `${T.nodeUrl(PN, 'qd-hubs', lang)}${fam.hubSize ? `?size=${fam.hubSize}` : ''}` }], type: [['JA', 'SH', 'SDS', 'SD', 'SK', 'SF', 'E', 'F', 'J'], ['M', 'N', 'P'], []].map((sizes, i) => ({ label: `${UI.facet_type[lang]} ${i + 1}`, ...(sizes.includes(fam.specs.facets.typeLabel) ? { on: true } : sizes.length && { sizes }) })) }), `${file}: filter groups wrong`);
@@ -555,7 +556,7 @@ for (const hub of PL.pn.filter((n) => n.hubs)) {
     check(!/\d mm\b/.test($('.prod-main').text()), `${e.file}: hub dimensions are in inches only (owner rule)`);
     let d = null;
     try { d = JSON.parse($('script#filter-defs').html()); } catch (err) { /* reported below */ }
-    check(!!d && d.pick === true && d.sizes.filter((s) => s.live).map((s) => s.label).join() === sizes.join() && d.sizes.length === 14, `${e.file}: size list of the filter`);
+    check(!!d && d.pick === true && d.home === urlOf(hub.parent, e.lang) && d.sizes.filter((s) => s.live).map((s) => s.label).join() === sizes.join() && d.sizes.length === 14, `${e.file}: size list of the filter`);
     check(!!d && JSON.stringify(d.groups.bushing) === JSON.stringify([{ label: UI.facet_qd[e.lang], href: `${urlOf(hub.parent, e.lang)}?kind=qd` }, { label: UI.facet_taper[e.lang] }, { label: UI.facet_hubs[e.lang], on: true }]), `${e.file}: first filter list`);
     check(swaps($) && $('.prod-rail').children().length === 0 && $('.spec-filter-slot').length === 1, `${e.file}: filter scripts or their places`);
   }

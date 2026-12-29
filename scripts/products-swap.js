@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   if (!window.fetch || !window.DOMParser || !history.pushState || !window.q2mFilter) return;
-  var LINKS = '.facets a[href], .tile-groups a[href], a.swap-link';
+  var LINKS = '.facets a[href], a.filters-clear, .tile-groups a[href], a.swap-link';
   var pages = {}, shown = location.pathname, turn = 0;
 
   function page(path) {
@@ -56,7 +56,7 @@
         if (push && !stay) window.scrollTo({ top: 0, behavior: 'instant' });
         if (window.q2mReveal) window.q2mReveal();   // the hub size chosen
         // The link that was used is gone: keyboard and screen reader users go on from the chosen size
-        var current = next.querySelector('.facet-v[aria-current="page"]') || next.querySelector('.facet-v[aria-pressed="true"]') || next.querySelector('.facet-v.on');
+        var current = next.querySelector('.facet-v[aria-current="page"]') || next.querySelector('.facet-v[aria-pressed="true"]') || next.querySelector('.facet-v.on') || next.querySelector('button.facet-v');
         if (push && current) { if (current.tagName !== 'BUTTON') current.setAttribute('tabindex', '-1'); current.focus({ preventScroll: true }); }
       });
     }).catch(function () { if (mine === turn) { if (push) location.assign(url.href); else location.reload(); } });

@@ -80,10 +80,10 @@
       body.appendChild(el('fieldset', { class: 'f-range' }, [el('legend', { text: name }), pair]));
     });
     var count = el('p', { class: 'filters-count', role: 'status', 'aria-live': 'polite' });
-    var clear = el('button', { type: 'button', class: 'filters-clear', text: S.clear });
+    var clear = el('button', { type: 'button', class: 'filters-clear filters-all', text: S.clear });
     var badge = el('span', { class: 'filters-n' });
-    body.appendChild(count); body.appendChild(clear);
-    var box = el('details', { class: 'filters' }, [el('summary', {}, [document.createTextNode(S.models + ' '), badge]), body]);
+    body.appendChild(count);
+    var box = el('details', { class: 'filters' }, [el('summary', {}, [document.createTextNode(S.models + ' '), badge]), body]), wrap = el('div', { class: 'filters-box' }, [clear, box]);
     var clear2 = el('button', { type: 'button', class: 'filters-clear', text: S.clear });
     var none = el('tr', { class: 'spec-none', hidden: '' }, [el('td', { colspan: String(table.tHead.rows[0].cells.length) }, [el('span', { text: S.none + ' ' }), clear2])]);
     table.appendChild(el('tbody', { class: 'spec-none-body' }, [none]));
@@ -100,7 +100,7 @@
       var n = 0, a = activeCount(st, cols);
       rows.forEach(function (r) { var ok = matches(function (k) { return r.getAttribute('data-' + k); }, st, cols); r.hidden = !ok; if (ok) n++; });
       none.hidden = n > 0;
-      clear.disabled = !a;
+      clear.hidden = !a;
       badge.textContent = a ? fill(S.active, { n: a }) : '';
       var q = toQuery(st, cols); // URL rewritten only on change
       if (q !== last) { last = q; history.replaceState(history.state, '', location.pathname + withQuery(location.search, q, cols) + location.hash); }
@@ -116,7 +116,7 @@
     // Desktop (>= 900 px): open, in the rail. Phones: closed disclosure above the table.
     var rail = document.querySelector('.prod-rail'), slot = document.querySelector('.spec-filter-slot');
     var mq = window.matchMedia('(min-width: 900px)');
-    function place() { (mq.matches && rail ? rail : slot).appendChild(box); if (mq.matches) box.open = true; }
+    function place() { (mq.matches && rail ? rail : slot).appendChild(wrap); if (mq.matches) box.open = true; }
     if (mq.addEventListener) mq.addEventListener('change', place); else mq.addListener(place);
 
     var st = parseQuery(location.search, cols), last = toQuery(st, cols);

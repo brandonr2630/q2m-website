@@ -7,7 +7,7 @@
  * Column definitions and strings come from the built English family page's #filter-defs; rows
  * carry the data file's values as data-* attributes, like the real table.
  *
- * Covers: rows hidden with the hidden attribute, the Clear button disabling itself, the debounced
+ * Covers: rows hidden with the hidden attribute, the Clear All button shown only while a filter is on, the debounced
  * count text, the URL round trip on reload, non-filter query parameters and the hash kept on
  * replaceState, no URL rewrite on load, and reset() opening the closed phone disclosure.
  *
@@ -110,7 +110,7 @@ function load(search, hash, desktop) {
   vm.runInNewContext(SRC, ctx, { filename: 'products-filters.js' });
 
   const box = walk(rail, (e) => e.tagName === 'DETAILS').concat(walk(slot, (e) => e.tagName === 'DETAILS'))[0];
-  const all = (cls) => byClass(box, cls).concat(byClass(table, cls));
+  const all = (cls) => byClass(box.parentNode, cls).concat(byClass(table, cls));
   return {
     doc, table, rail, slot, box, urls, location,
     rows: tbody.children,
@@ -136,12 +136,12 @@ function t(name, fn) {
 }
 
 // ── load ───────────────────────────────────────────────────
-t('load with no query: all rows shown, Clear disabled, closed on phones, URL untouched', () => {
+t('load with no query: all rows shown, Clear All hidden, closed on phones, URL untouched', () => {
   const p = load('?utm_source=news', '#specs', false);
   assert.strictEqual(p.visible().length, 280);
   assert.strictEqual(p.hiddenAttr(), 0);
-  assert.ok(p.box.parentNode === p.slot && p.box.open === false);
-  assert.ok(p.clears().length >= 1 && p.clears()[0].disabled === true);
+  assert.ok(p.box.parentNode.parentNode === p.slot && p.box.open === false);
+  assert.ok(p.clears().length >= 1 && p.clears()[0].hidden === true);
   assert.strictEqual(p.count(), COUNT(280));
   assert.deepStrictEqual(p.urls, [], 'replaceState must not be called when the filter state is empty and unchanged');
   assert.strictEqual(p.url(), `${PATHNAME}?utm_source=news#specs`);
@@ -149,7 +149,7 @@ t('load with no query: all rows shown, Clear disabled, closed on phones, URL unt
 t('load with a plain URL: no replaceState at all', () => {
   const p = load('', '', true);
   assert.deepStrictEqual(p.urls, []);
-  assert.ok(p.box.parentNode === p.rail && p.box.open === true);
+  assert.ok(p.box.parentNode.parentNode === p.rail && p.box.open === true);
 });
 t('load with ?size=105&utm_source=x#specs: 35 rows, hidden attribute on the rest, URL untouched', () => {
   const p = load('?size=105&utm_source=x', '#specs', false);
@@ -157,7 +157,7 @@ t('load with ?size=105&utm_source=x#specs: 35 rows, hidden attribute on the rest
   assert.strictEqual(p.hiddenAttr(), 280 - 35);
   assert.strictEqual(p.input('f-size').value, '105');
   assert.strictEqual(p.box.open, true, 'active filters open the phone disclosure');
-  assert.strictEqual(p.clears()[0].disabled, false);
+  assert.strictEqual(p.clears()[0].hidden, false);
   assert.strictEqual(p.count(), COUNT(35), 'count is said at once on load');
   assert.deepStrictEqual(p.urls, []);
 });
@@ -181,17 +181,17 @@ t('typing an unparsable number leaves that bound out of the URL', () => {
   const p = load('', '', true);
   set(p, 'f-kw-min', 'abc');
   assert.strictEqual(p.visible().length, 280);
-  assert.strictEqual(p.clears()[0].disabled, true);
+  assert.strictEqual(p.clears()[0].hidden, true);
 });
 
 // ── clear ──────────────────────────────────────────────────
-t('Clear: all rows back, Clear disables itself, filter params dropped, others kept, focus on the first control', () => {
+t('Clear: all rows back, Clear All hides itself, filter params dropped, others kept, focus on the first control', () => {
   const p = load('?size=105&kw-min=5&utm_medium=email', '#x', true);
   const clear = p.clears()[0];
   clear.click();
   assert.strictEqual(p.visible().length, 280);
   assert.strictEqual(p.hiddenAttr(), 0);
-  assert.strictEqual(clear.disabled, true);
+  assert.strictEqual(clear.hidden, true);
   assert.strictEqual(p.input('f-size').value, '');
   assert.strictEqual(p.input('f-kw-min').value, '');
   assert.strictEqual(p.url(), `${PATHNAME}?utm_medium=email#x`);
