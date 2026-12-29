@@ -153,7 +153,7 @@ const NODES = [
     copy: {
     "en": {
       "label": "Products",
-      "title": "Shaft Mount Gear Reducers – OCR Reducers - RP Series — Trinidad | Q2 Machines",
+      "title": "OCR RP Shaft Mount Gear Reducers — Trinidad | Q2 Machines",
       "description": "Q2 Machines is the authorised agent for OCR RP Series shaft-mounted gear reducers: 8 sizes, 0.6–155 kW, up to 11,280 Nm. Supplied from Trinidad.",
       "h1Html": "Shaft Mount Gear Reducers<br><span>OCR Reducers - RP Series</span>",
       "lead": "The RP Series shaft-mounted reducers are built for conveyors, screw conveyors, elevators, mixers and crushers, and are supplied and supported by our team.",
@@ -221,7 +221,7 @@ const NODES = [
     },
     "es": {
       "label": "Productos",
-      "title": "Reductores Montados en Eje – Reductores OCR - Serie RP — Trinidad | Q2 Machines",
+      "title": "Reductores OCR RP Montados en Eje — Trinidad | Q2 Machines",
       "description": "Q2 Machines es el agente autorizado de los reductores montados en eje OCR Serie RP: 8 tamaños, 0,6–155 kW, hasta 11.280 Nm. Suministro desde Trinidad.",
       "h1Html": "Reductores Montados en Eje<br><span>Reductores OCR - Serie RP</span>",
       "lead": "Los reductores montados en eje de la Serie RP están pensados para transportadores, transportadores de tornillo, elevadores, mezcladoras y trituradoras, y los suministra y respalda nuestro equipo.",
@@ -289,7 +289,7 @@ const NODES = [
     },
     "pt": {
       "label": "Produtos",
-      "title": "Redutores de Eixo Montado – Redutores OCR - Série RP — Trinidad | Q2 Machines",
+      "title": "Redutores OCR RP de Eixo Montado — Trinidad | Q2 Machines",
       "description": "A Q2 Machines é a agente autorizada dos redutores de eixo montado OCR Série RP: 8 tamanhos, 0,6–155 kW, até 11.280 Nm. Fornecimento a partir de Trinidad.",
       "h1Html": "Redutores de Eixo Montado<br><span>Redutores OCR - Série RP</span>",
       "lead": "Os redutores de eixo montado da Série RP são projetados para transportadores, transportadores helicoidais, elevadores, misturadores e britadores, e são fornecidos e apoiados pela nossa equipe.",
@@ -357,7 +357,7 @@ const NODES = [
     },
     "nl": {
       "label": "Producten",
-      "title": "Opsteekreductoren – OCR-reductoren - RP-serie — Trinidad | Q2 Machines",
+      "title": "OCR RP Opsteekreductoren — Trinidad | Q2 Machines",
       "description": "Q2 Machines is de erkende agent voor OCR RP-serie opsteekreductoren: 8 maten, 0,6–155 kW, tot 11.280 Nm. Geleverd vanuit Trinidad.",
       "h1Html": "Opsteekreductoren<br><span>OCR-reductoren - RP-serie</span>",
       "lead": "De opsteekreductoren van de RP-serie zijn gebouwd voor transporteurs, schroeftransporteurs, elevators, mengers en brekers en worden door ons team geleverd en ondersteund.",
@@ -425,7 +425,7 @@ const NODES = [
     },
     "fr": {
       "label": "Produits",
-      "title": "Réducteurs Pendulaires – Réducteurs OCR - Série RP — Trinidad | Q2 Machines",
+      "title": "Réducteurs Pendulaires OCR RP — Trinidad | Q2 Machines",
       "description": "Q2 Machines est l'agent agréé des réducteurs pendulaires OCR Série RP : 8 tailles, 0,6–155 kW, jusqu'à 11 280 Nm. Fourniture depuis Trinidad.",
       "h1Html": "Réducteurs Pendulaires<br><span>Réducteurs OCR - Série RP</span>",
       "lead": "Les réducteurs pendulaires de la Série RP sont conçus pour les convoyeurs, les convoyeurs à vis, les élévateurs, les malaxeurs et les concasseurs, et sont fournis et soutenus par notre équipe.",

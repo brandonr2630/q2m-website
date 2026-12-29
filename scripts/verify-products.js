@@ -781,8 +781,8 @@ for (const [rel, full] of [['llms.txt', false], ['llms-full.txt', true]]) {
   check(extra.length === 0, `${rel}: products block lists URL(s) that are not published pages: ${extra.join(', ')}`);
   check(urls.length === want.length, `${rel}: products block has ${urls.length} URLs, expected ${want.length}`);
   for (const ent of B.llmsEntries(NODES)) {
-    const line = block.find((l) => l.includes(`${ent.url} `) || l.endsWith(ent.url));
-    check(!!line && line.includes(`${ent.name}: ${ent.url}`), `${rel}: no "${ent.name}: ${ent.url}" line in the products block`);
+    const line = block.find((l) => l.includes(`(${ent.url})`));
+    check(!!line && line.includes(`[${ent.name}](${ent.url})`), `${rel}: no "[${ent.name}](${ent.url})" line in the products block`);
   }
   const outside = lines.filter((l, i) => (i < si || i > ei) && /q2m\.io\/(?:(?:es|pt|nl|fr)\/)?products\//.test(l));
   check(outside.length === 0, `${rel}: ${outside.length} Products URL line(s) outside the generated block: ${outside.slice(0, 2).join(' | ')}`);
