@@ -9,6 +9,24 @@ RewriteRule ^assets/products/qd-(sf-|sk-|f-)?bushings/datasheets/Q2M-QD-Bushing-
 # Hub sheets of the single sizes replaced by one Type 1 sheet, 2026-12-28
 RewriteRule ^assets/products/qd-(sf-|sk-|f-)?bushings/datasheets/Q2M-QD-Hub-Type-(E|SF|SK|F)-data-sheet\.pdf$ https://www.q2m.io/assets/products/qd-hubs/datasheets/Q2M-QD-Hub-Type-1-inch-data-sheet.pdf [R=301,L]
 
+# Old gear reducer pages, replaced by the product family page (2026-12-29)
+RewriteRule ^((?:(?:es|pt|nl|fr)/)?)products/ocr-rp-series-shaft-mounted-gear-reducers\.html$ https://www.q2m.io/$1products/power-transmission-equipment/gear-reducers/ocr-rp-series/ [R=301,L]
+
+# Internal and unused files that are on the server but not part of the site: 410 Gone (2026-12-29)
+# Nothing is deleted; remove a rule to make its files reachable again.
+# 1. Notes, planning documents and internal data
+RewriteRule ^(?:handoff|CLAUDE|README)\.md$ - [G]
+RewriteRule ^(?:htaccess|\.gitignore)$ - [G]
+RewriteRule ^(?:docs|scripts|\.github)(?:/|$) - [G]
+RewriteRule ^assets/branding/Q2M_Colour_Codes\.(?:md|pdf)$ - [G]
+RewriteRule ^assets/projects/[^/]+/(?:\.gitkeep|placeholder\.txt|captions\.json|schema-markup\.json|implementation-guide\.html)$ - [G]
+# 2. and 3. Old versions of the site and old depot photos
+RewriteRule ^(?:ARCHIVES|DEPOT|depot-photos)(?:/|$) - [G]
+# 4. Full-size photos; the slideshow uses assets/images/slides/, the projects page webp/ and cards/
+RewriteRule ^(?:assets/images/)?photo[0-9]+X?\.(?:jpg|png|webp)$ - [G]
+RewriteRule ^assets/projects/[^/]+/original(?:/|$) - [G]
+RewriteRule ^(?:3\sDeck\sScreen|Pan\sFeeder|Impact\sCrusher|QQL_2024|Twin-shaft-mixer250)\.jpg$ - [G]
+
 # Redirect non-www to www
 RewriteCond %{HTTP_HOST} ^q2m\.io [NC]
 RewriteRule ^(.*)$ https://www.q2m.io/$1 [R=301,L]
