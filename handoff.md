@@ -205,6 +205,7 @@ The old section (PR #92) was removed 2026-10-14 and replaced by a clean-sheet ca
 - (Fixed 2026-12-29, #201.) `llms.txt` failed Lighthouse's `llms-txt` audit because it had no Markdown links.
 - (Fixed 2026-12-29.) The web-font swap shifted the layout on load. `assets/fonts.css` now holds stand-ins (Arial, Roboto) scaled to each web font; a new font needs its own stand-in there and in the font-family lists.
 - (Fixed 2026-12-29.) `projects.html` downloaded all 62 slides at full size on opening (15.5 MB). It now loads small copies, and only the slide in view and its neighbours (hidden slides are `display:none`, so lazy loading skips them).
+- Internal and unused files are still on the server; `.htaccess` answers 410 for them since 2026-12-29 (notes, `ARCHIVES/`, `DEPOT/`, `depot-photos/`, full-size photos). The deploy never deletes files. The GitHub repository is public, so tracked files can still be seen there; at least 13 of the old photos carry GPS locations.
 - Git on the Z: drive can read stale file sizes: run `git update-index --really-refresh` before `git add`.
 
 ### 3. Technical SEO / performance
