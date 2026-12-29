@@ -121,5 +121,5 @@
     apply(fromQuery(location.search, D.lists, rows));
     place();
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+  init();   // at once: the script stands at the end of the page, and the filter must be there at the first paint
 })();

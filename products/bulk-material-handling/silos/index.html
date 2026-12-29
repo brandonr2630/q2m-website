@@ -655,6 +655,8 @@ footer{padding:10px 24px 8px;}
 .products-page .prod-rail .facet-go{min-height:32px;padding:3px 10px;font-size:14px;}
 }
 </style>
+<link rel="expect" href="#page-end" blocking="render">
+<style id="steady-css">@view-transition{navigation:auto;}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.15s;}@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important;}}</style>
 </head>
 <body>
 
@@ -1176,4 +1178,6 @@ document.getElementById('footer-year').textContent = new Date().getFullYear();
   }
 })();
 </script>
+<script type="speculationrules">{"prerender":[{"where":{"selector_matches":"main a.tile, main .cat-tree a"},"eagerness":"moderate"}]}</script>
+<div id="page-end" hidden=""></div>
 </body></html>

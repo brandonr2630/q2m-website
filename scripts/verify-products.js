@@ -73,6 +73,10 @@ for (const lang of LANGS) {
     check(tree.is('nav') === false, `${file}: .cat-tree is a <nav> element`);
     const cur = tree.find('[aria-current="page"]').length;
     check(cur === trees, `${file}: expected ${trees} aria-current="page" in the tree, found ${cur}`);
+    // No flash between pages: the first paint waits for the end of the page, which must be last and exist (else nothing is painted for long)
+    const grid = $('.tile-groups').length > 0;
+    check($('head link[rel="expect"][href="#page-end"][blocking="render"]').length === 1 && $('#page-end').length === 1 && $('body').children().last().attr('id') === 'page-end' && $('style#steady-css').length === 1, `${file}: first paint does not wait for the end of the page`);
+    check($('script[type="speculationrules"]').length === (grid ? 0 : 1), `${file}: loading ahead`);
     const linkInSummary = $('summary a').length;
     check(linkInSummary === 0, `${file}: ${linkInSummary} link(s) inside <summary> (nested-interactive)`);
     $('a.tile').each((_, el) => {
