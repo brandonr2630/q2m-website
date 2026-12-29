@@ -6,6 +6,7 @@
  * their own page: products-hubs.js. Torque capacity is the bushing's own; no shaft or key limit note (owner decision).
  * The inch series fills the main sections of a page, the metric series (TYPES.x.metric) its section #metric. es, pt, nl and fr need native review.
  */
+const { ARTICLE } = require('./products-bushings-intro');
 const l5 = (en, es, pt, nl, fr) => ({ en, es, pt, nl, fr });
 
 const QD_UI = {
@@ -567,12 +568,8 @@ const BUSHING_NODES = [
       'Buchas que fixam polias, rodas dentadas e outros cubos a um eixo, fabricadas pela Q2 Machines em Trinidad.',
       'Klembussen die trommels, kettingwielen en andere naven op een as vastzetten, gemaakt door Q2 Machines in Trinidad.',
       "Bagues qui fixent poulies, pignons et autres moyeux sur un arbre, fabriquées par Q2 Machines à Trinidad."),
-    intro: l5(
-      'A shaft bushing secures a hub to a shaft: a conveyor pulley, sheave, sprocket or coupling. It grips evenly, holds without welding or a press fit, and lets you change the shaft size by changing the bushing instead of the hub. Q2 Machines makes them in its own workshop in Trinidad, together with weld-on hubs for conveyor pulleys and other fabricated parts.',
-      'Un buje fija un cubo a un eje: una polea de transportador, una polea de correa, un piñón o un acople. Agarra de manera uniforme, sin soldadura ni ajuste a presión, y permite cambiar el tamaño del eje cambiando el buje y no el cubo. Q2 Machines los fabrica en su propio taller en Trinidad, junto con cubos soldables para poleas de transportadores y otras piezas fabricadas.',
-      'Uma bucha fixa um cubo a um eixo: um tambor de transportador, uma polia, uma roda dentada ou um acoplamento. Prende por igual, sem solda nem montagem por pressão, e permite mudar o tamanho do eixo trocando a bucha e não o cubo. A Q2 Machines as fabrica em sua própria oficina em Trinidad, junto com cubos soldáveis para tambores de transportadores e outras peças fabricadas.',
-      'Een klembus zet een naaf op een as vast: een transportbandtrommel, riemschijf, kettingwiel of koppeling. De bus klemt gelijkmatig, zonder lassen of perspassing, en bij een andere asmaat vervangt u de bus in plaats van de naaf. Q2 Machines maakt ze in de eigen werkplaats in Trinidad, samen met lasnaven voor transportbandtrommels en andere constructies.',
-      "Une bague de fixation bloque un moyeu sur un arbre : tambour de convoyeur, poulie, pignon ou accouplement. Elle serre uniformément, sans soudure ni emmanchement à la presse, et permet de changer de diamètre d'arbre en changeant la bague et non le moyeu. Q2 Machines les fabrique dans son propre atelier à Trinidad, avec des moyeux à souder pour tambours de convoyeurs et autres pièces fabriquées."),
+    article: ARTICLE,   // the page text under the tiles (products-bushings-intro.js); its opening paragraph is the intro
+    intro: Object.fromEntries(Object.entries(ARTICLE).map(([lang, a]) => [lang, a.p1])),
     tileImage: { file: `${TYPES.E.img}/tile.webp`, w: 600, h: 600, alt: tileAlt },
   },
   ...BY_SIZE.map(family),
