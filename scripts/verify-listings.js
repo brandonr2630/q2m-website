@@ -51,8 +51,9 @@ for (const [name, page] of Object.entries(PAGES)) {
 
 const madeFrom = JSON.parse(fs.readFileSync(COPIES_LOG, 'utf-8'));
 const copies   = cardCopies();
-check('3 card copies per depot photo', copies.length === listings.filter(item => item.photo).length * 3);
-check('card copies have different names', new Set(copies.map(c => c.copy)).size === new Set(copies.map(c => c.photo + c.width)).size);
+const photos   = [...listings.filter(item => item.photo).map(item => item.photo), ...projects.flatMap(p => p.images)];
+check('3 card copies per depot and project photo', copies.length === photos.length * 3 && photos.every(p => copies.some(c => c.photo === '/' + p)));
+check('card copies have different names', new Set(copies.map(c => c.copy)).size === new Set(copies.map(c => c.photo + c.box.width)).size);
 for (const { photo, copy } of copies) {
   check(`${copy} exists`, fs.existsSync(path.join(ROOT, copy)));
   check(`${copy} is up to date`, madeFrom[photo] === crypto.createHash('sha1').update(fs.readFileSync(path.join(ROOT, photo))).digest('hex'));
