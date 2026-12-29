@@ -6,8 +6,9 @@
 // { fig } a drawing of FIGURES, { table } rows with the header first. **bold** and *italic* work in all of them.
 // The drawings in the other languages are made from the English ones by build-bushing-figures.js.
 
-// show: width on the page in px, at most (owner request: small); a click opens the drawing at full size
+// show: width on the page in px, at most (owner request: small); a click opens the drawing over the page (products-enlarge.js)
 const ENLARGE = { en: 'Click to enlarge', es: 'Clic para ampliar', pt: 'Clique para ampliar', nl: 'Klik om te vergroten', fr: 'Cliquez pour agrandir' };
+const CLOSE = { en: 'Close', es: 'Cerrar', pt: 'Fechar', nl: 'Sluiten', fr: 'Fermer' };
 const FIGURES = {
   assembly: { file: 'bushing-assembly', w: 1600, h: 1060, show: 420 },
   parts: { file: 'bushing-parts', w: 1600, h: 1960, show: 330 },
@@ -206,4 +207,4 @@ const ARTICLE = {
   },
 };
 
-module.exports = { ARTICLE, FIGURES, ENLARGE };
+module.exports = { ARTICLE, FIGURES, ENLARGE, CLOSE };
