@@ -754,6 +754,103 @@ ${rows.map((r) => `            <tr data-size="${attr(r.size)}"${id === 'dims' ? 
       </div>`;
 }
 
+// ── TAKE-UP PAGE (node.layout 'takeup') ─────────────────────
+// All models in one page. Every section has both series (.u-inch / .u-metric); products-takeup-filter.js shows one at a time.
+// Without the script both show, each under its own heading.
+const TAKEUP_JS = fs.readFileSync(path.join(__dirname, 'products-takeup-filter.js'), 'utf-8').replace(/\r\n/g, '\n').trim();
+if (/<\/script/i.test(TAKEUP_JS)) throw new Error('products-takeup-filter.js must not contain "</script"');
+
+function takeupHtml(lang, page) {
+  const code = lang.code;
+  const n = page.node;
+  const c = n.copy[code];
+  const { series, frames, dimNames, featureNames, common } = n.takeup;
+  const p = pageText(page, code);
+  const both = (fn) => ['inch', 'metric'].map((u) => `
+        <div class="u-${u}">
+        <h3>${esc(UI[`tu_${u}`][code])}</h3>${fn(u, series[u])}
+        </div>`).join('');
+  const section = (id, heading, inner) => `
+      <section id="${id}" class="content-block">
+        <h2>${esc(heading)}</h2>${inner}
+      </section>`;
+  const scroll = (label, table) => `
+        <div class="hub-scroll" tabindex="0" role="region" aria-label="${attr(label)}">
+          <table class="spec-table tu-table">${table}
+          </table>
+        </div>`;
+  const note = (t) => `
+        <p class="bore-note">${esc(t)}</p>`;
+  const th = (label, unit, title) => `<th scope="col"${title ? ` title="${attr(title)}"` : ''}><span class="col-name">${esc(label)}</span>${unit ? ` <span class="unit">(${esc(unit)})</span>` : ''}</th>`;
+  const sizes = both((u, s) => {
+    const inch = u === 'inch';
+    const dim = (k) => th(`${dimNames[k][code]} ${k}`, s.unit);
+    const head = th(UI.col_model[code]) + th(UI.tu_shaft[code], s.unit) + dim('T') + dim('A') + dim('E') + th(UI.tu_holes[code], s.unit) + th(UI.tu_full[code], s.unit)
+      + th(UI.tu_frame[code], inch ? 'lb' : 'kg') + th(UI.tu_with[code], inch ? 'lb / kg' : 'kg')
+      + `<th scope="col" class="col-ds"><span class="col-name">PDF</span></th>`;
+    const row = (r) => {
+      const cells = [r.fits.map(([bore, b]) => `<span class="tu-fit" data-shaft="${attr(bore)}"><strong>${esc(bore)}</strong> ${esc(b)}</span>`).join(''),
+        esc(r.T), esc(r.A), esc(r.E), `${r.holes} × ${esc(r.K)}`, esc(r.full), esc(inch ? r.lb : r.kg), esc(inch ? `${r.lbb} / ${r.kgb}` : r.kgb),
+        `<a class="ds-link" href="${attr(asset(r.sheet))}" download title="${attr(UI.datasheet_download[code])}"><img src="${DS_ICON}" width="28" height="28" alt="" loading="lazy" decoding="async"><span class="vh">${esc(UI.datasheet_download[code])} ${esc(r.model)}</span></a>`];
+      return `              <tr id="${attr(r.model)}" data-units="${u}" data-frame="${r.frame}" data-shaft="${attr(r.fits.map((f) => f[0]).join('|'))}" data-travel="${attr(r.T)}"><th scope="row">${esc(r.model)}</th>${cells.map((v) => `<td>${v}</td>`).join('')}</tr>`;
+    };
+    return `${inch ? '' : `
+        <p class="bore-warn"><strong>${esc(c.warn)}</strong></p>`}${scroll(`${c.sizesH}, ${UI[`tu_${u}`][code]}`, `
+            <thead><tr>${head}</tr></thead>
+            <tbody>
+${s.rows.map(row).join('\n')}
+            </tbody>`)}${note(c.sizesNote[u])}`;
+  });
+  const frameHead = frames.map((f) => `<th scope="col" data-frame="${f}">${f}</th>`).join('');
+  const cell = (f, v) => `<td data-frame="${f}">${v}</td>`;
+  const dims = both((u, s) => scroll(`${c.dimsH}, ${UI[`tu_${u}`][code]}`, `
+            <thead><tr>${th(UI.tu_ref[code])}${th(UI.tu_dim[code], s.unit)}${frameHead}</tr></thead>
+            <tbody>
+${s.dims.map(([k, vals]) => `              <tr><th scope="row">${k}</th><td class="tu-name">${esc(dimNames[k][code])}</td>${vals.map((v, i) => cell(frames[i], v.map(([bore, x]) => (bore ? `<span class="tu-s">${esc(x)} (${esc(bore)})</span>` : esc(x))).join(''))).join('')}</tr>`).join('\n')}
+            </tbody>`) + note(c.dimsNote[u]));
+  const features = both((u, s) => scroll(`${c.featuresH}, ${UI[`tu_${u}`][code]}`, `
+            <thead><tr>${th(UI.tu_feature[code])}${frameHead}</tr></thead>
+            <tbody>
+${Object.keys(featureNames).map((k) => `              <tr><th scope="row" class="tu-name">${esc(featureNames[k][code])}</th>${s.features[k].map((v, i) => cell(frames[i], esc(v))).join('')}</tr>`).join('\n')}
+${common.map(([name, value]) => `              <tr><th scope="row" class="tu-name">${esc(name[code])}</th><td colspan="${frames.length}">${esc(value(u, code))}</td></tr>`).join('\n')}
+            </tbody>`));
+  const para = (t) => `        <p>${esc(t)}</p>`;
+  const list = (a) => `        <ul class="facts-list">\n${li(a)}\n        </ul>`;
+  return `${crumbsHtml(lang, page)}
+      <div class="fam-top fam-top-sm tu-top">
+        <div>
+          <h1>${p.h1Html}</h1>
+          <p class="fam-desc">${esc(p.lead)}</p>
+        </div>
+        <figure>${pictureHtml(n.images[0], code)}</figure>
+      </div>
+      <div class="spec-filter-slot"></div>${section('sizes', c.sizesH, sizes)}${section('dims', c.dimsH, `
+        <div class="tu-duo">
+          <div class="tu-main">${dims}
+          </div>
+          <figure class="geom-drawing">
+            ${pictureHtml(n.drawing, code)}
+            <figcaption>${esc(c.caption)}</figcaption>
+          </figure>
+        </div>`)}${section('features', c.featuresH, features + note(c.featuresNote))}
+      <div class="bores-folds">${foldHtml('build', c.buildH, `${list(c.build)}\n${para(c.buildNote)}`)}${foldHtml('how', c.howH, para(c.how))}${foldHtml('apps', c.appH, list(c.apps))}${foldHtml('support', c.supportH, `        <p>${c.supportHtml}</p>`)}${foldHtml('faq', c.faqH, c.faq.map(([q, a]) => `        <h3>${esc(q)}</h3>\n${para(a)}`).join('\n'))}
+      </div>`;
+}
+
+// Filter lists in the owner's order: units, shaft size (bearing bore), travel
+function takeupDefs(lang, n) {
+  const code = lang.code;
+  const uniq = (a) => [...new Set(a)];
+  const lists = Object.fromEntries(Object.entries(n.takeup.series).map(([u, s]) => [u, {
+    shaft: uniq(s.rows.flatMap((r) => r.fits.map((f) => f[0]))), travel: uniq(s.rows.map((r) => r.T)).sort((a, b) => a - b),
+  }]));
+  return JSON.stringify({
+    units: [{ v: 'inch', label: UI.facet_inch[code] }, { v: 'metric', label: UI.facet_metric[code] }],
+    lists,
+    strings: { models: UI.filter_models[code], clear: UI.filter_clear[code], count: UI.filter_count[code], active: UI.filter_active[code], units: UI.facet_units[code], shaft: UI.facet_shaft[code], travel: UI.facet_travel[code] },
+  }).replace(/</g, '\\u003c');
+}
+
 function familyHtml(lang, page) {
   const code = lang.code;
   const n = page.node;
@@ -1198,6 +1295,22 @@ const PRODUCTS_CSS = `
 @media(max-width:899px){.products-page .facet-kind,.products-page .facet[aria-labelledby="fc-units"] .facet-list{grid-template-columns:repeat(3,1fr);}}
 @media(max-width:599px){.products-page .facet-kind,.products-page .facet[aria-labelledby="fc-units"] .facet-list{columns:2;grid-template-columns:repeat(2,1fr);}}
 @media(max-width:1180px){.products-page .hubs-duo{grid-template-columns:minmax(0,1fr);gap:0;}.products-page .hubs-side{margin:0 0 24px;}}
+/* Take-up assemblies (layout 'takeup') */
+.products-page .prod-main:has(.tu-duo){max-width:1180px;}
+.products-page .prod-main .tu-top{grid-template-columns:minmax(0,1fr) 250px;gap:28px;margin:0 0 22px;}
+.products-page .prod-main:has(.tu-duo) .content-block{margin:0 0 28px;}
+.products-page .prod-main:has(.tu-duo) .content-block h2{font-size:19px;margin:0 0 8px;}
+.products-page .prod-main:has(.tu-duo)>.content-block h3{margin:0 0 8px;font-size:16px;color:var(--gold);}
+.products-page .tu-duo{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:24px;align-items:start;}
+.products-page .tu-duo .geom-drawing{margin:32px 0 0;}
+.products-page .tu-main{min-width:0;}
+.products-page .hub-scroll .tu-table td.tu-name,.products-page .hub-scroll .tu-table th.tu-name{white-space:normal;text-align:left;min-width:150px;}
+.products-page .tu-fit{display:block;}
+.products-page .tu-fit[hidden]{display:none;}
+.products-page .tu-s{display:block;}
+.products-page .tu-table [data-frame].on:not(tr){background:linear-gradient(var(--gold-dim),var(--gold-dim)),var(--ink);font-weight:700;}
+@media(max-width:1280px){.products-page .tu-duo{grid-template-columns:minmax(0,1fr);gap:16px;}.products-page .tu-duo .geom-drawing{margin:0;max-width:620px;}}
+@media(max-width:899px){.products-page .prod-main .tu-top{grid-template-columns:minmax(0,1fr) 110px;gap:16px;}}
 .products-page .bores-folds{border-top:1px solid var(--border);}
 .products-page .fold{border-bottom:1px solid var(--border);scroll-margin-top:140px;}
 .products-page .fold>summary{cursor:pointer;padding:10px 0;min-height:44px;box-sizing:border-box;color:var(--gold);}
@@ -1277,7 +1390,7 @@ function checkPage(page, lang) {
     for (const k of texts) {
       if (typeof c[k] !== 'string' || c[k].trim() === '') throw new Error(`${label}: copy.${k} missing or empty`);
     }
-    for (const k of silo ? ['facts', 'equip', 'build', 'delivery', 'apps'] : [...(['bores', 'hubs'].includes(page.node.layout) ? [] : ['facts']), 'build', 'apps', 'faq']) {
+    for (const k of silo ? ['facts', 'equip', 'build', 'delivery', 'apps'] : [...(['bores', 'hubs', 'takeup'].includes(page.node.layout) ? [] : ['facts']), 'build', 'apps', 'faq']) {
       if (!Array.isArray(c[k]) || !c[k].length) throw new Error(`${label}: copy.${k} missing or empty`);
     }
   }
@@ -1347,12 +1460,13 @@ function build(page, lang) {
   hero.next('.gold-divider').remove();
   hero.remove();
   const main = page.kind !== 'family' ? listingHtml(lang, page)
-    : page.node.layout === 'silo' ? siloHtml(lang, page) : page.node.layout === 'bores' ? boresHtml(lang, page) : page.node.layout === 'hubs' ? hubsHtml(lang, page) : familyHtml(lang, page);
+    : page.node.layout === 'silo' ? siloHtml(lang, page) : page.node.layout === 'bores' ? boresHtml(lang, page) : page.node.layout === 'hubs' ? hubsHtml(lang, page) : page.node.layout === 'takeup' ? takeupHtml(lang, page) : familyHtml(lang, page);
   // Family or category with filters: the rail is left empty for them (breadcrumbs carry the navigation); otherwise the tree.
   const withTable = page.kind === 'family' && hasFilters(page.node);
   const withGrid = !!(page.node && page.node.filterGrid);
   const withHubs = !!(page.node && page.node.hubs);
-  const rail = withTable || withGrid || withHubs ? '<div class="prod-rail"></div>' : `<div class="prod-rail">${treeHtml(lang, page)}
+  const withTakeup = !!(page.node && page.node.takeup);
+  const rail = withTable || withGrid || withHubs || withTakeup ? '<div class="prod-rail"></div>' : `<div class="prod-rail">${treeHtml(lang, page)}
     </div>`;
   content.replaceWith(`<main class="page-section products-page">
   <div class="prod-layout">
@@ -1421,9 +1535,15 @@ ${withGrid || withHubs || page.node.specs.facets ? `${FACETS_JS}\n</script>\n<sc
 `);
   }
 
+  if (withTakeup) $('body').append(`<script type="application/json" id="filter-defs">${takeupDefs(lang, page.node)}</script>
+<script>
+${TAKEUP_JS}
+</script>
+`);
+
   // Table header under the site header, whose height changes with scrolling; a link to a folded section opens it
   // (on the category page too: a size opened from there is exchanged in place, see products-swap.js)
-  if (page.node && (page.node.layout === 'bores' || withGrid || withHubs)) $('body').append(`<script>
+  if (page.node && (page.node.layout === 'bores' || withGrid || withHubs || withTakeup)) $('body').append(`<script>
 (function () {
   var nav = document.getElementById('navbar'), root = document.documentElement;
   function height() { root.style.setProperty('--nav-h', Math.round(nav.getBoundingClientRect().height) + 'px'); }

@@ -667,6 +667,22 @@ footer{padding:10px 24px 8px;}
 @media(max-width:899px){.products-page .facet-kind,.products-page .facet[aria-labelledby="fc-units"] .facet-list{grid-template-columns:repeat(3,1fr);}}
 @media(max-width:599px){.products-page .facet-kind,.products-page .facet[aria-labelledby="fc-units"] .facet-list{columns:2;grid-template-columns:repeat(2,1fr);}}
 @media(max-width:1180px){.products-page .hubs-duo{grid-template-columns:minmax(0,1fr);gap:0;}.products-page .hubs-side{margin:0 0 24px;}}
+/* Take-up assemblies (layout 'takeup') */
+.products-page .prod-main:has(.tu-duo){max-width:1180px;}
+.products-page .prod-main .tu-top{grid-template-columns:minmax(0,1fr) 250px;gap:28px;margin:0 0 22px;}
+.products-page .prod-main:has(.tu-duo) .content-block{margin:0 0 28px;}
+.products-page .prod-main:has(.tu-duo) .content-block h2{font-size:19px;margin:0 0 8px;}
+.products-page .prod-main:has(.tu-duo)>.content-block h3{margin:0 0 8px;font-size:16px;color:var(--gold);}
+.products-page .tu-duo{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:24px;align-items:start;}
+.products-page .tu-duo .geom-drawing{margin:32px 0 0;}
+.products-page .tu-main{min-width:0;}
+.products-page .hub-scroll .tu-table td.tu-name,.products-page .hub-scroll .tu-table th.tu-name{white-space:normal;text-align:left;min-width:150px;}
+.products-page .tu-fit{display:block;}
+.products-page .tu-fit[hidden]{display:none;}
+.products-page .tu-s{display:block;}
+.products-page .tu-table [data-frame].on:not(tr){background:linear-gradient(var(--gold-dim),var(--gold-dim)),var(--ink);font-weight:700;}
+@media(max-width:1280px){.products-page .tu-duo{grid-template-columns:minmax(0,1fr);gap:16px;}.products-page .tu-duo .geom-drawing{margin:0;max-width:620px;}}
+@media(max-width:899px){.products-page .prod-main .tu-top{grid-template-columns:minmax(0,1fr) 110px;gap:16px;}}
 .products-page .bores-folds{border-top:1px solid var(--border);}
 .products-page .fold{border-bottom:1px solid var(--border);scroll-margin-top:140px;}
 .products-page .fold>summary{cursor:pointer;padding:10px 0;min-height:44px;box-sizing:border-box;color:var(--gold);}

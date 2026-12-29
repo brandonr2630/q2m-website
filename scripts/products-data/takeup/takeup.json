@@ -1,0 +1,613 @@
+{
+ "inch": {
+  "TU207": {
+   "sheet": "Q2M-Take-Up-Assembly-TU207-data-sheet.pdf",
+   "rows": [
+    {
+     "model": "Q2M-TU207-12",
+     "T": "12",
+     "A": "19-3/4",
+     "E": "8-5/8",
+     "holes": 6,
+     "K": "9/16",
+     "full": "15-7/8",
+     "lb": "14",
+     "lbb": "17",
+     "kgb": "8"
+    },
+    {
+     "model": "Q2M-TU207-18",
+     "T": "18",
+     "A": "25-3/4",
+     "E": "5-13/16",
+     "holes": 10,
+     "K": "9/16",
+     "full": "21-7/8",
+     "lb": "18",
+     "lbb": "21",
+     "kgb": "9"
+    }
+   ],
+   "dims": {
+    "B": "8-5/16",
+    "C": "6-9/16",
+    "D": "1-1/2",
+    "H": "1",
+    "J": "2",
+    "K": "9/16",
+    "P": "3-7/8",
+    "S": "3-1/2"
+   },
+   "features": {
+    "bearing": "UCT207-23, 1-7/16 in bore, set screw insert",
+    "rod": "3/4-10 UNC, ASTM A449, pinned to bearing nut",
+    "turn": "0.100 in",
+    "drive": "7/16 in square x 1 in long, cotter hole 9/64 in",
+    "frame": "Angle 2 x 2 x 3/16 in, ASTM A36",
+    "endplate": "1/2 in, ASTM A572 Gr 50, with threaded hub",
+    "rails": "3/8 x 3/8 in flat, screwed on, replaceable",
+    "finish": "Primed and painted Q2M blue",
+    "pull": "On application"
+   },
+   "hardware": {
+    "bearing": "UCT207-23",
+    "nut": "3/4-10 UNC",
+    "stop": "3/8-16 UNC x 3/4 in",
+    "rail": "#10-24 UNC x 1/2 in",
+    "cotter": "1/8 x 1 in"
+   },
+   "rail_qty": [
+    8,
+    10
+   ],
+   "bolts": "1/2 in"
+  },
+  "TU210": {
+   "sheet": "Q2M-Take-Up-Assembly-TU210-data-sheet.pdf",
+   "rows": [
+    {
+     "model": "Q2M-TU210-12",
+     "T": "12",
+     "A": "21",
+     "E": "9-1/4",
+     "holes": 6,
+     "K": "9/16",
+     "full": "16-3/8",
+     "lb": "22",
+     "lbb": "27",
+     "kgb": "12"
+    },
+    {
+     "model": "Q2M-TU210-18",
+     "T": "18",
+     "A": "27",
+     "E": "6-1/8",
+     "holes": 10,
+     "K": "9/16",
+     "full": "22-3/8",
+     "lb": "27",
+     "lbb": "32",
+     "kgb": "15"
+    },
+    {
+     "model": "Q2M-TU210-24",
+     "T": "24",
+     "A": "33",
+     "E": "7-5/8",
+     "holes": 10,
+     "K": "9/16",
+     "full": "28-3/8",
+     "lb": "33",
+     "lbb": "38",
+     "kgb": "17"
+    }
+   ],
+   "dims": {
+    "B": "9-1/16",
+    "C": "7-5/16",
+    "D": "1-1/2",
+    "H": "1-1/8",
+    "J": "2-7/16",
+    "K": "9/16",
+    "P": "4-3/8",
+    "S": "4-1/8"
+   },
+   "features": {
+    "bearing": "UCT210-31, 1-15/16 in bore, set screw insert",
+    "rod": "1-8 UNC, ASTM A449, pinned to bearing nut",
+    "turn": "0.125 in",
+    "drive": "9/16 in square x 1 in long, cotter hole 9/64 in",
+    "frame": "Angle 2 x 2 x 1/4 in, ASTM A36",
+    "endplate": "1/2 in, ASTM A572 Gr 50, with threaded hub",
+    "rails": "1/2 x 1/2 in flat, screwed on, replaceable",
+    "finish": "Primed and painted Q2M blue",
+    "pull": "On application"
+   },
+   "hardware": {
+    "bearing": "UCT210-31",
+    "nut": "1-8 UNC",
+    "stop": "1/2-13 UNC x 1 in",
+    "rail": "1/4-20 UNC x 3/4 in",
+    "cotter": "1/8 x 1 in"
+   },
+   "rail_qty": [
+    8,
+    10,
+    12
+   ],
+   "bolts": "1/2 in"
+  },
+  "TU212": {
+   "sheet": "Q2M-Take-Up-Assembly-TU212-data-sheet.pdf",
+   "rows": [
+    {
+     "model": "Q2M-TU212-12",
+     "T": "12",
+     "A": "22-5/8",
+     "E": "10",
+     "holes": 6,
+     "K": "11/16",
+     "full": "17-1/2",
+     "lb": "32",
+     "lbb": "43",
+     "kgb": "19"
+    },
+    {
+     "model": "Q2M-TU212-18",
+     "T": "18",
+     "A": "28-5/8",
+     "E": "6-1/2",
+     "holes": 10,
+     "K": "11/16",
+     "full": "23-1/2",
+     "lb": "40",
+     "lbb": "50",
+     "kgb": "23"
+    },
+    {
+     "model": "Q2M-TU212-24",
+     "T": "24",
+     "A": "34-5/8",
+     "E": "8",
+     "holes": 10,
+     "K": "11/16",
+     "full": "29-1/2",
+     "lb": "47",
+     "lbb": "57",
+     "kgb": "26"
+    }
+   ],
+   "dims": {
+    "B": "11-7/16",
+    "C": "8-15/16",
+    "D": "1-5/8",
+    "H": "1-3/8",
+    "J": "3",
+    "K": "11/16",
+    "P": "5-1/2",
+    "S": "5-5/16"
+   },
+   "features": {
+    "bearing": "UCT212-39, 2-7/16 in bore, set screw insert",
+    "rod": "1-1/8-7 UNC, ASTM A449, pinned to bearing nut",
+    "turn": "0.143 in",
+    "drive": "5/8 in square x 1-1/4 in long, cotter hole 11/64 in",
+    "frame": "Angle 2-1/2 x 2-1/2 x 1/4 in, ASTM A36",
+    "endplate": "5/8 in, ASTM A572 Gr 50, with threaded hub",
+    "rails": "5/8 x 3/4 in flat, screwed on, replaceable",
+    "finish": "Primed and painted Q2M blue",
+    "pull": "On application"
+   },
+   "hardware": {
+    "bearing": "UCT212-39",
+    "nut": "1-1/8-7 UNC",
+    "stop": "1/2-13 UNC x 1-1/4 in",
+    "rail": "5/16-18 UNC x 3/4 in",
+    "cotter": "5/32 x 1-1/4 in"
+   },
+   "rail_qty": [
+    8,
+    10,
+    12
+   ],
+   "bolts": "5/8 in"
+  },
+  "TU215": {
+   "sheet": "Q2M-Take-Up-Assembly-TU215-data-sheet.pdf",
+   "rows": [
+    {
+     "model": "Q2M-TU215-12",
+     "T": "12",
+     "A": "24",
+     "E": "10-5/8",
+     "holes": 6,
+     "K": "13/16",
+     "full": "17-7/8",
+     "lb": "51",
+     "lbb": "67",
+     "kgb": "30"
+    },
+    {
+     "model": "Q2M-TU215-18",
+     "T": "18",
+     "A": "30",
+     "E": "6-13/16",
+     "holes": 10,
+     "K": "13/16",
+     "full": "23-7/8",
+     "lb": "62",
+     "lbb": "78",
+     "kgb": "35"
+    },
+    {
+     "model": "Q2M-TU215-24",
+     "T": "24",
+     "A": "36",
+     "E": "8-5/16",
+     "holes": 10,
+     "K": "13/16",
+     "full": "29-7/8",
+     "lb": "73",
+     "lbb": "89",
+     "kgb": "40"
+    }
+   ],
+   "dims": {
+    "B": "13-1/4",
+    "C": "10-3/4",
+    "D": "1-3/4",
+    "H": "1-5/8",
+    "J": "3-7/16",
+    "K": "13/16",
+    "P": "5-7/8",
+    "S": "6-1/4"
+   },
+   "features": {
+    "bearing": "UCT215-47, 2-15/16 in bore, set screw insert",
+    "rod": "1-1/2-6 UNC, ASTM A449, pinned to bearing nut",
+    "turn": "0.167 in",
+    "drive": "7/8 in square x 1-1/2 in long, cotter hole 13/64 in",
+    "frame": "Angle 3 x 3 x 5/16 in, ASTM A36",
+    "endplate": "3/4 in, ASTM A572 Gr 50, with threaded hub",
+    "rails": "5/8 x 7/8 in flat, screwed on, replaceable",
+    "finish": "Primed and painted Q2M blue",
+    "pull": "On application"
+   },
+   "hardware": {
+    "bearing": "UCT215-47",
+    "nut": "1-1/2-6 UNC",
+    "stop": "5/8-11 UNC x 1-1/4 in",
+    "rail": "3/8-16 UNC x 7/8 in",
+    "cotter": "3/16 x 1-1/2 in"
+   },
+   "rail_qty": [
+    8,
+    10,
+    12
+   ],
+   "bolts": "3/4 in"
+  }
+ },
+ "metric": {
+  "TU207": {
+   "sheet": "Q2M-Take-Up-Assembly-TU207-metric-data-sheet.pdf",
+   "rows": [
+    {
+     "model": "Q2M-TU207M-300",
+     "T": "300",
+     "A": "487",
+     "E": "212",
+     "holes": 6,
+     "K": "14",
+     "full": "395",
+     "kg": "6",
+     "kgb": "8"
+    },
+    {
+     "model": "Q2M-TU207M-450",
+     "T": "450",
+     "A": "639",
+     "E": "144",
+     "holes": 10,
+     "K": "14",
+     "full": "545",
+     "kg": "8",
+     "kgb": "9"
+    }
+   ],
+   "dims": {
+    "B": "211",
+    "C": "166.7",
+    "D": "37.7",
+    "H": "25.4",
+    "J": "51",
+    "K": "14",
+    "P": "95",
+    "S": [
+     [
+      "30",
+      "83"
+     ],
+     [
+      "35",
+      "91"
+     ]
+    ]
+   },
+   "features": {
+    "bearing": "UCT206 or UCT207, set screw insert",
+    "rod": "M20 x 2.5, Class 8.8, pinned to bearing nut",
+    "turn": "2.5 mm",
+    "drive": "12 mm square x 25 mm long, cotter hole 3.2 mm",
+    "frame": "Angle 51 x 51 x 4.8 mm (2 x 2 x 3/16 in), A36",
+    "endplate": "12.7 mm (1/2 in), A572 Gr 50, with threaded hub",
+    "rails": "9.5 x 9.5 mm flat, screwed on, replaceable",
+    "finish": "Primed and painted Q2M blue",
+    "pull": "On application"
+   },
+   "hardware": {
+    "bearing": "To suit shaft",
+    "nut": "M20 x 2.5",
+    "stop": "M10 x 20 mm",
+    "rail": "M5 x 12 mm",
+    "cotter": "3.2 x 25 mm"
+   },
+   "rail_qty": [
+    8,
+    10
+   ],
+   "bolts": "M12"
+  },
+  "TU210": {
+   "sheet": "Q2M-Take-Up-Assembly-TU210-metric-data-sheet.pdf",
+   "rows": [
+    {
+     "model": "Q2M-TU210M-300",
+     "T": "300",
+     "A": "525",
+     "E": "231",
+     "holes": 6,
+     "K": "14",
+     "full": "404",
+     "kg": "9",
+     "kgb": "12"
+    },
+    {
+     "model": "Q2M-TU210M-450",
+     "T": "450",
+     "A": "675",
+     "E": "153",
+     "holes": 10,
+     "K": "14",
+     "full": "554",
+     "kg": "12",
+     "kgb": "14"
+    },
+    {
+     "model": "Q2M-TU210M-600",
+     "T": "600",
+     "A": "827",
+     "E": "191",
+     "holes": 10,
+     "K": "14",
+     "full": "704",
+     "kg": "14",
+     "kgb": "16"
+    }
+   ],
+   "dims": {
+    "B": "230",
+    "C": "185.7",
+    "D": "37.7",
+    "H": "28.6",
+    "J": "62",
+    "K": "14",
+    "P": "104",
+    "S": [
+     [
+      "40",
+      "101"
+     ],
+     [
+      "45",
+      "100"
+     ],
+     [
+      "50",
+      "103"
+     ]
+    ]
+   },
+   "features": {
+    "bearing": "UCT208, UCT209 or UCT210, set screw insert",
+    "rod": "M24 x 3, Class 8.8, pinned to bearing nut",
+    "turn": "3 mm",
+    "drive": "14 mm square x 25 mm long, cotter hole 3.2 mm",
+    "frame": "Angle 51 x 51 x 6.4 mm (2 x 2 x 1/4 in), A36",
+    "endplate": "12.7 mm (1/2 in), A572 Gr 50, with threaded hub",
+    "rails": "12.7 x 12.7 mm flat, screwed on, replaceable",
+    "finish": "Primed and painted Q2M blue",
+    "pull": "On application"
+   },
+   "hardware": {
+    "bearing": "To suit shaft",
+    "nut": "M24 x 3",
+    "stop": "M12 x 25 mm",
+    "rail": "M6 x 20 mm",
+    "cotter": "3.2 x 25 mm"
+   },
+   "rail_qty": [
+    8,
+    10,
+    12
+   ],
+   "bolts": "M12"
+  },
+  "TU212": {
+   "sheet": "Q2M-Take-Up-Assembly-TU212-metric-data-sheet.pdf",
+   "rows": [
+    {
+     "model": "Q2M-TU212M-300",
+     "T": "300",
+     "A": "564",
+     "E": "249",
+     "holes": 6,
+     "K": "18",
+     "full": "430",
+     "kg": "15",
+     "kgb": "19"
+    },
+    {
+     "model": "Q2M-TU212M-450",
+     "T": "450",
+     "A": "714",
+     "E": "162",
+     "holes": 10,
+     "K": "18",
+     "full": "580",
+     "kg": "18",
+     "kgb": "23"
+    },
+    {
+     "model": "Q2M-TU212M-600",
+     "T": "600",
+     "A": "866",
+     "E": "200",
+     "holes": 10,
+     "K": "18",
+     "full": "730",
+     "kg": "21",
+     "kgb": "26"
+    }
+   ],
+   "dims": {
+    "B": "291",
+    "C": "227",
+    "D": "40.9",
+    "H": "34.9",
+    "J": "75",
+    "K": "18",
+    "P": "130",
+    "S": [
+     [
+      "55",
+      "122"
+     ],
+     [
+      "60",
+      "135"
+     ]
+    ]
+   },
+   "features": {
+    "bearing": "UCT211 or UCT212, set screw insert",
+    "rod": "M30 x 3.5, Class 8.8, pinned to bearing nut",
+    "turn": "3.5 mm",
+    "drive": "17 mm square x 32 mm long, cotter hole 4 mm",
+    "frame": "Angle 64 x 64 x 6.4 mm (2-1/2 x 2-1/2 x 1/4 in), A36",
+    "endplate": "15.9 mm (5/8 in), A572 Gr 50, with threaded hub",
+    "rails": "15.9 x 19.1 mm flat, screwed on, replaceable",
+    "finish": "Primed and painted Q2M blue",
+    "pull": "On application"
+   },
+   "hardware": {
+    "bearing": "To suit shaft",
+    "nut": "M30 x 3.5",
+    "stop": "M12 x 30 mm",
+    "rail": "M8 x 20 mm",
+    "cotter": "4 x 32 mm"
+   },
+   "rail_qty": [
+    8,
+    10,
+    12
+   ],
+   "bolts": "M16"
+  },
+  "TU215": {
+   "sheet": "Q2M-Take-Up-Assembly-TU215-metric-data-sheet.pdf",
+   "rows": [
+    {
+     "model": "Q2M-TU215M-300",
+     "T": "300",
+     "A": "599",
+     "E": "265",
+     "holes": 6,
+     "K": "22",
+     "full": "444",
+     "kg": "22",
+     "kgb": "30"
+    },
+    {
+     "model": "Q2M-TU215M-450",
+     "T": "450",
+     "A": "749",
+     "E": "170",
+     "holes": 10,
+     "K": "22",
+     "full": "594",
+     "kg": "27",
+     "kgb": "34"
+    },
+    {
+     "model": "Q2M-TU215M-600",
+     "T": "600",
+     "A": "901",
+     "E": "208",
+     "holes": 10,
+     "K": "22",
+     "full": "744",
+     "kg": "32",
+     "kgb": "39"
+    }
+   ],
+   "dims": {
+    "B": "337",
+    "C": "273.1",
+    "D": "44.1",
+    "H": "41.3",
+    "J": "86",
+    "K": "22",
+    "P": "144",
+    "S": [
+     [
+      "65",
+      "156"
+     ],
+     [
+      "70",
+      "156"
+     ],
+     [
+      "75",
+      "159"
+     ]
+    ]
+   },
+   "features": {
+    "bearing": "UCT213, UCT214 or UCT215, set screw insert",
+    "rod": "M36 x 4, Class 8.8, pinned to bearing nut",
+    "turn": "4 mm",
+    "drive": "22 mm square x 40 mm long, cotter hole 5 mm",
+    "frame": "Angle 76 x 76 x 7.9 mm (3 x 3 x 5/16 in), A36",
+    "endplate": "19.1 mm (3/4 in), A572 Gr 50, with threaded hub",
+    "rails": "15.9 x 22.2 mm flat, screwed on, replaceable",
+    "finish": "Primed and painted Q2M blue",
+    "pull": "On application"
+   },
+   "hardware": {
+    "bearing": "To suit shaft",
+    "nut": "M36 x 4",
+    "stop": "M16 x 30 mm",
+    "rail": "M10 x 25 mm",
+    "cotter": "5 x 40 mm"
+   },
+   "rail_qty": [
+    8,
+    10,
+    12
+   ],
+   "bolts": "M20"
+  }
+ }
+}
