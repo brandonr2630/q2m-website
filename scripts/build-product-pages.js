@@ -14,7 +14,7 @@
  *
  * It also owns one generated block in each of sitemap.xml (<!-- products:start --> ... <!-- products:end -->,
  * one <url> per published page x language; lastmod is refreshed afterwards by update-sitemap-lastmod.js),
- * llms.txt and llms-full.txt ("# products:start" ... "# products:end" lines, English). Edit the data,
+ * llms.txt and llms-full.txt (same markers, Markdown links, English). Edit the data,
  * not the blocks. Files are only rewritten when their bytes change; each file keeps its line endings.
  *
  * Usage:  cd scripts && node build-product-pages.js
@@ -1543,11 +1543,11 @@ function pageList(nodes) {
 
 // ── GENERATED BLOCKS IN sitemap.xml, llms.txt, llms-full.txt (spec §10) ──
 // Each file holds one delimited block, regenerated from the published set; everything outside the
-// block is left byte for byte. Markers: XML comments in sitemap.xml; "# products:start" /
-// "# products:end" lines in the llms files (their own comment-line convention, as in their header).
+// block is left byte for byte. Markers: XML comments in sitemap.xml
+// and HTML comments in the llms files (Markdown, where a "#" line would be a heading).
 const MARK = {
   sitemap: { start: '<!-- products:start -->', end: '<!-- products:end -->', indent: '  ' },
-  llms: { start: '# products:start', end: '# products:end', indent: '' },
+  llms: { start: '<!-- products:start -->', end: '<!-- products:end -->', indent: '' },
 };
 // Same changefreq as every neighbouring entry; priorities as the removed Products entries had them
 // (hub 0.7, pages below it 0.6, the same in every language).
@@ -1592,9 +1592,9 @@ function llmsLines(nodes, full) {
   const es = llmsEntries(nodes);
   const body = [];
   es.forEach((e, k) => {
-    if (!full) { body.push(`${'  '.repeat(e.depth)}- ${e.name}: ${e.url} (${e.desc})`); return; }
+    if (!full) { body.push(`${'  '.repeat(e.depth)}- [${e.name}](${e.url}): ${e.desc}`); return; }
     if (k) body.push('');
-    body.push(`${e.name}: ${e.url}`, e.desc);
+    body.push(`[${e.name}](${e.url})`, e.desc);
   });
   return [MARK.llms.start, '## Products', ...body, MARK.llms.end];
 }

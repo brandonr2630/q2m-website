@@ -57,7 +57,7 @@ const LANGS = [
     dir:         'pt',
     canonical:   'https://www.q2m.io/pt/depot.html',
     ogLocale:    'pt_BR',
-    title:       'Equipamentos Industriais à Venda — Caribe e América do Sul | Q2 Machines',
+    title:       'Equipamentos Industriais à Venda — Caribe | Q2 Machines',
     description: "Equipamentos industriais novos, usados e recondicionados à venda desde Trinidad — bombas, britadores, peneiras, misturadoras. Preços sob consulta.",
   },
   {
@@ -66,7 +66,7 @@ const LANGS = [
     dir:         'nl',
     canonical:   'https://www.q2m.io/nl/depot.html',
     ogLocale:    'nl_NL',
-    title:       'Industriële Apparatuur te Koop — Caribisch gebied & Zuid-Amerika | Q2 Machines',
+    title:       'Industriële Apparatuur te Koop — Caribisch Gebied | Q2 Machines',
     description: "Nieuwe, gebruikte en gereviseerde industriële apparatuur te koop vanuit Trinidad — pompen, brekers, zeven, mixers. Prijzen op aanvraag.",
   },
   {
@@ -75,7 +75,7 @@ const LANGS = [
     dir:         'fr',
     canonical:   'https://www.q2m.io/fr/depot.html',
     ogLocale:    'fr_FR',
-    title:       'Équipements Industriels à Vendre — Caraïbes et Amérique du Sud | Q2 Machines',
+    title:       'Équipements Industriels à Vendre — Caraïbes | Q2 Machines',
     description: "Équipements industriels neufs, d'occasion et reconditionnés à vendre depuis Trinidad — pompes, concasseurs, cribles, malaxeurs. Prix sur demande.",
   },
 ];

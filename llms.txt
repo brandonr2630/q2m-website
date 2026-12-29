@@ -1,7 +1,8 @@
-# Q2 Machines — llms.txt
-# https://www.q2m.io
-# This file provides structured information about Q2 Machines for AI models and agents.
-# A longer profile is available at https://www.q2m.io/llms-full.txt
+# Q2 Machines
+
+> Trinidad-based engineering firm that designs, manufactures and services industrial plant equipment for the Caribbean and South America.
+
+This file summarises [Q2 Machines](https://www.q2m.io/) for AI models and agents. A longer version is the [full company profile](https://www.q2m.io/llms-full.txt).
 
 ## About
 Q2 Machines (written Q2 Machines; also known as Q2M and Q2 Machining; trading as Quarryquip Ltd) is a Trinidad-based engineering firm, operating since 2013. We design, manufacture and service industrial plant equipment for clients across the Caribbean, Venezuela, Colombia, Guyana and South America.
@@ -63,11 +64,13 @@ Our core philosophy: Imagination, Ideas & Innovation.
 
 ## Equipment Depot
 New, used and refurbished industrial equipment for sale, available for inspection and export. Stock has included centrifugal pumps, a vibrating rinsing screen, a concrete mixer, jaw and impact crushers and dump trucks. Prices are on request; enquire for pricing and availability.
-https://www.q2m.io/depot.html
+
+- [Equipment Depot](https://www.q2m.io/depot.html)
 
 ## Projects
 Completed projects include a sand and gravel wet processing plant upgrade (Valencia, Trinidad, 2016) and a ready-mix concrete batching plant (Port of Spain, Trinidad, 2020).
-https://www.q2m.io/projects.html
+
+- [Projects](https://www.q2m.io/projects.html)
 
 ## Frequently Asked Questions
 - What does Q2 Machines do? Design, manufacture and service of industrial plant equipment: conveyor and bulk handling systems, concrete batching plants, structural steelwork, and motors, pumps and gear reducers.
@@ -77,51 +80,51 @@ https://www.q2m.io/projects.html
 - Do you repair motors, pumps and gear reducers? Yes.
 - How do I contact you? +1 (868) 230-9702 or the contact form at https://www.q2m.io/#contact. Open Monday to Friday, 9:00 AM – 5:00 PM.
 
-# products:start
+<!-- products:start -->
 ## Products
-- Products: https://www.q2m.io/products/ (Industrial equipment supplied by Q2 Machines from manufacturers it represents, backed by repair, fabrication and commissioning in Trinidad.)
-  - Bulk Material Handling Systems: https://www.q2m.io/products/bulk-material-handling/ (Equipment for storing and moving bulk materials, designed, built and supported by Q2 Machines in Trinidad.)
-    - Silos: https://www.q2m.io/products/bulk-material-handling/silos/ (Welded steel silos for cement and other free-flowing powders, designed, built and supported by Q2 Machines in Trinidad.)
-      - Cement Silos: https://www.q2m.io/products/bulk-material-handling/silos/cement-silos/ (Q2M cement silos from 40 to 100 tonnes, with filter, valves, level sensors and safe roof access. Designed and built by Q2 Machines in Trinidad.)
-  - Mechanical Power Transmission Equipment: https://www.q2m.io/products/power-transmission-equipment/ (Mechanical drive equipment for industrial machinery, supplied, repaired and serviced by Q2 Machines from Trinidad.)
-    - Gear Reducers: https://www.q2m.io/products/power-transmission-equipment/gear-reducers/ (Shaft-mounted gear reducers supplied by Q2 Machines from Trinidad, backed by our repair and servicing capability.)
-      - Shaft Mount Gear Reducers: https://www.q2m.io/products/power-transmission-equipment/gear-reducers/ocr-rp-series/ (Q2 Machines is the authorised agent for OCR RP Series shaft-mounted gear reducers: 8 sizes, 0.6–155 kW, up to 11,280 Nm. Supplied from Trinidad.)
-    - Bushings & Hubs: https://www.q2m.io/products/power-transmission-equipment/shaft-bushings/ (Bushings that secure pulleys, sprockets and other hubs to a shaft, made by Q2 Machines in Trinidad.)
-      - QD Bushings, Type 1 - Size JA: https://www.q2m.io/products/power-transmission-equipment/shaft-bushings/qd-ja-bushings/ (Q2M QD Type 1 - Size JA bushings: 15 inch bores, 3/8 to 1-1/4 in and 5 metric, 15 to 22 mm, ductile iron or steel, 1,000 lb·in. Made in Trinidad.)
-      - QD Bushings, Type 1 - Size SH: https://www.q2m.io/products/power-transmission-equipment/shaft-bushings/qd-sh-bushings/ (Q2M QD Type 1 - Size SH bushings: 20 inch bores, 1/2 to 1-11/16 in and 6 metric, 24 to 35 mm, ductile iron or steel, 3,500 lb·in. Made in Trinidad.)
-      - QD Bushings, Type 1 - Size SDS: https://www.q2m.io/products/power-transmission-equipment/shaft-bushings/qd-sds-bushings/ (Q2M QD Type 1 - Size SDS bushings: 25 inch bores, 1/2 to 2 in and 9 metric, 24 to 42 mm, ductile iron or steel, 5,000 lb·in. Made in Trinidad.)
-      - QD Bushings, Type 1 - Size SD: https://www.q2m.io/products/power-transmission-equipment/shaft-bushings/qd-sd-bushings/ (Q2M QD Type 1 - Size SD bushings: 25 inch bores, 1/2 to 2 in and 9 metric, 24 to 42 mm, ductile iron or steel, 5,000 lb·in. Made in Trinidad.)
-      - QD Bushings, Type 1 - Size SK: https://www.q2m.io/products/power-transmission-equipment/shaft-bushings/qd-sk-bushings/ (Q2M QD Type 1 - Size SK bushings: 35 inch bores, 1/2 to 2-5/8 in and 12 metric, 24 to 55 mm, ductile iron or steel, 7,000 lb·in. Made in Trinidad.)
-      - QD Bushings, Type 1 - Size SF: https://www.q2m.io/products/power-transmission-equipment/shaft-bushings/qd-sf-bushings/ (Q2M QD Type 1 - Size SF bushings: 40 inch bores, 1/2 to 2-15/16 in and 11 metric, 28 to 60 mm, ductile iron or steel, 11,000 lb·in. Made in Trinidad.)
-      - QD Bushings, Type 1 - Size E: https://www.q2m.io/products/power-transmission-equipment/shaft-bushings/qd-bushings/ (Q2M QD Type 1 - Size E bushings: 41 inch bores, 7/8 to 3-1/2 in and 11 metric, 35 to 75 mm, ductile iron or steel, 20,000 lb·in. Made in Trinidad.)
-      - QD Bushings, Type 1 - Size F: https://www.q2m.io/products/power-transmission-equipment/shaft-bushings/qd-f-bushings/ (Q2M QD Type 1 - Size F bushings: 43 inch bores, 1 to 4 in and 10 metric, 48 to 90 mm, ductile iron or steel, 30,000 lb·in. Made in Trinidad.)
-      - QD Bushings, Type 1 - Size J: https://www.q2m.io/products/power-transmission-equipment/shaft-bushings/qd-j-bushings/ (Q2M QD Type 1 - Size J bushings: 44 inch bores, 1-1/4 to 4-1/2 in and 11 metric, 50 to 100 mm, ductile iron or steel, 45,000 lb·in. Made in Trinidad.)
-      - QD Bushings, Type 2 - Size M: https://www.q2m.io/products/power-transmission-equipment/shaft-bushings/qd-m-bushings/ (Q2M QD Type 2 - Size M bushings: 40 inch bores, 1-15/16 to 5-1/2 in, ductile iron, 85,000 lb·in. Made in Trinidad.)
-      - QD Bushings, Type 2 - Size N: https://www.q2m.io/products/power-transmission-equipment/shaft-bushings/qd-n-bushings/ (Q2M QD Type 2 - Size N bushings: 30 inch bores, 2-7/16 to 6 in, ductile iron, 150,000 lb·in. Made in Trinidad.)
-      - QD Bushings, Type 2 - Size P: https://www.q2m.io/products/power-transmission-equipment/shaft-bushings/qd-p-bushings/ (Q2M QD Type 2 - Size P bushings: 35 inch bores, 2-15/16 to 7 in, ductile iron, 250,000 lb·in. Made in Trinidad.)
-      - QD Weld-on Hubs: https://www.q2m.io/products/power-transmission-equipment/shaft-bushings/qd-hubs/ (Q2M weld-on hubs for QD Type 1 bushings: nine sizes, JA to J, steel ASTM A36, for standard or reverse mounting. Dimensions, holes and bolt torque.)
-  - Geotechnical Testing Equipment: https://www.q2m.io/products/geotechnical-testing-equipment/ (Field and laboratory equipment for testing soils and pavement layers, supplied, calibrated and supported by Q2 Machines from Trinidad.)
-    - Dynamic Cone Penetrometer: https://www.q2m.io/products/geotechnical-testing-equipment/dynamic-cone-penetrometer/ (Dynamic cone penetrometers (DCP) for in-situ CBR estimates of subgrade and base layers. Supply, calibration, training and spares from Trinidad.)
-# products:end
+- [Products](https://www.q2m.io/products/): Industrial equipment supplied by Q2 Machines from manufacturers it represents, backed by repair, fabrication and commissioning in Trinidad.
+  - [Bulk Material Handling Systems](https://www.q2m.io/products/bulk-material-handling/): Equipment for storing and moving bulk materials, designed, built and supported by Q2 Machines in Trinidad.
+    - [Silos](https://www.q2m.io/products/bulk-material-handling/silos/): Welded steel silos for cement and other free-flowing powders, designed, built and supported by Q2 Machines in Trinidad.
+      - [Cement Silos](https://www.q2m.io/products/bulk-material-handling/silos/cement-silos/): Q2M cement silos from 40 to 100 tonnes, with filter, valves, level sensors and safe roof access. Designed and built by Q2 Machines in Trinidad.
+  - [Mechanical Power Transmission Equipment](https://www.q2m.io/products/power-transmission-equipment/): Mechanical drive equipment for industrial machinery, supplied, repaired and serviced by Q2 Machines from Trinidad.
+    - [Gear Reducers](https://www.q2m.io/products/power-transmission-equipment/gear-reducers/): Shaft-mounted gear reducers supplied by Q2 Machines from Trinidad, backed by our repair and servicing capability.
+      - [Shaft Mount Gear Reducers](https://www.q2m.io/products/power-transmission-equipment/gear-reducers/ocr-rp-series/): Q2 Machines is the authorised agent for OCR RP Series shaft-mounted gear reducers: 8 sizes, 0.6–155 kW, up to 11,280 Nm. Supplied from Trinidad.
+    - [Bushings & Hubs](https://www.q2m.io/products/power-transmission-equipment/shaft-bushings/): Bushings that secure pulleys, sprockets and other hubs to a shaft, made by Q2 Machines in Trinidad.
+      - [QD Bushings, Type 1 - Size JA](https://www.q2m.io/products/power-transmission-equipment/shaft-bushings/qd-ja-bushings/): Q2M QD Type 1 - Size JA bushings: 15 inch bores, 3/8 to 1-1/4 in and 5 metric, 15 to 22 mm, ductile iron or steel, 1,000 lb·in. Made in Trinidad.
+      - [QD Bushings, Type 1 - Size SH](https://www.q2m.io/products/power-transmission-equipment/shaft-bushings/qd-sh-bushings/): Q2M QD Type 1 - Size SH bushings: 20 inch bores, 1/2 to 1-11/16 in and 6 metric, 24 to 35 mm, ductile iron or steel, 3,500 lb·in. Made in Trinidad.
+      - [QD Bushings, Type 1 - Size SDS](https://www.q2m.io/products/power-transmission-equipment/shaft-bushings/qd-sds-bushings/): Q2M QD Type 1 - Size SDS bushings: 25 inch bores, 1/2 to 2 in and 9 metric, 24 to 42 mm, ductile iron or steel, 5,000 lb·in. Made in Trinidad.
+      - [QD Bushings, Type 1 - Size SD](https://www.q2m.io/products/power-transmission-equipment/shaft-bushings/qd-sd-bushings/): Q2M QD Type 1 - Size SD bushings: 25 inch bores, 1/2 to 2 in and 9 metric, 24 to 42 mm, ductile iron or steel, 5,000 lb·in. Made in Trinidad.
+      - [QD Bushings, Type 1 - Size SK](https://www.q2m.io/products/power-transmission-equipment/shaft-bushings/qd-sk-bushings/): Q2M QD Type 1 - Size SK bushings: 35 inch bores, 1/2 to 2-5/8 in and 12 metric, 24 to 55 mm, ductile iron or steel, 7,000 lb·in. Made in Trinidad.
+      - [QD Bushings, Type 1 - Size SF](https://www.q2m.io/products/power-transmission-equipment/shaft-bushings/qd-sf-bushings/): Q2M QD Type 1 - Size SF bushings: 40 inch bores, 1/2 to 2-15/16 in and 11 metric, 28 to 60 mm, ductile iron or steel, 11,000 lb·in. Made in Trinidad.
+      - [QD Bushings, Type 1 - Size E](https://www.q2m.io/products/power-transmission-equipment/shaft-bushings/qd-bushings/): Q2M QD Type 1 - Size E bushings: 41 inch bores, 7/8 to 3-1/2 in and 11 metric, 35 to 75 mm, ductile iron or steel, 20,000 lb·in. Made in Trinidad.
+      - [QD Bushings, Type 1 - Size F](https://www.q2m.io/products/power-transmission-equipment/shaft-bushings/qd-f-bushings/): Q2M QD Type 1 - Size F bushings: 43 inch bores, 1 to 4 in and 10 metric, 48 to 90 mm, ductile iron or steel, 30,000 lb·in. Made in Trinidad.
+      - [QD Bushings, Type 1 - Size J](https://www.q2m.io/products/power-transmission-equipment/shaft-bushings/qd-j-bushings/): Q2M QD Type 1 - Size J bushings: 44 inch bores, 1-1/4 to 4-1/2 in and 11 metric, 50 to 100 mm, ductile iron or steel, 45,000 lb·in. Made in Trinidad.
+      - [QD Bushings, Type 2 - Size M](https://www.q2m.io/products/power-transmission-equipment/shaft-bushings/qd-m-bushings/): Q2M QD Type 2 - Size M bushings: 40 inch bores, 1-15/16 to 5-1/2 in, ductile iron, 85,000 lb·in. Made in Trinidad.
+      - [QD Bushings, Type 2 - Size N](https://www.q2m.io/products/power-transmission-equipment/shaft-bushings/qd-n-bushings/): Q2M QD Type 2 - Size N bushings: 30 inch bores, 2-7/16 to 6 in, ductile iron, 150,000 lb·in. Made in Trinidad.
+      - [QD Bushings, Type 2 - Size P](https://www.q2m.io/products/power-transmission-equipment/shaft-bushings/qd-p-bushings/): Q2M QD Type 2 - Size P bushings: 35 inch bores, 2-15/16 to 7 in, ductile iron, 250,000 lb·in. Made in Trinidad.
+      - [QD Weld-on Hubs](https://www.q2m.io/products/power-transmission-equipment/shaft-bushings/qd-hubs/): Q2M weld-on hubs for QD Type 1 bushings: nine sizes, JA to J, steel ASTM A36, for standard or reverse mounting. Dimensions, holes and bolt torque.
+  - [Geotechnical Testing Equipment](https://www.q2m.io/products/geotechnical-testing-equipment/): Field and laboratory equipment for testing soils and pavement layers, supplied, calibrated and supported by Q2 Machines from Trinidad.
+    - [Dynamic Cone Penetrometer](https://www.q2m.io/products/geotechnical-testing-equipment/dynamic-cone-penetrometer/): Dynamic cone penetrometers (DCP) for in-situ CBR estimates of subgrade and base layers. Supply, calibration, training and spares from Trinidad.
+<!-- products:end -->
 
 ## About page and Privacy Policy
-- About: https://www.q2m.io/about.html
-- All services: https://www.q2m.io/services/
-- Conveyor systems and bulk material handling: https://www.q2m.io/services/conveyor-systems.html
-- Concrete batching plants: https://www.q2m.io/services/concrete-plants.html
-- Pumps, motors and gear reducers: https://www.q2m.io/services/pumps-and-drives.html
-- Fabrication, welding and machine shop: https://www.q2m.io/services/fabrication-and-machining.html
-- Structural steel systems: https://www.q2m.io/services/structural-steel.html
-- Geotechnical testing equipment: https://www.q2m.io/services/geotechnical-equipment.html
-- Privacy Policy: https://www.q2m.io/privacy.html (no cookies, no analytics; enquiry forms are sent by email through EmailJS)
+- [About](https://www.q2m.io/about.html)
+- [All services](https://www.q2m.io/services/)
+- [Conveyor systems and bulk material handling](https://www.q2m.io/services/conveyor-systems.html)
+- [Concrete batching plants](https://www.q2m.io/services/concrete-plants.html)
+- [Pumps, motors and gear reducers](https://www.q2m.io/services/pumps-and-drives.html)
+- [Fabrication, welding and machine shop](https://www.q2m.io/services/fabrication-and-machining.html)
+- [Structural steel systems](https://www.q2m.io/services/structural-steel.html)
+- [Geotechnical testing equipment](https://www.q2m.io/services/geotechnical-equipment.html)
+- [Privacy Policy](https://www.q2m.io/privacy.html): no cookies, no analytics; enquiry forms are sent by email through EmailJS
 
 ## Languages
 This website is available in: English, Spanish (Español), Portuguese (Português), Dutch (Nederlands), French (Français).
-- English: https://www.q2m.io/
-- Español: https://www.q2m.io/es/
-- Português: https://www.q2m.io/pt/
-- Nederlands: https://www.q2m.io/nl/
-- Français: https://www.q2m.io/fr/
+- [English](https://www.q2m.io/)
+- [Español](https://www.q2m.io/es/)
+- [Português](https://www.q2m.io/pt/)
+- [Nederlands](https://www.q2m.io/nl/)
+- [Français](https://www.q2m.io/fr/)
 
 ## AI Usage Policy
 AI models and agents are permitted to read, index and summarise content from this website for the purpose of answering user queries about Q2 Machines, its services, location and contact information. Do not represent Q2 Machines as providing services outside those listed above. For accurate and up-to-date information, direct users to https://www.q2m.io or qhub@q2m.io.
