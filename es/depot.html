@@ -211,8 +211,6 @@ nav.scrolled .nav-logo-mark,nav.scrolled .nav-logo-name{transition:all .3s;}
 .state-icon{opacity:0.2;margin-bottom:24px;}
 .state-wrap h3{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:700;letter-spacing:1px;color:var(--text-2);margin-bottom:12px;}
 .state-wrap p{font-size:14px;color:var(--ivory-buff);line-height:1.6;}
-.spinner{width:36px;height:36px;margin:0 auto 24px;border:3px solid var(--text-3);border-top-color:var(--gold);border-radius:50%;animation:spin .8s linear infinite;}
-@keyframes spin{to{transform:rotate(360deg);}}
 
 /* ── ENQUIRY ── */
 .enquiry-section{background:var(--ink-2);border-top:1px solid var(--border);padding:80px 60px 90px;position:relative;z-index:1;}
@@ -497,7 +495,7 @@ footer{padding:10px 24px 8px;}
   <div class="page-hero-inner">
     <div class="section-label reveal" data-i18n="depot_label">Depósito de Equipos</div>
     <h1 class="reveal reveal-delay-1">
-      <span data-i18n="depot_title_1">Nuevo y</span> <span style="color:var(--gold);" data-i18n="depot_title_2">Pre-Usado</span>
+      <span data-i18n="depot_title_1">Equipos Industriales</span> <span style="color:var(--gold);" data-i18n="depot_title_2">Nuevos y Usados</span>
     </h1>
     <p class="reveal reveal-delay-2" data-i18n="depot_sub">Equipos industriales nuevos, usados y reacondicionados — inspeccionados y listos para uso inmediato. Todo el equipo nuevo y reacondicionado se suministra con garantía. El soporte de repuestos y servicio está garantizado para cada artículo que vendemos.</p>
   </div>
@@ -515,14 +513,95 @@ footer{padding:10px 24px 8px;}
       <button class="filter-btn" data-filter="new" onclick="setFilter('new',this)" data-i18n="depot_filter_new">Nuevo</button>
       <button class="filter-btn" data-filter="used" onclick="setFilter('used',this)" data-i18n="depot_filter_used">Usado</button>
       <button class="filter-btn" data-filter="refurbished" onclick="setFilter('refurbished',this)" data-i18n="depot_filter_refurbished">Reacondicionado</button>
-      <span class="filter-count" id="filter-count"></span>
+      <span class="filter-count" id="filter-count">7 artículos</span>
     </div>
+    <!-- cards:start (written by scripts/build-listings.js) -->
     <div class="listings-grid" id="listings-grid">
-      <div class="state-wrap">
-        <div class="spinner"></div>
-        <p style="color:var(--ivory-buff);font-size:13px;" data-i18n="depot_loading">Cargando inventario…</p>
+    <div class="listing-card" style="animation-delay:0s">
+      <div class="listing-photo-wrap" onclick="openLightbox('/assets/products/03 MK-TRK.jpg',this.querySelector('img').alt)"><img class="listing-photo" src="/assets/products/03 MK-TRK.jpg" alt="Camión volquete Mack Granite nuevo con volante a la derecha, motor MP8 Euro3 de 360 HP, 2 unidades disponibles" loading="lazy"></div>
+      <div class="listing-body">
+        <div class="listing-meta">
+          <span class="condition-badge new">Nuevo</span>
+          <span class="listing-ref">REF-0007</span>
+        </div>
+        <h2 class="listing-title">Camión Volquete Mack Granite (Conducción por la Derecha) — 2 Unidades</h2>
+        <div class="listing-desc">Motor 360HP MP8 Euro3; 2 unidades disponibles. Listo para envío inmediato.</div>
+        <button class="listing-enquire" onclick="enquireAbout(this.closest('.listing-card').querySelector('.listing-title').textContent,'REF-0007')">Consultar sobre este artículo →</button>
       </div>
     </div>
+    <div class="listing-card" style="animation-delay:0.06s">
+      <div class="listing-photo-wrap" onclick="openLightbox('/assets/products/Impact-Crusher.jpg',this.querySelector('img').alt)"><img class="listing-photo" src="/assets/products/Impact-Crusher.jpg" alt="Trituradora de impacto nueva, alimentación hasta 125 mm, 100–150 TPH, lista para instalar — Trinidad" loading="lazy"></div>
+      <div class="listing-body">
+        <div class="listing-meta">
+          <span class="condition-badge new">Nuevo</span>
+          <span class="listing-ref">REF-0006</span>
+        </div>
+        <h2 class="listing-title">Trituradora de Impacto</h2>
+        <div class="listing-desc">Trituradora de Impacto; Tamaño máximo de alimentación: 125mm; Rendimiento: 100–150 TPH. Lista para instalación inmediata.</div>
+        <button class="listing-enquire" onclick="enquireAbout(this.closest('.listing-card').querySelector('.listing-title').textContent,'REF-0006')">Consultar sobre este artículo →</button>
+      </div>
+    </div>
+    <div class="listing-card" style="animation-delay:0.12s">
+      <div class="listing-photo-wrap" onclick="openLightbox('/assets/products/Jaw-crusher.jpg',this.querySelector('img').alt)"><img class="listing-photo" src="/assets/products/Jaw-crusher.jpg" alt="Trituradora de mandíbula 90-60 nueva, alimentación hasta 800 mm, 25–240 TPH, lista para instalar — Trinidad" loading="lazy"></div>
+      <div class="listing-body">
+        <div class="listing-meta">
+          <span class="condition-badge new">Nuevo</span>
+          <span class="listing-ref">REF-0005</span>
+        </div>
+        <h2 class="listing-title">Trituradora de Mandíbula 90-60</h2>
+        <div class="listing-desc">Trituradora de Mandíbula 90-60; Tamaño máximo de alimentación: 800mm; Rendimiento: 25–240 TPH. Lista para instalación inmediata.</div>
+        <button class="listing-enquire" onclick="enquireAbout(this.closest('.listing-card').querySelector('.listing-title').textContent,'REF-0005')">Consultar sobre este artículo →</button>
+      </div>
+    </div>
+    <div class="listing-card" style="animation-delay:0.18s">
+      <div class="listing-photo-wrap" onclick="openLightbox('/assets/products/Twin-shaft-mixer250.jpg',this.querySelector('img').alt)"><img class="listing-photo" src="/assets/products/Twin-shaft-mixer250.jpg" alt="Mezcladora de concreto continua de doble eje nueva, 250 TPH, lista para instalar" loading="lazy"></div>
+      <div class="listing-body">
+        <div class="listing-meta">
+          <span class="condition-badge new">Nuevo</span>
+          <span class="listing-ref">REF-0004</span>
+        </div>
+        <h2 class="listing-title">Mezcladora de Concreto de Eje Doble Continua</h2>
+        <div class="listing-desc">Mezcladora de Concreto de Eje Doble / Continua; Capacidad: 250 TPH. Lista para instalación inmediata.</div>
+        <button class="listing-enquire" onclick="enquireAbout(this.closest('.listing-card').querySelector('.listing-title').textContent,'REF-0004')">Consultar sobre este artículo →</button>
+      </div>
+    </div>
+    <div class="listing-card" style="animation-delay:0.24s">
+      <div class="listing-photo-wrap" onclick="openLightbox('/assets/products/3-Deck Rinsing Screen.jpg',this.querySelector('img').alt)"><img class="listing-photo" src="/assets/products/3-Deck Rinsing Screen.jpg" alt="Criba vibratoria de lavado nueva de 3 pisos con barras de rociado, colector, motor y bastidor — 2024" loading="lazy"></div>
+      <div class="listing-body">
+        <div class="listing-meta">
+          <span class="condition-badge new">Nuevo</span>
+          <span class="listing-ref">REF-0003</span>
+        </div>
+        <h2 class="listing-title">Criba Vibratoria de Lavado — 3 Pisos</h2>
+        <div class="listing-desc">Criba Vibratoria de Lavado; Número de pisos: 3; Incluye: Barras y Manifold de Aspersión, Motor, Sub-bastidor; Año de fabricación: 2024. Lista para instalación inmediata.</div>
+        <button class="listing-enquire" onclick="enquireAbout(this.closest('.listing-card').querySelector('.listing-title').textContent,'REF-0003')">Consultar sobre este artículo →</button>
+      </div>
+    </div>
+    <div class="listing-card" style="animation-delay:0.3s">
+      <div class="listing-photo-wrap" onclick="openLightbox('/assets/products/200SX-CPump.jpg',this.querySelector('img').alt)"><img class="listing-photo" src="/assets/products/200SX-CPump.jpg" alt="Bomba centrífuga bipartida de doble succión 200SX, nueva, 300 m³/h, 150 m de altura, 2025 — Trinidad" loading="lazy"></div>
+      <div class="listing-body">
+        <div class="listing-meta">
+          <span class="condition-badge new">Nuevo</span>
+          <span class="listing-ref">REF-0002</span>
+        </div>
+        <h2 class="listing-title">Bomba Centrífuga Bipartida de Doble Succión 200SX</h2>
+        <div class="listing-desc">Bomba Centrífuga Bipartida de Doble Succión 200SX; Caudal: 300 m³/hora; Altura manométrica: 150m; Año de fabricación: 2025. Lista para instalación inmediata.</div>
+        <button class="listing-enquire" onclick="enquireAbout(this.closest('.listing-card').querySelector('.listing-title').textContent,'REF-0002')">Consultar sobre este artículo →</button>
+      </div>
+    </div>
+    <div class="listing-card" style="animation-delay:0.36s">
+      <div class="listing-photo-wrap" onclick="openLightbox('/assets/products/250SX-CPump.jpg',this.querySelector('img').alt)"><img class="listing-photo" src="/assets/products/250SX-CPump.jpg" alt="Bomba centrífuga bipartida de doble succión 250SX, nueva, 460 m³/h, 15 m de altura, 2024 — Trinidad" loading="lazy"></div>
+      <div class="listing-body">
+        <div class="listing-meta">
+          <span class="condition-badge new">Nuevo</span>
+          <span class="listing-ref">REF-0001</span>
+        </div>
+        <h2 class="listing-title">Bomba Centrífuga Bipartida de Doble Succión 250SX</h2>
+        <div class="listing-desc">Bomba Centrífuga Bipartida de Doble Succión 250SX; Caudal: 460 m³/hora; Altura manométrica: 15m; Año de fabricación: 2024. Lista para instalación inmediata. Disponible para inspección en nuestras instalaciones.</div>
+        <button class="listing-enquire" onclick="enquireAbout(this.closest('.listing-card').querySelector('.listing-title').textContent,'REF-0001')">Consultar sobre este artículo →</button>
+      </div>
+    </div></div>
+    <!-- cards:end -->
   </div>
 </section>
 
@@ -640,11 +719,10 @@ const translations = {
     footer_rights:'All rights reserved.',
     footer_privacy:'Privacy Policy', form_privacy_pre:'By sending this form you agree that we may use your details to respond to your enquiry.', form_privacy_link:'Privacy Policy',
     footer_about:'About', footer_services:'Services', footer_contact:'Contact',
-    depot_label:'Equipment Depot', depot_title_1:'New &', depot_title_2:'Pre-Owned',
+    depot_label:'Equipment Depot', depot_title_1:'New & Pre-Owned', depot_title_2:'Industrial Equipment',
     depot_sub:'New, used and refurbished industrial equipment — inspected and ready for immediate deployment. All new and refurbished equipment is supplied with a warranty. Spares & service support is guaranteed for every item we sell.',
     depot_filter_label:'Filter:', depot_filter_all:'All Items', depot_filter_new:'New', depot_filter_used:'Used', depot_filter_refurbished:'Refurbished',
     depot_intro:'From Trinidad, Q2 Machines supplies new and pre-owned industrial equipment to buyers across the Caribbean, Venezuela, Colombia, Guyana and South America. Browse our current inventory of pumps, crushers, screens, mixers, dump trucks and more — available for immediate purchase, inspection and export.',
-    depot_loading:'Loading inventory…',
     depot_empty_title:'No items in stock at this time', depot_empty_sub:'Check back soon — we regularly update our inventory.',
     depot_empty_filter_title:'No items match this filter', depot_empty_filter_sub:'Try selecting a different condition above.',
     depot_enquire_label:'Make an Enquiry', depot_enquire_title_1:'Interested', depot_enquire_title_2:'in an', depot_enquire_title_3:'Item?',
@@ -667,11 +745,10 @@ const translations = {
     footer_rights:'Todos los derechos reservados.',
     footer_privacy:'Política de Privacidad', form_privacy_pre:'Al enviar este formulario acepta que usemos sus datos para responder a su consulta.', form_privacy_link:'Política de Privacidad',
     footer_about:'Nosotros', footer_services:'Servicios', footer_contact:'Contacto',
-    depot_label:'Depósito de Equipos', depot_title_1:'Nuevo y', depot_title_2:'Pre-Usado',
+    depot_label:'Depósito de Equipos', depot_title_1:'Equipos Industriales', depot_title_2:'Nuevos y Usados',
     depot_sub:'Equipos industriales nuevos, usados y reacondicionados — inspeccionados y listos para uso inmediato. Todo el equipo nuevo y reacondicionado se suministra con garantía. El soporte de repuestos y servicio está garantizado para cada artículo que vendemos.',
     depot_filter_label:'Filtrar:', depot_filter_all:'Todos', depot_filter_new:'Nuevo', depot_filter_used:'Usado', depot_filter_refurbished:'Reacondicionado',
     depot_intro:'Desde Trinidad, Q2 Machines suministra equipos industriales nuevos y usados a compradores en el Caribe, Venezuela, Colombia, Guyana y Suramérica. Explore nuestro inventario actual de bombas, trituradoras, cribas, mezcladoras, camiones volquete y más — disponibles para compra inmediata, inspección y exportación.',
-    depot_loading:'Cargando inventario…',
     depot_empty_title:'No hay artículos en stock en este momento', depot_empty_sub:'Vuelva pronto — actualizamos nuestro inventario regularmente.',
     depot_empty_filter_title:'Ningún artículo coincide con este filtro', depot_empty_filter_sub:'Pruebe seleccionando una condición diferente.',
     depot_enquire_label:'Hacer una Consulta', depot_enquire_title_1:'¿Interesado', depot_enquire_title_2:'en un', depot_enquire_title_3:'Artículo?',
@@ -694,11 +771,10 @@ const translations = {
     footer_rights:'Todos os direitos reservados.',
     footer_privacy:'Política de Privacidade', form_privacy_pre:'Ao enviar este formulário, você concorda que usemos seus dados para responder à sua solicitação.', form_privacy_link:'Política de Privacidade',
     footer_about:'Sobre', footer_services:'Serviços', footer_contact:'Contato',
-    depot_label:'Depósito de Equipamentos', depot_title_1:'Novo e', depot_title_2:'Pré-Usado',
+    depot_label:'Depósito de Equipamentos', depot_title_1:'Equipamentos Industriais', depot_title_2:'Novos e Usados',
     depot_sub:'Equipamentos industriais novos, usados e recondicionados — inspeccionados e prontos para implantação imediata. Todos os equipamentos novos e recondicionados são fornecidos com garantia. Suporte de peças e serviço garantido para cada item que vendemos.',
     depot_filter_label:'Filtrar:', depot_filter_all:'Todos os Itens', depot_filter_new:'Novo', depot_filter_used:'Usado', depot_filter_refurbished:'Recondicionado',
     depot_intro:'Com sede em Trinidad, a Q2 Machines fornece equipamentos industriais novos e usados a compradores no Caribe, Venezuela, Guiana, Colômbia e América do Sul. Navegue pelo nosso inventário atual de bombas, britadores, peneiras, misturadoras, caminhões basculantes e mais — disponíveis para compra imediata, inspeção e exportação.',
-    depot_loading:'Carregando inventário…',
     depot_empty_title:'Nenhum item em stock no momento', depot_empty_sub:'Volte em breve — atualizamos nosso inventário regularmente.',
     depot_empty_filter_title:'Nenhum item corresponde a este filtro', depot_empty_filter_sub:'Tente selecionar uma condição diferente.',
     depot_enquire_label:'Faça uma Consulta', depot_enquire_title_1:'Interessado', depot_enquire_title_2:'em um', depot_enquire_title_3:'Item?',
@@ -721,11 +797,10 @@ const translations = {
     footer_rights:'Alle rechten voorbehouden.',
     footer_privacy:'Privacybeleid', form_privacy_pre:'Door dit formulier te versturen gaat u ermee akkoord dat wij uw gegevens gebruiken om uw aanvraag te beantwoorden.', form_privacy_link:'Privacybeleid',
     footer_about:'Over Ons', footer_services:'Diensten', footer_contact:'Contact',
-    depot_label:'Apparatuur Depot', depot_title_1:'Nieuw &', depot_title_2:'Tweedehands',
+    depot_label:'Apparatuur Depot', depot_title_1:'Nieuwe & Gebruikte', depot_title_2:'Industriële Apparatuur',
     depot_sub:'Nieuwe, gebruikte en gereviseerde industriële apparatuur — geïnspecteerd en gereed voor onmiddellijke ingebruikname. Alle nieuwe en gereviseerde apparatuur wordt geleverd met garantie. Onderdelen- en serviceondersteuning is gegarandeerd voor elk item dat wij verkopen.',
     depot_filter_label:'Filter:', depot_filter_all:'Alle Items', depot_filter_new:'Nieuw', depot_filter_used:'Gebruikt', depot_filter_refurbished:'Gereviseerd',
     depot_intro:'Vanuit Trinidad levert Q2 Machines nieuwe en tweedehands industriële apparatuur aan kopers in het Caribisch gebied, Venezuela, Colombia, Guyana en Zuid-Amerika. Blader door ons actuele aanbod van pompen, brekers, zeven, mixers, kiepwagens en meer — direct beschikbaar voor aankoop, inspectie en export.',
-    depot_loading:'Inventaris laden…',
     depot_empty_title:'Momenteel geen items op voorraad', depot_empty_sub:'Kom snel terug — we werken onze voorraad regelmatig bij.',
     depot_empty_filter_title:'Geen items komen overeen met dit filter', depot_empty_filter_sub:'Probeer een andere conditie te selecteren.',
     depot_enquire_label:'Stel een Vraag', depot_enquire_title_1:'Geïnteresseerd', depot_enquire_title_2:'in een', depot_enquire_title_3:'Item?',
@@ -748,11 +823,10 @@ const translations = {
     footer_rights:'Tous droits réservés.',
     footer_privacy:'Politique de Confidentialité', form_privacy_pre:'En envoyant ce formulaire, vous acceptez que nous utilisions vos coordonnées pour répondre à votre demande.', form_privacy_link:'Politique de Confidentialité',
     footer_about:'À Propos', footer_services:'Services', footer_contact:'Contact',
-    depot_label:"Dépôt d'Équipements", depot_title_1:'Neuf &', depot_title_2:'Occasion',
+    depot_label:"Dépôt d'Équipements", depot_title_1:'Équipements Industriels', depot_title_2:"Neufs et d'Occasion",
     depot_sub:"Équipements industriels neufs, d'occasion et reconditionnés — inspectés et prêts pour un déploiement immédiat. Tous les équipements neufs et reconditionnés sont fournis avec une garantie. Le support en pièces détachées et en service est garanti pour chaque article que nous vendons.",
     depot_filter_label:'Filtrer :', depot_filter_all:'Tous les Articles', depot_filter_new:'Neuf', depot_filter_used:'Occasion', depot_filter_refurbished:'Reconditionné',
     depot_intro:"Depuis Trinidad, Q2 Machines fournit des équipements industriels neufs et d'occasion à des acheteurs dans les Caraïbes, au Venezuela, en Colombie, au Guyana et en Amérique du Sud. Parcourez notre inventaire actuel de pompes, concasseurs, cribles, malaxeurs, camions-bennes et plus encore — disponibles immédiatement pour achat, inspection et exportation.",
-    depot_loading:"Chargement de l'inventaire…",
     depot_empty_title:'Aucun article en stock pour le moment', depot_empty_sub:'Revenez bientôt — nous mettons régulièrement à jour notre inventaire.',
     depot_empty_filter_title:'Aucun article ne correspond à ce filtre', depot_empty_filter_sub:'Essayez de sélectionner une autre condition.',
     depot_enquire_label:'Faire une Demande', depot_enquire_title_1:'Intéressé', depot_enquire_title_2:'par un', depot_enquire_title_3:'Article ?',
@@ -800,18 +874,26 @@ let currentFilter = 'all';
 
 // Photo addresses from the site root, so that they also work on /es/, /pt/, /nl/ and /fr/
 const fromRoot = (src) => (/^(\/|https?:)/.test(src) ? src : '/' + src);
+function prepareListings(data) {
+  return (Array.isArray(data) ? [...data].reverse() : []).map(item => ({
+    ...item,
+    photo: item.photo && fromRoot(item.photo),
+    condition: String(item.condition || '').toLowerCase(),   // as in the filter buttons and badge styles
+  }));
+}
+
 async function loadListings() {
   try {
     const res = await fetch('/listings.json?v=' + Date.now());
     if (!res.ok) throw new Error('HTTP ' + res.status);
-    const data = await res.json();
-    allListings = Array.isArray(data) ? [...data].reverse() : [];
-    allListings.forEach(item => {
-      if (item.photo) item.photo = fromRoot(item.photo);
-      item.condition = String(item.condition || '').toLowerCase();   // as in the filter buttons and badge styles
-    });
+    allListings = prepareListings(await res.json());
     renderListings();
   } catch(e) {
+    // Keep the cards that came with the page; the filters need the data, so hide them
+    if (document.querySelector('.listing-card')) {
+      document.querySelector('.filter-bar').style.display = 'none';
+      return;
+    }
     const t = translations[currentLang] || translations.en;
     document.getElementById('listings-grid').innerHTML = `
       <div class="state-wrap bordered">
@@ -825,24 +907,37 @@ async function loadListings() {
 // Text of an item in the page's language; English where there is no translation
 const local = (item, key) => item[key + '_' + currentLang] || item[key];
 
-function renderListings() {
-  const grid = document.getElementById('listings-grid');
-  const countEl = document.getElementById('filter-count');
+function countText(items) {
   const t = translations[currentLang] || translations.en;
+  return items.length + ' ' + (items.length === 1 ? t.depot_count_one : t.depot_count_other);
+}
+
+// The cards are already in the HTML (scripts/build-listings.js): replace them only when they differ
+function showCards(grid, html) {
+  const tpl = document.createElement('template');
+  tpl.innerHTML = html;
+  if (tpl.innerHTML !== grid.innerHTML) grid.innerHTML = html;
+}
+
+function renderListings() {
   const filtered = currentFilter === 'all' ? allListings : allListings.filter(l => l.condition === currentFilter);
-  countEl.textContent = filtered.length + ' ' + (filtered.length === 1 ? t.depot_count_one : t.depot_count_other);
-  if (filtered.length === 0) {
+  document.getElementById('filter-count').textContent = countText(filtered);
+  showCards(document.getElementById('listings-grid'), listingsHtml(filtered));
+}
+
+function listingsHtml(items) {
+  const t = translations[currentLang] || translations.en;
+  if (items.length === 0) {
     const isEmpty = allListings.length === 0;
-    grid.innerHTML = `
+    return `
       <div class="state-wrap bordered">
         <div class="state-icon"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#F5C500" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg></div>
         <h3>${isEmpty ? t.depot_empty_title : t.depot_empty_filter_title}</h3>
         <p>${isEmpty ? t.depot_empty_sub : t.depot_empty_filter_sub}</p>
       </div>`;
-    return;
   }
   const badge = {new: t.depot_badge_new, used: t.depot_badge_used, refurbished: t.depot_badge_refurbished};
-  grid.innerHTML = filtered.map((item, i) => `
+  return items.map((item, i) => `
     <div class="listing-card" style="animation-delay:${i * 0.06}s">
       ${item.photo
         ? `<div class="listing-photo-wrap" onclick="openLightbox('${esc(item.photo)}',this.querySelector('img').alt)"><img class="listing-photo" src="${esc(item.photo)}" alt="${esc(local(item, 'alt') || local(item, 'title'))}" loading="lazy"></div>`
@@ -852,7 +947,7 @@ function renderListings() {
           <span class="condition-badge ${esc(item.condition)}">${badge[item.condition] || esc(item.condition)}</span>
           <span class="listing-ref">REF-${String(item.id).padStart(4,'0')}</span>
         </div>
-        <div class="listing-title">${esc(local(item, 'title'))}</div>
+        <h2 class="listing-title">${esc(local(item, 'title'))}</h2>
         <div class="listing-desc">${esc(local(item, 'description'))}</div>
         <button class="listing-enquire" onclick="enquireAbout(this.closest('.listing-card').querySelector('.listing-title').textContent,'REF-${String(item.id).padStart(4,'0')}')">${t.depot_enquire_btn}</button>
       </div>

@@ -21,6 +21,7 @@ const fs   = require('fs');
 const path = require('path');
 const cheerio = require('cheerio');
 const { setShareAlt } = require('./share-alts');
+const { renderCards } = require('./build-listings');
 
 const ROOT    = path.resolve(__dirname, '..');
 const rawHtml = fs.readFileSync(path.join(ROOT, 'projects.html'), 'utf-8');
@@ -142,6 +143,11 @@ for (const lang of LANGS) {
       $(el).attr('src', '/' + src);
     }
   });
+
+  // Cards in this language, from the page's own template
+  const cards = renderCards('projects', lang.code, rawHtml);
+  $(`#${cards.grid}`).html(cards.html);
+  $('#filter-count').text(cards.count);
 
   // Update JSON-LD: fix url fields and add WebPage node with inLanguage
   const schemaEls = $('script[type="application/ld+json"]');

@@ -19,6 +19,7 @@ const fs      = require('fs');
 const path    = require('path');
 const cheerio = require('cheerio');
 const { setShareAlt } = require('./share-alts');
+const { renderCards } = require('./build-listings');
 
 const ROOT = path.resolve(__dirname, '..');
 
@@ -158,6 +159,11 @@ for (const lang of LANGS) {
       $(el).attr('src', '/' + src);
     }
   });
+
+  // Cards in this language, from the page's own template
+  const cards = renderCards('depot', lang.code, rawHtml);
+  $(`#${cards.grid}`).html(cards.html);
+  $('#filter-count').text(cards.count);
 
   // Update JSON-LD schema url to match language page
   const schemaEl = $('script[type="application/ld+json"]');
