@@ -30,6 +30,7 @@ const LANGS = ['en', 'es', 'pt', 'nl', 'fr'];
 const PAGES = ['products/index.html', 'products/power-transmission-equipment/index.html', 'products/power-transmission-equipment/gear-reducers/index.html',
   'products/power-transmission-equipment/gear-reducers/ocr-rp-series/index.html', 'products/bulk-material-handling/index.html',
   'products/bulk-material-handling/silos/index.html', 'products/bulk-material-handling/silos/cement-silos/index.html',
+  ...['', 'components-hardware/', 'components-hardware/take-up-assemblies/'].map((p) => `products/bulk-material-handling/conveyors/${p}index.html`),
   'products/power-transmission-equipment/shaft-bushings/index.html', 'products/power-transmission-equipment/shaft-bushings/qd-bushings/index.html',
   'products/power-transmission-equipment/shaft-bushings/qd-f-bushings/index.html',
   'products/power-transmission-equipment/shaft-bushings/qd-sf-bushings/index.html',
@@ -568,6 +569,42 @@ for (const hub of PL.pn.filter((n) => n.hubs)) {
     check(!!d && d.pick === true && d.home === urlOf(hub.parent, e.lang) && d.sizes.filter((s) => s.live).map((s) => s.label).join() === sizes.join() && d.sizes.length === 14, `${e.file}: size list of the filter`);
     check(!!d && JSON.stringify(d.groups.bushing) === JSON.stringify([{ label: UI.facet_qd[e.lang], href: `${urlOf(hub.parent, e.lang)}?kind=qd` }, { label: UI.facet_taper[e.lang] }, { label: UI.facet_hubs[e.lang], on: true }]), `${e.file}: first filter list`);
     check(swaps($) && $('.prod-rail').children().length === 0 && $('.spec-filter-slot').length === 1, `${e.file}: filter scripts or their places`);
+  }
+}
+
+// ── TAKE-UP PAGE (inch and metric models in one place) ──────
+SECTION = 'take-up page';
+const TAKEUP_SRC = fs.readFileSync(path.join(__dirname, 'products-takeup-filter.js'), 'utf-8').replace(/\r\n/g, '\n').trim();
+const TAKEUP_DATA = require('./products-data/takeup/takeup.json');
+for (const fam of PL.pn.filter((n) => n.takeup)) {
+  for (const e of EXPECTED.filter((x) => x.url === urlOf(fam.id, x.lang))) {
+    const { $ } = LOADED.get(e.file) || {};
+    if (!$) { check(false, `${e.file}: missing`); continue; }
+    const order = $('.prod-main').children().map((_, el) => ($(el).attr('id') ? `#${$(el).attr('id')}` : $(el).attr('class').split(' ')[0])).get().join(' ');
+    check(order === 'crumbs fam-top spec-filter-slot #sizes #dims #features bores-folds', `${e.file}: section order is "${order}"`);
+    let d = null;
+    try { d = JSON.parse($('script#filter-defs').html()); } catch (err) { /* reported below */ }
+    check(!!d && d.units.map((u) => `${u.v} ${u.label}`).join() === `inch ${UI.facet_inch[e.lang]},metric ${UI.facet_metric[e.lang]}` && d.strings.shaft === UI.facet_shaft[e.lang] && d.strings.travel === UI.facet_travel[e.lang], `${e.file}: filter lists`);
+    check($('script:not([type])').filter((_, el) => ($(el).html() || '').replace(/\r\n/g, '\n').trim() === TAKEUP_SRC).length === 1 && $('.prod-rail').children().length === 0, `${e.file}: filter script or its place`);
+    for (const [u, frames] of Object.entries(TAKEUP_DATA)) {
+      const trs = $(`#sizes .u-${u} tbody tr`);
+      const rows = Object.entries(frames).flatMap(([f, s]) => s.rows.map((r) => ({ f, s, r })));
+      check(trs.length === rows.length, `${e.file}: ${trs.length} ${u} models, data has ${rows.length}`);
+      rows.forEach(({ f, s, r }, i) => {
+        const tr = trs.eq(i), c = tr.children().map((_, el) => $(el).text().trim()).get();
+        const want = [r.model, r.T, r.A, r.E, `${r.holes} × ${r.K}`, r.full, u === 'inch' ? r.lb : r.kg, u === 'inch' ? `${r.lbb} / ${r.kgb}` : r.kgb].join('|');
+        const got = [c[0], ...c.slice(2, 9)].join('|');
+        check(got === want && tr.attr('id') === r.model && tr.attr('data-units') === u && tr.attr('data-frame') === f && tr.attr('data-travel') === r.T, `${e.file}: model row is ${got}, expected ${want}`);
+        const shafts = tr.find('.tu-fit').map((_, el) => $(el).attr('data-shaft')).get();
+        check(shafts.length > 0 && shafts.join('|') === tr.attr('data-shaft') && shafts.every((b) => d && d.lists[u].shaft.includes(b)) && d.lists[u].travel.includes(r.T), `${e.file}: ${r.model}: shaft sizes or travel not in the filter`);
+        const pdf = tr.find('a.ds-link').attr('href') || '';
+        check(pdf.endsWith(`/${s.sheet}`) && fs.existsSync(path.join(ROOT, pdf)), `${e.file}: ${r.model}: data sheet ${pdf}`);
+        check(tr.find('a').length === 1, `${e.file}: ${r.model}: only the data sheet link belongs in the row (owner request: no quote link)`);
+      });
+      for (const id of ['#dims', '#features']) check($(`${id} .u-${u} table`).length === 1 && $(`${id} .u-${u} thead th[data-frame]`).length === Object.keys(frames).length, `${e.file}: ${id} needs one ${u} table with a column per frame`);
+      if (u === 'inch') check(!/\d mm\b/.test($('.u-inch').text()), `${e.file}: millimetres in the inch series (owner rule)`);
+      else check(!/\d in\b/.test($('.u-metric table').text()), `${e.file}: inches in the metric tables (owner rule)`);
+    }
   }
 }
 

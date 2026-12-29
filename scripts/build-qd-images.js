@@ -21,7 +21,7 @@ const WHITE = { r: 255, g: 255, b: 255 };
 const LOGO = path.resolve(__dirname, '..', 'assets', 'branding', 'Q2M_Logo_blue.svg');
 const STRENGTH = 0.12;
 async function drawing(file) {
-  const { data: px, info } = await sharp(path.join(SRC, file)).resize({ width: 1600 }).flatten({ background: WHITE })
+  const { data: px, info } = await sharp(path.resolve(SRC, file)).resize({ width: 1600 }).flatten({ background: WHITE })
     .toColourspace('srgb').removeAlpha().raw().toBuffer({ resolveWithObject: true });
   if (info.channels !== 3) throw new Error(`${file}: ${info.channels} channels, expected 3`);
   const { data: logo, info: l } = await sharp(LOGO, { density: 600 }).resize({ height: Math.round(info.height * 0.86) })
@@ -56,4 +56,6 @@ async function main() {
     await sharp(render).resize({ width: 600, height: 600, fit: 'contain', background: WHITE }).webp({ quality: 86 }).toFile(path.join(dir, 'tile.webp'));
   }
 }
-main().catch((e) => { console.error(e.message); process.exit(1); });
+module.exports = { drawing, save };
+
+if (require.main === module) main().catch((e) => { console.error(e.message); process.exit(1); });
