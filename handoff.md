@@ -47,7 +47,7 @@ npm run build-all    # build-lang-pages + build-depot-langs + build-projects-lan
 - Dutch pages rank for generic used-equipment queries (`gebruikte industriële apparatuur` pos 5.9, `verkoop van tweedehands industriële apparatuur` pos 9.1) with no clicks — the translated-page strategy can rank.
 - Mobile position is better than desktop (6.1 vs 13.4); 7 of 9 clicks were mobile.
 
-**Products catalogue:** live, 23 pages in each of 5 languages (Open Items 2): gear reducers (OCR RP), cement silos, 12 QD bushing sizes and the QD weld-on hubs under Bushings & Hubs, and the dynamic cone penetrometer. The latest work is Session 27 (PRs #174-#192), all merged and deployed 2026-12-28. No pull request was open at that point.
+**Products catalogue:** live, 23 pages in each of 5 languages (Open Items 2): gear reducers (OCR RP), cement silos, 12 QD bushing sizes and the QD weld-on hubs under Bushings & Hubs, and the dynamic cone penetrometer. The latest work is Session 27 (PRs #174-#198), all merged and deployed 2026-12-28. No pull request was open at that point.
 
 **Waiting on the owner:** the Search Console follow-up (overdue, Open Items 1), the Business Profile and backlinks, native review of the translations, and the product inputs listed in Open Items 2.
 
@@ -452,6 +452,12 @@ Visitors could click a drawing in `#dimensions` on the OCR RP family page (all 5
 - **#191:** more compact footer on every page (225 to 248 px on desktop, from 342 to 382 px).
 - **#192:** the product filters are headed "Filter By", with "Clear All" beside it while a filter is on; it returns to the page where the filter starts. See Open Items 2.
 - Checked after #192 (2026-12-28): `verify-products.js` 9771 passed, 0 failed; all `test-*.js` pass (OCR facts cross-check skipped, as above). Live: the new heading is on the Bushings & Hubs, OCR RP and cement silo pages, and Clear All on size SF returns to Bushings & Hubs. The new nl and fr wording still needs native review.
+- **#193:** handoff update for #188 to #192.
+- **#194:** the owner's shaft bushings and hubs article, with two drawings, on the Bushings & Hubs page in 5 languages. See Open Items 2.
+- **#195, #196, #197:** the drawings no longer need a scroll bar on wider screens; the heading is "Bushings and Hubs"; the drawings show small (420 and 330 px wide) and a click enlarges them.
+- **#198:** the enlarged drawing opens over the page with a Close button on the picture. Close, Esc or a click on the dark area returns the visitor to the same place on the page. The phone's Back button leaves the page instead of closing the picture.
+- Checked after #198 (2026-12-28): `verify-products.js` 9786 passed, 0 failed; all `test-*.js` pass (OCR facts cross-check skipped, as above). Live: Figure 2 opens and closes on the English page at the same scroll position; the button labels and script are on the page in all 5 languages.
+- **For the owner:** the article says taper bushings "are available", but there is no taper product page; confirm the wording or add the page. The es, pt, nl and fr article text, drawing labels and Enlarge/Close labels need native review.
 - To check the live site with `curl`, use `https://www.q2m.io` or `curl -L`: the address without www answers with a 301 and no page content.
 - Details are in Open Items 2.
 
@@ -502,7 +508,7 @@ Visitors could click a drawing in `#dimensions` on the OCR RP family page (all 5
 | 24 | 2026-11-05 | Click-to-enlarge lightbox for the 8 dimension drawings (PR #102); removed again in Session 25. |
 | 25 | 2026-11-07 | New gear-reducers intro, OCR authorised-agent sentence dropped (#104); Latin footer line `lang="la" translate="no"` (#105); 40 OCR RP data sheet PDFs, drawings and lightbox removed (#106). |
 | 26 | 2026-12-07 | Cement silo category and product pages in 5 languages, to-scale size comparison, quote links; data sheets not linked (PR #119). |
-| 27 | 2026-12-28 | QD bushing sheets reissued, combined Type 1 hub sheet, one unit per series; Bushings & Hubs filter, bores-first size pages, drawing watermark, alt text in 5 languages, depot and projects language fixes, QD hubs page, compact footer, Filter By / Clear All (PRs #174–#192). |
+| 27 | 2026-12-28 | QD bushing sheets reissued, combined Type 1 hub sheet, one unit per series; Bushings & Hubs filter, bores-first size pages, drawing watermark, alt text in 5 languages, depot and projects language fixes, QD hubs page, compact footer, Filter By / Clear All, Bushings and Hubs article with drawings (PRs #174–#198). |
 
 ---
 
