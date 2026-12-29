@@ -319,8 +319,6 @@ nav.scrolled .nav-logo-mark,nav.scrolled .nav-logo-name{transition:all .3s;}
 .state-icon{opacity:0.2;margin-bottom:24px;}
 .state-wrap h3{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:700;letter-spacing:1px;color:var(--text-2);margin-bottom:12px;}
 .state-wrap p{font-size:14px;color:var(--ivory-buff);line-height:1.6;}
-.spinner{width:36px;height:36px;margin:0 auto 24px;border:3px solid var(--text-3);border-top-color:var(--gold);border-radius:50%;animation:spin .8s linear infinite;}
-@keyframes spin{to{transform:rotate(360deg);}}
 
 /* ── LIGHTBOX ── */
 .lightbox{display:none;position:fixed;inset:0;z-index:9000;background:rgba(28,66,134,0.97);align-items:center;justify-content:center;flex-direction:column;}
@@ -456,14 +454,49 @@ footer{padding:10px 24px 8px;}
       <button class="filter-btn" data-filter="concrete" onclick="setFilter('concrete',this)" data-i18n="filter_concrete">Concrete Plants</button>
       <button class="filter-btn" data-filter="fabrication" onclick="setFilter('fabrication',this)" data-i18n="filter_fabrication">Fabrication</button>
       <button class="filter-btn" data-filter="motors-pumps" onclick="setFilter('motors-pumps',this)" data-i18n="filter_motors">Motors &amp; Pumps</button>
-      <span class="filter-count" id="filter-count"></span>
+      <span class="filter-count" id="filter-count">2 projects</span>
     </div>
+    <!-- cards:start (written by scripts/build-listings.js) -->
     <div class="projects-grid" id="projects-grid">
-      <div class="state-wrap">
-        <div class="spinner"></div>
-        <p style="color:var(--ivory-buff);font-size:13px;" data-i18n="proj_loading">Loading projects…</p>
+      <div class="project-card" style="animation-delay:0ms">
+        <div class="card-carousel" id="cc-0" data-pidx="0" data-total="27" data-current="0"
+             onmouseenter="cardCarouselPause(0)" onmouseleave="cardCarouselResume(0)">
+          <div class="card-carousel-track"><div class="card-carousel-slide active"><img src="/assets/projects/project-2/WebP/01-DJI_0067.webp" alt="Completed ready-mix concrete plant with cement silo and conveyor, Port of Spain skyline behind, Trinidad" loading="eager" /></div><div class="card-carousel-slide"><img src="/assets/projects/project-2/WebP/02-WhatsApp Image 2026-05-18 at 9.39.37 PM (1).webp" alt="Pit broken out for the plant foundation, with exposed reinforcement" loading="lazy" /><span class="slide-label">How it began</span></div><div class="card-carousel-slide"><img src="/assets/projects/project-2/WebP/03-WhatsApp Image 2026-05-18 at 9.39.37 PM.webp" alt="Reinforcement mesh and anchor bolts held by timber for the plant foundation" loading="lazy" /></div><div class="card-carousel-slide"><img src="/assets/projects/project-2/WebP/04-WhatsApp Image 2026-05-18 at 9.39.36 PM.webp" alt="Foundation reinforcement ready for the concrete pour, ready-mix plant, Port of Spain, Trinidad" loading="lazy" /></div><div class="card-carousel-slide"><img src="/assets/projects/project-2/WebP/05-PlantInstallation-8509.webp" alt="Workers beside a steel conveyor frame and aggregate stockpiles" loading="lazy" /></div><div class="card-carousel-slide"><img src="/assets/projects/project-2/WebP/06-PlantInstallation-8617.webp" alt="Cement silo lying on site before lifting, seen from its base" loading="lazy" /></div><div class="card-carousel-slide"><img src="/assets/projects/project-2/WebP/07-PlantInstallation-1270373.webp" alt="Mobile crane, cement silo and conveyor frame on site before assembly" loading="lazy" /></div><div class="card-carousel-slide"><img src="/assets/projects/project-2/WebP/08-PlantInstallation-8641.webp" alt="Two workers bolting steel bracing together" loading="lazy" /></div><div class="card-carousel-slide"><img src="/assets/projects/project-2/WebP/09-PlantInstallation-1270384.webp" alt="Crane working beside the plant building during assembly" loading="lazy" /></div><div class="card-carousel-slide"><img src="/assets/projects/project-2/WebP/10-PlantInstallation-8838.webp" alt="Crane lifting a steel plant module with an air receiver tank" loading="lazy" /></div><div class="card-carousel-slide"><img src="/assets/projects/project-2/WebP/11-PlantInstallation-8845.webp" alt="Steel frame of the concrete plant with control cabinet and conveyor" loading="lazy" /></div><div class="card-carousel-slide"><img src="/assets/projects/project-2/WebP/12-PlantInstallation-8938.webp" alt="Workers guiding the plant frame into position" loading="lazy" /></div><div class="card-carousel-slide"><img src="/assets/projects/project-2/WebP/13-PlantInstallation-1270420.webp" alt="Yellow mobile crane lifting parts onto the concrete plant, Port of Spain, Trinidad" loading="lazy" /></div><div class="card-carousel-slide"><img src="/assets/projects/project-2/WebP/14-PlantInstallation-9208.webp" alt="Crane lifting the cement silo off a truck" loading="lazy" /></div><div class="card-carousel-slide"><img src="/assets/projects/project-2/WebP/15-PlantInstallation-9211.webp" alt="Cranes tilting the cement silo upright" loading="lazy" /></div><div class="card-carousel-slide"><img src="/assets/projects/project-2/WebP/16-PlantInstallation-9214.webp" alt="Cement silo hanging upright beside the crane boom" loading="lazy" /></div><div class="card-carousel-slide"><img src="/assets/projects/project-2/WebP/17-PlantInstallation-9225.webp" alt="Cone and support brackets of the cement silo during the lift" loading="lazy" /></div><div class="card-carousel-slide"><img src="/assets/projects/project-2/WebP/18-PlantInstallation-9348.webp" alt="Steel tower with hopper and conveyor of the concrete plant" loading="lazy" /></div><div class="card-carousel-slide"><img src="/assets/projects/project-2/WebP/19-PlantInstallation-9357.webp" alt="Cement silo with its access ladder set on the plant" loading="lazy" /></div><div class="card-carousel-slide"><img src="/assets/projects/project-2/WebP/20-PlantInstallation-1280193.webp" alt="Crane and boom lift at the cement silo during installation" loading="lazy" /></div><div class="card-carousel-slide"><img src="/assets/projects/project-2/WebP/21-PlantInstallation-1280196.webp" alt="Crane setting the cement silo while workers assist from a boom lift, Port of Spain, Trinidad" loading="lazy" /></div><div class="card-carousel-slide"><img src="/assets/projects/project-2/WebP/22-PlantInstallation-1280221.webp" alt="Cranes and telehandler around the cement silo and plant building" loading="lazy" /></div><div class="card-carousel-slide"><img src="/assets/projects/project-2/WebP/24-PlantInstallation-9447.webp" alt="Telehandler and workers beside the plant structure and conveyor" loading="lazy" /></div><div class="card-carousel-slide"><img src="/assets/projects/project-2/WebP/25-PlantInstallation-1280105.webp" alt="Cranes lifting the inclined aggregate conveyor to the concrete plant" loading="lazy" /></div><div class="card-carousel-slide"><img src="/assets/projects/project-2/WebP/26-PlantInstallation-9373.webp" alt="Worker beside the lower end of the conveyor on its concrete base" loading="lazy" /></div><div class="card-carousel-slide"><img src="/assets/projects/project-2/WebP/27-DJI_0068.webp" alt="Aerial view of the ready-mix concrete plant with silo, inclined conveyor and feed hopper, Port of Spain, Trinidad" loading="lazy" /></div><div class="card-carousel-slide"><img src="/assets/projects/project-2/WebP/28-DJI_0069.webp" alt="Finished concrete plant and yard from the air, with the sea behind, Port of Spain, Trinidad" loading="lazy" /><span class="slide-label">How it ended</span></div></div>
+          
+      <button class="card-carousel-arrow prev" onclick="cardCarouselStep(0,-1,event)" aria-label="Previous">&#8249;</button>
+      <button class="card-carousel-arrow next" onclick="cardCarouselStep(0,1,event)" aria-label="Next">&#8250;</button>
+      <span class="card-carousel-counter" id="cc-counter-0">1 / 27</span>
+        </div>
+        <div class="project-body">
+          <div class="project-specialisms tier-1"><span class="project-specialism-tag">Concrete & Cement</span></div>
+          <div class="project-specialisms tier-2"><span class="project-specialism-tag">Commissioning & Startup</span></div>
+          <div class="project-specialisms tier-3"><span class="project-specialism-tag">Plant Foundation & Infrastructure</span><span class="project-specialism-tag">Structural Steelwork</span><span class="project-specialism-tag">Machinery Installation & Commissioning</span></div>
+          <h2 class="project-title">Ready-Mix Concrete Batching Plant</h2>
+          <div class="project-location">Port of Spain, Trinidad & Tobago</div>
+          <div class="project-summary">This project entailed the mobilisation, installation and commissioning of a semi-mobile concrete batch plant with a 70 tonne, 2 compartment silo. The scope also included the design and construction management for the plant foundations; installation and commissioning of all plant components, including radial loading conveyor, Aggregate Bins, Water Supply & Distribution Systems; Pneumatic Systems; Electricals and Controls.</div>
+          <a href="/#contact" class="project-view-btn">Enquire About a Similar Project →</a>
+        </div>
       </div>
-    </div>
+      <div class="project-card" style="animation-delay:80ms">
+        <div class="card-carousel" id="cc-1" data-pidx="1" data-total="35" data-current="0"
+             onmouseenter="cardCarouselPause(1)" onmouseleave="cardCarouselResume(1)">
+          <div class="card-carousel-track"><div class="card-carousel-slide active"><img src="/assets/projects/project-1/webp/30-20170306_134626.webp" alt="New vibrating screen and yellow-railed platforms seen from above, 250 TPH sand and gravel wet plant, Valencia, Trinidad" loading="eager" /></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/01-IMG-20160109-WA0014.webp" alt="Old steel structure of the sand and gravel plant with stairs and a worker on the platform, before the upgrade" loading="lazy" /><span class="slide-label">How it began</span></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/02-20160110_180350.webp" alt="Weathered steel frame and hoses of the old sand and gravel plant" loading="lazy" /></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/03-20160125_165527.webp" alt="Rusted steel support tower of the existing plant against a blue sky" loading="lazy" /></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/04-20160128_123611.webp" alt="Corroded steel beams, cross-bracing and grating of the old plant" loading="lazy" /></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/05-20160202_075913.webp" alt="Rusted steel columns and cross-bracing of the old plant seen from below" loading="lazy" /></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/06-20160110_151235.webp" alt="Mobile crane lifting beside the old plant structure" loading="lazy" /></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/07-20160128_081541.webp" alt="Caterpillar excavator in front of the existing plant and its conveyor" loading="lazy" /></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/08-20160202_080208_001.webp" alt="Existing sand and gravel plant with a red screen on a steel tower and conveyors, Valencia, Trinidad" loading="lazy" /></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/09-20160204_141333(1).webp" alt="Surveyors setting out the foundations for the new plant section" loading="lazy" /></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/10-20160204_123623.webp" alt="Trench dug for the foundations, with an excavator in the background" loading="lazy" /></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/11-20160216_203512.webp" alt="Steel reinforcement and timber formwork for a concrete foundation" loading="lazy" /></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/12-20160223_150526.webp" alt="Steel reinforcement cage for a concrete foundation" loading="lazy" /></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/13-20160309_175730.webp" alt="Precast concrete chambers and drain pipe placed in a trench, seen from above" loading="lazy" /></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/14-20160309_175139.webp" alt="Concrete chamber in a trench below the plant" loading="lazy" /></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/14B-20160319_134727.webp" alt="Survey instrument, tamping rammer and roller beside a concrete chamber on site" loading="lazy" /></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/15-20160304_171738.webp" alt="Roller compacting the ground for the new slab at sunset" loading="lazy" /></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/16-20160401_174013.webp" alt="Freshly poured concrete slab with timber edge formwork" loading="lazy" /></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/16B-20160401_183607.webp" alt="Night concrete pour with a pump truck under floodlights, sand and gravel plant, Valencia, Trinidad" loading="lazy" /></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/17-20160413_090000.webp" alt="New grey steel beams joined to red steel columns" loading="lazy" /></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/18-20160415_145321.webp" alt="Steel beams and columns during erection, seen from above" loading="lazy" /></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/19-20160419_103520.webp" alt="Workers guiding a steel support frame lifted by crane" loading="lazy" /></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/19B-20160611_103408.webp" alt="Workers positioning a steel hopper with internal bracing" loading="lazy" /></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/20-20160419_144900.webp" alt="Vibrating screen hanging from crane slings" loading="lazy" /></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/21-20160611_104638.webp" alt="Crane lowering the vibrating screen onto its steel support structure" loading="lazy" /></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/22-20160419_161830(1).webp" alt="Side plate of the vibrating screen being lowered into place, Valencia, Trinidad" loading="lazy" /></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/22B-20160516_071349.webp" alt="Steel chutes lined with orange wear liners" loading="lazy" /></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/23-20160415_151736.webp" alt="Conveyor section hanging from crane slings" loading="lazy" /></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/24-20160416_144748.webp" alt="Conveyor belt joint and steel frame seen from above" loading="lazy" /></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/25-20160511_080852.webp" alt="Worker fitting a conveyor between the new steel beams" loading="lazy" /></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/26-20160611_134546.webp" alt="Triple-deck vibrating screen with yellow screen panels, front view" loading="lazy" /></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/27-20160611_134623.webp" alt="Triple-deck vibrating screen on its new steel platform" loading="lazy" /></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/28-20160611_134748.webp" alt="Installed vibrating screen with access stairs, hills in the background" loading="lazy" /></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/29-20160819_065320.webp" alt="Upgraded sand and gravel wet plant with the new screen and conveyors, Valencia, Trinidad" loading="lazy" /></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/30-20170306_134626.webp" alt="Technicians in red coveralls checking the new vibrating screen, seen from above" loading="lazy" /><span class="slide-label">How it ended</span></div></div>
+          
+      <button class="card-carousel-arrow prev" onclick="cardCarouselStep(1,-1,event)" aria-label="Previous">&#8249;</button>
+      <button class="card-carousel-arrow next" onclick="cardCarouselStep(1,1,event)" aria-label="Next">&#8250;</button>
+      <span class="card-carousel-counter" id="cc-counter-1">1 / 35</span>
+        </div>
+        <div class="project-body">
+          <div class="project-specialisms tier-1"><span class="project-specialism-tag">Quarrying</span></div>
+          <div class="project-specialisms tier-2"><span class="project-specialism-tag">Plant Turnarounds</span><span class="project-specialism-tag">Commissioning & Startup</span></div>
+          <div class="project-specialisms tier-3"><span class="project-specialism-tag">Plant Foundations & Infrastructure</span><span class="project-specialism-tag">Structural Steelwork</span><span class="project-specialism-tag">Machinery Installation & Commissioning</span></div>
+          <h2 class="project-title">Sand & Gravel Wet Processing Plant Upgrade</h2>
+          <div class="project-location">Valencia, Trinidad & Tobago</div>
+          <div class="project-summary">The project entailed the design of the secondary stage of a 250 TPH Sand & Gravel Processing Plant. The works included design and construction of the Civil Infrastructure, Structural Steelwork Superstructure; Machinery Commissioning; Electrical & Controls Works; 300 cubic metres per hour, clear-process-water supply and distribution system inclusive of foundations, tailings discharge system and laydown areas and such like.</div>
+          <a href="/#contact" class="project-view-btn">Enquire About a Similar Project →</a>
+        </div>
+      </div></div>
+    <!-- cards:end -->
   </div>
 </section>
 
@@ -641,7 +674,6 @@ const translations = {
     footer_slogan:'Safety, Service & Sustainability',
     footer_rights:'All rights reserved.',
     footer_privacy:'Privacy Policy',
-    proj_loading:'Loading projects…',
     cat_conveyor:'Conveyor & Bulk Handling', cat_concrete:'Concrete Plants', cat_fabrication:'Fabrication & Welding', cat_motors:'Motors & Pumps', cat_structural:'Structural Systems', cat_machine:'Machine Shop',
     tags:{'Quarrying':'Quarrying','Concrete & Cement':'Concrete & Cement','Plant Turnarounds':'Plant Turnarounds','Commissioning & Startup':'Commissioning & Startup','Plant Foundation & Infrastructure':'Plant Foundation & Infrastructure','Plant Foundations & Infrastructure':'Plant Foundations & Infrastructure','Structural Steelwork':'Structural Steelwork','Machinery Installation & Commissioning':'Machinery Installation & Commissioning'},
     slide_began:'How it began', slide_ended:'How it ended',
@@ -661,7 +693,6 @@ const translations = {
     footer_slogan:'Seguridad, Servicio y Sostenibilidad',
     footer_rights:'Todos los derechos reservados.',
     footer_privacy:'Política de Privacidad',
-    proj_loading:'Cargando proyectos…',
     cat_conveyor:'Transportadores y Manejo a Granel', cat_concrete:'Plantas de Concreto', cat_fabrication:'Fabricación y Soldadura', cat_motors:'Motores y Bombas', cat_structural:'Sistemas Estructurales', cat_machine:'Taller de Máquinas',
     tags:{'Quarrying':'Cantería','Concrete & Cement':'Concreto y Cemento','Plant Turnarounds':'Paradas de Planta','Commissioning & Startup':'Puesta en Marcha','Plant Foundation & Infrastructure':'Cimentación e Infraestructura','Plant Foundations & Infrastructure':'Cimentaciones e Infraestructura','Structural Steelwork':'Acero Estructural','Machinery Installation & Commissioning':'Instalación y Puesta en Marcha de Maquinaria'},
     slide_began:'Cómo comenzó', slide_ended:'Cómo terminó',
@@ -681,7 +712,6 @@ const translations = {
     footer_slogan:'Segurança, Serviço e Sustentabilidade',
     footer_rights:'Todos os direitos reservados.',
     footer_privacy:'Política de Privacidade',
-    proj_loading:'Carregando projetos…',
     cat_conveyor:'Transportadores e Manuseio a Granel', cat_concrete:'Usinas de Concreto', cat_fabrication:'Fabricação e Soldagem', cat_motors:'Motores e Bombas', cat_structural:'Sistemas Estruturais', cat_machine:'Oficina Mecânica',
     tags:{'Quarrying':'Mineração','Concrete & Cement':'Concreto e Cimento','Plant Turnarounds':'Paradas de Planta','Commissioning & Startup':'Comissionamento e Startup','Plant Foundation & Infrastructure':'Fundação e Infraestrutura','Plant Foundations & Infrastructure':'Fundações e Infraestrutura','Structural Steelwork':'Estruturas Metálicas','Machinery Installation & Commissioning':'Instalação e Comissionamento de Maquinário'},
     slide_began:'Como começou', slide_ended:'Como terminou',
@@ -701,7 +731,6 @@ const translations = {
     footer_slogan:'Veiligheid, Service & Duurzaamheid',
     footer_rights:'Alle rechten voorbehouden.',
     footer_privacy:'Privacybeleid',
-    proj_loading:'Projecten laden…',
     cat_conveyor:'Transportband & Bulkverwerking', cat_concrete:'Betonplanten', cat_fabrication:'Fabricage & Lassen', cat_motors:'Motoren & Pompen', cat_structural:'Constructieve Systemen', cat_machine:'Machinewerkplaats',
     tags:{'Quarrying':'Steengroeven','Concrete & Cement':'Beton & Cement','Plant Turnarounds':'Plant Shutdowns','Commissioning & Startup':'Inbedrijfstelling','Plant Foundation & Infrastructure':'Fundering & Infrastructuur','Plant Foundations & Infrastructure':'Funderingen & Infrastructuur','Structural Steelwork':'Constructief Staalwerk','Machinery Installation & Commissioning':'Machine-installatie & Inbedrijfstelling'},
     slide_began:'Hoe het begon', slide_ended:'Hoe het eindigde',
@@ -721,7 +750,6 @@ const translations = {
     footer_slogan:'Sécurité, Service & Durabilité',
     footer_rights:'Tous droits réservés.',
     footer_privacy:'Politique de Confidentialité',
-    proj_loading:'Chargement des projets…',
     cat_conveyor:'Convoyeurs & Manutention en Vrac', cat_concrete:'Centrales à Béton', cat_fabrication:'Fabrication & Soudage', cat_motors:'Moteurs & Pompes', cat_structural:'Systèmes Structurels', cat_machine:'Atelier d\'Usinage',
     tags:{'Quarrying':'Carrières','Concrete & Cement':'Béton & Ciment','Plant Turnarounds':'Arrêts de Maintenance','Commissioning & Startup':'Mise en Service','Plant Foundation & Infrastructure':'Fondation & Infrastructure','Plant Foundations & Infrastructure':'Fondations & Infrastructure','Structural Steelwork':'Charpente Métallique','Machinery Installation & Commissioning':'Installation & Mise en Service de Machines'},
     slide_began:'Les débuts', slide_ended:'Le résultat final',
@@ -787,23 +815,36 @@ function loadProjects() {
   renderProjects();
 }
 
-function renderProjects() {
-  const grid = document.getElementById('projects-grid');
-  const countEl = document.getElementById('filter-count');
-  const filtered = currentFilter === 'all' ? allProjects : allProjects.filter(p => p.category === currentFilter);
-  countEl.textContent = filtered.length + ' ' + (translations[currentLang] || translations.en)['proj_count_' + (filtered.length === 1 ? 'one' : 'other')];
+function countText(items) {
+  const t = translations[currentLang] || translations.en;
+  return items.length + ' ' + t['proj_count_' + (items.length === 1 ? 'one' : 'other')];
+}
 
-  if (filtered.length === 0) {
-    grid.innerHTML = `
+// The cards are already in the HTML (scripts/build-listings.js): replace them only when they differ
+function showCards(grid, html) {
+  const tpl = document.createElement('template');
+  tpl.innerHTML = html;
+  if (tpl.innerHTML !== grid.innerHTML) grid.innerHTML = html;
+}
+
+function renderProjects() {
+  const filtered = currentFilter === 'all' ? allProjects : allProjects.filter(p => p.category === currentFilter);
+  document.getElementById('filter-count').textContent = countText(filtered);
+  showCards(document.getElementById('projects-grid'), projectsHtml(filtered));
+  if (filtered.length) initCarousels();
+}
+
+function projectsHtml(items) {
+  if (items.length === 0) {
+    return `
       <div class="state-wrap bordered">
         <div class="state-icon"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#F5C500" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
         <h3>No projects in this category yet</h3>
         <p>Check back soon.</p>
       </div>`;
-    return;
   }
 
-  grid.innerHTML = filtered.map((p, i) => {
+  return items.map((p, i) => {
     const t = translations[currentLang] || translations.en;
     const categoryLabels = getCategoryLabels();
     const label = categoryLabels[p.category] || p.category;
@@ -827,15 +868,13 @@ function renderProjects() {
           ${(p.tags?.tier1||[]).length ? `<div class="project-specialisms tier-1">${p.tags.tier1.map(tag=>`<span class="project-specialism-tag">${translateTag(tag)}</span>`).join('')}</div>` : ''}
           ${(p.tags?.tier2||[]).length ? `<div class="project-specialisms tier-2">${p.tags.tier2.map(tag=>`<span class="project-specialism-tag">${translateTag(tag)}</span>`).join('')}</div>` : ''}
           ${(p.tags?.tier3||[]).length ? `<div class="project-specialisms tier-3">${p.tags.tier3.map(tag=>`<span class="project-specialism-tag">${translateTag(tag)}</span>`).join('')}</div>` : ''}
-          <div class="project-title">${p['title_' + currentLang] || p.title}</div>
+          <h2 class="project-title">${p['title_' + currentLang] || p.title}</h2>
           ${p.location ? `<div class="project-location">${p.location}</div>` : ''}
           <div class="project-summary">${p['summary_' + currentLang] || p.summary || ''}</div>
           <a href="${currentLang === 'en' ? '/' : `/${currentLang}/`}#contact" class="project-view-btn">${t.proj_enquire}</a>
         </div>
       </div>`;
   }).join('');
-
-  initCarousels();
 }
 
 function setFilter(value, btn) {

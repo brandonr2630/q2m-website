@@ -9,7 +9,7 @@ Static HTML/CSS/JS site. No build system or bundler — files are deployed as-is
 - **`index.html`** — main landing page
 - **`depot.html`** — equipment depot listings page
 - **`projects.html`** — projects showcase page
-- **`listings.json`** — equipment data consumed by `depot.html`
+- **`listings.json`** — equipment data consumed by `depot.html`. The depot and project cards are also written into the HTML of all 5 languages by `scripts/build-listings.js`: after changing `listings.json` or the project data, run `cd scripts && npm run build-all && node verify-listings.js` (0 failed).
 - **`assets/`** — branding and images
 - **`archives/`** — old versions; never edit, never deploy
 - **`products/`** (+ `es|pt|nl|fr/products/`) — **generated** Products catalogue (hub, category, family pages with spec table, filters, dimension drawings, quote links). Content lives in `scripts/products-data.js` (tree helpers `products-tree.js`, rows imported from CSV by `import-spec-table.js`, client filters `products-filters.js`); `scripts/build-product-pages.js` writes the pages and the sitemap/llms Products blocks. After a change: `cd scripts && npm run build-all && node verify-products.js` (0 failed). See `handoff.md` Open Items 2.

@@ -210,7 +210,7 @@ The old section (PR #92) was removed 2026-10-14 and replaced by a clean-sheet ca
 
 - [ ] **Unique `og:image` per page** — depot and projects reuse the homepage `og_banner.jpg`.
 - [x] **Slideshow photos (2026-10-14, Session 22):** the 20 About slides are now real `<picture><source type="image/webp"><img alt width height>` elements with per-language alt text (`scripts/slide-alts.json`, 5 languages; **nl/fr alts need a native check**, es/pt too ideally). `src`/`srcset` are held in `data-src`/`data-srcset` and set by the slideshow script for the current + next slide only once the section is near the viewport (same behaviour as before: 0 slide requests at the top, photo1+2 on scroll). Native `loading="lazy"` was tried first and **fetched all 20 images at page load** (also with `display:none`), so it was dropped. Trade-off: the raw HTML has no `src` on slides, so image search depends on Google rendering the page; if image-search impressions stay at zero, add `<image:image>` entries to the sitemap. `npm run verify-slides` checks the alts/paths on all 5 pages.
-- [ ] **JS-only inventory** — `/depot.html` loads listings client-side. Use URL Inspection → "View crawled page" to confirm Googlebot sees the listings; if not, add a static fallback. (Projects data is already inline via `window.__PROJECTS__`.)
+- [x] **JS-only inventory (2026-12-29):** the depot and project cards are now in the HTML of all 5 languages, written by `scripts/build-listings.js` from the page's own template. After a stock or project change run `npm run build-all`, then `node verify-listings.js`. Each item has an `<h2>`, and the depot heading names industrial equipment (es/pt/nl/fr wording needs a native check).
 - [x] `og:image:alt` is in the language of each page since #185 (2026-12-28).
 
 ### 4. AI search / structured data
@@ -238,7 +238,7 @@ The old section (PR #92) was removed 2026-10-14 and replaced by a clean-sheet ca
 ### 6. CRO — depot and projects
 
 - [ ] Depot: show a "having trouble loading? contact us" message after a 3 s timeout; disable filters until listings load and show per-filter counts; add a context line above the enquiry form.
-- [ ] Projects: embed 2–3 static featured cards so above-the-fold content never depends on the fetch; deepen case studies (industry, problem, measurable outcome).
+- [ ] Projects: deepen case studies (industry, problem, measurable outcome).
 - [ ] Filter categories (Fabrication, Motors & Pumps, Structural, Machine Shop) return empty — hide them or add projects. **Project 3** has no images/data. `year` is not shown on cards.
 - [ ] **nl/fr translations** need native-speaker review. `es` and `en` were human-reviewed.
 

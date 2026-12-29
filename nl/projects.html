@@ -359,8 +359,6 @@ nav.scrolled .nav-logo-mark,nav.scrolled .nav-logo-name{transition:all .3s;}
 .state-icon{opacity:0.2;margin-bottom:24px;}
 .state-wrap h3{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:700;letter-spacing:1px;color:var(--text-2);margin-bottom:12px;}
 .state-wrap p{font-size:14px;color:var(--ivory-buff);line-height:1.6;}
-.spinner{width:36px;height:36px;margin:0 auto 24px;border:3px solid var(--text-3);border-top-color:var(--gold);border-radius:50%;animation:spin .8s linear infinite;}
-@keyframes spin{to{transform:rotate(360deg);}}
 
 /* ── LIGHTBOX ── */
 .lightbox{display:none;position:fixed;inset:0;z-index:9000;background:rgba(28,66,134,0.97);align-items:center;justify-content:center;flex-direction:column;}
@@ -500,14 +498,47 @@ footer{padding:10px 24px 8px;}
       <button class="filter-btn" data-filter="concrete" onclick="setFilter('concrete',this)" data-i18n="filter_concrete">Betonplanten</button>
       <button class="filter-btn" data-filter="fabrication" onclick="setFilter('fabrication',this)" data-i18n="filter_fabrication">Fabricage</button>
       <button class="filter-btn" data-filter="motors-pumps" onclick="setFilter('motors-pumps',this)" data-i18n="filter_motors">Motoren &amp; Pompen</button>
-      <span class="filter-count" id="filter-count"></span>
+      <span class="filter-count" id="filter-count">2 projecten</span>
     </div>
+    <!-- cards:start (written by scripts/build-listings.js) -->
     <div class="projects-grid" id="projects-grid">
-      <div class="state-wrap">
-        <div class="spinner"></div>
-        <p style="color:var(--ivory-buff);font-size:13px;" data-i18n="proj_loading">Projecten laden…</p>
+      <div class="project-card" style="animation-delay:0ms">
+        <div class="card-carousel" id="cc-0" data-pidx="0" data-total="27" data-current="0" onmouseenter="cardCarouselPause(0)" onmouseleave="cardCarouselResume(0)">
+          <div class="card-carousel-track"><div class="card-carousel-slide active"><img src="/assets/projects/project-2/WebP/01-DJI_0067.webp" alt="Voltooide betoncentrale met cementsilo en transportband, met Port of Spain op de achtergrond, Trinidad" loading="eager"></div><div class="card-carousel-slide"><img src="/assets/projects/project-2/WebP/02-WhatsApp Image 2026-05-18 at 9.39.37 PM (1).webp" alt="Uitgebroken put voor de fundering van de centrale met blootliggende wapening" loading="lazy"><span class="slide-label">Hoe het begon</span></div><div class="card-carousel-slide"><img src="/assets/projects/project-2/WebP/03-WhatsApp Image 2026-05-18 at 9.39.37 PM.webp" alt="Wapeningsnet en ankerbouten in houten mallen voor de fundering van de centrale" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-2/WebP/04-WhatsApp Image 2026-05-18 at 9.39.36 PM.webp" alt="Funderingswapening klaar voor de betonstort, betoncentrale, Port of Spain, Trinidad" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-2/WebP/05-PlantInstallation-8509.webp" alt="Medewerkers bij het stalen frame van een transportband en voorraadhopen toeslagmateriaal" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-2/WebP/06-PlantInstallation-8617.webp" alt="Cementsilo liggend op de bouwplaats vóór het hijsen, gezien vanaf de onderkant" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-2/WebP/07-PlantInstallation-1270373.webp" alt="Mobiele kraan, cementsilo en transportbandframe op de bouwplaats vóór de montage" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-2/WebP/08-PlantInstallation-8641.webp" alt="Twee medewerkers bouten stalen schoren aan elkaar" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-2/WebP/09-PlantInstallation-1270384.webp" alt="Kraan aan het werk naast de hal tijdens de montage van de centrale" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-2/WebP/10-PlantInstallation-8838.webp" alt="Kraan hijst een stalen module van de centrale met een persluchtketel" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-2/WebP/11-PlantInstallation-8845.webp" alt="Stalen frame van de betoncentrale met schakelkast en transportband" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-2/WebP/12-PlantInstallation-8938.webp" alt="Medewerkers brengen het frame van de centrale op zijn plaats" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-2/WebP/13-PlantInstallation-1270420.webp" alt="Gele mobiele kraan hijst onderdelen op de betoncentrale, Port of Spain, Trinidad" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-2/WebP/14-PlantInstallation-9208.webp" alt="Kraan tilt de cementsilo van een vrachtwagen" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-2/WebP/15-PlantInstallation-9211.webp" alt="Kranen zetten de cementsilo rechtop" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-2/WebP/16-PlantInstallation-9214.webp" alt="Cementsilo hangt rechtop naast de kraangiek" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-2/WebP/17-PlantInstallation-9225.webp" alt="Conus en steunen van de cementsilo tijdens het hijsen" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-2/WebP/18-PlantInstallation-9348.webp" alt="Stalen toren met trechter en transportband van de betoncentrale" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-2/WebP/19-PlantInstallation-9357.webp" alt="Cementsilo met toegangsladder geplaatst op de centrale" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-2/WebP/20-PlantInstallation-1280193.webp" alt="Kraan en hoogwerker bij de cementsilo tijdens de montage" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-2/WebP/21-PlantInstallation-1280196.webp" alt="Kraan plaatst de cementsilo terwijl medewerkers helpen vanaf een hoogwerker, Port of Spain, Trinidad" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-2/WebP/22-PlantInstallation-1280221.webp" alt="Kranen en verreiker rond de cementsilo en de hal van de centrale" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-2/WebP/24-PlantInstallation-9447.webp" alt="Verreiker en medewerkers naast de constructie van de centrale en de transportband" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-2/WebP/25-PlantInstallation-1280105.webp" alt="Kranen hijsen de hellende transportband voor toeslagmateriaal naar de betoncentrale" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-2/WebP/26-PlantInstallation-9373.webp" alt="Medewerker bij het onderste deel van de transportband op de betonnen voet" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-2/WebP/27-DJI_0068.webp" alt="Luchtfoto van de betoncentrale met silo, hellende transportband en doseertrechter, Port of Spain, Trinidad" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-2/WebP/28-DJI_0069.webp" alt="Voltooide betoncentrale en terrein vanuit de lucht met de zee op de achtergrond, Port of Spain, Trinidad" loading="lazy"><span class="slide-label">Hoe het eindigde</span></div></div>
+          
+      <button class="card-carousel-arrow prev" onclick="cardCarouselStep(0,-1,event)" aria-label="Previous">‹</button>
+      <button class="card-carousel-arrow next" onclick="cardCarouselStep(0,1,event)" aria-label="Next">›</button>
+      <span class="card-carousel-counter" id="cc-counter-0">1 / 27</span>
+        </div>
+        <div class="project-body">
+          <div class="project-specialisms tier-1"><span class="project-specialism-tag">Beton &amp; Cement</span></div>
+          <div class="project-specialisms tier-2"><span class="project-specialism-tag">Inbedrijfstelling</span></div>
+          <div class="project-specialisms tier-3"><span class="project-specialism-tag">Fundering &amp; Infrastructuur</span><span class="project-specialism-tag">Constructief Staalwerk</span><span class="project-specialism-tag">Machine-installatie &amp; Inbedrijfstelling</span></div>
+          <h2 class="project-title">Kant-en-klaar Betonmengcentrale</h2>
+          <div class="project-location">Port of Spain, Trinidad &amp; Tobago</div>
+          <div class="project-summary">Dit project omvatte de mobilisatie, installatie en inbedrijfstelling van een semi-mobiele betoncentrale met een silo van 70 ton en 2 compartimenten. De scope omvatte ook het ontwerp en bouwmanagement van de plantfunderingen; installatie en inbedrijfstelling van alle plantcomponenten, waaronder een radiaal laadtransportband, Aggregaatbunkers, Water Toevoer- en Distributiesystemen; Pneumatische Systemen; Elektrische Systemen en Besturing.</div>
+          <a href="/nl/#contact" class="project-view-btn">Informeer Over een Vergelijkbaar Project →</a>
+        </div>
       </div>
-    </div>
+      <div class="project-card" style="animation-delay:80ms">
+        <div class="card-carousel" id="cc-1" data-pidx="1" data-total="35" data-current="0" onmouseenter="cardCarouselPause(1)" onmouseleave="cardCarouselResume(1)">
+          <div class="card-carousel-track"><div class="card-carousel-slide active"><img src="/assets/projects/project-1/webp/30-20170306_134626.webp" alt="Nieuwe trilzeef en bordessen met gele leuningen van bovenaf, natte zand- en grindinstallatie van 250 TPH, Valencia, Trinidad" loading="eager"></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/01-IMG-20160109-WA0014.webp" alt="Oude staalconstructie van de zand- en grindinstallatie met trap en een medewerker op het bordes, vóór de modernisering" loading="lazy"><span class="slide-label">Hoe het begon</span></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/02-20160110_180350.webp" alt="Verweerd stalen frame en slangen van de oude zand- en grindinstallatie" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/03-20160125_165527.webp" alt="Verroeste stalen draagtoren van de bestaande installatie tegen een blauwe lucht" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/04-20160128_123611.webp" alt="Gecorrodeerde stalen balken, schoren en roosters van de oude installatie" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/05-20160202_075913.webp" alt="Verroeste stalen kolommen en schoren van de oude installatie van onderaf gezien" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/06-20160110_151235.webp" alt="Mobiele kraan aan het hijsen naast de oude installatie" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/07-20160128_081541.webp" alt="Caterpillar-graafmachine voor de bestaande installatie met transportband" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/08-20160202_080208_001.webp" alt="Bestaande zand- en grindinstallatie met rode zeef op een stalen toren en transportbanden, Valencia, Trinidad" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/09-20160204_141333(1).webp" alt="Landmeters zetten de funderingen voor het nieuwe deel van de installatie uit" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/10-20160204_123623.webp" alt="Uitgegraven sleuf voor de fundering met een graafmachine op de achtergrond" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/11-20160216_203512.webp" alt="Wapening en houten bekisting voor een betonnen fundering" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/12-20160223_150526.webp" alt="Wapeningskorf voor een betonnen fundering" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/13-20160309_175730.webp" alt="Prefab betonnen putten en een afvoerbuis in een sleuf, van bovenaf gezien" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/14-20160309_175139.webp" alt="Betonnen put in een sleuf bij de installatie" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/14B-20160319_134727.webp" alt="Landmeetinstrument, trilstamper en wals naast een betonnen put op de bouwplaats" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/15-20160304_171738.webp" alt="Wals verdicht de ondergrond voor de nieuwe vloerplaat bij zonsondergang" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/16-20160401_174013.webp" alt="Vers gestorte betonplaat met houten randbekisting" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/16B-20160401_183607.webp" alt="Betonstort in de nacht met een betonpomp onder schijnwerpers, zand- en grindinstallatie, Valencia, Trinidad" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/17-20160413_090000.webp" alt="Nieuwe grijze stalen balken verbonden met rode stalen kolommen" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/18-20160415_145321.webp" alt="Stalen balken en kolommen tijdens de montage, van bovenaf gezien" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/19-20160419_103520.webp" alt="Medewerkers begeleiden een stalen draagframe aan de kraan" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/19B-20160611_103408.webp" alt="Medewerkers plaatsen een stalen trechter met inwendige schoren" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/20-20160419_144900.webp" alt="Trilzeef aan de hijsbanden van een kraan" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/21-20160611_104638.webp" alt="Kraan laat de trilzeef op de stalen draagconstructie zakken" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/22-20160419_161830(1).webp" alt="Zijplaat van de trilzeef tijdens het plaatsen, Valencia, Trinidad" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/22B-20160516_071349.webp" alt="Stalen goten bekleed met oranje slijtplaten" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/23-20160415_151736.webp" alt="Deel van een transportband aan de hijsbanden van een kraan" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/24-20160416_144748.webp" alt="Verbinding in een transportband en stalen frame van bovenaf gezien" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/25-20160511_080852.webp" alt="Medewerker monteert een transportband tussen de nieuwe stalen balken" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/26-20160611_134546.webp" alt="Trilzeef met drie dekken en gele zeefpanelen, vooraanzicht" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/27-20160611_134623.webp" alt="Trilzeef met drie dekken op het nieuwe stalen platform" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/28-20160611_134748.webp" alt="Geplaatste trilzeef met toegangstrap, heuvels op de achtergrond" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/29-20160819_065320.webp" alt="Gemoderniseerde natte zand- en grindinstallatie met de nieuwe zeef en transportbanden, Valencia, Trinidad" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/30-20170306_134626.webp" alt="Monteurs in rode overalls controleren de nieuwe trilzeef, van bovenaf gezien" loading="lazy"><span class="slide-label">Hoe het eindigde</span></div></div>
+          
+      <button class="card-carousel-arrow prev" onclick="cardCarouselStep(1,-1,event)" aria-label="Previous">‹</button>
+      <button class="card-carousel-arrow next" onclick="cardCarouselStep(1,1,event)" aria-label="Next">›</button>
+      <span class="card-carousel-counter" id="cc-counter-1">1 / 35</span>
+        </div>
+        <div class="project-body">
+          <div class="project-specialisms tier-1"><span class="project-specialism-tag">Steengroeven</span></div>
+          <div class="project-specialisms tier-2"><span class="project-specialism-tag">Plant Shutdowns</span><span class="project-specialism-tag">Inbedrijfstelling</span></div>
+          <div class="project-specialisms tier-3"><span class="project-specialism-tag">Funderingen &amp; Infrastructuur</span><span class="project-specialism-tag">Constructief Staalwerk</span><span class="project-specialism-tag">Machine-installatie &amp; Inbedrijfstelling</span></div>
+          <h2 class="project-title">Modernisering Verwerkingsinstallatie Zand &amp; Grind</h2>
+          <div class="project-location">Valencia, Trinidad &amp; Tobago</div>
+          <div class="project-summary">Het project omvatte het ontwerp van de tweede fase van een 250 TPH Zand- en Grindverwerkingsinstallatie. De werkzaamheden omvatten het ontwerp en de bouw van de Civiele Infrastructuur, Constructief Staalwerk Bovenbouw; Inbedrijfstelling van Machines; Elektrische en Besturingswerken; een 300 kubieke meter per uur helder proceswater toevoer- en distributiesysteem inclusief funderingen, tailings afvoersysteem en opslaglocaties en dergelijke.</div>
+          <a href="/nl/#contact" class="project-view-btn">Informeer Over een Vergelijkbaar Project →</a>
+        </div>
+      </div></div>
+    <!-- cards:end -->
   </div>
 </section>
 
@@ -683,7 +714,6 @@ const translations = {
     footer_slogan:'Safety, Service & Sustainability',
     footer_rights:'All rights reserved.',
     footer_privacy:'Privacy Policy',
-    proj_loading:'Loading projects…',
     cat_conveyor:'Conveyor & Bulk Handling', cat_concrete:'Concrete Plants', cat_fabrication:'Fabrication & Welding', cat_motors:'Motors & Pumps', cat_structural:'Structural Systems', cat_machine:'Machine Shop',
     tags:{'Quarrying':'Quarrying','Concrete & Cement':'Concrete & Cement','Plant Turnarounds':'Plant Turnarounds','Commissioning & Startup':'Commissioning & Startup','Plant Foundation & Infrastructure':'Plant Foundation & Infrastructure','Plant Foundations & Infrastructure':'Plant Foundations & Infrastructure','Structural Steelwork':'Structural Steelwork','Machinery Installation & Commissioning':'Machinery Installation & Commissioning'},
     slide_began:'How it began', slide_ended:'How it ended',
@@ -703,7 +733,6 @@ const translations = {
     footer_slogan:'Seguridad, Servicio y Sostenibilidad',
     footer_rights:'Todos los derechos reservados.',
     footer_privacy:'Política de Privacidad',
-    proj_loading:'Cargando proyectos…',
     cat_conveyor:'Transportadores y Manejo a Granel', cat_concrete:'Plantas de Concreto', cat_fabrication:'Fabricación y Soldadura', cat_motors:'Motores y Bombas', cat_structural:'Sistemas Estructurales', cat_machine:'Taller de Máquinas',
     tags:{'Quarrying':'Cantería','Concrete & Cement':'Concreto y Cemento','Plant Turnarounds':'Paradas de Planta','Commissioning & Startup':'Puesta en Marcha','Plant Foundation & Infrastructure':'Cimentación e Infraestructura','Plant Foundations & Infrastructure':'Cimentaciones e Infraestructura','Structural Steelwork':'Acero Estructural','Machinery Installation & Commissioning':'Instalación y Puesta en Marcha de Maquinaria'},
     slide_began:'Cómo comenzó', slide_ended:'Cómo terminó',
@@ -723,7 +752,6 @@ const translations = {
     footer_slogan:'Segurança, Serviço e Sustentabilidade',
     footer_rights:'Todos os direitos reservados.',
     footer_privacy:'Política de Privacidade',
-    proj_loading:'Carregando projetos…',
     cat_conveyor:'Transportadores e Manuseio a Granel', cat_concrete:'Usinas de Concreto', cat_fabrication:'Fabricação e Soldagem', cat_motors:'Motores e Bombas', cat_structural:'Sistemas Estruturais', cat_machine:'Oficina Mecânica',
     tags:{'Quarrying':'Mineração','Concrete & Cement':'Concreto e Cimento','Plant Turnarounds':'Paradas de Planta','Commissioning & Startup':'Comissionamento e Startup','Plant Foundation & Infrastructure':'Fundação e Infraestrutura','Plant Foundations & Infrastructure':'Fundações e Infraestrutura','Structural Steelwork':'Estruturas Metálicas','Machinery Installation & Commissioning':'Instalação e Comissionamento de Maquinário'},
     slide_began:'Como começou', slide_ended:'Como terminou',
@@ -743,7 +771,6 @@ const translations = {
     footer_slogan:'Veiligheid, Service & Duurzaamheid',
     footer_rights:'Alle rechten voorbehouden.',
     footer_privacy:'Privacybeleid',
-    proj_loading:'Projecten laden…',
     cat_conveyor:'Transportband & Bulkverwerking', cat_concrete:'Betonplanten', cat_fabrication:'Fabricage & Lassen', cat_motors:'Motoren & Pompen', cat_structural:'Constructieve Systemen', cat_machine:'Machinewerkplaats',
     tags:{'Quarrying':'Steengroeven','Concrete & Cement':'Beton & Cement','Plant Turnarounds':'Plant Shutdowns','Commissioning & Startup':'Inbedrijfstelling','Plant Foundation & Infrastructure':'Fundering & Infrastructuur','Plant Foundations & Infrastructure':'Funderingen & Infrastructuur','Structural Steelwork':'Constructief Staalwerk','Machinery Installation & Commissioning':'Machine-installatie & Inbedrijfstelling'},
     slide_began:'Hoe het begon', slide_ended:'Hoe het eindigde',
@@ -763,7 +790,6 @@ const translations = {
     footer_slogan:'Sécurité, Service & Durabilité',
     footer_rights:'Tous droits réservés.',
     footer_privacy:'Politique de Confidentialité',
-    proj_loading:'Chargement des projets…',
     cat_conveyor:'Convoyeurs & Manutention en Vrac', cat_concrete:'Centrales à Béton', cat_fabrication:'Fabrication & Soudage', cat_motors:'Moteurs & Pompes', cat_structural:'Systèmes Structurels', cat_machine:'Atelier d\'Usinage',
     tags:{'Quarrying':'Carrières','Concrete & Cement':'Béton & Ciment','Plant Turnarounds':'Arrêts de Maintenance','Commissioning & Startup':'Mise en Service','Plant Foundation & Infrastructure':'Fondation & Infrastructure','Plant Foundations & Infrastructure':'Fondations & Infrastructure','Structural Steelwork':'Charpente Métallique','Machinery Installation & Commissioning':'Installation & Mise en Service de Machines'},
     slide_began:'Les débuts', slide_ended:'Le résultat final',
@@ -829,23 +855,36 @@ function loadProjects() {
   renderProjects();
 }
 
-function renderProjects() {
-  const grid = document.getElementById('projects-grid');
-  const countEl = document.getElementById('filter-count');
-  const filtered = currentFilter === 'all' ? allProjects : allProjects.filter(p => p.category === currentFilter);
-  countEl.textContent = filtered.length + ' ' + (translations[currentLang] || translations.en)['proj_count_' + (filtered.length === 1 ? 'one' : 'other')];
+function countText(items) {
+  const t = translations[currentLang] || translations.en;
+  return items.length + ' ' + t['proj_count_' + (items.length === 1 ? 'one' : 'other')];
+}
 
-  if (filtered.length === 0) {
-    grid.innerHTML = `
+// The cards are already in the HTML (scripts/build-listings.js): replace them only when they differ
+function showCards(grid, html) {
+  const tpl = document.createElement('template');
+  tpl.innerHTML = html;
+  if (tpl.innerHTML !== grid.innerHTML) grid.innerHTML = html;
+}
+
+function renderProjects() {
+  const filtered = currentFilter === 'all' ? allProjects : allProjects.filter(p => p.category === currentFilter);
+  document.getElementById('filter-count').textContent = countText(filtered);
+  showCards(document.getElementById('projects-grid'), projectsHtml(filtered));
+  if (filtered.length) initCarousels();
+}
+
+function projectsHtml(items) {
+  if (items.length === 0) {
+    return `
       <div class="state-wrap bordered">
         <div class="state-icon"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#F5C500" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
         <h3>No projects in this category yet</h3>
         <p>Check back soon.</p>
       </div>`;
-    return;
   }
 
-  grid.innerHTML = filtered.map((p, i) => {
+  return items.map((p, i) => {
     const t = translations[currentLang] || translations.en;
     const categoryLabels = getCategoryLabels();
     const label = categoryLabels[p.category] || p.category;
@@ -869,15 +908,13 @@ function renderProjects() {
           ${(p.tags?.tier1||[]).length ? `<div class="project-specialisms tier-1">${p.tags.tier1.map(tag=>`<span class="project-specialism-tag">${translateTag(tag)}</span>`).join('')}</div>` : ''}
           ${(p.tags?.tier2||[]).length ? `<div class="project-specialisms tier-2">${p.tags.tier2.map(tag=>`<span class="project-specialism-tag">${translateTag(tag)}</span>`).join('')}</div>` : ''}
           ${(p.tags?.tier3||[]).length ? `<div class="project-specialisms tier-3">${p.tags.tier3.map(tag=>`<span class="project-specialism-tag">${translateTag(tag)}</span>`).join('')}</div>` : ''}
-          <div class="project-title">${p['title_' + currentLang] || p.title}</div>
+          <h2 class="project-title">${p['title_' + currentLang] || p.title}</h2>
           ${p.location ? `<div class="project-location">${p.location}</div>` : ''}
           <div class="project-summary">${p['summary_' + currentLang] || p.summary || ''}</div>
           <a href="${currentLang === 'en' ? '/' : `/${currentLang}/`}#contact" class="project-view-btn">${t.proj_enquire}</a>
         </div>
       </div>`;
   }).join('');
-
-  initCarousels();
 }
 
 function setFilter(value, btn) {

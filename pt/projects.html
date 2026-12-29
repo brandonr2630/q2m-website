@@ -359,8 +359,6 @@ nav.scrolled .nav-logo-mark,nav.scrolled .nav-logo-name{transition:all .3s;}
 .state-icon{opacity:0.2;margin-bottom:24px;}
 .state-wrap h3{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:700;letter-spacing:1px;color:var(--text-2);margin-bottom:12px;}
 .state-wrap p{font-size:14px;color:var(--ivory-buff);line-height:1.6;}
-.spinner{width:36px;height:36px;margin:0 auto 24px;border:3px solid var(--text-3);border-top-color:var(--gold);border-radius:50%;animation:spin .8s linear infinite;}
-@keyframes spin{to{transform:rotate(360deg);}}
 
 /* ── LIGHTBOX ── */
 .lightbox{display:none;position:fixed;inset:0;z-index:9000;background:rgba(28,66,134,0.97);align-items:center;justify-content:center;flex-direction:column;}
@@ -500,14 +498,47 @@ footer{padding:10px 24px 8px;}
       <button class="filter-btn" data-filter="concrete" onclick="setFilter('concrete',this)" data-i18n="filter_concrete">Usinas de Concreto</button>
       <button class="filter-btn" data-filter="fabrication" onclick="setFilter('fabrication',this)" data-i18n="filter_fabrication">Fabricação</button>
       <button class="filter-btn" data-filter="motors-pumps" onclick="setFilter('motors-pumps',this)" data-i18n="filter_motors">Motores e Bombas</button>
-      <span class="filter-count" id="filter-count"></span>
+      <span class="filter-count" id="filter-count">2 projetos</span>
     </div>
+    <!-- cards:start (written by scripts/build-listings.js) -->
     <div class="projects-grid" id="projects-grid">
-      <div class="state-wrap">
-        <div class="spinner"></div>
-        <p style="color:var(--ivory-buff);font-size:13px;" data-i18n="proj_loading">Carregando projetos…</p>
+      <div class="project-card" style="animation-delay:0ms">
+        <div class="card-carousel" id="cc-0" data-pidx="0" data-total="27" data-current="0" onmouseenter="cardCarouselPause(0)" onmouseleave="cardCarouselResume(0)">
+          <div class="card-carousel-track"><div class="card-carousel-slide active"><img src="/assets/projects/project-2/WebP/01-DJI_0067.webp" alt="Usina de concreto usinado concluída com silo de cimento e transportador, com Port of Spain ao fundo, Trinidad" loading="eager"></div><div class="card-carousel-slide"><img src="/assets/projects/project-2/WebP/02-WhatsApp Image 2026-05-18 at 9.39.37 PM (1).webp" alt="Cava aberta para a fundação da usina, com armadura exposta" loading="lazy"><span class="slide-label">Como começou</span></div><div class="card-carousel-slide"><img src="/assets/projects/project-2/WebP/03-WhatsApp Image 2026-05-18 at 9.39.37 PM.webp" alt="Malha de armadura e chumbadores presos com madeira para a fundação da usina" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-2/WebP/04-WhatsApp Image 2026-05-18 at 9.39.36 PM.webp" alt="Armadura da fundação pronta para a concretagem, usina de concreto, Port of Spain, Trinidad" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-2/WebP/05-PlantInstallation-8509.webp" alt="Trabalhadores ao lado da estrutura de aço de um transportador e pilhas de agregados" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-2/WebP/06-PlantInstallation-8617.webp" alt="Silo de cimento deitado na obra antes do içamento, visto pela base" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-2/WebP/07-PlantInstallation-1270373.webp" alt="Guindaste móvel, silo de cimento e estrutura de transportador na obra antes da montagem" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-2/WebP/08-PlantInstallation-8641.webp" alt="Dois trabalhadores aparafusando contraventamentos de aço" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-2/WebP/09-PlantInstallation-1270384.webp" alt="Guindaste trabalhando ao lado do galpão da usina durante a montagem" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-2/WebP/10-PlantInstallation-8838.webp" alt="Guindaste içando um módulo de aço da usina com um reservatório de ar comprimido" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-2/WebP/11-PlantInstallation-8845.webp" alt="Estrutura de aço da usina de concreto com painel de controle e transportador" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-2/WebP/12-PlantInstallation-8938.webp" alt="Trabalhadores guiando a estrutura da usina até a posição" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-2/WebP/13-PlantInstallation-1270420.webp" alt="Guindaste móvel amarelo içando peças sobre a usina de concreto, Port of Spain, Trinidad" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-2/WebP/14-PlantInstallation-9208.webp" alt="Guindaste descarregando o silo de cimento de um caminhão" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-2/WebP/15-PlantInstallation-9211.webp" alt="Guindastes colocando o silo de cimento na vertical" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-2/WebP/16-PlantInstallation-9214.webp" alt="Silo de cimento suspenso na vertical ao lado da lança do guindaste" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-2/WebP/17-PlantInstallation-9225.webp" alt="Cone e suportes do silo de cimento durante o içamento" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-2/WebP/18-PlantInstallation-9348.webp" alt="Torre de aço com tremonha e transportador da usina de concreto" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-2/WebP/19-PlantInstallation-9357.webp" alt="Silo de cimento com sua escada de acesso colocado na usina" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-2/WebP/20-PlantInstallation-1280193.webp" alt="Guindaste e plataforma elevatória junto ao silo de cimento durante a instalação" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-2/WebP/21-PlantInstallation-1280196.webp" alt="Guindaste posicionando o silo de cimento com trabalhadores em uma plataforma elevatória, Port of Spain, Trinidad" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-2/WebP/22-PlantInstallation-1280221.webp" alt="Guindastes e manipulador telescópico ao redor do silo de cimento e do galpão da usina" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-2/WebP/24-PlantInstallation-9447.webp" alt="Manipulador telescópico e trabalhadores ao lado da estrutura da usina e do transportador" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-2/WebP/25-PlantInstallation-1280105.webp" alt="Guindastes içando o transportador inclinado de agregados até a usina de concreto" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-2/WebP/26-PlantInstallation-9373.webp" alt="Trabalhador ao lado da extremidade inferior do transportador sobre sua base de concreto" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-2/WebP/27-DJI_0068.webp" alt="Vista aérea da usina de concreto com silo, transportador inclinado e tremonha de alimentação, Port of Spain, Trinidad" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-2/WebP/28-DJI_0069.webp" alt="Usina de concreto concluída e pátio vistos do ar, com o mar ao fundo, Port of Spain, Trinidad" loading="lazy"><span class="slide-label">Como terminou</span></div></div>
+          
+      <button class="card-carousel-arrow prev" onclick="cardCarouselStep(0,-1,event)" aria-label="Previous">‹</button>
+      <button class="card-carousel-arrow next" onclick="cardCarouselStep(0,1,event)" aria-label="Next">›</button>
+      <span class="card-carousel-counter" id="cc-counter-0">1 / 27</span>
+        </div>
+        <div class="project-body">
+          <div class="project-specialisms tier-1"><span class="project-specialism-tag">Concreto e Cimento</span></div>
+          <div class="project-specialisms tier-2"><span class="project-specialism-tag">Comissionamento e Startup</span></div>
+          <div class="project-specialisms tier-3"><span class="project-specialism-tag">Fundação e Infraestrutura</span><span class="project-specialism-tag">Estruturas Metálicas</span><span class="project-specialism-tag">Instalação e Comissionamento de Maquinário</span></div>
+          <h2 class="project-title">Usina de Concreto Usinado</h2>
+          <div class="project-location">Port of Spain, Trinidad &amp; Tobago</div>
+          <div class="project-summary">Este projeto envolveu a mobilização, instalação e comissionamento de uma usina de concreto semimóvel com um silo de 70 toneladas e 2 compartimentos. O escopo também incluiu o projeto e a gestão da construção das fundações da usina; instalação e comissionamento de todos os componentes da usina, incluindo transportador de carga radial, Silos de Agregados, Sistemas de Abastecimento e Distribuição de Água; Sistemas Pneumáticos; Sistemas Elétricos e de Controle.</div>
+          <a href="/pt/#contact" class="project-view-btn">Consultar um Projeto Similar →</a>
+        </div>
       </div>
-    </div>
+      <div class="project-card" style="animation-delay:80ms">
+        <div class="card-carousel" id="cc-1" data-pidx="1" data-total="35" data-current="0" onmouseenter="cardCarouselPause(1)" onmouseleave="cardCarouselResume(1)">
+          <div class="card-carousel-track"><div class="card-carousel-slide active"><img src="/assets/projects/project-1/webp/30-20170306_134626.webp" alt="Peneira vibratória nova e plataformas com guarda-corpos amarelos vistas de cima, planta úmida de areia e cascalho de 250 TPH, Valencia, Trinidad" loading="eager"></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/01-IMG-20160109-WA0014.webp" alt="Estrutura de aço antiga da planta de areia e cascalho, com escada e um trabalhador na plataforma, antes da modernização" loading="lazy"><span class="slide-label">Como começou</span></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/02-20160110_180350.webp" alt="Estrutura de aço desgastada e mangueiras da antiga planta de areia e cascalho" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/03-20160125_165527.webp" alt="Torre de sustentação de aço enferrujada da planta existente contra o céu azul" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/04-20160128_123611.webp" alt="Vigas de aço corroídas, contraventamentos e grades da planta antiga" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/05-20160202_075913.webp" alt="Colunas de aço enferrujadas e contraventamentos da planta antiga vistos de baixo" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/06-20160110_151235.webp" alt="Guindaste móvel içando ao lado da estrutura da planta antiga" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/07-20160128_081541.webp" alt="Escavadeira Caterpillar em frente à planta existente e seu transportador" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/08-20160202_080208_001.webp" alt="Planta de areia e cascalho existente com peneira vermelha sobre torre de aço e transportadores, Valencia, Trinidad" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/09-20160204_141333(1).webp" alt="Topógrafos fazendo a locação das fundações da nova seção da planta" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/10-20160204_123623.webp" alt="Vala escavada para as fundações, com uma escavadeira ao fundo" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/11-20160216_203512.webp" alt="Armadura de aço e fôrma de madeira para uma fundação de concreto" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/12-20160223_150526.webp" alt="Gaiola de armadura de aço para uma fundação de concreto" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/13-20160309_175730.webp" alt="Caixas de concreto pré-moldadas e tubo de drenagem em uma vala, vistos de cima" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/14-20160309_175139.webp" alt="Caixa de concreto em uma vala junto à planta" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/14B-20160319_134727.webp" alt="Instrumento topográfico, compactador e rolo junto a uma caixa de concreto na obra" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/15-20160304_171738.webp" alt="Rolo compactando o solo para a nova laje ao pôr do sol" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/16-20160401_174013.webp" alt="Laje de concreto recém-lançada com fôrma lateral de madeira" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/16B-20160401_183607.webp" alt="Concretagem noturna com caminhão-bomba sob refletores, planta de areia e cascalho, Valencia, Trinidad" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/17-20160413_090000.webp" alt="Vigas de aço cinza novas unidas a colunas de aço vermelhas" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/18-20160415_145321.webp" alt="Vigas e colunas de aço durante a montagem, vistas de cima" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/19-20160419_103520.webp" alt="Trabalhadores guiando um quadro de sustentação de aço içado por guindaste" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/19B-20160611_103408.webp" alt="Trabalhadores posicionando uma tremonha de aço com reforços internos" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/20-20160419_144900.webp" alt="Peneira vibratória suspensa pelas eslingas de um guindaste" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/21-20160611_104638.webp" alt="Guindaste baixando a peneira vibratória sobre sua estrutura de sustentação de aço" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/22-20160419_161830(1).webp" alt="Chapa lateral da peneira vibratória sendo colocada no lugar, Valencia, Trinidad" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/22B-20160516_071349.webp" alt="Calhas de aço revestidas com placas de desgaste laranja" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/23-20160415_151736.webp" alt="Trecho de transportador suspenso pelas eslingas de um guindaste" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/24-20160416_144748.webp" alt="Emenda de correia transportadora e estrutura de aço vistas de cima" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/25-20160511_080852.webp" alt="Trabalhador instalando um transportador entre as novas vigas de aço" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/26-20160611_134546.webp" alt="Peneira vibratória de três decks com painéis amarelos, vista frontal" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/27-20160611_134623.webp" alt="Peneira vibratória de três decks sobre sua nova plataforma de aço" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/28-20160611_134748.webp" alt="Peneira vibratória instalada com escada de acesso, colinas ao fundo" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/29-20160819_065320.webp" alt="Planta úmida de areia e cascalho modernizada com a nova peneira e transportadores, Valencia, Trinidad" loading="lazy"></div><div class="card-carousel-slide"><img src="/assets/projects/project-1/webp/30-20170306_134626.webp" alt="Técnicos de macacão vermelho verificando a nova peneira vibratória, vistos de cima" loading="lazy"><span class="slide-label">Como terminou</span></div></div>
+          
+      <button class="card-carousel-arrow prev" onclick="cardCarouselStep(1,-1,event)" aria-label="Previous">‹</button>
+      <button class="card-carousel-arrow next" onclick="cardCarouselStep(1,1,event)" aria-label="Next">›</button>
+      <span class="card-carousel-counter" id="cc-counter-1">1 / 35</span>
+        </div>
+        <div class="project-body">
+          <div class="project-specialisms tier-1"><span class="project-specialism-tag">Mineração</span></div>
+          <div class="project-specialisms tier-2"><span class="project-specialism-tag">Paradas de Planta</span><span class="project-specialism-tag">Comissionamento e Startup</span></div>
+          <div class="project-specialisms tier-3"><span class="project-specialism-tag">Fundações e Infraestrutura</span><span class="project-specialism-tag">Estruturas Metálicas</span><span class="project-specialism-tag">Instalação e Comissionamento de Maquinário</span></div>
+          <h2 class="project-title">Modernização de Planta de Processamento de Areia e Cascalho</h2>
+          <div class="project-location">Valencia, Trinidad &amp; Tobago</div>
+          <div class="project-summary">O projeto envolveu o design da segunda etapa de uma Planta de Processamento de Areia e Cascalho de 250 TPH. Os trabalhos incluíram o design e construção da Infraestrutura Civil, Superestrutura de Aço Estrutural; Comissionamento de Maquinário; Obras Elétricas e de Controle; sistema de fornecimento e distribuição de água de processo limpa de 300 metros cúbicos por hora, com fundações, sistema de descarga de rejeitos e áreas de depósito, entre outros.</div>
+          <a href="/pt/#contact" class="project-view-btn">Consultar um Projeto Similar →</a>
+        </div>
+      </div></div>
+    <!-- cards:end -->
   </div>
 </section>
 
@@ -683,7 +714,6 @@ const translations = {
     footer_slogan:'Safety, Service & Sustainability',
     footer_rights:'All rights reserved.',
     footer_privacy:'Privacy Policy',
-    proj_loading:'Loading projects…',
     cat_conveyor:'Conveyor & Bulk Handling', cat_concrete:'Concrete Plants', cat_fabrication:'Fabrication & Welding', cat_motors:'Motors & Pumps', cat_structural:'Structural Systems', cat_machine:'Machine Shop',
     tags:{'Quarrying':'Quarrying','Concrete & Cement':'Concrete & Cement','Plant Turnarounds':'Plant Turnarounds','Commissioning & Startup':'Commissioning & Startup','Plant Foundation & Infrastructure':'Plant Foundation & Infrastructure','Plant Foundations & Infrastructure':'Plant Foundations & Infrastructure','Structural Steelwork':'Structural Steelwork','Machinery Installation & Commissioning':'Machinery Installation & Commissioning'},
     slide_began:'How it began', slide_ended:'How it ended',
@@ -703,7 +733,6 @@ const translations = {
     footer_slogan:'Seguridad, Servicio y Sostenibilidad',
     footer_rights:'Todos los derechos reservados.',
     footer_privacy:'Política de Privacidad',
-    proj_loading:'Cargando proyectos…',
     cat_conveyor:'Transportadores y Manejo a Granel', cat_concrete:'Plantas de Concreto', cat_fabrication:'Fabricación y Soldadura', cat_motors:'Motores y Bombas', cat_structural:'Sistemas Estructurales', cat_machine:'Taller de Máquinas',
     tags:{'Quarrying':'Cantería','Concrete & Cement':'Concreto y Cemento','Plant Turnarounds':'Paradas de Planta','Commissioning & Startup':'Puesta en Marcha','Plant Foundation & Infrastructure':'Cimentación e Infraestructura','Plant Foundations & Infrastructure':'Cimentaciones e Infraestructura','Structural Steelwork':'Acero Estructural','Machinery Installation & Commissioning':'Instalación y Puesta en Marcha de Maquinaria'},
     slide_began:'Cómo comenzó', slide_ended:'Cómo terminó',
@@ -723,7 +752,6 @@ const translations = {
     footer_slogan:'Segurança, Serviço e Sustentabilidade',
     footer_rights:'Todos os direitos reservados.',
     footer_privacy:'Política de Privacidade',
-    proj_loading:'Carregando projetos…',
     cat_conveyor:'Transportadores e Manuseio a Granel', cat_concrete:'Usinas de Concreto', cat_fabrication:'Fabricação e Soldagem', cat_motors:'Motores e Bombas', cat_structural:'Sistemas Estruturais', cat_machine:'Oficina Mecânica',
     tags:{'Quarrying':'Mineração','Concrete & Cement':'Concreto e Cimento','Plant Turnarounds':'Paradas de Planta','Commissioning & Startup':'Comissionamento e Startup','Plant Foundation & Infrastructure':'Fundação e Infraestrutura','Plant Foundations & Infrastructure':'Fundações e Infraestrutura','Structural Steelwork':'Estruturas Metálicas','Machinery Installation & Commissioning':'Instalação e Comissionamento de Maquinário'},
     slide_began:'Como começou', slide_ended:'Como terminou',
@@ -743,7 +771,6 @@ const translations = {
     footer_slogan:'Veiligheid, Service & Duurzaamheid',
     footer_rights:'Alle rechten voorbehouden.',
     footer_privacy:'Privacybeleid',
-    proj_loading:'Projecten laden…',
     cat_conveyor:'Transportband & Bulkverwerking', cat_concrete:'Betonplanten', cat_fabrication:'Fabricage & Lassen', cat_motors:'Motoren & Pompen', cat_structural:'Constructieve Systemen', cat_machine:'Machinewerkplaats',
     tags:{'Quarrying':'Steengroeven','Concrete & Cement':'Beton & Cement','Plant Turnarounds':'Plant Shutdowns','Commissioning & Startup':'Inbedrijfstelling','Plant Foundation & Infrastructure':'Fundering & Infrastructuur','Plant Foundations & Infrastructure':'Funderingen & Infrastructuur','Structural Steelwork':'Constructief Staalwerk','Machinery Installation & Commissioning':'Machine-installatie & Inbedrijfstelling'},
     slide_began:'Hoe het begon', slide_ended:'Hoe het eindigde',
@@ -763,7 +790,6 @@ const translations = {
     footer_slogan:'Sécurité, Service & Durabilité',
     footer_rights:'Tous droits réservés.',
     footer_privacy:'Politique de Confidentialité',
-    proj_loading:'Chargement des projets…',
     cat_conveyor:'Convoyeurs & Manutention en Vrac', cat_concrete:'Centrales à Béton', cat_fabrication:'Fabrication & Soudage', cat_motors:'Moteurs & Pompes', cat_structural:'Systèmes Structurels', cat_machine:'Atelier d\'Usinage',
     tags:{'Quarrying':'Carrières','Concrete & Cement':'Béton & Ciment','Plant Turnarounds':'Arrêts de Maintenance','Commissioning & Startup':'Mise en Service','Plant Foundation & Infrastructure':'Fondation & Infrastructure','Plant Foundations & Infrastructure':'Fondations & Infrastructure','Structural Steelwork':'Charpente Métallique','Machinery Installation & Commissioning':'Installation & Mise en Service de Machines'},
     slide_began:'Les débuts', slide_ended:'Le résultat final',
@@ -829,23 +855,36 @@ function loadProjects() {
   renderProjects();
 }
 
-function renderProjects() {
-  const grid = document.getElementById('projects-grid');
-  const countEl = document.getElementById('filter-count');
-  const filtered = currentFilter === 'all' ? allProjects : allProjects.filter(p => p.category === currentFilter);
-  countEl.textContent = filtered.length + ' ' + (translations[currentLang] || translations.en)['proj_count_' + (filtered.length === 1 ? 'one' : 'other')];
+function countText(items) {
+  const t = translations[currentLang] || translations.en;
+  return items.length + ' ' + t['proj_count_' + (items.length === 1 ? 'one' : 'other')];
+}
 
-  if (filtered.length === 0) {
-    grid.innerHTML = `
+// The cards are already in the HTML (scripts/build-listings.js): replace them only when they differ
+function showCards(grid, html) {
+  const tpl = document.createElement('template');
+  tpl.innerHTML = html;
+  if (tpl.innerHTML !== grid.innerHTML) grid.innerHTML = html;
+}
+
+function renderProjects() {
+  const filtered = currentFilter === 'all' ? allProjects : allProjects.filter(p => p.category === currentFilter);
+  document.getElementById('filter-count').textContent = countText(filtered);
+  showCards(document.getElementById('projects-grid'), projectsHtml(filtered));
+  if (filtered.length) initCarousels();
+}
+
+function projectsHtml(items) {
+  if (items.length === 0) {
+    return `
       <div class="state-wrap bordered">
         <div class="state-icon"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#F5C500" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
         <h3>No projects in this category yet</h3>
         <p>Check back soon.</p>
       </div>`;
-    return;
   }
 
-  grid.innerHTML = filtered.map((p, i) => {
+  return items.map((p, i) => {
     const t = translations[currentLang] || translations.en;
     const categoryLabels = getCategoryLabels();
     const label = categoryLabels[p.category] || p.category;
@@ -869,15 +908,13 @@ function renderProjects() {
           ${(p.tags?.tier1||[]).length ? `<div class="project-specialisms tier-1">${p.tags.tier1.map(tag=>`<span class="project-specialism-tag">${translateTag(tag)}</span>`).join('')}</div>` : ''}
           ${(p.tags?.tier2||[]).length ? `<div class="project-specialisms tier-2">${p.tags.tier2.map(tag=>`<span class="project-specialism-tag">${translateTag(tag)}</span>`).join('')}</div>` : ''}
           ${(p.tags?.tier3||[]).length ? `<div class="project-specialisms tier-3">${p.tags.tier3.map(tag=>`<span class="project-specialism-tag">${translateTag(tag)}</span>`).join('')}</div>` : ''}
-          <div class="project-title">${p['title_' + currentLang] || p.title}</div>
+          <h2 class="project-title">${p['title_' + currentLang] || p.title}</h2>
           ${p.location ? `<div class="project-location">${p.location}</div>` : ''}
           <div class="project-summary">${p['summary_' + currentLang] || p.summary || ''}</div>
           <a href="${currentLang === 'en' ? '/' : `/${currentLang}/`}#contact" class="project-view-btn">${t.proj_enquire}</a>
         </div>
       </div>`;
   }).join('');
-
-  initCarousels();
 }
 
 function setFilter(value, btn) {
