@@ -1356,6 +1356,15 @@ const PRODUCTS_CSS = `
 }
 `;
 
+// No flash between catalogue pages (owner request): the old page stays on screen until the new one is parsed to #page-end, so
+// with its filter in place, then the two cross-fade; tiles and menu links load the page ahead on hover. Browsers without these
+// features load the page as before. The grid of sizes has its own exchange (products-swap.js) and needs no loading ahead.
+const STEADY_HEAD = `
+<link rel="expect" href="#page-end" blocking="render">
+<style id="steady-css">@view-transition{navigation:auto;}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.15s;}@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important;}}</style>`;
+const AHEAD = `<script type="speculationrules">{"prerender":[{"where":{"selector_matches":"main a.tile, main .cat-tree a"},"eagerness":"moderate"}]}</script>
+`;
+
 const FLAG_SCRIPT = `// ── LANGUAGE FLAGS ────────────────────────────────────────
 document.querySelectorAll('.lang-flag').forEach(btn => {
   btn.addEventListener('click', () => {
@@ -1441,7 +1450,7 @@ function build(page, lang) {
   ld.html(`\n${JSON.stringify(schema, null, 2)}\n`);
 
   // CSS: one scoped block for the catalogue, after the shell styles
-  $('style').first().after(`\n<style id="products-css">${PRODUCTS_CSS}</style>`);
+  $('style').first().after(`\n<style id="products-css">${PRODUCTS_CSS}</style>${STEADY_HEAD}`);
 
   // Shared strings (nav, footer, CTA) from about.html translations
   $('[data-i18n]').each((_, el) => {
@@ -1587,6 +1596,9 @@ ${GEARBOX_JS}
 </script>
 `);
   }
+
+  // Last in <body>: see STEADY_HEAD
+  $('body').append(`${withGrid ? '' : AHEAD}<div id="page-end" hidden></div>\n`);
 
   $('[data-i18n]').removeAttr('data-i18n');
   $('[data-i18n-html]').removeAttr('data-i18n-html');
