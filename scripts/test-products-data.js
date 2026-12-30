@@ -18,11 +18,12 @@ assert.doesNotThrow(() => T.validate(NODES));
 assert.deepStrictEqual([...T.published(NODES)].sort(), ['bulk-material-handling', 'cement-silos', 'conveyor-bearings', 'conveyor-components', 'conveyors', 'dynamic-cone-penetrometer', 'gear-reducers',
   'geotechnical-testing-equipment', 'ocr-rp-series', 'power-transmission-equipment', 'qd-bushings', 'qd-f-bushings', 'qd-hubs', 'qd-j-bushings', 'qd-ja-bushings', 'qd-m-bushings', 'qd-n-bushings', 'qd-p-bushings', 'qd-sd-bushings', 'qd-sds-bushings', 'qd-sf-bushings', 'qd-sh-bushings', 'qd-sk-bushings', 'shaft-bushings', 'silos', 'take-up-assemblies', 'uct-bearings']);
 
-// DCP: same requirement rows in every language, and the quote link reaches the geotechnical form option
+// DCP: same figures in every language (separators differ), and the quote link reaches the geotechnical form option
 const dcp = NODES.find((n) => n.id === 'dynamic-cone-penetrometer');
 assert.strictEqual(dcp.serviceParam, 'geotechnical');
 for (const l of T.LANG_CODES) {
-  assert.deepStrictEqual(dcp.copy[l].geom.map((r) => r.slice(1).join('|').replace(/,/g, '.')), dcp.copy.en.geom.map((r) => r.slice(1).join('|')), `DCP geometry ${l}`);
+  const figures = (code, k) => dcp.copy[code][k].map((r) => ([].concat(r).join('|').replace(/(\d)[.,\u00a0](?=\d)/g, '$1').match(/\d+/g) || []).join(' '));
+  for (const k of ['facts', 'geom', 'spec', 'kit', 'opts', 'details', 'use']) assert.deepStrictEqual(figures(l, k), figures('en', k), `DCP ${k} ${l}`);
   assert.strictEqual(dcp.copy[l].faq.length, dcp.copy.en.faq.length);
 }
 

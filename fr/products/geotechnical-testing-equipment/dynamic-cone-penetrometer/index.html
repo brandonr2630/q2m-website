@@ -105,10 +105,10 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Quand utilise-t-on le marteau de 4,6 kg ?",
+          "name": "Que comprend le DCP-Basic ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Dans les sols mous, où le marteau de 8 kg enfoncerait trop le cône à chaque coup. La hauteur de chute reste la même."
+            "text": "Le marteau, la tige de guidage, la poignée, l'enclume et le manchon, une tige de 1 050 mm, une pointe conique et une goupille du manchon avec clip à ressort. Les rallonges, pointes et jeux de goupille de rechange sont en option."
           }
         },
         {
@@ -124,7 +124,7 @@
           "name": "Jusqu'à quelle profondeur peut-on tester ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "En général jusqu'à environ 1 000 mm. Des rallonges permettent d'aller plus bas, mais elles ajoutent de la masse et du frottement : les corrélations CBR habituelles demandent alors de la prudence."
+            "text": "Jusqu'à 1 003 mm en version standard et jusqu'à 2 019 mm avec une rallonge. Les rallonges ajoutent du frottement, ce qui peut modifier les mesures."
           }
         },
         {
@@ -625,6 +625,22 @@ footer{padding:10px 24px 8px;}
 .products-page .tu-fit[hidden]{display:none;}
 .products-page .tu-s{display:block;}
 .products-page .tu-table [data-frame].on:not(tr){background:linear-gradient(var(--gold-dim),var(--gold-dim)),var(--ink);font-weight:700;}
+/* Instrument with its own data sheet (layout 'instrument') */
+.products-page .ins-top{grid-template-columns:minmax(0,1fr) minmax(0,1fr);}
+.products-page .ins-top .fam-sheet{margin:20px 0 0;}
+.products-page .ins-top .art-fig,.products-page .ins-how .art-fig,.products-page .ins-details .art-fig{margin:0;padding:10px;}
+.products-page .ins-drawing{margin:16px 0 0;}
+.products-page .ins-scroll{overflow-x:auto;}
+.products-page .ins-scroll:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
+.products-page .ins-scroll img{min-width:760px;}
+.products-page .ins-duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start;}
+.products-page .ins-duo .geom-table{font-size:14px;}
+.products-page .ins-duo .geom-table th,.products-page .ins-duo .geom-table td{padding:7px 10px;}
+.products-page .ins-details{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:16px 0 0;}
+.products-page .ins-how{display:grid;grid-template-columns:minmax(0,1fr) 88px;gap:28px;align-items:start;}
+.products-page .ins-how .facts-list{grid-template-columns:minmax(0,1fr);columns:1;}
+@media(max-width:1100px){.products-page .ins-duo{grid-template-columns:minmax(0,1fr);gap:0;}}
+@media(max-width:767px){.products-page .prod-main .ins-top{grid-template-columns:minmax(0,1fr);}.products-page .ins-details{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}.products-page .ins-how{grid-template-columns:minmax(0,1fr) 76px;gap:14px;}.products-page .ins-how .art-fig{padding:4px;}}
 /* UCT bearings (layout 'uct'): small picture (owner request), opens enlarged; key to the letters beside the drawing */
 .products-page .prod-main .uct-top{grid-template-columns:minmax(0,1fr) 200px;align-items:start;}
 @media(min-width:600px){.products-page .uct-top h1{margin-top:-.21em;}}   /* capitals level with the top of the picture (owner request) */
@@ -803,53 +819,114 @@ footer{padding:10px 24px 8px;}
         <li><span aria-current="page">Pénétromètre Dynamique à Cône</span></li>
         </ol>
       </div>
-      <div class="fam-top">
+      <div class="fam-top ins-top">
         <div>
           <h1>Pénétromètre Dynamique<br><span>à Cône (DCP)</span></h1>
-          <p class="fam-desc">Un instrument de terrain manuel pour contrôler la résistance des sols supports, couches de fondation et de base sans creuser de fouille. Q2 Machines fournit, étalonne et assure le support des DCP depuis Trinidad.</p>
+          <p class="fam-desc">Modèle Q2M DCP-Basic : un outil portable et manuel pour contrôler sur place la résistance du sol et des couches de chaussée, sans creuser de fouille. Marteau de 8 kg, corps en acier inoxydable et dimensions principales selon ASTM D6951. Fourniture, étalonnage et support depuis Trinidad.</p>
+          <p class="fam-sheet"><a class="cta-btn cta-btn-primary" href="/assets/products/dcp/datasheets/Q2M-DCP-Basic-data-sheet.pdf" download="">Télécharger la fiche technique (PDF, EN)</a></p>
         </div>
-        <figure><picture><source type="image/webp" srcset="/assets/products/dcp/tile.webp"><img src="/assets/products/dcp/tile.jpg" width="600" height="600" alt="Schéma de pénétromètre dynamique à cône" decoding="async"></picture></figure>
+          <figure class="art-fig" data-close="Fermer"><a href="/assets/products/dcp/kit.jpg" title="Cliquez pour agrandir"><picture><source type="image/webp" srcset="/assets/products/dcp/kit.webp"><img src="/assets/products/dcp/kit.jpg" width="1600" height="900" alt="Pénétromètre dynamique à cône Q2M DCP-Basic : ensemble marteau, tige avec pointe conique et rallonge en option" decoding="async"></picture></a><figcaption>Présenté avec la rallonge en option (au premier plan).</figcaption></figure>
       </div>
       <section id="facts" class="facts-strip">
-        <div class="fact"><strong>8 kg</strong><span>marteau (ASTM D6951)</span></div>
+        <div class="fact"><strong>8 kg</strong><span>marteau</span></div>
         <div class="fact"><strong>575 mm</strong><span>hauteur de chute</span></div>
-        <div class="fact"><strong>60° / 20 mm</strong><span>angle et base du cône</span></div>
-        <div class="fact"><strong>1&nbsp;000&nbsp;mm</strong><span>profondeur d'essai courante</span></div>
-        <div class="fact"><strong>CBR</strong><span>estimé in situ</span></div>
+        <div class="fact"><strong>1&nbsp;003 mm</strong><span>profondeur de lecture</span></div>
+        <div class="fact"><strong>2&nbsp;019 mm</strong><span>avec une rallonge</span></div>
+        <div class="fact"><strong>16,2 kg</strong><span>poids complet</span></div>
       </section>
       <section id="geometry" class="content-block">
-        <h2>Géométrie d'essai</h2>
-        <p>Exigences de l'appareil selon ASTM D6951/D6951M. Les corrélations CBR publiées ne sont valables que pour cette configuration.</p>
-        <div class="geom-side">
-          <figure class="geom-drawing">
-            <picture><source type="image/webp" srcset="/assets/products/dcp/hero.webp"><img src="/assets/products/dcp/hero.jpg" width="1600" height="1040" alt="Schéma d'un pénétromètre dynamique à cône dans le sol : poignée, marteau coulissant de 8 kg avec chute de 575 mm, enclume, tige de 16 mm et détail du cône de 60 degrés à base de 20 mm" decoding="async"></picture>
-            <figcaption>Schéma de la configuration d'essai selon ASTM D6951/D6951M. Ce n'est pas le plan d'un modèle précis.</figcaption>
-          </figure>
-        <div class="geom-scroll" tabindex="0" role="region" aria-label="Géométrie d'essai">
+        <h2>Dimensions et caractéristiques</h2>
+        <p>Modèle DCP-Basic, dimensions principales selon ASTM D6951.</p>
+        <figure class="geom-drawing ins-drawing">
+          <div class="ins-scroll" tabindex="0" role="region" aria-label="Dimensions et caractéristiques"><picture><source type="image/webp" srcset="/assets/products/dcp/drawing.webp"><img src="/assets/products/dcp/drawing.jpg" width="1600" height="198" alt="Plan coté du DCP-Basic avec repères A à F : longueur totale, hauteur de chute, profondeur de lecture et diamètres de la tige, du marteau et du cône" decoding="async"></picture></div>
+          <figcaption>Les lettres renvoient au tableau des dimensions.</figcaption>
+        </figure>
+        <div class="ins-duo">
+        <div class="geom-scroll" tabindex="0" role="region" aria-label="Dimensions et caractéristiques">
           <table class="geom-table">
-            <thead><tr><th scope="col">Élément</th><th scope="col">Exigence</th><th scope="col">Tolérance</th></tr></thead>
+            <thead><tr><th scope="col">Rep.</th><th scope="col">Cote</th><th scope="col">mm</th><th scope="col">in</th></tr></thead>
             <tbody>
-            <tr><th scope="row">Masse du marteau</th><td>8&nbsp;kg (17,6&nbsp;lb)</td><td>±&nbsp;0,01&nbsp;kg</td></tr>
-            <tr><th scope="row">Marteau léger en option</th><td>4,6&nbsp;kg (10,1&nbsp;lb)</td><td>±&nbsp;0,01&nbsp;kg</td></tr>
-            <tr><th scope="row">Hauteur de chute</th><td>575&nbsp;mm (22,6&nbsp;in)</td><td>±&nbsp;1&nbsp;mm</td></tr>
-            <tr><th scope="row">Angle au sommet du cône</th><td>60°</td><td>±&nbsp;1°</td></tr>
-            <tr><th scope="row">Diamètre de base du cône</th><td>20&nbsp;mm (0,79&nbsp;in)</td><td>±&nbsp;0,25&nbsp;mm</td></tr>
-            <tr><th scope="row">Diamètre de la tige</th><td>16&nbsp;mm (5/8&nbsp;in)</td><td>–</td></tr>
+            <tr><th scope="row">A</th><td>Longueur totale</td><td>2&nbsp;123</td><td>83,6</td></tr>
+            <tr><th scope="row">B</th><td>Hauteur de chute</td><td>575&nbsp;±&nbsp;1,0</td><td>22,6</td></tr>
+            <tr><th scope="row">C</th><td>Profondeur de lecture</td><td>1&nbsp;003</td><td>39,5</td></tr>
+            <tr><th scope="row">C</th><td>Profondeur de lecture avec une rallonge</td><td>2&nbsp;019</td><td>79,5</td></tr>
+            <tr><th scope="row">D</th><td>Diamètre de la tige</td><td>16</td><td>0,63</td></tr>
+            <tr><th scope="row">E</th><td>Diamètre du marteau</td><td>100</td><td>3,94</td></tr>
+            <tr><th scope="row">F</th><td>Diamètre de base du cône</td><td>20&nbsp;±&nbsp;0,25</td><td>0,79</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="geom-scroll" tabindex="0" role="region" aria-label="Caractéristique">
+          <table class="geom-table">
+            <thead><tr><th scope="col">Élément</th><th scope="col">Caractéristique</th></tr></thead>
+            <tbody>
+            <tr><th scope="row">Marteau</th><td>8,00 ± 0,01 kg (17,6 lb)</td></tr>
+            <tr><th scope="row">Pointe conique</th><td>60° ± 1°, acier à outils trempé, remplaçable</td></tr>
+            <tr><th scope="row">Corps</th><td>Acier inoxydable 316</td></tr>
+            <tr><th scope="row">Repères de profondeur</th><td>Anneau tous les 2 in, numéroté, double tous les 10 in</td></tr>
+            <tr><th scope="row">Assemblages</th><td>Jonction des tiges à filetage fin M14 × 1,5, manchon goupillé</td></tr>
+            <tr><th scope="row">Niveau</th><td>Niveau à bulle circulaire dans la poignée</td></tr>
+            <tr><th scope="row">Poids</th><td>16,2 kg (35,6 lb) complet</td></tr>
             </tbody>
           </table>
         </div>
         </div>
       </section>
+      <section id="kit" class="content-block">
+        <h2>Kit et options</h2>
+        <div class="ins-duo">
+        <div class="geom-scroll" tabindex="0" role="region" aria-label="Fourni avec">
+          <table class="geom-table">
+            <thead><tr><th scope="col">Fourni avec</th><th scope="col">Qté</th></tr></thead>
+            <tbody>
+            <tr><th scope="row">DCP-Basic : marteau, tige de guidage, poignée, enclume et manchon</th><td>1</td></tr>
+            <tr><th scope="row">Tige de 1&nbsp;050 mm, anneaux de 2 à 40 in</th><td>1</td></tr>
+            <tr><th scope="row">Pointe conique, 3/8-16 UNC</th><td>1</td></tr>
+            <tr><th scope="row">Goupille du manchon avec clip à ressort</th><td>1</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="geom-scroll" tabindex="0" role="region" aria-label="En option">
+          <table class="geom-table">
+            <thead><tr><th scope="col">En option</th><th scope="col">Description</th></tr></thead>
+            <tbody>
+            <tr><th scope="row">Rallonge</th><td>Ajoute 1&nbsp;016 mm (40 in), anneaux de 42 à 80 in, 1,7 kg</td></tr>
+            <tr><th scope="row">Pointe de rechange</th><td>60°, 20 mm, trempée</td></tr>
+            <tr><th scope="row">Jeu de goupille de rechange</th><td>Goupille du manchon et clip à ressort</td></tr>
+            </tbody>
+          </table>
+        </div>
+        </div>
+      </section>
+      <section id="details" class="content-block">
+        <h2>Détails</h2>
+        <div class="ins-details">
+          <figure class="art-fig" data-close="Fermer"><a href="/assets/products/dcp/hammer.jpg" title="Cliquez pour agrandir"><picture><source type="image/webp" srcset="/assets/products/dcp/hammer.webp"><img src="/assets/products/dcp/hammer.jpg" width="900" height="1200" alt="Poignée avec niveau à bulle circulaire au-dessus du marteau de 8 kg en acier inoxydable" decoding="async"></picture></a><figcaption>Marteau, poignée et niveau</figcaption></figure>
+          <figure class="art-fig" data-close="Fermer"><a href="/assets/products/dcp/anvil.jpg" title="Cliquez pour agrandir"><picture><source type="image/webp" srcset="/assets/products/dcp/anvil.webp"><img src="/assets/products/dcp/anvil.jpg" width="900" height="1200" alt="Enclume et manchon bloqués par une goupille transversale avec clip à ressort" decoding="async"></picture></a><figcaption>Enclume, goupille et clip à ressort</figcaption></figure>
+          <figure class="art-fig" data-close="Fermer"><a href="/assets/products/dcp/extension.jpg" title="Cliquez pour agrandir"><picture><source type="image/webp" srcset="/assets/products/dcp/extension.webp"><img src="/assets/products/dcp/extension.jpg" width="900" height="1200" alt="Bague de jonction entre la tige et la rallonge, avec les repères de profondeur 40, 42 et 44" decoding="async"></picture></a><figcaption>Jonction de rallonge, bague de 19 mm</figcaption></figure>
+          <figure class="art-fig" data-close="Fermer"><a href="/assets/products/dcp/cone.jpg" title="Cliquez pour agrandir"><picture><source type="image/webp" srcset="/assets/products/dcp/cone.webp"><img src="/assets/products/dcp/cone.jpg" width="900" height="1200" alt="Pointe conique trempée à 60 degrés sur la tige, avec les repères de profondeur 2 et 4" decoding="async"></picture></a><figcaption>Pointe conique trempée</figcaption></figure>
+        </div>
+      </section>
       <section id="how" class="content-block">
         <h2>Déroulement de l'essai</h2>
-        <p>Une personne tient l'instrument à la verticale, lève le marteau jusqu'à la poignée et le laisse tomber librement sur l'enclume. Une seconde personne note la pénétration après un nombre fixe de coups. La pénétration par coup, en mm, est l'indice DCP : plus il est faible, plus la couche est résistante. Une variation de l'indice avec la profondeur signale un changement de couche.</p>
+        <div class="ins-how">
+          <div>
+            <p>Une personne tient l'instrument à la verticale, lève le marteau jusqu'à la poignée et le laisse tomber librement sur l'enclume. Une seconde personne note la pénétration après un nombre fixe de coups. La pénétration par coup, en mm, est l'indice DCP : plus il est faible, plus la couche est résistante. Une variation de l'indice avec la profondeur signale un changement de couche.</p>
+            <ul class="facts-list">
+              <li><strong>Profondeur de lecture&nbsp;:</strong> le zéro est le haut de la bande de 20 mm du cône. Lisez l'anneau situé juste sous le chiffre.</li>
+              <li><strong>Relevés coup par coup&nbsp;:</strong> en sol ferme, utilisez une règle millimétrée le long de la tige ; les anneaux seuls sont trop espacés pour chaque coup.</li>
+              <li><strong>Avant chaque journée&nbsp;:</strong> contrôlez la chute de 575 mm, tous les assemblages, le clip à ressort et l'usure du cône.</li>
+              <li><strong>Sécurité&nbsp;:</strong> risque de pincement entre le marteau et l'enclume. Tenez uniquement la poignée. Repérez les réseaux enterrés avant l'essai.</li>
+            </ul>
+          </div>
+          <figure class="art-fig" data-close="Fermer"><a href="/assets/products/dcp/unit.jpg" title="Cliquez pour agrandir"><picture><source type="image/webp" srcset="/assets/products/dcp/unit.webp"><img src="/assets/products/dcp/unit.jpg" width="300" height="1600" alt="DCP-Basic assemblé, à la verticale, de la poignée à la pointe conique" decoding="async"></picture></a></figure>
+        </div>
       </section>
       <section id="build" class="content-block">
         <h2>Des coups au CBR</h2>
         <ul class="facts-list">
           <li>Pour la plupart des sols : CBR (%) = 292 / DCP<sup>1,12</sup>, avec l'indice DCP en mm par coup (marteau de 8 kg)</li>
           <li>Exemple : 10 mm par coup donne un CBR d'environ 20 %</li>
-          <li>Avec le marteau de 4,6 kg, multipliez d'abord la pénétration par coup par 2</li>
           <li>Les argiles très plastiques (CH) et peu plastiques (CL) de CBR inférieur à 10 ont leurs propres équations</li>
         </ul>
         <p>Le résultat est une estimation du CBR in situ à la teneur en eau et à la densité du jour. Il ne correspond normalement pas au CBR de laboratoire ou après imbibition du même matériau : il complète l'essai de laboratoire sans le remplacer.</p>
@@ -857,25 +934,25 @@ footer{padding:10px 24px 8px;}
       <section id="apps" class="content-block">
         <h2>Applications</h2>
         <ul class="facts-list">
-          <li>Contrôle des sols supports et assises de routes, cours et plateformes</li>
-          <li>Repérage des zones molles ou mal compactées avant revêtement</li>
-          <li>Estimation de l'épaisseur des couches de chaussées existantes</li>
-          <li>Contrôle du sol sous les dallages</li>
-          <li>Essai sous une couche liée par un trou foré ou carotté</li>
+          <li>Sols supports, couches de fondation et de base des routes et aérodromes</li>
+          <li>Remblais compactés et remblais de tranchées</li>
+          <li>Sol sous les dallages et plateformes</li>
+          <li>Repérage des couches faibles et contrôle du compactage avant revêtement</li>
+          <li>Mesure de l'épaisseur des couches de chaussées existantes</li>
         </ul>
       </section>
       <section id="support" class="content-block">
         <h2>Le soutien de Q2 Machines</h2>
-        <p>Nous proposons l'étalonnage et la certification, la formation des opérateurs, la réparation et les pièces détachées. Le modèle, le contenu du kit et les options sont confirmés avec votre devis. Consultez notre <a href="/fr/services/geotechnical-equipment.html">service d'équipements géotechniques</a> pour toute la gamme d'essais des sols et du béton.</p>
+        <p>Nous proposons l'étalonnage et la certification, la formation des opérateurs, la réparation et les pièces détachées. Pour commander, indiquez le nombre de rallonges et de pointes de rechange souhaité. Consultez notre <a href="/fr/services/geotechnical-equipment.html">service d'équipements géotechniques</a> pour toute la gamme d'essais des sols et du béton.</p>
       </section>
       <section id="faq" class="content-block">
         <h2>Questions fréquentes</h2>
-        <h3>Quand utilise-t-on le marteau de 4,6 kg ?</h3>
-        <p>Dans les sols mous, où le marteau de 8 kg enfoncerait trop le cône à chaque coup. La hauteur de chute reste la même.</p>
+        <h3>Que comprend le DCP-Basic ?</h3>
+        <p>Le marteau, la tige de guidage, la poignée, l'enclume et le manchon, une tige de 1&nbsp;050 mm, une pointe conique et une goupille du manchon avec clip à ressort. Les rallonges, pointes et jeux de goupille de rechange sont en option.</p>
         <h3>Où le DCP ne convient-il pas ?</h3>
         <p>Il ne convient pas aux matériaux fortement stabilisés ou cimentés, ni aux matériaux granulaires contenant beaucoup de pierres de plus de 50 mm. Les grosses pierres peuvent arrêter le cône ou dévier la tige.</p>
         <h3>Jusqu'à quelle profondeur peut-on tester ?</h3>
-        <p>En général jusqu'à environ 1&nbsp;000&nbsp;mm. Des rallonges permettent d'aller plus bas, mais elles ajoutent de la masse et du frottement : les corrélations CBR habituelles demandent alors de la prudence.</p>
+        <p>Jusqu'à 1&nbsp;003 mm en version standard et jusqu'à 2&nbsp;019 mm avec une rallonge. Les rallonges ajoutent du frottement, ce qui peut modifier les mesures.</p>
         <h3>Étalonnez-vous les DCP ?</h3>
         <p>Oui. Nous proposons l'étalonnage et la certification, ainsi que la réparation et les pièces détachées.</p>
       </section>
@@ -975,6 +1052,48 @@ document.getElementById('footer-year').textContent = new Date().getFullYear();
 </script>
 
 
+<script>
+/* Enlarged drawing of the Bushings & Hubs article: opens over the page; Close, Esc or a click beside the drawing leads back to it.
+   Inlined by build-product-pages.js, also on the size pages, since the article page can be opened from there without a page load
+   (products-swap.js). Without this script the links open the drawing itself. */
+(function () {
+  'use strict';
+  if (!window.HTMLDialogElement) return;
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('.art-fig a');
+    if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    var fig = a.closest('.art-fig'), pic = fig.querySelector('img'), root = document.documentElement;
+    var box = document.createElement('dialog'), close = document.createElement('button'), frame = document.createElement('div'), view = document.createElement('div'), img = document.createElement('img');
+    box.className = 'art-box';
+    box.setAttribute('aria-label', pic.alt);
+    close.type = 'button';
+    close.className = 'art-close';
+    close.textContent = fig.getAttribute('data-close') + ' \u00d7';
+    frame.className = 'art-frame';
+    view.className = 'art-view';
+    img.src = pic.getAttribute('src');
+    img.alt = pic.alt;
+    img.width = pic.getAttribute('width');
+    img.height = pic.getAttribute('height');
+    frame.style.setProperty('--ratio', img.getAttribute('width') / img.getAttribute('height'));
+    view.appendChild(img);
+    frame.appendChild(close);   // on the picture, top right, also while the picture is moved on a phone
+    frame.appendChild(view);
+    box.appendChild(frame);
+    fig.parentNode.appendChild(box);
+    close.addEventListener('click', function () { box.close(); });
+    box.addEventListener('click', function (ev) { if (ev.target === box) box.close(); });
+    box.addEventListener('close', function () {
+      root.style.overflow = '';
+      box.remove();
+      a.focus({ preventScroll: true });
+    });
+    root.style.overflow = 'hidden';   // the page behind stays where it is
+    box.showModal();
+  });
+})();
+</script>
 <script type="speculationrules">{"prerender":[{"where":{"selector_matches":"main a.tile, main .cat-tree a"},"eagerness":"moderate"}]}</script>
 <div id="page-end" hidden=""></div>
 </body></html>

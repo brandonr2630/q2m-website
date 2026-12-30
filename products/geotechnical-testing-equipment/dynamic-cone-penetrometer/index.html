@@ -113,10 +113,10 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "When is the 4.6 kg hammer used?",
+          "name": "What comes with the DCP-Basic?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "In soft ground, where the 8 kg hammer would drive the cone too far with each blow. The drop height stays the same."
+            "text": "The hammer, shaft, handle, anvil and coupler, one 1,050 mm drive rod, one cone tip and one coupler pin with spring clip. Extensions, spare tips and spare pin sets are options."
           }
         },
         {
@@ -132,7 +132,7 @@
           "name": "How deep can it test?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Typically to about 1,000 mm. Extension rods reach deeper, but they add mass and rod friction, so the usual CBR correlations need care."
+            "text": "To 1,003 mm as supplied, and to 2,019 mm with one extension. Extensions add rod friction, which can change the readings."
           }
         },
         {
@@ -633,6 +633,22 @@ footer{padding:10px 24px 8px;}
 .products-page .tu-fit[hidden]{display:none;}
 .products-page .tu-s{display:block;}
 .products-page .tu-table [data-frame].on:not(tr){background:linear-gradient(var(--gold-dim),var(--gold-dim)),var(--ink);font-weight:700;}
+/* Instrument with its own data sheet (layout 'instrument') */
+.products-page .ins-top{grid-template-columns:minmax(0,1fr) minmax(0,1fr);}
+.products-page .ins-top .fam-sheet{margin:20px 0 0;}
+.products-page .ins-top .art-fig,.products-page .ins-how .art-fig,.products-page .ins-details .art-fig{margin:0;padding:10px;}
+.products-page .ins-drawing{margin:16px 0 0;}
+.products-page .ins-scroll{overflow-x:auto;}
+.products-page .ins-scroll:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
+.products-page .ins-scroll img{min-width:760px;}
+.products-page .ins-duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start;}
+.products-page .ins-duo .geom-table{font-size:14px;}
+.products-page .ins-duo .geom-table th,.products-page .ins-duo .geom-table td{padding:7px 10px;}
+.products-page .ins-details{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:16px 0 0;}
+.products-page .ins-how{display:grid;grid-template-columns:minmax(0,1fr) 88px;gap:28px;align-items:start;}
+.products-page .ins-how .facts-list{grid-template-columns:minmax(0,1fr);columns:1;}
+@media(max-width:1100px){.products-page .ins-duo{grid-template-columns:minmax(0,1fr);gap:0;}}
+@media(max-width:767px){.products-page .prod-main .ins-top{grid-template-columns:minmax(0,1fr);}.products-page .ins-details{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}.products-page .ins-how{grid-template-columns:minmax(0,1fr) 76px;gap:14px;}.products-page .ins-how .art-fig{padding:4px;}}
 /* UCT bearings (layout 'uct'): small picture (owner request), opens enlarged; key to the letters beside the drawing */
 .products-page .prod-main .uct-top{grid-template-columns:minmax(0,1fr) 200px;align-items:start;}
 @media(min-width:600px){.products-page .uct-top h1{margin-top:-.21em;}}   /* capitals level with the top of the picture (owner request) */
@@ -811,53 +827,114 @@ footer{padding:10px 24px 8px;}
         <li><span aria-current="page">Dynamic Cone Penetrometer</span></li>
         </ol>
       </div>
-      <div class="fam-top">
+      <div class="fam-top ins-top">
         <div>
           <h1>Dynamic Cone<br><span>Penetrometer (DCP)</span></h1>
-          <p class="fam-desc">A hand-operated field instrument for checking the strength of subgrade, subbase and base layers without digging a test pit. Q2 Machines supplies, calibrates and supports DCPs from Trinidad.</p>
+          <p class="fam-desc">Q2M model DCP-Basic: a portable, hand-operated tool for checking the strength of soil and pavement layers in place, without digging a pit. 8 kg hammer, stainless steel body, key dimensions to ASTM D6951. Supplied, calibrated and supported from Trinidad.</p>
+          <p class="fam-sheet"><a class="cta-btn cta-btn-primary" href="/assets/products/dcp/datasheets/Q2M-DCP-Basic-data-sheet.pdf" download="">Download data sheet (PDF)</a></p>
         </div>
-        <figure><picture><source type="image/webp" srcset="/assets/products/dcp/tile.webp"><img src="/assets/products/dcp/tile.jpg" width="600" height="600" alt="Dynamic cone penetrometer schematic" decoding="async"></picture></figure>
+          <figure class="art-fig" data-close="Close"><a href="/assets/products/dcp/kit.jpg" title="Click to enlarge"><picture><source type="image/webp" srcset="/assets/products/dcp/kit.webp"><img src="/assets/products/dcp/kit.jpg" width="1600" height="900" alt="Q2M DCP-Basic dynamic cone penetrometer: hammer assembly, drive rod with cone tip and optional extension rod" decoding="async"></picture></a><figcaption>Shown with the optional extension rod (front).</figcaption></figure>
       </div>
       <section id="facts" class="facts-strip">
-        <div class="fact"><strong>8 kg</strong><span>hammer (ASTM D6951)</span></div>
+        <div class="fact"><strong>8 kg</strong><span>hammer</span></div>
         <div class="fact"><strong>575 mm</strong><span>hammer drop</span></div>
-        <div class="fact"><strong>60° / 20 mm</strong><span>cone angle and base</span></div>
-        <div class="fact"><strong>1,000 mm</strong><span>typical test depth</span></div>
-        <div class="fact"><strong>CBR</strong><span>estimated in place</span></div>
+        <div class="fact"><strong>1,003 mm</strong><span>reading depth</span></div>
+        <div class="fact"><strong>2,019 mm</strong><span>with one extension</span></div>
+        <div class="fact"><strong>16.2 kg</strong><span>complete weight</span></div>
       </section>
       <section id="geometry" class="content-block">
-        <h2>Test geometry</h2>
-        <p>Apparatus requirements of ASTM D6951/D6951M. The published CBR correlations are only valid for this configuration.</p>
-        <div class="geom-side">
-          <figure class="geom-drawing">
-            <picture><source type="image/webp" srcset="/assets/products/dcp/hero.webp"><img src="/assets/products/dcp/hero.jpg" width="1600" height="1040" alt="Schematic of a dynamic cone penetrometer in the ground: handle, 8 kg sliding hammer with a 575 mm drop, anvil, 16 mm drive rod, and a detail of the 60 degree cone with a 20 mm base" decoding="async"></picture>
-            <figcaption>Schematic of the test configuration in ASTM D6951/D6951M. Not a drawing of a specific model.</figcaption>
-          </figure>
-        <div class="geom-scroll" tabindex="0" role="region" aria-label="Test geometry">
+        <h2>Dimensions and specification</h2>
+        <p>Model DCP-Basic, key dimensions to ASTM D6951.</p>
+        <figure class="geom-drawing ins-drawing">
+          <div class="ins-scroll" tabindex="0" role="region" aria-label="Dimensions and specification"><picture><source type="image/webp" srcset="/assets/products/dcp/drawing.webp"><img src="/assets/products/dcp/drawing.jpg" width="1600" height="198" alt="Dimension drawing of the DCP-Basic with letters A to F: overall length, hammer drop, reading depth, rod, hammer and cone diameters" decoding="async"></picture></div>
+          <figcaption>The letters refer to the dimension table.</figcaption>
+        </figure>
+        <div class="ins-duo">
+        <div class="geom-scroll" tabindex="0" role="region" aria-label="Dimensions and specification">
           <table class="geom-table">
-            <thead><tr><th scope="col">Item</th><th scope="col">Requirement</th><th scope="col">Tolerance</th></tr></thead>
+            <thead><tr><th scope="col">Ref</th><th scope="col">Dimension</th><th scope="col">mm</th><th scope="col">in</th></tr></thead>
             <tbody>
-            <tr><th scope="row">Hammer mass</th><td>8&nbsp;kg (17.6&nbsp;lb)</td><td>±&nbsp;0.01&nbsp;kg</td></tr>
-            <tr><th scope="row">Optional light hammer</th><td>4.6&nbsp;kg (10.1&nbsp;lb)</td><td>±&nbsp;0.01&nbsp;kg</td></tr>
-            <tr><th scope="row">Drop height</th><td>575&nbsp;mm (22.6&nbsp;in)</td><td>±&nbsp;1&nbsp;mm</td></tr>
-            <tr><th scope="row">Cone included angle</th><td>60°</td><td>±&nbsp;1°</td></tr>
-            <tr><th scope="row">Cone base diameter</th><td>20&nbsp;mm (0.79&nbsp;in)</td><td>±&nbsp;0.25&nbsp;mm</td></tr>
-            <tr><th scope="row">Drive rod diameter</th><td>16&nbsp;mm (5/8&nbsp;in)</td><td>–</td></tr>
+            <tr><th scope="row">A</th><td>Overall length</td><td>2,123</td><td>83.6</td></tr>
+            <tr><th scope="row">B</th><td>Hammer drop</td><td>575&nbsp;±&nbsp;1.0</td><td>22.6</td></tr>
+            <tr><th scope="row">C</th><td>Reading depth</td><td>1,003</td><td>39.5</td></tr>
+            <tr><th scope="row">C</th><td>Reading depth with one extension</td><td>2,019</td><td>79.5</td></tr>
+            <tr><th scope="row">D</th><td>Drive rod diameter</td><td>16</td><td>0.63</td></tr>
+            <tr><th scope="row">E</th><td>Hammer diameter</td><td>100</td><td>3.94</td></tr>
+            <tr><th scope="row">F</th><td>Cone base diameter</td><td>20&nbsp;±&nbsp;0.25</td><td>0.79</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="geom-scroll" tabindex="0" role="region" aria-label="Specification">
+          <table class="geom-table">
+            <thead><tr><th scope="col">Feature</th><th scope="col">Specification</th></tr></thead>
+            <tbody>
+            <tr><th scope="row">Hammer</th><td>8.00 ± 0.01 kg (17.6 lb)</td></tr>
+            <tr><th scope="row">Cone tip</th><td>60° ± 1°, hardened tool steel, replaceable</td></tr>
+            <tr><th scope="row">Body</th><td>316 stainless steel</td></tr>
+            <tr><th scope="row">Depth marks</th><td>Ring every 2 in, numbered, double at 10 in</td></tr>
+            <tr><th scope="row">Joints</th><td>M14 × 1.5 fine thread rod joint, pinned coupler</td></tr>
+            <tr><th scope="row">Level</th><td>Circular bubble level in the handle</td></tr>
+            <tr><th scope="row">Weight</th><td>16.2 kg (35.6 lb) complete</td></tr>
             </tbody>
           </table>
         </div>
         </div>
       </section>
+      <section id="kit" class="content-block">
+        <h2>Kit and options</h2>
+        <div class="ins-duo">
+        <div class="geom-scroll" tabindex="0" role="region" aria-label="Supplied with">
+          <table class="geom-table">
+            <thead><tr><th scope="col">Supplied with</th><th scope="col">Qty</th></tr></thead>
+            <tbody>
+            <tr><th scope="row">DCP-Basic: hammer, shaft, handle, anvil and coupler</th><td>1</td></tr>
+            <tr><th scope="row">Drive rod, 1,050 mm, rings 2 to 40 in</th><td>1</td></tr>
+            <tr><th scope="row">Cone tip, 3/8-16 UNC</th><td>1</td></tr>
+            <tr><th scope="row">Coupler pin with spring clip</th><td>1</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="geom-scroll" tabindex="0" role="region" aria-label="Option">
+          <table class="geom-table">
+            <thead><tr><th scope="col">Option</th><th scope="col">Description</th></tr></thead>
+            <tbody>
+            <tr><th scope="row">Extension</th><td>Adds 1,016 mm (40 in), rings 42 to 80 in, 1.7 kg</td></tr>
+            <tr><th scope="row">Spare tip</th><td>60°, 20 mm, hardened</td></tr>
+            <tr><th scope="row">Spare pin set</th><td>Coupler pin and spring clip</td></tr>
+            </tbody>
+          </table>
+        </div>
+        </div>
+      </section>
+      <section id="details" class="content-block">
+        <h2>Details</h2>
+        <div class="ins-details">
+          <figure class="art-fig" data-close="Close"><a href="/assets/products/dcp/hammer.jpg" title="Click to enlarge"><picture><source type="image/webp" srcset="/assets/products/dcp/hammer.webp"><img src="/assets/products/dcp/hammer.jpg" width="900" height="1200" alt="Handle with circular bubble level above the 8 kg hammer in stainless steel" decoding="async"></picture></a><figcaption>Hammer, handle and level</figcaption></figure>
+          <figure class="art-fig" data-close="Close"><a href="/assets/products/dcp/anvil.jpg" title="Click to enlarge"><picture><source type="image/webp" srcset="/assets/products/dcp/anvil.webp"><img src="/assets/products/dcp/anvil.jpg" width="900" height="1200" alt="Anvil and coupler held by a cross pin with a spring clip" decoding="async"></picture></a><figcaption>Anvil, pin and spring clip</figcaption></figure>
+          <figure class="art-fig" data-close="Close"><a href="/assets/products/dcp/extension.jpg" title="Click to enlarge"><picture><source type="image/webp" srcset="/assets/products/dcp/extension.webp"><img src="/assets/products/dcp/extension.jpg" width="900" height="1200" alt="Extension collar between the drive rod and the extension rod, with depth rings 40, 42 and 44" decoding="async"></picture></a><figcaption>Extension joint, 19 mm collar</figcaption></figure>
+          <figure class="art-fig" data-close="Close"><a href="/assets/products/dcp/cone.jpg" title="Click to enlarge"><picture><source type="image/webp" srcset="/assets/products/dcp/cone.webp"><img src="/assets/products/dcp/cone.jpg" width="900" height="1200" alt="Hardened 60 degree cone tip on the drive rod, with depth rings 2 and 4" decoding="async"></picture></a><figcaption>Hardened cone tip</figcaption></figure>
+        </div>
+      </section>
       <section id="how" class="content-block">
         <h2>How the test works</h2>
-        <p>One person holds the instrument vertical, lifts the hammer to the handle and lets it fall freely onto the anvil. A second person records the penetration after a set number of blows. The penetration per blow, in mm, is the DCP index: the lower it is, the stronger the layer. A change in the index with depth marks a change of layer.</p>
+        <div class="ins-how">
+          <div>
+            <p>One person holds the instrument vertical, lifts the hammer to the handle and lets it fall freely onto the anvil. A second person records the penetration after a set number of blows. The penetration per blow, in mm, is the DCP index: the lower it is, the stronger the layer. A change in the index with depth marks a change of layer.</p>
+            <ul class="facts-list">
+              <li><strong>Reading depth:</strong> zero is the top of the 20 mm band on the cone. Read the ring directly under the number.</li>
+              <li><strong>Per-blow records:</strong> in firm ground use a millimetre rule beside the rod; the rings alone are too coarse for each blow.</li>
+              <li><strong>Before each day:</strong> check the 575 mm drop, all joints, the spring clip and the cone for wear.</li>
+              <li><strong>Safety:</strong> pinch hazard between hammer and anvil. Hold the handle only. Locate buried services before testing.</li>
+            </ul>
+          </div>
+          <figure class="art-fig" data-close="Close"><a href="/assets/products/dcp/unit.jpg" title="Click to enlarge"><picture><source type="image/webp" srcset="/assets/products/dcp/unit.webp"><img src="/assets/products/dcp/unit.jpg" width="300" height="1600" alt="DCP-Basic assembled and upright, from the handle to the cone tip" decoding="async"></picture></a></figure>
+        </div>
       </section>
       <section id="build" class="content-block">
         <h2>From blows to CBR</h2>
         <ul class="facts-list">
           <li>For most soils: CBR (%) = 292 / DCP<sup>1.12</sup>, with the DCP index in mm per blow (8 kg hammer)</li>
           <li>Example: 10 mm per blow gives a CBR of about 20%</li>
-          <li>With the 4.6 kg hammer, multiply the penetration per blow by 2 first</li>
           <li>High-plasticity clays (CH), and low-plasticity clays (CL) with a CBR below 10, use their own equations</li>
         </ul>
         <p>The result is an estimate of the in-situ CBR at the moisture and density on the day. It does not normally match a laboratory or soaked CBR of the same material, so it complements laboratory CBR testing and does not replace it.</p>
@@ -865,25 +942,25 @@ footer{padding:10px 24px 8px;}
       <section id="apps" class="content-block">
         <h2>Applications</h2>
         <ul class="facts-list">
-          <li>Subgrade and base checks for roads, yards and hardstands</li>
-          <li>Finding soft or under-compacted spots before paving</li>
-          <li>Estimating layer thickness in existing pavements</li>
-          <li>Checking ground below floor slabs</li>
-          <li>Testing below a bound layer through a drilled or cored hole</li>
+          <li>Subgrade, sub-base and base courses of roads and airfields</li>
+          <li>Compacted fill and trench backfill</li>
+          <li>Ground below floor slabs and hardstands</li>
+          <li>Finding weak layers and checking compaction before paving</li>
+          <li>Measuring layer thickness in existing pavements</li>
         </ul>
       </section>
       <section id="support" class="content-block">
         <h2>Support from Q2 Machines</h2>
-        <p>We offer calibration and certification, operator training, repair and spare parts. Model, kit contents and options are confirmed with your quotation. See our <a href="/services/geotechnical-equipment.html">geotechnical equipment service</a> for the full range of soil and concrete testing equipment.</p>
+        <p>We offer calibration and certification, operator training, repair and spare parts. To order, tell us the number of extensions and spare tips you need. See our <a href="/services/geotechnical-equipment.html">geotechnical equipment service</a> for the full range of soil and concrete testing equipment.</p>
       </section>
       <section id="faq" class="content-block">
         <h2>Frequently asked questions</h2>
-        <h3>When is the 4.6 kg hammer used?</h3>
-        <p>In soft ground, where the 8 kg hammer would drive the cone too far with each blow. The drop height stays the same.</p>
+        <h3>What comes with the DCP-Basic?</h3>
+        <p>The hammer, shaft, handle, anvil and coupler, one 1,050 mm drive rod, one cone tip and one coupler pin with spring clip. Extensions, spare tips and spare pin sets are options.</p>
         <h3>Where does the DCP not work?</h3>
         <p>It is not suited to highly stabilised or cemented materials, or to granular materials with a large share of stone above 50 mm. Large stones can stop the cone or deflect the rod.</p>
         <h3>How deep can it test?</h3>
-        <p>Typically to about 1,000 mm. Extension rods reach deeper, but they add mass and rod friction, so the usual CBR correlations need care.</p>
+        <p>To 1,003 mm as supplied, and to 2,019 mm with one extension. Extensions add rod friction, which can change the readings.</p>
         <h3>Do you calibrate DCPs?</h3>
         <p>Yes. We offer calibration and certification, as well as repair and spare parts.</p>
       </section>
@@ -983,6 +1060,48 @@ document.getElementById('footer-year').textContent = new Date().getFullYear();
 </script>
 
 
+<script>
+/* Enlarged drawing of the Bushings & Hubs article: opens over the page; Close, Esc or a click beside the drawing leads back to it.
+   Inlined by build-product-pages.js, also on the size pages, since the article page can be opened from there without a page load
+   (products-swap.js). Without this script the links open the drawing itself. */
+(function () {
+  'use strict';
+  if (!window.HTMLDialogElement) return;
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('.art-fig a');
+    if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    var fig = a.closest('.art-fig'), pic = fig.querySelector('img'), root = document.documentElement;
+    var box = document.createElement('dialog'), close = document.createElement('button'), frame = document.createElement('div'), view = document.createElement('div'), img = document.createElement('img');
+    box.className = 'art-box';
+    box.setAttribute('aria-label', pic.alt);
+    close.type = 'button';
+    close.className = 'art-close';
+    close.textContent = fig.getAttribute('data-close') + ' \u00d7';
+    frame.className = 'art-frame';
+    view.className = 'art-view';
+    img.src = pic.getAttribute('src');
+    img.alt = pic.alt;
+    img.width = pic.getAttribute('width');
+    img.height = pic.getAttribute('height');
+    frame.style.setProperty('--ratio', img.getAttribute('width') / img.getAttribute('height'));
+    view.appendChild(img);
+    frame.appendChild(close);   // on the picture, top right, also while the picture is moved on a phone
+    frame.appendChild(view);
+    box.appendChild(frame);
+    fig.parentNode.appendChild(box);
+    close.addEventListener('click', function () { box.close(); });
+    box.addEventListener('click', function (ev) { if (ev.target === box) box.close(); });
+    box.addEventListener('close', function () {
+      root.style.overflow = '';
+      box.remove();
+      a.focus({ preventScroll: true });
+    });
+    root.style.overflow = 'hidden';   // the page behind stays where it is
+    box.showModal();
+  });
+})();
+</script>
 <script type="speculationrules">{"prerender":[{"where":{"selector_matches":"main a.tile, main .cat-tree a"},"eagerness":"moderate"}]}</script>
 <div id="page-end" hidden=""></div>
 </body></html>

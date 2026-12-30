@@ -105,10 +105,10 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Wanneer wordt de hamer van 4,6 kg gebruikt?",
+          "name": "Wat wordt er met de DCP-Basic meegeleverd?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "In slappe grond, waar de hamer van 8 kg de kegel per slag te ver zou indrijven. De valhoogte blijft gelijk."
+            "text": "De hamer, geleidestang, handgreep, aambeeld en koppeling, één stang van 1.050 mm, één kegelpunt en één koppelingspen met veerclip. Verlengstangen, reservepunten en reservepensets zijn optioneel."
           }
         },
         {
@@ -124,7 +124,7 @@
           "name": "Hoe diep kan worden getest?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Doorgaans tot ongeveer 1.000 mm. Met verlengstangen gaat het dieper, maar die voegen massa en wrijving toe, waardoor de gebruikelijke CBR-correlaties voorzichtigheid vragen."
+            "text": "Standaard tot 1.003 mm, en tot 2.019 mm met één verlengstang. Verlengstangen geven extra wrijving, wat de metingen kan beïnvloeden."
           }
         },
         {
@@ -625,6 +625,22 @@ footer{padding:10px 24px 8px;}
 .products-page .tu-fit[hidden]{display:none;}
 .products-page .tu-s{display:block;}
 .products-page .tu-table [data-frame].on:not(tr){background:linear-gradient(var(--gold-dim),var(--gold-dim)),var(--ink);font-weight:700;}
+/* Instrument with its own data sheet (layout 'instrument') */
+.products-page .ins-top{grid-template-columns:minmax(0,1fr) minmax(0,1fr);}
+.products-page .ins-top .fam-sheet{margin:20px 0 0;}
+.products-page .ins-top .art-fig,.products-page .ins-how .art-fig,.products-page .ins-details .art-fig{margin:0;padding:10px;}
+.products-page .ins-drawing{margin:16px 0 0;}
+.products-page .ins-scroll{overflow-x:auto;}
+.products-page .ins-scroll:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
+.products-page .ins-scroll img{min-width:760px;}
+.products-page .ins-duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start;}
+.products-page .ins-duo .geom-table{font-size:14px;}
+.products-page .ins-duo .geom-table th,.products-page .ins-duo .geom-table td{padding:7px 10px;}
+.products-page .ins-details{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:16px 0 0;}
+.products-page .ins-how{display:grid;grid-template-columns:minmax(0,1fr) 88px;gap:28px;align-items:start;}
+.products-page .ins-how .facts-list{grid-template-columns:minmax(0,1fr);columns:1;}
+@media(max-width:1100px){.products-page .ins-duo{grid-template-columns:minmax(0,1fr);gap:0;}}
+@media(max-width:767px){.products-page .prod-main .ins-top{grid-template-columns:minmax(0,1fr);}.products-page .ins-details{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}.products-page .ins-how{grid-template-columns:minmax(0,1fr) 76px;gap:14px;}.products-page .ins-how .art-fig{padding:4px;}}
 /* UCT bearings (layout 'uct'): small picture (owner request), opens enlarged; key to the letters beside the drawing */
 .products-page .prod-main .uct-top{grid-template-columns:minmax(0,1fr) 200px;align-items:start;}
 @media(min-width:600px){.products-page .uct-top h1{margin-top:-.21em;}}   /* capitals level with the top of the picture (owner request) */
@@ -803,53 +819,114 @@ footer{padding:10px 24px 8px;}
         <li><span aria-current="page">Dynamische Kegelpenetrometer</span></li>
         </ol>
       </div>
-      <div class="fam-top">
+      <div class="fam-top ins-top">
         <div>
           <h1>Dynamische<br><span>Kegelpenetrometer (DCP)</span></h1>
-          <p class="fam-desc">Een handbediend veldinstrument om de sterkte van ondergrond en funderingslagen te controleren zonder een proefsleuf te graven. Q2 Machines levert, kalibreert en ondersteunt DCP's vanuit Trinidad.</p>
+          <p class="fam-desc">Q2M-model DCP-Basic: een draagbaar, handbediend instrument om de sterkte van grond en verhardingslagen ter plaatse te controleren, zonder een proefsleuf te graven. Hamer van 8 kg, roestvaststalen uitvoering en hoofdmaten volgens ASTM D6951. Levering, kalibratie en ondersteuning vanuit Trinidad.</p>
+          <p class="fam-sheet"><a class="cta-btn cta-btn-primary" href="/assets/products/dcp/datasheets/Q2M-DCP-Basic-data-sheet.pdf" download="">Datasheet downloaden (PDF, EN)</a></p>
         </div>
-        <figure><picture><source type="image/webp" srcset="/assets/products/dcp/tile.webp"><img src="/assets/products/dcp/tile.jpg" width="600" height="600" alt="Schema van dynamische kegelpenetrometer" decoding="async"></picture></figure>
+          <figure class="art-fig" data-close="Sluiten"><a href="/assets/products/dcp/kit.jpg" title="Klik om te vergroten"><picture><source type="image/webp" srcset="/assets/products/dcp/kit.webp"><img src="/assets/products/dcp/kit.jpg" width="1600" height="900" alt="Dynamische kegelpenetrometer Q2M DCP-Basic: hamergedeelte, stang met kegelpunt en optionele verlengstang" decoding="async"></picture></a><figcaption>Afgebeeld met de optionele verlengstang (vooraan).</figcaption></figure>
       </div>
       <section id="facts" class="facts-strip">
-        <div class="fact"><strong>8 kg</strong><span>hamer (ASTM D6951)</span></div>
+        <div class="fact"><strong>8 kg</strong><span>hamer</span></div>
         <div class="fact"><strong>575 mm</strong><span>valhoogte</span></div>
-        <div class="fact"><strong>60° / 20 mm</strong><span>kegelhoek en basis</span></div>
-        <div class="fact"><strong>1.000 mm</strong><span>gebruikelijke testdiepte</span></div>
-        <div class="fact"><strong>CBR</strong><span>in situ geschat</span></div>
+        <div class="fact"><strong>1.003 mm</strong><span>afleesdiepte</span></div>
+        <div class="fact"><strong>2.019 mm</strong><span>met één verlengstang</span></div>
+        <div class="fact"><strong>16,2 kg</strong><span>totaalgewicht</span></div>
       </section>
       <section id="geometry" class="content-block">
-        <h2>Testgeometrie</h2>
-        <p>Eisen aan het apparaat volgens ASTM D6951/D6951M. De gepubliceerde CBR-correlaties gelden alleen voor deze configuratie.</p>
-        <div class="geom-side">
-          <figure class="geom-drawing">
-            <picture><source type="image/webp" srcset="/assets/products/dcp/hero.webp"><img src="/assets/products/dcp/hero.jpg" width="1600" height="1040" alt="Schema van een dynamische kegelpenetrometer in de grond: handgreep, schuifhamer van 8 kg met valhoogte 575 mm, aambeeld, stang van 16 mm en detail van de 60-gradenkegel met basis van 20 mm" decoding="async"></picture>
-            <figcaption>Schema van de testopstelling volgens ASTM D6951/D6951M. Geen tekening van een specifiek model.</figcaption>
-          </figure>
-        <div class="geom-scroll" tabindex="0" role="region" aria-label="Testgeometrie">
+        <h2>Afmetingen en specificaties</h2>
+        <p>Model DCP-Basic, hoofdmaten volgens ASTM D6951.</p>
+        <figure class="geom-drawing ins-drawing">
+          <div class="ins-scroll" tabindex="0" role="region" aria-label="Afmetingen en specificaties"><picture><source type="image/webp" srcset="/assets/products/dcp/drawing.webp"><img src="/assets/products/dcp/drawing.jpg" width="1600" height="198" alt="Maattekening van de DCP-Basic met letters A tot F: totale lengte, valhoogte, afleesdiepte en diameters van stang, hamer en kegel" decoding="async"></picture></div>
+          <figcaption>De letters verwijzen naar de maattabel.</figcaption>
+        </figure>
+        <div class="ins-duo">
+        <div class="geom-scroll" tabindex="0" role="region" aria-label="Afmetingen en specificaties">
           <table class="geom-table">
-            <thead><tr><th scope="col">Onderdeel</th><th scope="col">Eis</th><th scope="col">Tolerantie</th></tr></thead>
+            <thead><tr><th scope="col">Ref.</th><th scope="col">Maat</th><th scope="col">mm</th><th scope="col">in</th></tr></thead>
             <tbody>
-            <tr><th scope="row">Hamermassa</th><td>8&nbsp;kg (17,6&nbsp;lb)</td><td>±&nbsp;0,01&nbsp;kg</td></tr>
-            <tr><th scope="row">Optionele lichte hamer</th><td>4,6&nbsp;kg (10,1&nbsp;lb)</td><td>±&nbsp;0,01&nbsp;kg</td></tr>
-            <tr><th scope="row">Valhoogte</th><td>575&nbsp;mm (22,6&nbsp;in)</td><td>±&nbsp;1&nbsp;mm</td></tr>
-            <tr><th scope="row">Tophoek van de kegel</th><td>60°</td><td>±&nbsp;1°</td></tr>
-            <tr><th scope="row">Basisdiameter van de kegel</th><td>20&nbsp;mm (0,79&nbsp;in)</td><td>±&nbsp;0,25&nbsp;mm</td></tr>
-            <tr><th scope="row">Stangdiameter</th><td>16&nbsp;mm (5/8&nbsp;in)</td><td>–</td></tr>
+            <tr><th scope="row">A</th><td>Totale lengte</td><td>2.123</td><td>83,6</td></tr>
+            <tr><th scope="row">B</th><td>Valhoogte</td><td>575&nbsp;±&nbsp;1,0</td><td>22,6</td></tr>
+            <tr><th scope="row">C</th><td>Afleesdiepte</td><td>1.003</td><td>39,5</td></tr>
+            <tr><th scope="row">C</th><td>Afleesdiepte met één verlengstang</td><td>2.019</td><td>79,5</td></tr>
+            <tr><th scope="row">D</th><td>Stangdiameter</td><td>16</td><td>0,63</td></tr>
+            <tr><th scope="row">E</th><td>Hamerdiameter</td><td>100</td><td>3,94</td></tr>
+            <tr><th scope="row">F</th><td>Basisdiameter van de kegel</td><td>20&nbsp;±&nbsp;0,25</td><td>0,79</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="geom-scroll" tabindex="0" role="region" aria-label="Specificatie">
+          <table class="geom-table">
+            <thead><tr><th scope="col">Kenmerk</th><th scope="col">Specificatie</th></tr></thead>
+            <tbody>
+            <tr><th scope="row">Hamer</th><td>8,00 ± 0,01 kg (17,6 lb)</td></tr>
+            <tr><th scope="row">Kegelpunt</th><td>60° ± 1°, gehard gereedschapsstaal, vervangbaar</td></tr>
+            <tr><th scope="row">Materiaal</th><td>Roestvast staal 316</td></tr>
+            <tr><th scope="row">Dieptemerken</th><td>Ring om de 2 in, genummerd, dubbel om de 10 in</td></tr>
+            <tr><th scope="row">Verbindingen</th><td>Stangverbinding met fijne schroefdraad M14 × 1,5, koppeling met borgpen</td></tr>
+            <tr><th scope="row">Libel</th><td>Ronde libel in de handgreep</td></tr>
+            <tr><th scope="row">Gewicht</th><td>16,2 kg (35,6 lb) compleet</td></tr>
             </tbody>
           </table>
         </div>
         </div>
       </section>
+      <section id="kit" class="content-block">
+        <h2>Set en opties</h2>
+        <div class="ins-duo">
+        <div class="geom-scroll" tabindex="0" role="region" aria-label="Meegeleverd">
+          <table class="geom-table">
+            <thead><tr><th scope="col">Meegeleverd</th><th scope="col">Aantal</th></tr></thead>
+            <tbody>
+            <tr><th scope="row">DCP-Basic: hamer, geleidestang, handgreep, aambeeld en koppeling</th><td>1</td></tr>
+            <tr><th scope="row">Stang van 1.050 mm, ringen 2 tot 40 in</th><td>1</td></tr>
+            <tr><th scope="row">Kegelpunt, 3/8-16 UNC</th><td>1</td></tr>
+            <tr><th scope="row">Koppelingspen met veerclip</th><td>1</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="geom-scroll" tabindex="0" role="region" aria-label="Optie">
+          <table class="geom-table">
+            <thead><tr><th scope="col">Optie</th><th scope="col">Omschrijving</th></tr></thead>
+            <tbody>
+            <tr><th scope="row">Verlengstang</th><td>Extra 1.016 mm (40 in), ringen 42 tot 80 in, 1,7 kg</td></tr>
+            <tr><th scope="row">Reservepunt</th><td>60°, 20 mm, gehard</td></tr>
+            <tr><th scope="row">Reservepenset</th><td>Koppelingspen en veerclip</td></tr>
+            </tbody>
+          </table>
+        </div>
+        </div>
+      </section>
+      <section id="details" class="content-block">
+        <h2>Details van het instrument</h2>
+        <div class="ins-details">
+          <figure class="art-fig" data-close="Sluiten"><a href="/assets/products/dcp/hammer.jpg" title="Klik om te vergroten"><picture><source type="image/webp" srcset="/assets/products/dcp/hammer.webp"><img src="/assets/products/dcp/hammer.jpg" width="900" height="1200" alt="Handgreep met ronde libel boven de roestvaststalen hamer van 8 kg" decoding="async"></picture></a><figcaption>Hamer, handgreep en libel</figcaption></figure>
+          <figure class="art-fig" data-close="Sluiten"><a href="/assets/products/dcp/anvil.jpg" title="Klik om te vergroten"><picture><source type="image/webp" srcset="/assets/products/dcp/anvil.webp"><img src="/assets/products/dcp/anvil.jpg" width="900" height="1200" alt="Aambeeld en koppeling, geborgd met een dwarspen en veerclip" decoding="async"></picture></a><figcaption>Aambeeld, pen en veerclip</figcaption></figure>
+          <figure class="art-fig" data-close="Sluiten"><a href="/assets/products/dcp/extension.jpg" title="Klik om te vergroten"><picture><source type="image/webp" srcset="/assets/products/dcp/extension.webp"><img src="/assets/products/dcp/extension.jpg" width="900" height="1200" alt="Verbindingsbus tussen stang en verlengstang, met dieptemerken 40, 42 en 44" decoding="async"></picture></a><figcaption>Verlengverbinding, bus van 19 mm</figcaption></figure>
+          <figure class="art-fig" data-close="Sluiten"><a href="/assets/products/dcp/cone.jpg" title="Klik om te vergroten"><picture><source type="image/webp" srcset="/assets/products/dcp/cone.webp"><img src="/assets/products/dcp/cone.jpg" width="900" height="1200" alt="Geharde kegelpunt van 60 graden op de stang, met dieptemerken 2 en 4" decoding="async"></picture></a><figcaption>Geharde kegelpunt</figcaption></figure>
+        </div>
+      </section>
       <section id="how" class="content-block">
         <h2>Hoe de test werkt</h2>
-        <p>Eén persoon houdt het instrument verticaal, tilt de hamer tot aan de handgreep en laat hem vrij op het aambeeld vallen. Een tweede persoon noteert de indringing na een vast aantal slagen. De indringing per slag, in mm, is de DCP-index: hoe lager, hoe sterker de laag. Verandert de index met de diepte, dan begint er een andere laag.</p>
+        <div class="ins-how">
+          <div>
+            <p>Eén persoon houdt het instrument verticaal, tilt de hamer tot aan de handgreep en laat hem vrij op het aambeeld vallen. Een tweede persoon noteert de indringing na een vast aantal slagen. De indringing per slag, in mm, is de DCP-index: hoe lager, hoe sterker de laag. Verandert de index met de diepte, dan begint er een andere laag.</p>
+            <ul class="facts-list">
+              <li><strong>Afleesdiepte:</strong> nul is de bovenkant van de 20 mm-band op de kegel. Lees de ring direct onder het getal af.</li>
+              <li><strong>Registratie per slag:</strong> gebruik in vaste grond een millimeterliniaal naast de stang; de ringen alleen zijn te grof voor elke slag.</li>
+              <li><strong>Vóór elke werkdag:</strong> controleer de valhoogte van 575 mm, alle verbindingen, de veerclip en de slijtage van de kegel.</li>
+              <li><strong>Veiligheid:</strong> beknellingsgevaar tussen hamer en aambeeld. Houd alleen de handgreep vast. Spoor kabels en leidingen op vóór het testen.</li>
+            </ul>
+          </div>
+          <figure class="art-fig" data-close="Sluiten"><a href="/assets/products/dcp/unit.jpg" title="Klik om te vergroten"><picture><source type="image/webp" srcset="/assets/products/dcp/unit.webp"><img src="/assets/products/dcp/unit.jpg" width="300" height="1600" alt="DCP-Basic gemonteerd en rechtop, van handgreep tot kegelpunt" decoding="async"></picture></a></figure>
+        </div>
       </section>
       <section id="build" class="content-block">
         <h2>Van slagen naar CBR</h2>
         <ul class="facts-list">
           <li>Voor de meeste gronden: CBR (%) = 292 / DCP<sup>1,12</sup>, met de DCP-index in mm per slag (hamer van 8 kg)</li>
           <li>Voorbeeld: 10 mm per slag geeft een CBR van ongeveer 20%</li>
-          <li>Vermenigvuldig bij de hamer van 4,6 kg de indringing per slag eerst met 2</li>
           <li>Zeer plastische klei (CH) en weinig plastische klei (CL) met een CBR onder 10 hebben eigen formules</li>
         </ul>
         <p>Het resultaat is een schatting van de in-situ CBR bij het vochtgehalte en de dichtheid van die dag. Het komt normaal niet overeen met een laboratorium-CBR of verzadigde CBR van hetzelfde materiaal en is dus een aanvulling op laboratoriumproeven, geen vervanging.</p>
@@ -857,25 +934,25 @@ footer{padding:10px 24px 8px;}
       <section id="apps" class="content-block">
         <h2>Toepassingen</h2>
         <ul class="facts-list">
-          <li>Controle van ondergrond en fundering bij wegen, terreinen en opstelplaatsen</li>
-          <li>Zachte of slecht verdichte plekken vinden vóór het verharden</li>
-          <li>Laagdikte schatten in bestaande verhardingen</li>
-          <li>Controle van de grond onder vloerplaten</li>
-          <li>Testen onder een gebonden laag via een boorgat</li>
+          <li>Ondergrond en funderingslagen van wegen en vliegvelden</li>
+          <li>Verdichte ophogingen en sleufaanvullingen</li>
+          <li>Grond onder vloerplaten en opstelplaatsen</li>
+          <li>Zwakke lagen vinden en verdichting controleren vóór het verharden</li>
+          <li>Laagdikte meten in bestaande verhardingen</li>
         </ul>
       </section>
       <section id="support" class="content-block">
         <h2>Ondersteuning door Q2 Machines</h2>
-        <p>Wij bieden kalibratie en certificering, operatortraining, reparatie en reserveonderdelen. Model, inhoud van de set en opties worden bij uw offerte bevestigd. Bekijk onze <a href="/nl/services/geotechnical-equipment.html">dienst geotechnische apparatuur</a> voor het volledige aanbod aan testapparatuur voor grond en beton.</p>
+        <p>Wij bieden kalibratie en certificering, operatortraining, reparatie en reserveonderdelen. Geef bij uw bestelling aan hoeveel verlengstangen en reservepunten u nodig hebt. Bekijk onze <a href="/nl/services/geotechnical-equipment.html">dienst geotechnische apparatuur</a> voor het volledige aanbod aan testapparatuur voor grond en beton.</p>
       </section>
       <section id="faq" class="content-block">
         <h2>Veelgestelde vragen</h2>
-        <h3>Wanneer wordt de hamer van 4,6 kg gebruikt?</h3>
-        <p>In slappe grond, waar de hamer van 8 kg de kegel per slag te ver zou indrijven. De valhoogte blijft gelijk.</p>
+        <h3>Wat wordt er met de DCP-Basic meegeleverd?</h3>
+        <p>De hamer, geleidestang, handgreep, aambeeld en koppeling, één stang van 1.050 mm, één kegelpunt en één koppelingspen met veerclip. Verlengstangen, reservepunten en reservepensets zijn optioneel.</p>
         <h3>Waar werkt de DCP niet?</h3>
         <p>Het instrument is niet geschikt voor sterk gestabiliseerde of gecementeerde materialen, of voor korrelige materialen met veel steen groter dan 50 mm. Grote stenen kunnen de kegel stoppen of de stang laten afwijken.</p>
         <h3>Hoe diep kan worden getest?</h3>
-        <p>Doorgaans tot ongeveer 1.000 mm. Met verlengstangen gaat het dieper, maar die voegen massa en wrijving toe, waardoor de gebruikelijke CBR-correlaties voorzichtigheid vragen.</p>
+        <p>Standaard tot 1.003 mm, en tot 2.019 mm met één verlengstang. Verlengstangen geven extra wrijving, wat de metingen kan beïnvloeden.</p>
         <h3>Kalibreren jullie DCP's?</h3>
         <p>Ja. Wij bieden kalibratie en certificering, evenals reparatie en reserveonderdelen.</p>
       </section>
@@ -975,6 +1052,48 @@ document.getElementById('footer-year').textContent = new Date().getFullYear();
 </script>
 
 
+<script>
+/* Enlarged drawing of the Bushings & Hubs article: opens over the page; Close, Esc or a click beside the drawing leads back to it.
+   Inlined by build-product-pages.js, also on the size pages, since the article page can be opened from there without a page load
+   (products-swap.js). Without this script the links open the drawing itself. */
+(function () {
+  'use strict';
+  if (!window.HTMLDialogElement) return;
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('.art-fig a');
+    if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    var fig = a.closest('.art-fig'), pic = fig.querySelector('img'), root = document.documentElement;
+    var box = document.createElement('dialog'), close = document.createElement('button'), frame = document.createElement('div'), view = document.createElement('div'), img = document.createElement('img');
+    box.className = 'art-box';
+    box.setAttribute('aria-label', pic.alt);
+    close.type = 'button';
+    close.className = 'art-close';
+    close.textContent = fig.getAttribute('data-close') + ' \u00d7';
+    frame.className = 'art-frame';
+    view.className = 'art-view';
+    img.src = pic.getAttribute('src');
+    img.alt = pic.alt;
+    img.width = pic.getAttribute('width');
+    img.height = pic.getAttribute('height');
+    frame.style.setProperty('--ratio', img.getAttribute('width') / img.getAttribute('height'));
+    view.appendChild(img);
+    frame.appendChild(close);   // on the picture, top right, also while the picture is moved on a phone
+    frame.appendChild(view);
+    box.appendChild(frame);
+    fig.parentNode.appendChild(box);
+    close.addEventListener('click', function () { box.close(); });
+    box.addEventListener('click', function (ev) { if (ev.target === box) box.close(); });
+    box.addEventListener('close', function () {
+      root.style.overflow = '';
+      box.remove();
+      a.focus({ preventScroll: true });
+    });
+    root.style.overflow = 'hidden';   // the page behind stays where it is
+    box.showModal();
+  });
+})();
+</script>
 <script type="speculationrules">{"prerender":[{"where":{"selector_matches":"main a.tile, main .cat-tree a"},"eagerness":"moderate"}]}</script>
 <div id="page-end" hidden=""></div>
 </body></html>

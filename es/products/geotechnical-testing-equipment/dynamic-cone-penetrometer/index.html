@@ -105,10 +105,10 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "¿Cuándo se usa el martillo de 4,6 kg?",
+          "name": "¿Qué incluye el DCP-Basic?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "En suelos blandos, donde el martillo de 8 kg hundiría demasiado el cono en cada golpe. La altura de caída es la misma."
+            "text": "El martillo, el eje, el mango, el yunque y el acople, una varilla de 1.050 mm, una punta cónica y un pasador del acople con clip de resorte. Las extensiones, las puntas y los juegos de pasador de repuesto son opcionales."
           }
         },
         {
@@ -124,7 +124,7 @@
           "name": "¿Hasta qué profundidad ensaya?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Normalmente hasta unos 1.000 mm. Las varillas de extensión llegan más abajo, pero añaden masa y fricción, por lo que las correlaciones de CBR habituales deben usarse con cautela."
+            "text": "Hasta 1.003 mm tal como se suministra y hasta 2.019 mm con una extensión. Las extensiones añaden fricción en la varilla, lo que puede alterar las lecturas."
           }
         },
         {
@@ -625,6 +625,22 @@ footer{padding:10px 24px 8px;}
 .products-page .tu-fit[hidden]{display:none;}
 .products-page .tu-s{display:block;}
 .products-page .tu-table [data-frame].on:not(tr){background:linear-gradient(var(--gold-dim),var(--gold-dim)),var(--ink);font-weight:700;}
+/* Instrument with its own data sheet (layout 'instrument') */
+.products-page .ins-top{grid-template-columns:minmax(0,1fr) minmax(0,1fr);}
+.products-page .ins-top .fam-sheet{margin:20px 0 0;}
+.products-page .ins-top .art-fig,.products-page .ins-how .art-fig,.products-page .ins-details .art-fig{margin:0;padding:10px;}
+.products-page .ins-drawing{margin:16px 0 0;}
+.products-page .ins-scroll{overflow-x:auto;}
+.products-page .ins-scroll:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
+.products-page .ins-scroll img{min-width:760px;}
+.products-page .ins-duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start;}
+.products-page .ins-duo .geom-table{font-size:14px;}
+.products-page .ins-duo .geom-table th,.products-page .ins-duo .geom-table td{padding:7px 10px;}
+.products-page .ins-details{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:16px 0 0;}
+.products-page .ins-how{display:grid;grid-template-columns:minmax(0,1fr) 88px;gap:28px;align-items:start;}
+.products-page .ins-how .facts-list{grid-template-columns:minmax(0,1fr);columns:1;}
+@media(max-width:1100px){.products-page .ins-duo{grid-template-columns:minmax(0,1fr);gap:0;}}
+@media(max-width:767px){.products-page .prod-main .ins-top{grid-template-columns:minmax(0,1fr);}.products-page .ins-details{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}.products-page .ins-how{grid-template-columns:minmax(0,1fr) 76px;gap:14px;}.products-page .ins-how .art-fig{padding:4px;}}
 /* UCT bearings (layout 'uct'): small picture (owner request), opens enlarged; key to the letters beside the drawing */
 .products-page .prod-main .uct-top{grid-template-columns:minmax(0,1fr) 200px;align-items:start;}
 @media(min-width:600px){.products-page .uct-top h1{margin-top:-.21em;}}   /* capitals level with the top of the picture (owner request) */
@@ -803,53 +819,114 @@ footer{padding:10px 24px 8px;}
         <li><span aria-current="page">Penetrómetro Dinámico de Cono</span></li>
         </ol>
       </div>
-      <div class="fam-top">
+      <div class="fam-top ins-top">
         <div>
           <h1>Penetrómetro Dinámico<br><span>de Cono (DCP)</span></h1>
-          <p class="fam-desc">Instrumento de campo manual para comprobar la resistencia de subrasantes, subbases y bases sin excavar calicatas. Q2 Machines suministra, calibra y da soporte a equipos DCP desde Trinidad.</p>
+          <p class="fam-desc">Modelo Q2M DCP-Basic: herramienta manual y portátil para comprobar in situ la resistencia del suelo y de las capas de pavimento, sin excavar calicatas. Martillo de 8 kg, cuerpo de acero inoxidable y dimensiones clave según ASTM D6951. Suministro, calibración y soporte desde Trinidad.</p>
+          <p class="fam-sheet"><a class="cta-btn cta-btn-primary" href="/assets/products/dcp/datasheets/Q2M-DCP-Basic-data-sheet.pdf" download="">Descargar ficha técnica (PDF, EN)</a></p>
         </div>
-        <figure><picture><source type="image/webp" srcset="/assets/products/dcp/tile.webp"><img src="/assets/products/dcp/tile.jpg" width="600" height="600" alt="Esquema de penetrómetro dinámico de cono" decoding="async"></picture></figure>
+          <figure class="art-fig" data-close="Cerrar"><a href="/assets/products/dcp/kit.jpg" title="Clic para ampliar"><picture><source type="image/webp" srcset="/assets/products/dcp/kit.webp"><img src="/assets/products/dcp/kit.jpg" width="1600" height="900" alt="Penetrómetro dinámico de cono Q2M DCP-Basic: conjunto del martillo, varilla con punta cónica y extensión opcional" decoding="async"></picture></a><figcaption>Con la extensión opcional (delante).</figcaption></figure>
       </div>
       <section id="facts" class="facts-strip">
-        <div class="fact"><strong>8 kg</strong><span>martillo (ASTM D6951)</span></div>
+        <div class="fact"><strong>8 kg</strong><span>martillo</span></div>
         <div class="fact"><strong>575 mm</strong><span>caída del martillo</span></div>
-        <div class="fact"><strong>60° / 20 mm</strong><span>ángulo y base del cono</span></div>
-        <div class="fact"><strong>1.000 mm</strong><span>profundidad típica de ensayo</span></div>
-        <div class="fact"><strong>CBR</strong><span>estimado in situ</span></div>
+        <div class="fact"><strong>1.003 mm</strong><span>profundidad de lectura</span></div>
+        <div class="fact"><strong>2.019 mm</strong><span>con una extensión</span></div>
+        <div class="fact"><strong>16,2 kg</strong><span>peso completo</span></div>
       </section>
       <section id="geometry" class="content-block">
-        <h2>Geometría de ensayo</h2>
-        <p>Requisitos del equipo según ASTM D6951/D6951M. Las correlaciones de CBR publicadas solo son válidas para esta configuración.</p>
-        <div class="geom-side">
-          <figure class="geom-drawing">
-            <picture><source type="image/webp" srcset="/assets/products/dcp/hero.webp"><img src="/assets/products/dcp/hero.jpg" width="1600" height="1040" alt="Esquema de un penetrómetro dinámico de cono en el suelo: mango, martillo deslizante de 8 kg con caída de 575 mm, yunque, varilla de 16 mm y detalle del cono de 60 grados con base de 20 mm" decoding="async"></picture>
-            <figcaption>Esquema de la configuración de ensayo de ASTM D6951/D6951M. No es un plano de un modelo específico.</figcaption>
-          </figure>
-        <div class="geom-scroll" tabindex="0" role="region" aria-label="Geometría de ensayo">
+        <h2>Dimensiones y especificaciones</h2>
+        <p>Modelo DCP-Basic, dimensiones clave según ASTM D6951.</p>
+        <figure class="geom-drawing ins-drawing">
+          <div class="ins-scroll" tabindex="0" role="region" aria-label="Dimensiones y especificaciones"><picture><source type="image/webp" srcset="/assets/products/dcp/drawing.webp"><img src="/assets/products/dcp/drawing.jpg" width="1600" height="198" alt="Plano de dimensiones del DCP-Basic con letras A a F: longitud total, caída del martillo, profundidad de lectura y diámetros de varilla, martillo y cono" decoding="async"></picture></div>
+          <figcaption>Las letras corresponden a la tabla de dimensiones.</figcaption>
+        </figure>
+        <div class="ins-duo">
+        <div class="geom-scroll" tabindex="0" role="region" aria-label="Dimensiones y especificaciones">
           <table class="geom-table">
-            <thead><tr><th scope="col">Elemento</th><th scope="col">Requisito</th><th scope="col">Tolerancia</th></tr></thead>
+            <thead><tr><th scope="col">Ref.</th><th scope="col">Dimensión</th><th scope="col">mm</th><th scope="col">in</th></tr></thead>
             <tbody>
-            <tr><th scope="row">Masa del martillo</th><td>8&nbsp;kg (17,6&nbsp;lb)</td><td>±&nbsp;0,01&nbsp;kg</td></tr>
-            <tr><th scope="row">Martillo ligero opcional</th><td>4,6&nbsp;kg (10,1&nbsp;lb)</td><td>±&nbsp;0,01&nbsp;kg</td></tr>
-            <tr><th scope="row">Altura de caída</th><td>575&nbsp;mm (22,6&nbsp;in)</td><td>±&nbsp;1&nbsp;mm</td></tr>
-            <tr><th scope="row">Ángulo del cono</th><td>60°</td><td>±&nbsp;1°</td></tr>
-            <tr><th scope="row">Diámetro de la base del cono</th><td>20&nbsp;mm (0,79&nbsp;in)</td><td>±&nbsp;0,25&nbsp;mm</td></tr>
-            <tr><th scope="row">Diámetro de la varilla</th><td>16&nbsp;mm (5/8&nbsp;in)</td><td>–</td></tr>
+            <tr><th scope="row">A</th><td>Longitud total</td><td>2.123</td><td>83,6</td></tr>
+            <tr><th scope="row">B</th><td>Caída del martillo</td><td>575&nbsp;±&nbsp;1,0</td><td>22,6</td></tr>
+            <tr><th scope="row">C</th><td>Profundidad de lectura</td><td>1.003</td><td>39,5</td></tr>
+            <tr><th scope="row">C</th><td>Profundidad de lectura con una extensión</td><td>2.019</td><td>79,5</td></tr>
+            <tr><th scope="row">D</th><td>Diámetro de la varilla</td><td>16</td><td>0,63</td></tr>
+            <tr><th scope="row">E</th><td>Diámetro del martillo</td><td>100</td><td>3,94</td></tr>
+            <tr><th scope="row">F</th><td>Diámetro de la base del cono</td><td>20&nbsp;±&nbsp;0,25</td><td>0,79</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="geom-scroll" tabindex="0" role="region" aria-label="Especificación">
+          <table class="geom-table">
+            <thead><tr><th scope="col">Característica</th><th scope="col">Especificación</th></tr></thead>
+            <tbody>
+            <tr><th scope="row">Martillo</th><td>8,00 ± 0,01 kg (17,6 lb)</td></tr>
+            <tr><th scope="row">Punta cónica</th><td>60° ± 1°, acero para herramientas endurecido, reemplazable</td></tr>
+            <tr><th scope="row">Cuerpo</th><td>Acero inoxidable 316</td></tr>
+            <tr><th scope="row">Marcas de profundidad</th><td>Anillo cada 2 in, numerado, doble cada 10 in</td></tr>
+            <tr><th scope="row">Uniones</th><td>Unión de varillas con rosca fina M14 × 1,5, acople con pasador</td></tr>
+            <tr><th scope="row">Nivel</th><td>Nivel de burbuja circular en el mango</td></tr>
+            <tr><th scope="row">Peso</th><td>16,2 kg (35,6 lb) completo</td></tr>
             </tbody>
           </table>
         </div>
         </div>
       </section>
+      <section id="kit" class="content-block">
+        <h2>Kit y opciones</h2>
+        <div class="ins-duo">
+        <div class="geom-scroll" tabindex="0" role="region" aria-label="Incluye">
+          <table class="geom-table">
+            <thead><tr><th scope="col">Incluye</th><th scope="col">Cant.</th></tr></thead>
+            <tbody>
+            <tr><th scope="row">DCP-Basic: martillo, eje, mango, yunque y acople</th><td>1</td></tr>
+            <tr><th scope="row">Varilla de 1.050 mm, anillos de 2 a 40 in</th><td>1</td></tr>
+            <tr><th scope="row">Punta cónica, 3/8-16 UNC</th><td>1</td></tr>
+            <tr><th scope="row">Pasador del acople con clip de resorte</th><td>1</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="geom-scroll" tabindex="0" role="region" aria-label="Opción">
+          <table class="geom-table">
+            <thead><tr><th scope="col">Opción</th><th scope="col">Descripción</th></tr></thead>
+            <tbody>
+            <tr><th scope="row">Extensión</th><td>Añade 1.016 mm (40 in), anillos de 42 a 80 in, 1,7 kg</td></tr>
+            <tr><th scope="row">Punta de repuesto</th><td>60°, 20 mm, endurecida</td></tr>
+            <tr><th scope="row">Juego de pasador de repuesto</th><td>Pasador del acople y clip de resorte</td></tr>
+            </tbody>
+          </table>
+        </div>
+        </div>
+      </section>
+      <section id="details" class="content-block">
+        <h2>Detalles</h2>
+        <div class="ins-details">
+          <figure class="art-fig" data-close="Cerrar"><a href="/assets/products/dcp/hammer.jpg" title="Clic para ampliar"><picture><source type="image/webp" srcset="/assets/products/dcp/hammer.webp"><img src="/assets/products/dcp/hammer.jpg" width="900" height="1200" alt="Mango con nivel de burbuja circular sobre el martillo de 8 kg de acero inoxidable" decoding="async"></picture></a><figcaption>Martillo, mango y nivel</figcaption></figure>
+          <figure class="art-fig" data-close="Cerrar"><a href="/assets/products/dcp/anvil.jpg" title="Clic para ampliar"><picture><source type="image/webp" srcset="/assets/products/dcp/anvil.webp"><img src="/assets/products/dcp/anvil.jpg" width="900" height="1200" alt="Yunque y acople sujetos por un pasador transversal con clip de resorte" decoding="async"></picture></a><figcaption>Yunque, pasador y clip de resorte</figcaption></figure>
+          <figure class="art-fig" data-close="Cerrar"><a href="/assets/products/dcp/extension.jpg" title="Clic para ampliar"><picture><source type="image/webp" srcset="/assets/products/dcp/extension.webp"><img src="/assets/products/dcp/extension.jpg" width="900" height="1200" alt="Collar de extensión entre la varilla y la extensión, con los anillos de profundidad 40, 42 y 44" decoding="async"></picture></a><figcaption>Unión de extensión, collar de 19 mm</figcaption></figure>
+          <figure class="art-fig" data-close="Cerrar"><a href="/assets/products/dcp/cone.jpg" title="Clic para ampliar"><picture><source type="image/webp" srcset="/assets/products/dcp/cone.webp"><img src="/assets/products/dcp/cone.jpg" width="900" height="1200" alt="Punta cónica endurecida de 60 grados en la varilla, con los anillos de profundidad 2 y 4" decoding="async"></picture></a><figcaption>Punta cónica endurecida</figcaption></figure>
+        </div>
+      </section>
       <section id="how" class="content-block">
         <h2>Cómo funciona el ensayo</h2>
-        <p>Una persona sostiene el instrumento en posición vertical, sube el martillo hasta el mango y lo deja caer libremente sobre el yunque. Una segunda persona anota la penetración tras un número fijo de golpes. La penetración por golpe, en mm, es el índice DCP: cuanto menor es, más resistente es la capa. Un cambio del índice con la profundidad señala un cambio de capa.</p>
+        <div class="ins-how">
+          <div>
+            <p>Una persona sostiene el instrumento en posición vertical, sube el martillo hasta el mango y lo deja caer libremente sobre el yunque. Una segunda persona anota la penetración tras un número fijo de golpes. La penetración por golpe, en mm, es el índice DCP: cuanto menor es, más resistente es la capa. Un cambio del índice con la profundidad señala un cambio de capa.</p>
+            <ul class="facts-list">
+              <li><strong>Profundidad de lectura:</strong> el cero es el borde superior de la banda de 20 mm del cono. Lea el anillo situado justo debajo del número.</li>
+              <li><strong>Registro por golpe:</strong> en suelo firme use una regla milimétrica junto a la varilla; los anillos solos son demasiado espaciados para cada golpe.</li>
+              <li><strong>Antes de cada jornada:</strong> compruebe la caída de 575 mm, todas las uniones, el clip de resorte y el desgaste del cono.</li>
+              <li><strong>Seguridad:</strong> riesgo de atrapamiento entre el martillo y el yunque. Sujete solo el mango. Localice los servicios enterrados antes de ensayar.</li>
+            </ul>
+          </div>
+          <figure class="art-fig" data-close="Cerrar"><a href="/assets/products/dcp/unit.jpg" title="Clic para ampliar"><picture><source type="image/webp" srcset="/assets/products/dcp/unit.webp"><img src="/assets/products/dcp/unit.jpg" width="300" height="1600" alt="DCP-Basic montado en posición vertical, del mango a la punta cónica" decoding="async"></picture></a></figure>
+        </div>
       </section>
       <section id="build" class="content-block">
         <h2>De los golpes al CBR</h2>
         <ul class="facts-list">
           <li>Para la mayoría de los suelos: CBR (%) = 292 / DCP<sup>1,12</sup>, con el índice DCP en mm por golpe (martillo de 8 kg)</li>
           <li>Ejemplo: 10 mm por golpe da un CBR de alrededor del 20 %</li>
-          <li>Con el martillo de 4,6 kg, multiplique antes por 2 la penetración por golpe</li>
           <li>Las arcillas de alta plasticidad (CH) y las de baja plasticidad (CL) con CBR inferior a 10 usan sus propias ecuaciones</li>
         </ul>
         <p>El resultado es una estimación del CBR in situ con la humedad y densidad del día. Normalmente no coincide con un CBR de laboratorio o saturado del mismo material, por lo que complementa el ensayo de laboratorio y no lo sustituye.</p>
@@ -857,25 +934,25 @@ footer{padding:10px 24px 8px;}
       <section id="apps" class="content-block">
         <h2>Aplicaciones</h2>
         <ul class="facts-list">
-          <li>Control de subrasantes y bases en carreteras, patios y explanadas</li>
-          <li>Localización de zonas blandas o mal compactadas antes de pavimentar</li>
-          <li>Estimación del espesor de capas en pavimentos existentes</li>
-          <li>Comprobación del terreno bajo losas de piso</li>
-          <li>Ensayo bajo una capa ligada a través de una perforación</li>
+          <li>Subrasantes, subbases y bases de carreteras y aeródromos</li>
+          <li>Rellenos compactados y rellenos de zanjas</li>
+          <li>Terreno bajo losas de piso y explanadas</li>
+          <li>Localización de capas débiles y control de compactación antes de pavimentar</li>
+          <li>Medición del espesor de capas en pavimentos existentes</li>
         </ul>
       </section>
       <section id="support" class="content-block">
         <h2>Soporte de Q2 Machines</h2>
-        <p>Ofrecemos calibración y certificación, capacitación de operadores, reparación y repuestos. El modelo, el contenido del kit y las opciones se confirman con su cotización. Consulte nuestro <a href="/es/services/geotechnical-equipment.html">servicio de equipos geotécnicos</a> para ver toda la gama de equipos de ensayo de suelos y concreto.</p>
+        <p>Ofrecemos calibración y certificación, capacitación de operadores, reparación y repuestos. Para pedirlo, indique cuántas extensiones y puntas de repuesto necesita. Consulte nuestro <a href="/es/services/geotechnical-equipment.html">servicio de equipos geotécnicos</a> para ver toda la gama de equipos de ensayo de suelos y concreto.</p>
       </section>
       <section id="faq" class="content-block">
         <h2>Preguntas frecuentes</h2>
-        <h3>¿Cuándo se usa el martillo de 4,6 kg?</h3>
-        <p>En suelos blandos, donde el martillo de 8 kg hundiría demasiado el cono en cada golpe. La altura de caída es la misma.</p>
+        <h3>¿Qué incluye el DCP-Basic?</h3>
+        <p>El martillo, el eje, el mango, el yunque y el acople, una varilla de 1.050 mm, una punta cónica y un pasador del acople con clip de resorte. Las extensiones, las puntas y los juegos de pasador de repuesto son opcionales.</p>
         <h3>¿Dónde no funciona el DCP?</h3>
         <p>No es adecuado para materiales muy estabilizados o cementados, ni para materiales granulares con una gran proporción de piedra mayor de 50 mm. Las piedras grandes pueden detener el cono o desviar la varilla.</p>
         <h3>¿Hasta qué profundidad ensaya?</h3>
-        <p>Normalmente hasta unos 1.000 mm. Las varillas de extensión llegan más abajo, pero añaden masa y fricción, por lo que las correlaciones de CBR habituales deben usarse con cautela.</p>
+        <p>Hasta 1.003 mm tal como se suministra y hasta 2.019 mm con una extensión. Las extensiones añaden fricción en la varilla, lo que puede alterar las lecturas.</p>
         <h3>¿Calibran equipos DCP?</h3>
         <p>Sí. Ofrecemos calibración y certificación, además de reparación y repuestos.</p>
       </section>
@@ -975,6 +1052,48 @@ document.getElementById('footer-year').textContent = new Date().getFullYear();
 </script>
 
 
+<script>
+/* Enlarged drawing of the Bushings & Hubs article: opens over the page; Close, Esc or a click beside the drawing leads back to it.
+   Inlined by build-product-pages.js, also on the size pages, since the article page can be opened from there without a page load
+   (products-swap.js). Without this script the links open the drawing itself. */
+(function () {
+  'use strict';
+  if (!window.HTMLDialogElement) return;
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('.art-fig a');
+    if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    var fig = a.closest('.art-fig'), pic = fig.querySelector('img'), root = document.documentElement;
+    var box = document.createElement('dialog'), close = document.createElement('button'), frame = document.createElement('div'), view = document.createElement('div'), img = document.createElement('img');
+    box.className = 'art-box';
+    box.setAttribute('aria-label', pic.alt);
+    close.type = 'button';
+    close.className = 'art-close';
+    close.textContent = fig.getAttribute('data-close') + ' \u00d7';
+    frame.className = 'art-frame';
+    view.className = 'art-view';
+    img.src = pic.getAttribute('src');
+    img.alt = pic.alt;
+    img.width = pic.getAttribute('width');
+    img.height = pic.getAttribute('height');
+    frame.style.setProperty('--ratio', img.getAttribute('width') / img.getAttribute('height'));
+    view.appendChild(img);
+    frame.appendChild(close);   // on the picture, top right, also while the picture is moved on a phone
+    frame.appendChild(view);
+    box.appendChild(frame);
+    fig.parentNode.appendChild(box);
+    close.addEventListener('click', function () { box.close(); });
+    box.addEventListener('click', function (ev) { if (ev.target === box) box.close(); });
+    box.addEventListener('close', function () {
+      root.style.overflow = '';
+      box.remove();
+      a.focus({ preventScroll: true });
+    });
+    root.style.overflow = 'hidden';   // the page behind stays where it is
+    box.showModal();
+  });
+})();
+</script>
 <script type="speculationrules">{"prerender":[{"where":{"selector_matches":"main a.tile, main .cat-tree a"},"eagerness":"moderate"}]}</script>
 <div id="page-end" hidden=""></div>
 </body></html>
