@@ -613,6 +613,22 @@ footer{padding:10px 24px 8px;}
 .products-page .tu-fit[hidden]{display:none;}
 .products-page .tu-s{display:block;}
 .products-page .tu-table [data-frame].on:not(tr){background:linear-gradient(var(--gold-dim),var(--gold-dim)),var(--ink);font-weight:700;}
+/* Instrument with its own data sheet (layout 'instrument') */
+.products-page .ins-top{grid-template-columns:minmax(0,1fr) minmax(0,1fr);}
+.products-page .ins-top .fam-sheet{margin:20px 0 0;}
+.products-page .ins-top .art-fig,.products-page .ins-how .art-fig,.products-page .ins-details .art-fig{margin:0;padding:10px;}
+.products-page .ins-drawing{margin:16px 0 0;}
+.products-page .ins-scroll{overflow-x:auto;}
+.products-page .ins-scroll:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
+.products-page .ins-scroll img{min-width:760px;}
+.products-page .ins-duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start;}
+.products-page .ins-duo .geom-table{font-size:14px;}
+.products-page .ins-duo .geom-table th,.products-page .ins-duo .geom-table td{padding:7px 10px;}
+.products-page .ins-details{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:16px 0 0;}
+.products-page .ins-how{display:grid;grid-template-columns:minmax(0,1fr) 88px;gap:28px;align-items:start;}
+.products-page .ins-how .facts-list{grid-template-columns:minmax(0,1fr);columns:1;}
+@media(max-width:1100px){.products-page .ins-duo{grid-template-columns:minmax(0,1fr);gap:0;}}
+@media(max-width:767px){.products-page .prod-main .ins-top{grid-template-columns:minmax(0,1fr);}.products-page .ins-details{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}.products-page .ins-how{grid-template-columns:minmax(0,1fr) 76px;gap:14px;}.products-page .ins-how .art-fig{padding:4px;}}
 /* UCT bearings (layout 'uct'): small picture (owner request), opens enlarged; key to the letters beside the drawing */
 .products-page .prod-main .uct-top{grid-template-columns:minmax(0,1fr) 200px;align-items:start;}
 @media(min-width:600px){.products-page .uct-top h1{margin-top:-.21em;}}   /* capitals level with the top of the picture (owner request) */

@@ -899,6 +899,53 @@ ${['d', ...dims].map((k) => `            <div><dt>${k}</dt><dd>${esc(dimNames[k]
       </div>`;
 }
 
+// ── INSTRUMENT PAGE (node.layout 'instrument') ──────────────
+// One model with its own data sheet (DCP-Basic): dimension drawing above its two tables, kit and options, detail pictures.
+function instrumentHtml(lang, page) {
+  const code = lang.code;
+  const n = page.node;
+  const c = n.copy[code];
+  const list = (a) => `        <ul class="facts-list">\n${li(a)}\n        </ul>`;
+  const zoom = (im, caption) => `
+          <figure class="art-fig" data-close="${attr(CLOSE[code])}"><a href="${attr(asset(im.jpg))}" title="${attr(ENLARGE[code])}">${pictureHtml(im, code)}</a>${caption ? `<figcaption>${esc(caption)}</figcaption>` : ''}</figure>`;
+  if (c.details.length !== n.details.length) throw new Error(`${n.id}/${code}: ${c.details.length} captions for ${n.details.length} detail pictures`);
+  return [crumbsHtml(lang, page), `
+      <div class="fam-top ins-top">
+        <div>
+          <h1>${c.h1Html}</h1>
+          <p class="fam-desc">${esc(c.lead)}</p>
+          <p class="fam-sheet"><a class="cta-btn cta-btn-primary" href="${attr(asset(n.sheet))}" download>${esc(UI.datasheet_download[code])} (PDF${code === 'en' ? '' : ', EN'})</a></p>
+        </div>${zoom(n.images[0], c.kitCaption)}
+      </div>
+      <section id="facts" class="facts-strip">
+${c.facts.map(([v, l]) => `        <div class="fact"><strong>${esc(v)}</strong><span>${esc(l)}</span></div>`).join('\n')}
+      </section>`,
+    sec('geometry', c.geomH, `        <p>${esc(c.geomNote)}</p>
+        <figure class="geom-drawing ins-drawing">
+          <div class="ins-scroll" tabindex="0" role="region" aria-label="${attr(c.geomH)}">${pictureHtml(n.drawing, code)}</div>
+          <figcaption>${esc(c.heroCaption)}</figcaption>
+        </figure>
+        <div class="ins-duo">${plainTable(c.geomH, c.geomCols, c.geom)}${plainTable(c.specCols[1], c.specCols, c.spec)}
+        </div>`),
+    sec('kit', c.kitH, `        <div class="ins-duo">${plainTable(c.kitCols[0], c.kitCols, c.kit)}${plainTable(c.optCols[0], c.optCols, c.opts)}
+        </div>`),
+    sec('details', c.detailsH, `        <div class="ins-details">${n.details.map((im, i) => zoom(im, c.details[i])).join('')}
+        </div>`),
+    sec('how', c.howH, `        <div class="ins-how">
+          <div>
+            <p>${esc(c.how)}</p>
+            <ul class="facts-list">
+${c.use.map(([k, t]) => `              <li><strong>${esc(k)}${code === 'fr' ? '\u00a0' : ''}:</strong> ${esc(t)}</li>`).join('\n')}
+            </ul>
+          </div>${zoom(n.unit)}
+        </div>`),
+    sec('build', c.buildH, `${list(c.build)}\n        <p>${esc(c.buildNote)}</p>`),
+    sec('apps', c.appH, list(c.apps)),
+    sec('support', c.supportH, `        <p>${c.supportHtml}</p>`),
+    sec('faq', c.faqH, c.faq.map(([q, a]) => `        <h3>${esc(q)}</h3>\n        <p>${esc(a)}</p>`).join('\n')), `
+      <p class="fam-cta"><a class="cta-btn cta-btn-primary" href="${attr(ctaHref(page))}">${esc(UI.request_quote[code])}</a></p>`].join('');
+}
+
 // Filter lists in the owner's order: units, shaft size (bearing bore), travel (take-up assemblies only)
 function takeupDefs(lang, n) {
   const code = lang.code;
@@ -1371,6 +1418,22 @@ const PRODUCTS_CSS = `
 .products-page .tu-fit[hidden]{display:none;}
 .products-page .tu-s{display:block;}
 .products-page .tu-table [data-frame].on:not(tr){background:linear-gradient(var(--gold-dim),var(--gold-dim)),var(--ink);font-weight:700;}
+/* Instrument with its own data sheet (layout 'instrument') */
+.products-page .ins-top{grid-template-columns:minmax(0,1fr) minmax(0,1fr);}
+.products-page .ins-top .fam-sheet{margin:20px 0 0;}
+.products-page .ins-top .art-fig,.products-page .ins-how .art-fig,.products-page .ins-details .art-fig{margin:0;padding:10px;}
+.products-page .ins-drawing{margin:16px 0 0;}
+.products-page .ins-scroll{overflow-x:auto;}
+.products-page .ins-scroll:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
+.products-page .ins-scroll img{min-width:760px;}
+.products-page .ins-duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start;}
+.products-page .ins-duo .geom-table{font-size:14px;}
+.products-page .ins-duo .geom-table th,.products-page .ins-duo .geom-table td{padding:7px 10px;}
+.products-page .ins-details{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:16px 0 0;}
+.products-page .ins-how{display:grid;grid-template-columns:minmax(0,1fr) 88px;gap:28px;align-items:start;}
+.products-page .ins-how .facts-list{grid-template-columns:minmax(0,1fr);columns:1;}
+@media(max-width:1100px){.products-page .ins-duo{grid-template-columns:minmax(0,1fr);gap:0;}}
+@media(max-width:767px){.products-page .prod-main .ins-top{grid-template-columns:minmax(0,1fr);}.products-page .ins-details{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}.products-page .ins-how{grid-template-columns:minmax(0,1fr) 76px;gap:14px;}.products-page .ins-how .art-fig{padding:4px;}}
 /* UCT bearings (layout 'uct'): small picture (owner request), opens enlarged; key to the letters beside the drawing */
 .products-page .prod-main .uct-top{grid-template-columns:minmax(0,1fr) 200px;align-items:start;}
 @media(min-width:600px){.products-page .uct-top h1{margin-top:-.21em;}}   /* capitals level with the top of the picture (owner request) */
@@ -1542,7 +1605,7 @@ function build(page, lang) {
   hero.next('.gold-divider').remove();
   hero.remove();
   const main = page.kind !== 'family' ? listingHtml(lang, page)
-    : page.node.layout === 'silo' ? siloHtml(lang, page) : page.node.layout === 'bores' ? boresHtml(lang, page) : page.node.layout === 'hubs' ? hubsHtml(lang, page) : page.node.layout === 'takeup' ? takeupHtml(lang, page) : page.node.layout === 'uct' ? uctHtml(lang, page) : familyHtml(lang, page);
+    : page.node.layout === 'silo' ? siloHtml(lang, page) : page.node.layout === 'bores' ? boresHtml(lang, page) : page.node.layout === 'hubs' ? hubsHtml(lang, page) : page.node.layout === 'takeup' ? takeupHtml(lang, page) : page.node.layout === 'uct' ? uctHtml(lang, page) : page.node.layout === 'instrument' ? instrumentHtml(lang, page) : familyHtml(lang, page);
   // Family or category with filters: the rail is left empty for them (breadcrumbs carry the navigation); otherwise the tree.
   const withTable = page.kind === 'family' && hasFilters(page.node);
   const withGrid = !!(page.node && page.node.filterGrid);
@@ -1636,6 +1699,11 @@ ${TAKEUP_JS}
 })();
 </script>
 <script>
+${ENLARGE_JS}
+</script>
+`);
+
+  if (page.node && page.node.layout === 'instrument') $('body').append(`<script>
 ${ENLARGE_JS}
 </script>
 `);

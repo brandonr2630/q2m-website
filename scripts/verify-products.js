@@ -43,7 +43,7 @@ const PAGES = ['products/index.html', 'products/power-transmission-equipment/ind
 const FAMILY_ORDER = 'crumbs h1 fam-desc #facts fam-hero #specs #how #build #apps #support #faq fam-cta';
 const QD_ORDER = 'crumbs fam-top bores-duo bores-folds';
 const QD_SECTIONS = '#specs #metric #geometry #features #how #build #apps #support #faq';   // M, N and P have no metric series
-const DCP_ORDER = 'crumbs fam-top #facts #geometry #how #build #apps #support #faq fam-cta';
+const DCP_ORDER = 'crumbs fam-top #facts #geometry #kit #details #how #build #apps #support #faq fam-cta';
 const SILO_ORDER = 'crumbs silo-top #specs #equipment #build #delivery #apps fam-cta';
 
 let failed = 0;
@@ -114,6 +114,23 @@ for (const lang of LANGS) {
       const bad = raw.match(/(^|[^/\w.-])assets\/[^"' )]*/g) || [];
       check(bad.length === 0, `${file}: ${bad.length} assets/ path(s) without a leading slash (${bad.slice(0, 3).join(', ')})`);
     }
+  }
+}
+
+// DCP-Basic: data sheet, dimension and specification tables, kit and options, enlargeable pictures
+{
+  const dcp = require(DATA_FILE).NODES.find((n) => n.id === 'dynamic-cone-penetrometer');
+  for (const lang of LANGS) {
+    const file = `${lang === 'en' ? '' : `${lang}/`}products/geotechnical-testing-equipment/dynamic-cone-penetrometer/index.html`;
+    const $ = cheerio.load(fs.readFileSync(path.join(ROOT, file), 'utf-8'));
+    const c = dcp.copy[lang];
+    const pdf = $('.fam-sheet a[download]').attr('href');
+    check(pdf === `/${dcp.sheet}` && fs.existsSync(path.join(ROOT, dcp.sheet)), `${file}: data sheet ${pdf}`);
+    const rows = (sel) => $(`${sel} tbody tr`).map((_, tr) => $(tr).children().map((__, el) => $(el).text()).get().join('|')).get().join('\n');
+    check(rows('#geometry') === [...c.geom, ...c.spec].map((r) => r.join('|')).join('\n'), `${file}: dimension and specification rows differ from the data`);
+    check(rows('#kit') === [...c.kit, ...c.opts].map((r) => r.join('|')).join('\n'), `${file}: kit and option rows differ from the data`);
+    const pics = $('.prod-main .art-fig a').map((_, a) => $(a).attr('href')).get();
+    check(pics.length === 6 && pics.every((h) => fs.existsSync(path.join(ROOT, h))) && $('#details figcaption').length === 4, `${file}: pictures ${pics.join(', ')}`);
   }
 }
 

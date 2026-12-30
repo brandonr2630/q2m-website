@@ -105,10 +105,10 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Quando se usa o martelo de 4,6 kg?",
+          "name": "O que acompanha o DCP-Basic?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Em solos moles, onde o martelo de 8 kg cravaria demais o cone a cada golpe. A altura de queda é a mesma."
+            "text": "O martelo, o eixo, o punho, a bigorna e o acoplamento, uma haste de 1.050 mm, uma ponta cônica e um pino do acoplamento com grampo de mola. Extensões, pontas e conjuntos de pino sobressalentes são opcionais."
           }
         },
         {
@@ -124,7 +124,7 @@
           "name": "Até que profundidade ele ensaia?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Normalmente até cerca de 1.000 mm. Hastes de extensão vão mais fundo, mas acrescentam massa e atrito, por isso as correlações usuais de CBR exigem cautela."
+            "text": "Até 1.003 mm como fornecido e até 2.019 mm com uma extensão. As extensões acrescentam atrito na haste, o que pode alterar as leituras."
           }
         },
         {
@@ -625,6 +625,22 @@ footer{padding:10px 24px 8px;}
 .products-page .tu-fit[hidden]{display:none;}
 .products-page .tu-s{display:block;}
 .products-page .tu-table [data-frame].on:not(tr){background:linear-gradient(var(--gold-dim),var(--gold-dim)),var(--ink);font-weight:700;}
+/* Instrument with its own data sheet (layout 'instrument') */
+.products-page .ins-top{grid-template-columns:minmax(0,1fr) minmax(0,1fr);}
+.products-page .ins-top .fam-sheet{margin:20px 0 0;}
+.products-page .ins-top .art-fig,.products-page .ins-how .art-fig,.products-page .ins-details .art-fig{margin:0;padding:10px;}
+.products-page .ins-drawing{margin:16px 0 0;}
+.products-page .ins-scroll{overflow-x:auto;}
+.products-page .ins-scroll:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
+.products-page .ins-scroll img{min-width:760px;}
+.products-page .ins-duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start;}
+.products-page .ins-duo .geom-table{font-size:14px;}
+.products-page .ins-duo .geom-table th,.products-page .ins-duo .geom-table td{padding:7px 10px;}
+.products-page .ins-details{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:16px 0 0;}
+.products-page .ins-how{display:grid;grid-template-columns:minmax(0,1fr) 88px;gap:28px;align-items:start;}
+.products-page .ins-how .facts-list{grid-template-columns:minmax(0,1fr);columns:1;}
+@media(max-width:1100px){.products-page .ins-duo{grid-template-columns:minmax(0,1fr);gap:0;}}
+@media(max-width:767px){.products-page .prod-main .ins-top{grid-template-columns:minmax(0,1fr);}.products-page .ins-details{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}.products-page .ins-how{grid-template-columns:minmax(0,1fr) 76px;gap:14px;}.products-page .ins-how .art-fig{padding:4px;}}
 /* UCT bearings (layout 'uct'): small picture (owner request), opens enlarged; key to the letters beside the drawing */
 .products-page .prod-main .uct-top{grid-template-columns:minmax(0,1fr) 200px;align-items:start;}
 @media(min-width:600px){.products-page .uct-top h1{margin-top:-.21em;}}   /* capitals level with the top of the picture (owner request) */
@@ -803,53 +819,114 @@ footer{padding:10px 24px 8px;}
         <li><span aria-current="page">Penetrômetro Dinâmico de Cone</span></li>
         </ol>
       </div>
-      <div class="fam-top">
+      <div class="fam-top ins-top">
         <div>
           <h1>Penetrômetro Dinâmico<br><span>de Cone (DCP)</span></h1>
-          <p class="fam-desc">Instrumento de campo manual para verificar a resistência de subleitos, sub-bases e bases sem abrir poços de inspeção. A Q2 Machines fornece, calibra e dá suporte a equipamentos DCP desde Trinidad.</p>
+          <p class="fam-desc">Modelo Q2M DCP-Basic: ferramenta manual e portátil para verificar in situ a resistência do solo e das camadas de pavimento, sem abrir poços de inspeção. Martelo de 8 kg, corpo em aço inoxidável e dimensões principais conforme a ASTM D6951. Fornecimento, calibração e suporte desde Trinidad.</p>
+          <p class="fam-sheet"><a class="cta-btn cta-btn-primary" href="/assets/products/dcp/datasheets/Q2M-DCP-Basic-data-sheet.pdf" download="">Baixar ficha técnica (PDF, EN)</a></p>
         </div>
-        <figure><picture><source type="image/webp" srcset="/assets/products/dcp/tile.webp"><img src="/assets/products/dcp/tile.jpg" width="600" height="600" alt="Esquema de penetrômetro dinâmico de cone" decoding="async"></picture></figure>
+          <figure class="art-fig" data-close="Fechar"><a href="/assets/products/dcp/kit.jpg" title="Clique para ampliar"><picture><source type="image/webp" srcset="/assets/products/dcp/kit.webp"><img src="/assets/products/dcp/kit.jpg" width="1600" height="900" alt="Penetrômetro dinâmico de cone Q2M DCP-Basic: conjunto do martelo, haste com ponta cônica e extensão opcional" decoding="async"></picture></a><figcaption>Com a extensão opcional (à frente).</figcaption></figure>
       </div>
       <section id="facts" class="facts-strip">
-        <div class="fact"><strong>8 kg</strong><span>martelo (ASTM D6951)</span></div>
+        <div class="fact"><strong>8 kg</strong><span>martelo</span></div>
         <div class="fact"><strong>575 mm</strong><span>queda do martelo</span></div>
-        <div class="fact"><strong>60° / 20 mm</strong><span>ângulo e base do cone</span></div>
-        <div class="fact"><strong>1.000 mm</strong><span>profundidade típica de ensaio</span></div>
-        <div class="fact"><strong>CBR</strong><span>estimado in situ</span></div>
+        <div class="fact"><strong>1.003 mm</strong><span>profundidade de leitura</span></div>
+        <div class="fact"><strong>2.019 mm</strong><span>com uma extensão</span></div>
+        <div class="fact"><strong>16,2 kg</strong><span>peso completo</span></div>
       </section>
       <section id="geometry" class="content-block">
-        <h2>Geometria de ensaio</h2>
-        <p>Requisitos do equipamento conforme a ASTM D6951/D6951M. As correlações de CBR publicadas só são válidas para esta configuração.</p>
-        <div class="geom-side">
-          <figure class="geom-drawing">
-            <picture><source type="image/webp" srcset="/assets/products/dcp/hero.webp"><img src="/assets/products/dcp/hero.jpg" width="1600" height="1040" alt="Esquema de um penetrômetro dinâmico de cone no solo: punho, martelo deslizante de 8 kg com queda de 575 mm, bigorna, haste de 16 mm e detalhe do cone de 60 graus com base de 20 mm" decoding="async"></picture>
-            <figcaption>Esquema da configuração de ensaio da ASTM D6951/D6951M. Não é o desenho de um modelo específico.</figcaption>
-          </figure>
-        <div class="geom-scroll" tabindex="0" role="region" aria-label="Geometria de ensaio">
+        <h2>Dimensões e especificações</h2>
+        <p>Modelo DCP-Basic, dimensões principais conforme a ASTM D6951.</p>
+        <figure class="geom-drawing ins-drawing">
+          <div class="ins-scroll" tabindex="0" role="region" aria-label="Dimensões e especificações"><picture><source type="image/webp" srcset="/assets/products/dcp/drawing.webp"><img src="/assets/products/dcp/drawing.jpg" width="1600" height="198" alt="Desenho dimensional do DCP-Basic com letras A a F: comprimento total, queda do martelo, profundidade de leitura e diâmetros da haste, do martelo e do cone" decoding="async"></picture></div>
+          <figcaption>As letras correspondem à tabela de dimensões.</figcaption>
+        </figure>
+        <div class="ins-duo">
+        <div class="geom-scroll" tabindex="0" role="region" aria-label="Dimensões e especificações">
           <table class="geom-table">
-            <thead><tr><th scope="col">Item</th><th scope="col">Requisito</th><th scope="col">Tolerância</th></tr></thead>
+            <thead><tr><th scope="col">Ref.</th><th scope="col">Dimensão</th><th scope="col">mm</th><th scope="col">in</th></tr></thead>
             <tbody>
-            <tr><th scope="row">Massa do martelo</th><td>8&nbsp;kg (17,6&nbsp;lb)</td><td>±&nbsp;0,01&nbsp;kg</td></tr>
-            <tr><th scope="row">Martelo leve opcional</th><td>4,6&nbsp;kg (10,1&nbsp;lb)</td><td>±&nbsp;0,01&nbsp;kg</td></tr>
-            <tr><th scope="row">Altura de queda</th><td>575&nbsp;mm (22,6&nbsp;in)</td><td>±&nbsp;1&nbsp;mm</td></tr>
-            <tr><th scope="row">Ângulo do cone</th><td>60°</td><td>±&nbsp;1°</td></tr>
-            <tr><th scope="row">Diâmetro da base do cone</th><td>20&nbsp;mm (0,79&nbsp;in)</td><td>±&nbsp;0,25&nbsp;mm</td></tr>
-            <tr><th scope="row">Diâmetro da haste</th><td>16&nbsp;mm (5/8&nbsp;in)</td><td>–</td></tr>
+            <tr><th scope="row">A</th><td>Comprimento total</td><td>2.123</td><td>83,6</td></tr>
+            <tr><th scope="row">B</th><td>Queda do martelo</td><td>575&nbsp;±&nbsp;1,0</td><td>22,6</td></tr>
+            <tr><th scope="row">C</th><td>Profundidade de leitura</td><td>1.003</td><td>39,5</td></tr>
+            <tr><th scope="row">C</th><td>Profundidade de leitura com uma extensão</td><td>2.019</td><td>79,5</td></tr>
+            <tr><th scope="row">D</th><td>Diâmetro da haste</td><td>16</td><td>0,63</td></tr>
+            <tr><th scope="row">E</th><td>Diâmetro do martelo</td><td>100</td><td>3,94</td></tr>
+            <tr><th scope="row">F</th><td>Diâmetro da base do cone</td><td>20&nbsp;±&nbsp;0,25</td><td>0,79</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="geom-scroll" tabindex="0" role="region" aria-label="Especificação">
+          <table class="geom-table">
+            <thead><tr><th scope="col">Característica</th><th scope="col">Especificação</th></tr></thead>
+            <tbody>
+            <tr><th scope="row">Martelo</th><td>8,00 ± 0,01 kg (17,6 lb)</td></tr>
+            <tr><th scope="row">Ponta cônica</th><td>60° ± 1°, aço ferramenta endurecido, substituível</td></tr>
+            <tr><th scope="row">Corpo</th><td>Aço inoxidável 316</td></tr>
+            <tr><th scope="row">Marcas de profundidade</th><td>Anel a cada 2 in, numerado, duplo a cada 10 in</td></tr>
+            <tr><th scope="row">Uniões</th><td>União das hastes com rosca fina M14 × 1,5, acoplamento com pino</td></tr>
+            <tr><th scope="row">Nível</th><td>Nível de bolha circular no punho</td></tr>
+            <tr><th scope="row">Peso</th><td>16,2 kg (35,6 lb) completo</td></tr>
             </tbody>
           </table>
         </div>
         </div>
       </section>
+      <section id="kit" class="content-block">
+        <h2>Kit e opções</h2>
+        <div class="ins-duo">
+        <div class="geom-scroll" tabindex="0" role="region" aria-label="Inclui">
+          <table class="geom-table">
+            <thead><tr><th scope="col">Inclui</th><th scope="col">Qtd.</th></tr></thead>
+            <tbody>
+            <tr><th scope="row">DCP-Basic: martelo, eixo, punho, bigorna e acoplamento</th><td>1</td></tr>
+            <tr><th scope="row">Haste de 1.050 mm, anéis de 2 a 40 in</th><td>1</td></tr>
+            <tr><th scope="row">Ponta cônica, 3/8-16 UNC</th><td>1</td></tr>
+            <tr><th scope="row">Pino do acoplamento com grampo de mola</th><td>1</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="geom-scroll" tabindex="0" role="region" aria-label="Opção">
+          <table class="geom-table">
+            <thead><tr><th scope="col">Opção</th><th scope="col">Descrição</th></tr></thead>
+            <tbody>
+            <tr><th scope="row">Extensão</th><td>Acrescenta 1.016 mm (40 in), anéis de 42 a 80 in, 1,7 kg</td></tr>
+            <tr><th scope="row">Ponta sobressalente</th><td>60°, 20 mm, endurecida</td></tr>
+            <tr><th scope="row">Conjunto de pino sobressalente</th><td>Pino do acoplamento e grampo de mola</td></tr>
+            </tbody>
+          </table>
+        </div>
+        </div>
+      </section>
+      <section id="details" class="content-block">
+        <h2>Detalhes</h2>
+        <div class="ins-details">
+          <figure class="art-fig" data-close="Fechar"><a href="/assets/products/dcp/hammer.jpg" title="Clique para ampliar"><picture><source type="image/webp" srcset="/assets/products/dcp/hammer.webp"><img src="/assets/products/dcp/hammer.jpg" width="900" height="1200" alt="Punho com nível de bolha circular acima do martelo de 8 kg em aço inoxidável" decoding="async"></picture></a><figcaption>Martelo, punho e nível</figcaption></figure>
+          <figure class="art-fig" data-close="Fechar"><a href="/assets/products/dcp/anvil.jpg" title="Clique para ampliar"><picture><source type="image/webp" srcset="/assets/products/dcp/anvil.webp"><img src="/assets/products/dcp/anvil.jpg" width="900" height="1200" alt="Bigorna e acoplamento presos por um pino transversal com grampo de mola" decoding="async"></picture></a><figcaption>Bigorna, pino e grampo de mola</figcaption></figure>
+          <figure class="art-fig" data-close="Fechar"><a href="/assets/products/dcp/extension.jpg" title="Clique para ampliar"><picture><source type="image/webp" srcset="/assets/products/dcp/extension.webp"><img src="/assets/products/dcp/extension.jpg" width="900" height="1200" alt="Colar de extensão entre a haste e a extensão, com os anéis de profundidade 40, 42 e 44" decoding="async"></picture></a><figcaption>União da extensão, colar de 19 mm</figcaption></figure>
+          <figure class="art-fig" data-close="Fechar"><a href="/assets/products/dcp/cone.jpg" title="Clique para ampliar"><picture><source type="image/webp" srcset="/assets/products/dcp/cone.webp"><img src="/assets/products/dcp/cone.jpg" width="900" height="1200" alt="Ponta cônica endurecida de 60 graus na haste, com os anéis de profundidade 2 e 4" decoding="async"></picture></a><figcaption>Ponta cônica endurecida</figcaption></figure>
+        </div>
+      </section>
       <section id="how" class="content-block">
         <h2>Como funciona o ensaio</h2>
-        <p>Uma pessoa segura o instrumento na vertical, eleva o martelo até o punho e o deixa cair livremente sobre a bigorna. Uma segunda pessoa anota a penetração após um número fixo de golpes. A penetração por golpe, em mm, é o índice DCP: quanto menor, mais resistente é a camada. Uma mudança do índice com a profundidade indica mudança de camada.</p>
+        <div class="ins-how">
+          <div>
+            <p>Uma pessoa segura o instrumento na vertical, eleva o martelo até o punho e o deixa cair livremente sobre a bigorna. Uma segunda pessoa anota a penetração após um número fixo de golpes. A penetração por golpe, em mm, é o índice DCP: quanto menor, mais resistente é a camada. Uma mudança do índice com a profundidade indica mudança de camada.</p>
+            <ul class="facts-list">
+              <li><strong>Profundidade de leitura:</strong> o zero é o topo da faixa de 20 mm do cone. Leia o anel logo abaixo do número.</li>
+              <li><strong>Registro por golpe:</strong> em solo firme use uma régua milimetrada ao lado da haste; só os anéis são espaçados demais para cada golpe.</li>
+              <li><strong>Antes de cada jornada:</strong> verifique a queda de 575 mm, todas as uniões, o grampo de mola e o desgaste do cone.</li>
+              <li><strong>Segurança:</strong> risco de esmagamento entre o martelo e a bigorna. Segure apenas o punho. Localize as redes enterradas antes de ensaiar.</li>
+            </ul>
+          </div>
+          <figure class="art-fig" data-close="Fechar"><a href="/assets/products/dcp/unit.jpg" title="Clique para ampliar"><picture><source type="image/webp" srcset="/assets/products/dcp/unit.webp"><img src="/assets/products/dcp/unit.jpg" width="300" height="1600" alt="DCP-Basic montado na vertical, do punho à ponta cônica" decoding="async"></picture></a></figure>
+        </div>
       </section>
       <section id="build" class="content-block">
         <h2>Dos golpes ao CBR</h2>
         <ul class="facts-list">
           <li>Para a maioria dos solos: CBR (%) = 292 / DCP<sup>1,12</sup>, com o índice DCP em mm por golpe (martelo de 8 kg)</li>
           <li>Exemplo: 10 mm por golpe resulta em um CBR de cerca de 20%</li>
-          <li>Com o martelo de 4,6 kg, multiplique antes a penetração por golpe por 2</li>
           <li>Argilas de alta plasticidade (CH) e de baixa plasticidade (CL) com CBR abaixo de 10 usam equações próprias</li>
         </ul>
         <p>O resultado é uma estimativa do CBR in situ na umidade e densidade do dia. Normalmente não coincide com um CBR de laboratório ou saturado do mesmo material; por isso complementa o ensaio de laboratório e não o substitui.</p>
@@ -857,25 +934,25 @@ footer{padding:10px 24px 8px;}
       <section id="apps" class="content-block">
         <h2>Aplicações</h2>
         <ul class="facts-list">
-          <li>Verificação de subleitos e bases em estradas, pátios e plataformas</li>
-          <li>Localização de pontos moles ou mal compactados antes da pavimentação</li>
-          <li>Estimativa da espessura de camadas em pavimentos existentes</li>
-          <li>Verificação do terreno sob lajes de piso</li>
-          <li>Ensaio abaixo de uma camada ligada através de um furo</li>
+          <li>Subleitos, sub-bases e bases de estradas e aeródromos</li>
+          <li>Aterros compactados e reaterros de valas</li>
+          <li>Terreno sob lajes de piso e pátios</li>
+          <li>Localização de camadas fracas e verificação da compactação antes da pavimentação</li>
+          <li>Medição da espessura de camadas em pavimentos existentes</li>
         </ul>
       </section>
       <section id="support" class="content-block">
         <h2>Suporte da Q2 Machines</h2>
-        <p>Oferecemos calibração e certificação, treinamento de operadores, reparo e peças de reposição. O modelo, o conteúdo do kit e as opções são confirmados no orçamento. Veja nosso <a href="/pt/services/geotechnical-equipment.html">serviço de equipamentos geotécnicos</a> para conhecer toda a linha de equipamentos de ensaio de solos e concreto.</p>
+        <p>Oferecemos calibração e certificação, treinamento de operadores, reparo e peças de reposição. Para encomendar, informe quantas extensões e pontas sobressalentes deseja. Veja nosso <a href="/pt/services/geotechnical-equipment.html">serviço de equipamentos geotécnicos</a> para conhecer toda a linha de equipamentos de ensaio de solos e concreto.</p>
       </section>
       <section id="faq" class="content-block">
         <h2>Perguntas frequentes</h2>
-        <h3>Quando se usa o martelo de 4,6 kg?</h3>
-        <p>Em solos moles, onde o martelo de 8 kg cravaria demais o cone a cada golpe. A altura de queda é a mesma.</p>
+        <h3>O que acompanha o DCP-Basic?</h3>
+        <p>O martelo, o eixo, o punho, a bigorna e o acoplamento, uma haste de 1.050 mm, uma ponta cônica e um pino do acoplamento com grampo de mola. Extensões, pontas e conjuntos de pino sobressalentes são opcionais.</p>
         <h3>Onde o DCP não funciona?</h3>
         <p>Não é adequado para materiais muito estabilizados ou cimentados, nem para materiais granulares com grande proporção de pedra acima de 50 mm. Pedras grandes podem parar o cone ou desviar a haste.</p>
         <h3>Até que profundidade ele ensaia?</h3>
-        <p>Normalmente até cerca de 1.000 mm. Hastes de extensão vão mais fundo, mas acrescentam massa e atrito, por isso as correlações usuais de CBR exigem cautela.</p>
+        <p>Até 1.003 mm como fornecido e até 2.019 mm com uma extensão. As extensões acrescentam atrito na haste, o que pode alterar as leituras.</p>
         <h3>Vocês calibram equipamentos DCP?</h3>
         <p>Sim. Oferecemos calibração e certificação, além de reparo e peças de reposição.</p>
       </section>
@@ -975,6 +1052,48 @@ document.getElementById('footer-year').textContent = new Date().getFullYear();
 </script>
 
 
+<script>
+/* Enlarged drawing of the Bushings & Hubs article: opens over the page; Close, Esc or a click beside the drawing leads back to it.
+   Inlined by build-product-pages.js, also on the size pages, since the article page can be opened from there without a page load
+   (products-swap.js). Without this script the links open the drawing itself. */
+(function () {
+  'use strict';
+  if (!window.HTMLDialogElement) return;
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('.art-fig a');
+    if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    var fig = a.closest('.art-fig'), pic = fig.querySelector('img'), root = document.documentElement;
+    var box = document.createElement('dialog'), close = document.createElement('button'), frame = document.createElement('div'), view = document.createElement('div'), img = document.createElement('img');
+    box.className = 'art-box';
+    box.setAttribute('aria-label', pic.alt);
+    close.type = 'button';
+    close.className = 'art-close';
+    close.textContent = fig.getAttribute('data-close') + ' \u00d7';
+    frame.className = 'art-frame';
+    view.className = 'art-view';
+    img.src = pic.getAttribute('src');
+    img.alt = pic.alt;
+    img.width = pic.getAttribute('width');
+    img.height = pic.getAttribute('height');
+    frame.style.setProperty('--ratio', img.getAttribute('width') / img.getAttribute('height'));
+    view.appendChild(img);
+    frame.appendChild(close);   // on the picture, top right, also while the picture is moved on a phone
+    frame.appendChild(view);
+    box.appendChild(frame);
+    fig.parentNode.appendChild(box);
+    close.addEventListener('click', function () { box.close(); });
+    box.addEventListener('click', function (ev) { if (ev.target === box) box.close(); });
+    box.addEventListener('close', function () {
+      root.style.overflow = '';
+      box.remove();
+      a.focus({ preventScroll: true });
+    });
+    root.style.overflow = 'hidden';   // the page behind stays where it is
+    box.showModal();
+  });
+})();
+</script>
 <script type="speculationrules">{"prerender":[{"where":{"selector_matches":"main a.tile, main .cat-tree a"},"eagerness":"moderate"}]}</script>
 <div id="page-end" hidden=""></div>
 </body></html>
